@@ -15323,3 +15323,58 @@ html[data-theme="light"] .edfl-app .oc-page { --oc-warm: #B4560F; --oc-out: #5A6
 .edfl-app .wl-snack { bottom: calc(54px + env(safe-area-inset-bottom)); }
 .edfl-app .bk-tray { bottom: calc(14px + env(safe-area-inset-bottom)); }
 .edfl-app .tdk-dock { bottom: 10px; }
+
+/* ---- the page-loading screen (live speed batch 1, December 3, 2026) -----
+   components/PageLoading.js: drawn by each top-bar destination's loading.js
+   while the page's reads run. Grey blocks in the theme's own surfaces, so it
+   reads right in light and dark; a slow shimmer that stops under
+   prefers-reduced-motion. It shapes nothing else and nothing else wears it. */
+.edfl-app .edfl-pageload-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.edfl-app .edfl-pageload-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+  max-width: 100%;
+}
+.edfl-app .edfl-pageload-title,
+.edfl-app .edfl-pageload-line {
+  border-radius: 6px;
+  background: var(--surface-2);
+  animation: edfl-pageload-pulse 1.4s ease-in-out infinite;
+}
+.edfl-app .edfl-pageload-title {
+  width: 45%;
+  max-width: 260px;
+  height: 26px;
+}
+.edfl-app .edfl-pageload-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.edfl-app .edfl-pageload-line { height: 12px; width: 70%; }
+.edfl-app .edfl-pageload-line.is-wide { width: 92%; }
+.edfl-app .edfl-pageload-line.is-short { width: 40%; }
+@keyframes edfl-pageload-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edfl-app .edfl-pageload-title,
+  .edfl-app .edfl-pageload-line { animation: none; }
+}

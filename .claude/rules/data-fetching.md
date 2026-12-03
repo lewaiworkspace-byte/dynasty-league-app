@@ -40,3 +40,13 @@ with a three-at-a-time queue, `begin()` in Team HQ; batch 43 then made its reads
 that returns a page's reads over many requests: each request costs 0.1-0.3 s on this database.
 **A fact every page needs is one call** (the app bar's `edfl_topbar_state()`), and **nothing
 prefetches a whole page in the background**. Count a page's requests before adding one.
+
+### A tap shows a loading screen at once (live speed batch 1, December 3, 2026)
+
+Every top-bar destination has a one-line `loading.js` that renders `components/PageLoading.js`:
+`app/matchups`, `app/players`, `app/team/[teamId]`, `app/owner`, `app/league`, `app/book`,
+`app/office` and `app/settings` (it covers the pages under each, too). Until then no page had
+one, and a tap left the old page frozen for one to three seconds. **The loading screen reads
+nothing and guesses no page's shape**: grey blocks only, the same everywhere. A new top-level
+page with server reads gets the same one-line `loading.js`. **It does not make a page faster**;
+the page's reads are still the cost, and they are fixed in the database (one function per page).

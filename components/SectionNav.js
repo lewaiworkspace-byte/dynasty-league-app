@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import TeamDisc from './TeamDisc';
 
@@ -47,9 +48,30 @@ import TeamDisc from './TeamDisc';
  *
  * WHICH DOOR IS LIT is read from the URL, so it is right on a hard reload and
  * after a redirect, and it is a prefix match. A player's card lights nothing.
- * Plain <a>, not next/link (server-rendered pages, revalidate 0), and the
- * pop-up sheet leaves every link in the bar alone (SheetHost.js skips
+ * The pop-up sheet leaves every link in the bar alone (SheetHost.js skips
  * .edfl-topbar).
+ *
+ * NEXT/LINK, NOT PLAIN <a> -- live speed batch 1, December 3, 2026. Until
+ * today every door here was a plain <a>, so every tap reloaded the whole app:
+ * the sign-in check, the app bar's edfl_topbar_state() call, every script and
+ * the font, before the page's own reads even began (0.6-1 s a tap on the live
+ * site, measured December 3). A <Link> swaps only the page: the bar, the sheet
+ * host and the toaster stay mounted, and the page's loading.js draws at once.
+ *
+ *   prefetch={false}, ALWAYS. data-fetching.md: nothing prefetches a page in
+ *   the background. Six doors on every page would be six sign-in checks and
+ *   six partial renders per page view, against a database that has about ten
+ *   connections for the whole league.
+ *
+ *   THE BAR'S FACTS ARE AT MOST FIVE MINUTES OLD. The app bar is in the root
+ *   layout, so a <Link> tap does not redraw it: the compliance dot and the
+ *   windows pills are what they were at the last full load. staleClick()
+ *   turns a tap into a full load once the bar is five minutes old (and after
+ *   the app has sat in the background that long), so the bar can never be
+ *   older than that when an owner moves between tabs. A Server Action that
+ *   refreshes its route redraws the bar as before. Do not raise the limit
+ *   without weighing the pills: a red windows pill an owner never sees is the
+ *   failure this guards.
  *
  * This is presentation. Every destination keeps its own gate; a door that is
  * drawn opens nothing the owner could not already reach.
@@ -158,6 +180,23 @@ function lit(path, tab, teamId) {
 
 const DOT_LABEL = { good: 'in compliance', bad: 'out of compliance', unknown: 'compliance unknown' };
 
+// When this page's app bar was drawn. The module is evaluated once per full
+// page load, and a <Link> tap keeps it, so this is the bar's age (see the
+// header, "five minutes old").
+const BAR_DRAWN_AT = typeof window === 'undefined' ? 0 : Date.now();
+const BAR_MAX_AGE_MS = 5 * 60 * 1000;
+
+// A plain click on a door whose bar is too old: let the browser load the page
+// whole, so the bar is drawn again. Next's <Link> skips its own navigation when
+// the click's default is prevented, so this takes over the click entirely.
+// Modified clicks (new tab, new window) are left to the browser as before.
+function staleClick(e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (Date.now() - BAR_DRAWN_AT < BAR_MAX_AGE_MS) return;
+  e.preventDefault();
+  window.location.assign(e.currentTarget.href);
+}
+
 function Bar(props) {
   const on = props.on;
   const teamId = props.teamId || null;
@@ -173,19 +212,23 @@ function Bar(props) {
 
   return (
     <>
-      <a
+      <Link
+        prefetch={false}
+        onClick={staleClick}
         className={'edfl-tb-logo' + (on.office ? ' is-on' : '')}
         href="/office"
         aria-label="League Office"
         aria-current={on.office ? 'page' : undefined}
       >
         <img src="/brand/edfl-logo.webp" alt="" width="40" height="40" />
-      </a>
+      </Link>
 
       <nav className="edfl-mtabs" aria-label="Main">
         {tabs.map(function (t) {
           return (
-            <a
+            <Link
+              prefetch={false}
+              onClick={staleClick}
               key={t.key}
               className={'edfl-mtab' + (on[t.key] ? ' is-on' : '')}
               href={t.href}
@@ -193,12 +236,14 @@ function Bar(props) {
             >
               {ICONS[t.key]}
               <span className="edfl-mtab-label">{t.label}</span>
-            </a>
+            </Link>
           );
         })}
       </nav>
 
-      <a
+      <Link
+        prefetch={false}
+        onClick={staleClick}
         className={'edfl-tb-me' + (on.settings ? ' is-on' : '')}
         href="/settings"
         aria-label={settingsLabel}
@@ -217,7 +262,7 @@ function Bar(props) {
             <img className="edfl-tb-gear" src="/brand/settings-football.svg" width="36" height="24" alt="" />
           </span>
         )}
-      </a>
+      </Link>
     </>
   );
 }

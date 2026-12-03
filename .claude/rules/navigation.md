@@ -51,6 +51,14 @@ function behind it will run happily.
   the `<header>` and hands in the team, its logo and the compliance state. **There is no view
   row and no office row** (`components/OfficeBar.js` and the Owner's Suite, Analyst's Office and
   The Book buttons are gone), so **do not add a second row of tabs, top or bottom.**
+  - **The bar's doors are `next/link`, `prefetch={false}`** (live speed batch 1, December 3,
+    2026). They were plain `<a>`, so every tap reloaded the whole app before the page's own
+    reads began. A `<Link>` tap swaps only the page; **the bar itself is not redrawn**, so
+    `staleClick()` in `SectionNav.js` turns a tap into a full load once the bar is five minutes
+    old, which keeps the compliance dot and the windows pills at most five minutes stale.
+    **Never turn prefetch on** (data-fetching.md) and **do not drop or raise the five-minute
+    guard** without weighing those pills. Links elsewhere are still plain `<a>` (the sheet,
+    `PlayerLink.js` and the breadcrumbs depend on that); convert them only one area at a time.
   - **League logo → `/office`**, lit (teal ring) on `/office`, `/library`, `/data`, `/install`,
     `/admin`, `/roster-audit`, `/analyst`, `/stats` and `/values` (Statistics and the Value Chart
     are League Office's by the page-map ruling; `/analyst` has no door and stays for old links).
@@ -145,7 +153,8 @@ function behind it will run happily.
   `#edfl-crumbtarget` in `AppBar.js` after mount. The slot shows "Home" until then, so the row
   never changes height. A page without the bar gets the trail inline, as before.
 
-- **The app bar makes ONE database call per page** (UI test batch 40, November 22, 2026):
+- **The app bar makes ONE database call per full page load** (UI test batch 40, November 22,
+  2026; a top-bar tab tap since live speed batch 1 redraws only the page and makes none):
   `edfl_topbar_state()` through the session client, after `getAuthUser()` (no Auth call). It
   used to make five, one after another, on every page, and that was the floor under every page's
   load time. **Do not add a read to `AppBar.js`**; a new top-bar fact goes into
