@@ -54,11 +54,18 @@ function behind it will run happily.
   - **The bar's doors are `next/link`, `prefetch={false}`** (live speed batch 1, December 3,
     2026). They were plain `<a>`, so every tap reloaded the whole app before the page's own
     reads began. A `<Link>` tap swaps only the page; **the bar itself is not redrawn**, so
-    `staleClick()` in `SectionNav.js` turns a tap into a full load once the bar is five minutes
+    `staleClick()` turns a tap into a full load once the bar is five minutes
     old, which keeps the compliance dot and the windows pills at most five minutes stale.
     **Never turn prefetch on** (data-fetching.md) and **do not drop or raise the five-minute
-    guard** without weighing those pills. Links elsewhere are still plain `<a>` (the sheet,
-    `PlayerLink.js` and the breadcrumbs depend on that); convert them only one area at a time.
+    guard** without weighing those pills (the guard is `lib/staleNav.js` since batch 2).
+  - **In-page links are `components/AppLink.js`, one area at a time** (live speed batch 2,
+    December 3, 2026: `PlayersBar.js` and the Watchlist page). AppLink decides from the href:
+    **a link the sheet opens stays a plain `<a>`** (`sheetKindOf()` in `SheetHost.js` is the one
+    list; a `next/link` would take the click first and the sheet would never open), and so do
+    `/api/`, `#hash`, other sites and any `target` or `download` link; everything else is a
+    `next/link` with prefetch off and the five-minute guard. **Never put a bare `next/link` in a
+    page**; use AppLink so the sheet's links stay plain. The breadcrumbs and `PlayerLink.js`
+    stay plain `<a>` on purpose. Areas not yet converted are still plain `<a>`.
   - **League logo → `/office`**, lit (teal ring) on `/office`, `/library`, `/data`, `/install`,
     `/admin`, `/roster-audit`, `/analyst`, `/stats` and `/values` (Statistics and the Value Chart
     are League Office's by the page-map ruling; `/analyst` has no door and stays for old links).

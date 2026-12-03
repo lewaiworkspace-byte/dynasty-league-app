@@ -45,7 +45,8 @@ prefetches a whole page in the background**. Count a page's requests before addi
 
 Every top-bar destination has a one-line `loading.js` that renders `components/PageLoading.js`:
 `app/matchups`, `app/players`, `app/team/[teamId]`, `app/owner`, `app/league`, `app/book`,
-`app/office` and `app/settings` (it covers the pages under each, too). Until then no page had
+`app/office`, `app/settings` and, since live speed batch 2, `app/watchlist` (it covers the
+pages under each, too). Until then no page had
 one, and a tap left the old page frozen for one to three seconds. **The loading screen reads
 nothing and guesses no page's shape**: grey blocks only, the same everywhere. A new top-level
 page with server reads gets the same one-line `loading.js`. **It does not make a page faster**;

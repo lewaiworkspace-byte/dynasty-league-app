@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import TeamDisc from './TeamDisc';
+import { staleClick } from '../lib/staleNav';
 
 /**
  * THE TOP BAR'S DOORS -- UI test batch 38, November 22, 2026.
@@ -66,7 +67,8 @@ import TeamDisc from './TeamDisc';
  *   THE BAR'S FACTS ARE AT MOST FIVE MINUTES OLD. The app bar is in the root
  *   layout, so a <Link> tap does not redraw it: the compliance dot and the
  *   windows pills are what they were at the last full load. staleClick()
- *   turns a tap into a full load once the bar is five minutes old (and after
+ *   (lib/staleNav.js since live speed batch 2) turns a tap into a full load
+ *   once the bar is five minutes old (and after
  *   the app has sat in the background that long), so the bar can never be
  *   older than that when an owner moves between tabs. A Server Action that
  *   refreshes its route redraws the bar as before. Do not raise the limit
@@ -180,22 +182,8 @@ function lit(path, tab, teamId) {
 
 const DOT_LABEL = { good: 'in compliance', bad: 'out of compliance', unknown: 'compliance unknown' };
 
-// When this page's app bar was drawn. The module is evaluated once per full
-// page load, and a <Link> tap keeps it, so this is the bar's age (see the
-// header, "five minutes old").
-const BAR_DRAWN_AT = typeof window === 'undefined' ? 0 : Date.now();
-const BAR_MAX_AGE_MS = 5 * 60 * 1000;
-
-// A plain click on a door whose bar is too old: let the browser load the page
-// whole, so the bar is drawn again. Next's <Link> skips its own navigation when
-// the click's default is prevented, so this takes over the click entirely.
-// Modified clicks (new tab, new window) are left to the browser as before.
-function staleClick(e) {
-  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  if (Date.now() - BAR_DRAWN_AT < BAR_MAX_AGE_MS) return;
-  e.preventDefault();
-  window.location.assign(e.currentTarget.href);
-}
+// staleClick: the app bar's five-minute guard, shared with components/AppLink.js
+// since live speed batch 2 (lib/staleNav.js says why).
 
 function Bar(props) {
   const on = props.on;

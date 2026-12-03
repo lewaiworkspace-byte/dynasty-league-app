@@ -8,7 +8,8 @@
  *
  * Each top-bar destination has a one-line loading.js that renders this:
  * app/matchups, app/players, app/team/[teamId], app/owner, app/league,
- * app/book, app/office and app/settings. Next shows it the moment the route
+ * app/book, app/office and app/settings; app/watchlist since live speed
+ * batch 2. Next shows it the moment the route
  * changes and swaps in the page when its reads finish; on a full page load it
  * is streamed first, under the app bar.
  *
