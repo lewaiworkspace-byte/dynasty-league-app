@@ -15659,3 +15659,18 @@ html[data-theme="light"] .edfl-app .oc-page { --oc-warm: #B4560F; --oc-out: #5A6
    heading, as on the trade desk (.tdk-h). */
 .edfl-app .mk-fa-h { margin: 8px 0 14px; }
 .edfl-app .mk-fa-h h1 { margin: 0; }
+
+/* ---- the app bar's top gap in the installed app (December 4, 2026) -------
+   Lewis, on an iPhone: "the icons at the top of the screen are slightly
+   obscured ... so that I don't have to pull down on the screen to see them".
+   The tab row started exactly at env(safe-area-inset-top), so the logos and
+   tab icons sat against the status bar and iOS's fade under it. In the
+   installed app only (a browser tab has Safari's own bar above the page, and
+   the inset is 0 there), the bar gets 12px of black above the row; the row
+   itself stays 60px. The sign-out box under the logo moves down by the same. */
+@media (display-mode: standalone) {
+  .edfl-app .edfl-bar.edfl-topbar.edfl-blackbar.edfl-tabbar {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  .edfl-app .edfl-acct-box { top: calc(env(safe-area-inset-top) + 78px); }
+}
