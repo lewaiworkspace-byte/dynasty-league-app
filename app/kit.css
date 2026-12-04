@@ -15666,11 +15666,11 @@ html[data-theme="light"] .edfl-app .oc-page { --oc-warm: #B4560F; --oc-out: #5A6
    The tab row started exactly at env(safe-area-inset-top), so the logos and
    tab icons sat against the status bar and iOS's fade under it. In the
    installed app only (a browser tab has Safari's own bar above the page, and
-   the inset is 0 there), the bar gets 12px of black above the row; the row
+   the inset is 0 there), the bar gets 24px of black above the row (12px first, then 24px at Lewis's "Please move it down a little further"); the row
    itself stays 60px. The sign-out box under the logo moves down by the same. */
 @media (display-mode: standalone) {
   .edfl-app .edfl-bar.edfl-topbar.edfl-blackbar.edfl-tabbar {
-    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-top: calc(24px + env(safe-area-inset-top));
   }
-  .edfl-app .edfl-acct-box { top: calc(env(safe-area-inset-top) + 78px); }
+  .edfl-app .edfl-acct-box { top: calc(env(safe-area-inset-top) + 90px); }
 }
