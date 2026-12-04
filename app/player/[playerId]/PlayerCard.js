@@ -491,7 +491,7 @@ export default function PlayerCard({
                   }
                   tradeIcon={actions ? actions.tradeIcon : null}
                   poachHref={
-                    actions && actions.row && actions.row.action === 'poach' ? '/poaching?bid=' + header.player_id : null
+                    actions && actions.row && actions.row.action === 'poach' ? '/players/offer/' + header.player_id : null
                   }
                   claimHref={
                     actions && actions.row && actions.row.action === 'claim' && actions.row.placement_id

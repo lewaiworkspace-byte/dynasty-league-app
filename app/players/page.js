@@ -29,11 +29,9 @@ export const metadata = { title: 'Players' };
 //   * one labelled button per row: Offer (free agent), Claim (on the wire),
 //     Poach (another team's practice squad player). Rostered players get none.
 //
-// WHAT THE BUTTONS OPEN. The offer sheet drawn on the canvas is ON HOLD for a
-// separate contract-building chat, so Offer and Poach open today's forms on
-// today's pages, already on that player (/free-agency?offer=<id>,
-// /poaching?bid=<id>). Claim opens the claim sheet (/players/claim/<id>, in the
-// pop-up sheet), which Lewis approved.
+// WHAT THE BUTTONS OPEN. Offer and Poach open the offer sheet
+// (/players/offer/<id>, Option C, December 3, 2026) and Claim opens the claim
+// sheet (/players/claim/<id>), both in the pop-up sheet.
 //
 // IT DECIDES NOTHING. Every status, action, rank, band, tint, floor, count and
 // the order come from edfl_players_rows() and edfl_players_counts() (SECURITY
@@ -300,8 +298,9 @@ const ACTIONS = {
 };
 
 function actionHref(r) {
-  if (r.action === 'offer') return '/free-agency?offer=' + r.player_id;
-  if (r.action === 'poach') return '/poaching?bid=' + r.player_id;
+  // Both open the offer sheet (Option C, December 3, 2026); the player's
+  // contract decides whether it is an offer or a poach bid.
+  if (r.action === 'offer' || r.action === 'poach') return '/players/offer/' + r.player_id;
   if (r.action === 'claim' && r.placement_id) return '/players/claim/' + r.placement_id;
   return null;
 }

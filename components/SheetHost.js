@@ -60,7 +60,10 @@ import { useRouter } from 'next/navigation';
  * Any other /player/<id>?... link (the card's own jump links) is the full
  * card, as before. /player/<id>/injury is the injury report (the white pill on
  * a roster row). /players/claim/<placement> is the Players screen's claim
- * sheet (UI test batch 11); closing it refreshes the list behind it. The
+ * sheet (UI test batch 11); closing it refreshes the list behind it.
+ * /players/offer/<player id> is the offer sheet (Option C, December 3, 2026):
+ * a free agency offer or a poach bid, whichever the player's contract makes
+ * it; closing it refreshes the board behind it too. The
  * Roster tab's laptop panel is the same page in an iframe
  * named edfl-panel: it is marked in-sheet like the sheet's frame, and its links
  * open the sheet over the page.
@@ -82,6 +85,7 @@ const LABELS = {
   team: 'Team',
   trade: 'Trade',
   claim: 'Waiver claim',
+  offer: 'Make an offer',
 };
 
 // Which of the four sheet pages a URL is, or null. Exported for the fixture.
@@ -94,6 +98,8 @@ export function sheetKindOf(url) {
   if (/^\/team\/[^/]+\/?$/.test(p)) return 'team';
   // The Players screen's claim sheet (UI test batch 11, November 11, 2026).
   if (/^\/players\/claim\/[^/]+\/?$/.test(p)) return 'claim';
+  // The offer sheet: an in-season offer or a poach bid (Option C, December 3, 2026).
+  if (/^\/players\/offer\/[^/]+\/?$/.test(p)) return 'offer';
   const t = p.match(/^\/trades\/([^/]+)\/?$/);
   if (t && t[1] !== 'new') return 'trade';
   return null;

@@ -17,7 +17,7 @@ import { staleClick } from '../lib/staleNav';
  * STAYS A PLAIN <a> (and why each matters):
  *   - a link the pop-up sheet opens: /player/<id> (and /mini, /injury),
  *     /team/<id>, /matchup/<week>/<id>, /trades/<id> but not /trades/new, and
- *     /players/claim/<placement> -- sheetKindOf() in SheetHost.js, the one
+ *     /players/claim/<placement>, /players/offer/<player> -- sheetKindOf() in SheetHost.js, the one
  *     list. SheetHost catches a plain click on these in the document; a
  *     next/link would handle the click first and the sheet would never open
  *     (ui-patterns.md).

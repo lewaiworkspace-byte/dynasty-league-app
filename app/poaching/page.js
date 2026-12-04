@@ -36,6 +36,11 @@ export const metadata = { title: 'Poaching' };
 // is_past; both are evaluated in the database at query time. There is no clock
 // comparison here and there must not be one.
 export default async function PoachingPage({ searchParams }) {
+  // /poaching?bid=<player id> was the Players screen's Poach link until Option C
+  // (December 3, 2026). The bid is the offer sheet now; an old link lands there.
+  const bid = searchParams && typeof searchParams.bid === 'string' ? searchParams.bid : null;
+  if (bid && /^[0-9a-f-]{36}$/i.test(bid)) redirect('/players/offer/' + bid);
+
   // READ-ONLY OBSERVER (October 6, 2026): a registered observer login may read this
   // page as well as an owner. getCurrentViewer() in lib/getCurrentTeamOwner.js says why
   // the gate, and only the gate, widens; every write on the page still refuses it.
@@ -93,12 +98,7 @@ export default async function PoachingPage({ searchParams }) {
             rookiePremium={state.data.rookiePremium}
             myOffers={state.data.myOffers}
             myTeamId={state.data.teamId}
-            weightRows={state.data.weightRows}
-            wireLive={state.data.wireLive}
             readOnly={Boolean(viewer.observer)}
-            initialBid={
-              searchParams && typeof searchParams.bid === 'string' ? searchParams.bid : null
-            }
           />
         </>
       )}

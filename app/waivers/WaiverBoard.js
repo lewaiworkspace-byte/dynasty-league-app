@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useTransition } from 'react';
 import {
-  submitClaim,
   withdrawClaim,
   reorderClaims,
   withdrawPendingCut,
@@ -160,7 +159,6 @@ function LockMark() {
 export default function WaiverBoard(props) {
   const wire = props.wire || [];
   const myClaims = props.myClaims || [];
-  const roster = props.roster || [];
   const nextRun = props.nextRun || null;
   const lastRun = props.lastRun || null;
   const priority = props.priority || null;
@@ -181,48 +179,15 @@ export default function WaiverBoard(props) {
   const [notice, setNotice] = useState(null);
   const [failure, setFailure] = useState(null);
 
-  // The claim form: which placement it is open on, the cut chosen in it, and the
-  // refusal (if any) the last submit on that placement came back with. One form open
-  // at a time.
-  const [openFor, setOpenFor] = useState(null);
-  const [cutChoice, setCutChoice] = useState('');
-  const [rowFailure, setRowFailure] = useState({});
-
+  // THE CLAIM IS THE CLAIM SHEET (Option C, December 3, 2026). This board drew
+  // its own inline claim form, a second form against submit_waiver_claim without
+  // the 5.15(i) acknowledgement the sheet carries. Place a claim and Change
+  // your claim are now plain links to /players/claim/<placement>, which
+  // SheetHost opens in the pop-up sheet; closing it refreshes this board.
   const claimByPlacement = {};
   myClaims.forEach(function (c) { claimByPlacement[c.placement_id] = c; });
 
   function clearMessages() { setNotice(null); setFailure(null); }
-
-  function openClaim(placementId) {
-    clearMessages();
-    const existing = claimByPlacement[placementId];
-    setCutChoice(existing && existing.cut_contract_id ? existing.cut_contract_id : '');
-    setRowFailure({});
-    setOpenFor(placementId);
-  }
-
-  function closeClaim() {
-    setOpenFor(null);
-    setCutChoice('');
-  }
-
-  function onSubmitClaim(row) {
-    clearMessages();
-    const placementId = row.placement_id;
-    startTransition(async function () {
-      const res = await submitClaim(placementId, cutChoice || null);
-      if (!res.ok) {
-        // Drawn on the card that asked, verbatim. The database names the rule.
-        const next = {};
-        next[placementId] = res.message;
-        setRowFailure(next);
-        return;
-      }
-      setRowFailure({});
-      closeClaim();
-      setNotice('Claim on ' + row.player_name + ' is in. Order it below if you have more than one.');
-    });
-  }
 
   function onWithdrawClaim(c) {
     clearMessages();
@@ -331,7 +296,6 @@ export default function WaiverBoard(props) {
 
           {wire.map(function (w) {
             const mine = claimByPlacement[w.placement_id];
-            const isOpen = openFor === w.placement_id;
             return (
               <div className="mk-item" key={w.placement_id}>
                 <div className="kit-row">
@@ -356,69 +320,19 @@ export default function WaiverBoard(props) {
                   </div>
                 </div>
 
-                {signedIn && !isOpen && (
-                  <button
-                    type="button"
+                {signedIn && (
+                  <a
                     // NEON IS FOR THE NEW ACTION. A player already claimed gets
                     // the quiet bordered variant: the loud one belongs to the
                     // players an owner has not acted on yet, and five neon slabs
                     // down a page is five shouts and no priority.
                     className={'btn mk-cta ' + (mine ? 'btn-secondary' : 'kit-cta')}
-                    onClick={function () { openClaim(w.placement_id); }}
-                    disabled={pending}
+                    href={'/players/claim/' + w.placement_id}
                   >
                     {mine ? 'Change your claim' : 'Place a claim'}
-                  </button>
+                  </a>
                 )}
 
-                {signedIn && isOpen && (
-                  <div className="mk-form">
-                    <label htmlFor={'cut-' + w.placement_id} className="stat-label">
-                      Cut this player if I win
-                    </label>
-                    <select
-                      id={'cut-' + w.placement_id}
-                      value={cutChoice}
-                      disabled={pending}
-                      onChange={function (e) { setCutChoice(e.target.value); }}
-                    >
-                      <option value="">Nobody</option>
-                      {roster.map(function (r) {
-                        return (
-                          <option key={r.id} value={r.id}>
-                            {r.name +
-                              (r.position ? ' (' + r.position + ')' : '') +
-                              reliefText(r.capRelief)}
-                          </option>
-                        );
-                      })}
-                    </select>
-                    <div className="mk-form-actions">
-                      <button
-                        type="button"
-                        className="btn kit-cta"
-                        onClick={function () { onSubmitClaim(w); }}
-                        disabled={pending}
-                      >
-                        {pending ? 'Submitting…' : mine ? 'Update claim' : 'Submit claim'}
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-quiet"
-                        onClick={closeClaim}
-                        disabled={pending}
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {rowFailure[w.placement_id] && (
-                  <div className="form-error" style={{ margin: '10px 13px 13px' }}>
-                    {rowFailure[w.placement_id]}
-                  </div>
-                )}
               </div>
             );
           })}

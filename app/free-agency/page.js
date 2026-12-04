@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { supabase } from '../../lib/supabaseClient';
 import { formatDate, formatDateTime } from '../../lib/formatDate';
 import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
-import { loadFreeAgencyState, loadOfferTarget } from './actions';
+import { loadFreeAgencyState } from './actions';
 import FreeAgencyBoard from './FreeAgencyBoard';
 import Breadcrumbs from '../../components/Breadcrumbs';
 
@@ -37,33 +37,38 @@ export default async function FreeAgencyPage({ searchParams }) {
   const viewer = await getCurrentViewer();
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/free-agency');
 
-  const [{ data: config }, state] = await Promise.all([
-    supabase
-      .from('league_config')
-      .select('league_short_name, current_season_year')
-      .eq('id', true)
-      .single(),
-    loadFreeAgencyState(),
-  ]);
-
-  const season = config?.current_season_year || 2026;
-  const leagueName = config?.league_short_name || 'Dynasty League';
-
-  // THE PLAYERS SCREEN'S OFFER BUTTON (UI test batch 11): ?offer=<player id>
-  // opens today's form on that free agent. A failed or empty read opens
-  // nothing and says so only if it failed.
+  // /free-agency?offer=<player id> was the Players screen's Offer link until
+  // Option C (December 3, 2026). The offer is the offer sheet now; an old link
+  // lands there.
   const offerParam = searchParams && typeof searchParams.offer === 'string' ? searchParams.offer : null;
-  const offerTarget = offerParam ? await loadOfferTarget(offerParam) : null;
+  if (offerParam && /^[0-9a-f-]{36}$/i.test(offerParam)) redirect('/players/offer/' + offerParam);
 
+  // THE CALENDAR READ NO LONGER WAITS FOR THE BOARD (December 3, 2026). It
+  // needs only the season, so it chains off the config read and the pair runs
+  // beside the board's reads instead of after them.
+  //
   // When free agency opens, and when it shuts. 5.14(a) is published only when
   // the commissioner has opened the market early; otherwise the In-Season
   // boundary governs.
-  const { data: marks } = await supabase
-    .from('league_calendar_events')
-    .select('rule_ref, starts_at, title')
-    .eq('season_year', season)
-    .in('rule_ref', ['5.14(a)', '1.4(c)', '9.1(b)'])
-    .order('starts_at', { ascending: true });
+  const configAndMarks = supabase
+    .from('league_config')
+    .select('league_short_name, current_season_year')
+    .eq('id', true)
+    .single()
+    .then(async function (res) {
+      const yr = res.data?.current_season_year || 2026;
+      const m = await supabase
+        .from('league_calendar_events')
+        .select('rule_ref, starts_at, title')
+        .eq('season_year', yr)
+        .in('rule_ref', ['5.14(a)', '1.4(c)', '9.1(b)'])
+        .order('starts_at', { ascending: true });
+      return { config: res.data, marks: m.data };
+    });
+  const [{ config, marks }, state] = await Promise.all([configAndMarks, loadFreeAgencyState()]);
+
+  const season = config?.current_season_year || 2026;
+  const leagueName = config?.league_short_name || 'Dynasty League';
 
   const rows = marks || [];
   const pick = function (ref) {
@@ -101,9 +106,6 @@ export default async function FreeAgencyPage({ searchParams }) {
       </p>
 
       {!state.ok && <div className="form-error">{state.message}</div>}
-      {offerTarget && !offerTarget.ok && (
-        <div className="form-error">The player could not be read: {offerTarget.message}</div>
-      )}
 
       {state.ok && !isOpen && (
         <p className="empty-note">
@@ -140,20 +142,13 @@ export default async function FreeAgencyPage({ searchParams }) {
         <FreeAgencyBoard
           season={season}
           nowIso={nowIso}
-          firstOfferUntil={state.data.firstOfferUntil}
-          firstOfferExemptionActive={state.data.firstOfferExemptionActive}
           board={state.data.board}
           resolved={state.data.resolved}
           myOffers={state.data.myOffers}
           myTeamId={state.data.teamId}
-          wireLive={state.data.wireLive}
           canResolve={state.data.canResolve}
           isOpen={isOpen}
           readOnly={Boolean(viewer.observer)}
-          pool={state.data.pool}
-          poolTotal={state.data.poolTotal}
-          weightRows={state.data.weightRows}
-          initialOffer={offerTarget && offerTarget.ok ? offerTarget.data : null}
         />
       )}
     </main>

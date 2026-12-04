@@ -15378,3 +15378,278 @@ html[data-theme="light"] .edfl-app .oc-page { --oc-warm: #B4560F; --oc-out: #5A6
   .edfl-app .edfl-pageload-title,
   .edfl-app .edfl-pageload-line { animation: none; }
 }
+
+/* ============================================================================
+   OPTION C -- the contract deal card and the offer and claim sheets
+   (December 3, 2026). Lewis: "I like where we are with Option C. Lets deploy
+   this version of in season free agency, waiver claim, and poaching."
+   Worn by components/OfferForm.js, components/DealBars.js,
+   app/players/offer/[playerId] and app/players/claim/[placementId]. Every
+   colour is a token, so both themes follow. The bar segments are the player
+   card's contract colours (--pc-*); the cap figures are --c-cap, the app's
+   one colour for cap (markup-and-css.md), and PPV is --c-ppv through .v-ppv.
+   ========================================================================= */
+.edfl-app .mk-oc-page .mpc-head { margin-bottom: 12px; }
+.edfl-app .mk-oc-namerow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.edfl-app .mk-oc-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.edfl-app .mk-oc { display: flex; flex-direction: column; gap: 12px; }
+
+/* The deal card. */
+.edfl-app .mk-oc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.edfl-app .mk-oc-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.edfl-app .mk-oc-ppv { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.edfl-app .mk-oc-sub { margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.edfl-app .mk-oc-bars { display: flex; align-items: flex-end; gap: 4px; }
+.edfl-app .mk-oc-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.edfl-app .mk-oc-bar-cash { font-size: 12px; font-weight: 700; color: var(--ink); min-height: 15px; }
+.edfl-app .mk-oc-bar-stack {
+  width: 30px;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+}
+.edfl-app .mk-oc-seg { display: block; width: 100%; flex: 0 0 auto; }
+.edfl-app .mk-oc-seg-gtd { background: var(--pc-gtd); }
+.edfl-app .mk-oc-seg-non { background: var(--pc-non); }
+.edfl-app .mk-oc-seg-rost { background: var(--pc-rost); }
+.edfl-app .mk-oc-seg-opt { background: var(--pc-opt); }
+.edfl-app .mk-oc-seg-sign { background: var(--pc-sign); }
+.edfl-app .mk-oc-bar-yr { font-size: 11px; font-weight: 600; color: var(--ink-2); line-height: 1.2; }
+.edfl-app .mk-oc-bar-cap,
+.edfl-app .mk-oc-cap { color: var(--c-cap); }
+.edfl-app .mk-oc-bar-cap { font-size: 11px; font-weight: 700; line-height: 1.2; text-align: center; }
+.edfl-app .mk-oc-bars.is-mini { gap: 2px; justify-content: center; }
+.edfl-app .mk-oc-bars.is-mini .mk-oc-bar-stack { width: 14px; }
+.edfl-app .mk-oc-bars.is-mini .mk-oc-bar-cash { font-size: 9px; font-weight: 600; min-height: 11px; }
+.edfl-app .mk-oc-bars.is-mini .mk-oc-bar-yr { font-size: 9px; }
+.edfl-app .mk-oc-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--ink-2); }
+.edfl-app .mk-oc-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.edfl-app .mk-oc-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.edfl-app .mk-oc-standing { font-size: 12px; color: var(--ink-2); }
+
+/* The tabs. */
+.edfl-app .mk-oc-tabs { display: flex; border-bottom: 1px solid var(--line); }
+.edfl-app .mk-oc-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-height: var(--tap, 44px);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.edfl-app .mk-oc-tab.is-on { font-weight: 700; color: var(--ink); }
+.edfl-app .mk-oc-tab.is-on::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.edfl-app .mk-oc-pane { display: flex; flex-direction: column; gap: 12px; }
+
+/* Length: the roster-spot switch, the steppers and the tiles. */
+.edfl-app .mk-oc-seg-ctl {
+  display: flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.edfl-app .mk-oc-seg-btn {
+  flex: 1 1 0;
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.edfl-app .mk-oc-seg-btn.is-on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+.edfl-app .mk-oc-steps { display: flex; gap: 16px; }
+.edfl-app .mk-oc-step { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.edfl-app .mk-oc-step.is-off { opacity: 0.5; }
+.edfl-app .mk-oc-step-label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .mk-oc-step-row {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.edfl-app .mk-oc-step-btn {
+  width: var(--tap, 44px);
+  height: var(--tap, 44px);
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 20px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.edfl-app .mk-oc-step-btn:disabled { color: var(--ink-3); cursor: default; opacity: 0.5; }
+.edfl-app .mk-oc-step-val,
+.edfl-app .mk-oc-step-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.edfl-app .mk-oc-step-input {
+  height: var(--tap, 44px);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  -moz-appearance: textfield;
+}
+.edfl-app .mk-oc-step-input::-webkit-inner-spin-button,
+.edfl-app .mk-oc-step-input::-webkit-outer-spin-button,
+.edfl-app .mk-oc-cell::-webkit-inner-spin-button,
+.edfl-app .mk-oc-cell::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.edfl-app .mk-oc-step-note { font-size: 11px; color: var(--ink-2); }
+.edfl-app .mk-oc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.edfl-app .mk-oc-tile { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+.edfl-app .mk-oc-tile-label { font-size: 11px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .mk-oc-tile-val { margin-top: 2px; font-size: 15px; font-weight: 700; color: var(--ink); }
+
+/* Style: the three GM styles side by side. */
+.edfl-app .mk-oc-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.edfl-app .mk-oc-style {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+}
+.edfl-app .mk-oc-style.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.edfl-app .mk-oc-style.is-off { opacity: 0.55; cursor: default; }
+.edfl-app .mk-oc-style-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
+.edfl-app .mk-oc-style-who { font-size: 10px; color: var(--ink-2); line-height: 1.2; }
+.edfl-app .mk-oc-style .mk-oc-bars { margin: 6px 0 2px; width: 100%; }
+.edfl-app .mk-oc-style-ppv { font-size: 13px; font-weight: 700; }
+.edfl-app .mk-oc-style-fig { font-size: 11px; color: var(--ink-2); }
+.edfl-app .mk-oc-style-fig.mk-oc-cap { color: var(--c-cap); }
+.edfl-app .mk-oc-style-off { margin-top: 6px; font-size: 11px; line-height: 1.35; color: var(--ink-2); }
+.edfl-app .mk-oc-about { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.edfl-app .mk-oc-about-h { font-size: 13px; font-weight: 700; color: var(--ink); }
+.edfl-app .mk-oc-about p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+
+/* Money: the season grid and the cap and cash table. */
+.edfl-app .mk-oc-grid-wrap { overflow-x: auto; }
+.edfl-app .mk-oc-grid,
+.edfl-app .mk-oc-impact { width: 100%; border-collapse: collapse; font-size: 13px; }
+.edfl-app .mk-oc-grid th,
+.edfl-app .mk-oc-impact th {
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: left;
+  white-space: nowrap;
+}
+.edfl-app .mk-oc-grid tbody th { font-size: 13px; font-weight: 700; color: var(--ink); }
+.edfl-app .mk-oc-min { display: block; font-size: 10px; font-weight: 500; color: var(--ink-2); }
+.edfl-app .mk-oc-grid td { padding: 3px 2px; }
+.edfl-app .mk-oc-cell {
+  width: 100%;
+  min-width: 52px;
+  height: var(--tap, 44px);
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  text-align: right;
+  -moz-appearance: textfield;
+}
+.edfl-app .mk-oc-cell:disabled { background: var(--surface-2); color: var(--ink-3); }
+.edfl-app .mk-oc-impact td { padding: 6px 4px; text-align: right; font-weight: 600; color: var(--ink); }
+.edfl-app .mk-oc-impact td.mk-oc-cap { color: var(--c-cap); }
+.edfl-app .mk-oc-impact thead th:not(:first-child) { text-align: right; }
+.edfl-app .mk-oc-impact tbody tr { border-top: 1px solid var(--line); }
+.edfl-app .mk-oc-impact tr.is-void th,
+.edfl-app .mk-oc-impact tr.is-void td { color: var(--ink-2); font-weight: 500; }
+.edfl-app .mk-oc-impact tr.mk-oc-total th,
+.edfl-app .mk-oc-impact tr.mk-oc-total td { font-weight: 800; border-top: 2px solid var(--line-strong, var(--line)); }
+.edfl-app .mk-oc-note,
+.edfl-app .mk-oc-final { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+
+/* The footer: Cancel and the submit, side by side. */
+.edfl-app .mk-oc-foot { display: flex; gap: 10px; margin-top: 4px; }
+.edfl-app .mk-oc-foot > .btn { flex: 1 1 0; min-height: var(--tap, 44px); justify-content: center; text-align: center; }
+.edfl-app .mk-oc-foot > .kit-cta { flex: 2 1 0; }
+/* The deal card's head carries .edfl-explain-h for the icon's card, and that
+   class brings a section heading's 36px top margin; the card's own padding
+   spaces it instead. The stepper's box is the row, so its input loses the app's
+   input border and ground (they read as a box inside a box). The grid cells keep
+   theirs. Same specificity as the app's input rule, placed after it. */
+.edfl-app .mk-oc-card-head.edfl-explain-h { margin: 0; align-items: flex-start; }
+.edfl-app .mk-oc-step-row input[type="number"].mk-oc-step-input { border: 0; background: transparent; border-radius: 0; }

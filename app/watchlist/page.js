@@ -45,9 +45,8 @@ export const metadata = { title: 'Watchlist' };
 //     the same tier.
 //
 // WHAT THE BUTTONS OPEN (as Players): Trade -> the trade builder with him on
-// his team's side (/trades/new?with=<contract>); Make an offer ->
-// /free-agency?offer=<id>; Poach -> /poaching?bid=<id> (today's forms; the
-// offer sheet waits for the contract-building chat); Claim ->
+// his team's side (/trades/new?with=<contract>); Make an offer and Poach ->
+// the offer sheet, /players/offer/<id> (Option C, December 3, 2026); Claim ->
 // /players/claim/<placement>, the pop-up with the 5.15(i) wording; the player
 // card -> /player/<id> (the Mini Player Card, through the sheet).
 //
@@ -328,10 +327,8 @@ function ActCard({ r, state, sdef, statSort, week, season, poachCloses, claimOrd
   const isFa = r.watch_group === 'fa';
   const isClaim = r.watch_group === 'waivers';
   const actHref =
-    r.action === 'poach'
-      ? '/poaching?bid=' + r.player_id
-      : r.action === 'offer'
-      ? '/free-agency?offer=' + r.player_id
+    r.action === 'poach' || r.action === 'offer'
+      ? '/players/offer/' + r.player_id
       : r.action === 'claim' && r.placement_id
       ? '/players/claim/' + r.placement_id
       : null;

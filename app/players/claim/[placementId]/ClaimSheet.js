@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { submitClaim } from '../../../waivers/actions';
 import { reliefText } from '../../../waivers/WaiverBoard';
+import { formatShortDateTime } from '../../../../lib/formatDate';
 
 // The claim sheet's form: today's "Cut this player if I win" choice, the box
 // the owner must tick (Lewis, Nov 11; wording read back against Rule Book
@@ -25,6 +26,13 @@ function closeOrBack() {
   } else {
     window.location.href = '/players?view=waivers';
   }
+}
+
+// 1st, 2nd, 3rd, 4th ... 11th, 12th, 13th, 21st.
+function ordinal(n) {
+  const v = n % 100;
+  if (v >= 11 && v <= 13) return n + 'th';
+  return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
 }
 
 export default function ClaimSheet(props) {
@@ -56,8 +64,8 @@ export default function ClaimSheet(props) {
     return (
       <div className="mpc-box">
         <p className="form-notice">{done}</p>
-        <div className="pl-btns">
-          <a className="btn btn-secondary" href="/waivers">
+        <div className="mk-oc-foot">
+          <a className="btn btn-secondary" href="/waivers" target="_top">
             Your claims
           </a>
           <button type="button" className="btn kit-cta" onClick={closeOrBack}>
@@ -113,8 +121,15 @@ export default function ClaimSheet(props) {
 
       {failure ? <div className="form-error">{failure}</div> : null}
 
-      <p className="pl-sm">Claims are sealed until the run. You can withdraw or reorder this claim until then.</p>
-      <div className="pl-btns">
+      {/* Option C (December 3, 2026): the priority note. The rank is the one the
+          run will use (waiverPriorityArgs, waivers.md), read by loadWaiverState. */}
+      <p className="pl-sm">
+        {(props.priority ? 'Your priority is ' + ordinal(props.priority.rank) + '. ' : '') +
+          'Claims are sealed until the run' +
+          (props.runAt ? ', ' + formatShortDateTime(props.runAt) : '') +
+          '. You can withdraw or reorder this claim until then.'}
+      </p>
+      <div className="mk-oc-foot">
         <button type="button" className="btn btn-secondary" onClick={closeOrBack} disabled={pending}>
           Cancel
         </button>

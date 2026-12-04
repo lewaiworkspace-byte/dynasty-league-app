@@ -1,23 +1,11 @@
 'use client';
 
 import { useState, useEffect, useTransition } from 'react';
-import {
-  searchFreeAgents,
-  previewWindow,
-  resolveWindow,
-} from './actions';
+import { previewWindow, resolveWindow } from './actions';
 import { formatCost, formatRoom } from '../../lib/formatMoney';
-import { formatDate, formatShortDateTime } from '../../lib/formatDate';
+import { formatShortDateTime } from '../../lib/formatDate';
 import PlayerLink from '../../components/PlayerLink';
-import OfferForm from '../../components/OfferForm';
-import { supabase } from '../../lib/supabaseClient';
-import {
-  POOL_GENERATED_LABEL,
-  POOL_CHART_LABEL,
-  POOL_PRODUCTION_SEASON,
-  POOL_POSITIONS,
-  POOL_SEASON,
-} from '../../lib/freeAgentPool';
+import AppLink from '../../components/AppLink';
 
 /**
  * IN-SEASON FREE AGENCY -- phase 2D-3, September 19 2026 (ET).
@@ -27,7 +15,15 @@ import {
  * bar check, the roster- and option-bonus suppression. The approved artboards
  * move poaching to /poaching, and the offer form -- which both screens need --
  * moved to components/OfferForm.js rather than being copied. What is left here
- * is the free agency board, the ranked pool and the officer's resolve.
+ * is the free agency board and the officer's resolve.
+ *
+ * OPTION C (December 3, 2026). The offer form, the ranked pool and the name
+ * search left this board. Every Offer, Raise and Bid button is now a plain
+ * link to the offer sheet, /players/offer/<player id>, which SheetHost opens in
+ * the pop-up sheet over this page; closing the sheet refreshes the board. An
+ * owner finds a free agent on the Players screen's Free agents view, which
+ * opens the same sheet. The pool was a 70 KB file frozen in September and the
+ * search walked every contract in the league on each load; both are gone.
  *
  * THE SEAL IS UNCHANGED AND IS STILL THE DATABASE'S. During a window nobody
  * sees any offer's terms, who made them, or how many there are -- including
@@ -142,269 +138,6 @@ function LockMark() {
   );
 }
 
-// THE AVAILABLE-PLAYERS BOARD -- the ranked pool, for an owner who wants depth
-// at a position rather than a specific name. Rows arrive already joined against
-// the live contract index (loadFreeAgencyState), so nothing here decides who is
-// available; and nothing here decides who the first valid offer wins --
-// signsInstantly is passed in and derives from the same live read the search
-// results use.
-//
-// SORTING AND FILTERING HAPPEN IN THE CLIENT, AND THAT IS HONEST HERE.
-// /transactions pushes every control to the database because it holds one page
-// of a larger set, and filtering a page silently answers "filter the rows I
-// happen to have". This table holds the WHOLE pool -- at most 150 rows, all in
-// props -- so a client sort is a sort of everything. If the pool ever comes
-// from a paged read, move the controls to the query.
-//
-// The header is the TeamCapSheet sortable idiom: .th-sort / .is-sorted /
-// .sort-caret with aria-sort and keyboard activation. A null -- an off-chart
-// player's PPV or tier -- sorts last in BOTH directions, so flipping a column
-// never floats "no value" to the top.
-//
-// STILL A TABLE AFTER THE REDESIGN, DELIBERATELY. CLAUDE.md is explicit that
-// .grid-table is the numeric primitive and .ledger is for rows a human reads;
-// this is ten columns of ranks and figures with a name in one of them, which is
-// what .ledger + .pool-table was built for, and it is the one shape on these
-// two screens that a card list would make worse. 2D-2 kept the last-run results
-// grid a table for the same reason.
-//
-// per_year_value and likely_years are in the data and deliberately NOT drawn: a
-// "$/yr" column reads as a price, and the pool's own brief says
-// chart_bid_target() is the only authority on that. The 2025 figures are
-// published EDFL results, not NFL statistics.
-const POOL_COLUMNS = [
-  { key: 'rank', label: '#', numeric: true, rankLike: true },
-  { key: 'position_rank', label: 'Pos #', numeric: true, rankLike: true },
-  { key: 'full_name', label: 'Player' },
-  { key: 'position', label: 'Pos' },
-  { key: 'nfl_team', label: 'NFL' },
-  { key: 'value_tier', label: 'Chart tier' },
-  { key: 'total_ppv', label: 'Chart PPV', numeric: true },
-  { key: 'fantasy_points', label: POOL_PRODUCTION_SEASON + ' pts', numeric: true },
-  { key: 'fppg', label: POOL_PRODUCTION_SEASON + ' PPG', numeric: true },
-];
-
-function isBlank(v) {
-  return v === null || v === undefined || v === '';
-}
-
-function comparePool(a, b, col, dir) {
-  const av = a[col.key];
-  const bv = b[col.key];
-  if (isBlank(av) && isBlank(bv)) return a.rank - b.rank;
-  if (isBlank(av)) return 1;
-  if (isBlank(bv)) return -1;
-  let c = col.numeric ? Number(av) - Number(bv) : String(av).localeCompare(String(bv));
-  if (dir === 'desc') c = -c;
-  return c !== 0 ? c : a.rank - b.rank;
-}
-
-// SIZING LIVES IN THE .pool-table BLOCK IN globals.css, NOT HERE. Ten columns
-// is more than .ledger's 640px card flip can carry: measured against the real
-// stylesheet, the table's floor is 758px even with wrapped headers (320px of it
-// is cell padding), so it flips to cards at 840px instead -- the .sync-table
-// decision, for the .sync-table reason. The two rank columns wear .pool-rank so
-// they can be narrower than the other figures.
-function AvailablePlayers(props) {
-  const pool = props.pool || [];
-  const [position, setPosition] = useState('ALL');
-  const [name, setName] = useState('');
-  const [sortKey, setSortKey] = useState('rank');
-  const [sortDir, setSortDir] = useState('asc');
-
-  // Built for one season. At the March rollover current_season_year moves on
-  // and the server sends an empty pool; say why, rather than "nobody is
-  // available" -- which would be wrong in the opposite direction, since after
-  // the rollover nearly everyone is.
-  if (props.season !== POOL_SEASON) {
-    return (
-      <p className="empty-note">
-        The ranked pool was built for the {POOL_SEASON} season and has not been regenerated for{' '}
-        {props.season}. Search by name above.
-      </p>
-    );
-  }
-
-  function handleSort(col) {
-    if (sortKey === col.key) {
-      setSortDir(sortDir === 'asc' ? 'desc' : 'asc');
-      return;
-    }
-    setSortKey(col.key);
-    // A figure opens high-to-low; a rank opens 1-first; text opens A-Z.
-    setSortDir(col.numeric && !col.rankLike ? 'desc' : 'asc');
-  }
-
-  const col = POOL_COLUMNS.find(function (c) { return c.key === sortKey; }) || POOL_COLUMNS[0];
-  const needle = name.trim().toLowerCase();
-  // filter() returns a fresh array, so the sort never mutates props.
-  const rows = pool
-    .filter(function (p) { return position === 'ALL' || p.position === position; })
-    .filter(function (p) { return !needle || p.full_name.toLowerCase().indexOf(needle) !== -1; })
-    .sort(function (a, b) { return comparePool(a, b, col, sortDir); });
-
-  return (
-    <>
-      <p className="row-note">
-        The top {props.poolTotal} free agents by the league&apos;s blended ranking, built on{' '}
-        {POOL_GENERATED_LABEL} from the {POOL_CHART_LABEL} value chart and the published{' '}
-        {POOL_PRODUCTION_SEASON} results. {pool.length} of {props.poolTotal} are still
-        available &mdash; anyone signed since is already gone from this list. The order is a
-        discovery aid and it is subjective; for a depth question, pick a position and read{' '}
-        <em>Pos #</em>. Chart PPV is the chart&apos;s view of a whole contract, not a price.
-      </p>
-
-      {/*
-        THE LEGEND LIVES AND DIES WITH THE TAG. It is inside the same condition,
-        so it can never explain a tag that is no longer drawn. It also carries
-        the half a tag cannot: that a row WITHOUT the tag goes to a contested
-        window. An absence with no legend is not readable as a fact.
-
-        After the exemption ends both disappear and nothing replaces them,
-        deliberately: a window marker on every row is the column-of-Active
-        problem the roster-status tag rule exists to avoid, and the page subhead
-        already says every offer opens a 24-hour window.
-      */}
-      {props.exemptionActive && (
-        <p className="row-note">
-          <span className="void-tag" style={{ marginLeft: 0 }}>FIRST OFFER WINS</span>{' '}
-          marks a player who has never held an EDFL contract. Until midnight ET on{' '}
-          {formatDate(props.firstOfferUntil)} the first valid offer signs him outright, with
-          no window and no chance to change your mind. Every other player on this list goes
-          to a contested 24-hour window.
-        </p>
-      )}
-
-      <div className="admin-form">
-        <div className="form-row">
-          <label>
-            Position
-            <select value={position} onChange={function (e) { setPosition(e.target.value); }}>
-              <option value="ALL">All positions</option>
-              {POOL_POSITIONS.map(function (pos) {
-                return <option key={pos} value={pos}>{pos}</option>;
-              })}
-            </select>
-          </label>
-          <label style={{ flex: '1 1 240px' }}>
-            Name
-            <input
-              type="text"
-              value={name}
-              placeholder="Filter this list by name"
-              onChange={function (e) { setName(e.target.value); }}
-            />
-          </label>
-        </div>
-      </div>
-
-      {rows.length === 0 && (
-        <p className="empty-note">
-          {pool.length === 0
-            ? 'Nobody from the ranked pool is still available.'
-            : 'No available player matches that filter.'}
-        </p>
-      )}
-
-      {rows.length > 0 && (
-        <div className="table-scroll">
-          <table className="ledger pool-table">
-            <thead>
-              <tr>
-                {POOL_COLUMNS.map(function (c) {
-                  const active = sortKey === c.key;
-                  return (
-                    <th
-                      key={c.key}
-                      className={
-                        (c.numeric ? 'col-num ' : '') +
-                        (c.rankLike ? 'pool-rank ' : '') +
-                        'th-sort' +
-                        (active ? ' is-sorted' : '')
-                      }
-                      tabIndex={0}
-                      role="columnheader"
-                      onClick={function () { handleSort(c); }}
-                      onKeyDown={function (e) {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          handleSort(c);
-                        }
-                      }}
-                      aria-sort={
-                        active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'
-                      }
-                    >
-                      {c.label}
-                      <span className="sort-caret">
-                        {active ? (sortDir === 'asc' ? '▲' : '▼') : ''}
-                      </span>
-                    </th>
-                  );
-                })}
-                <th className="col-status"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(function (p) {
-                return (
-                  <tr key={p.player_id}>
-                    <td className="col-num pool-rank" data-label="#">{p.rank}</td>
-                    <td className="col-num pool-rank" data-label="Pos #">{p.position_rank}</td>
-                    <td data-label="Player">
-                      <PlayerLink playerId={p.player_id}>{p.full_name}</PlayerLink>
-                      {/*
-                        Drawn only while it is true, like the VOID YR and
-                        PRACTICE SQUAD tags on the team page. After the 5.14(b)
-                        instant it never appears.
-                      */}
-                      {props.signsInstantly(p) && <span className="void-tag"> FIRST OFFER WINS</span>}
-                    </td>
-                    <td data-label="Pos">{p.position}</td>
-                    <td data-label="NFL">{p.nfl_team || '—'}</td>
-                    <td data-label="Chart tier">{p.value_tier || '—'}</td>
-                    <td className="col-num" data-label="Chart PPV">
-                      {isBlank(p.total_ppv) ? '—' : p.total_ppv}
-                    </td>
-                    <td className="col-num" data-label={POOL_PRODUCTION_SEASON + ' pts'}>
-                      {p.fantasy_points}
-                    </td>
-                    <td className="col-num" data-label={POOL_PRODUCTION_SEASON + ' PPG'}>
-                      {p.fppg}
-                    </td>
-                    <td className="col-status" data-label="">
-                      {props.isOpen && !props.readOnly && (
-                        <button type="button" className="btn btn-quiet"
-                          onClick={function () { props.onPick(p); }}>
-                          Offer
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      <p className="row-note">
-        &mdash; means no current NFL team, or no entry on the value chart. Whether a player
-        can actually be signed is decided by the database when you submit; this list only
-        helps you find him.
-      </p>
-    </>
-  );
-}
-
-// READ-ONLY OBSERVER (October 7, 2026, batch 3). props.readOnly is true for the
-// registered observer login (getCurrentViewer().observer), which has no team. It
-// draws no offer control at all: no "Make an offer" or "Raise your offer" on a
-// window, no "Bid ... on Poaching" link, no Offer button in the pool, no name
-// search (it only feeds the form) and no form. The pool and the windows still
-// render, because checking them is what the observer is for. This is presentation
-// only: submit_fa_offer refuses an observer, and so does the Server Action
-// (getCurrentTeamOwner() returns null for it).
 export default function FreeAgencyBoard(props) {
   const board = props.board || [];
   const resolvedRows = props.resolved || [];
@@ -419,71 +152,11 @@ export default function FreeAgencyBoard(props) {
     return function () { clearInterval(t); };
   }, []);
 
-  // Rule 3.3(d)/(e). Who drops back to this team's practice squad at Tuesday
-  // 00:00, and how full that squad is now. Both are database reads: the RPC is
-  // granted to authenticated only, and ps_count / taxi_squad_size are the same
-  // view the compliance banner prints, so the offer form's notice and the
-  // banner cannot disagree about how many slots a team holds.
-  const [taxiReturning, setTaxiReturning] = useState([]);
-  const [taxiRoom, setTaxiRoom] = useState(null);
-  useEffect(function () {
-    if (!props.myTeamId) return undefined;
-    let live = true;
-    Promise.all([
-      supabase.rpc('edfl_taxi_origin_actives', { p_team_id: props.myTeamId }),
-      supabase
-        .from('team_inseason_compliance')
-        .select('ps_count, taxi_squad_size')
-        .eq('team_id', props.myTeamId)
-        .maybeSingle(),
-    ]).then(function (res) {
-      if (!live) return;
-      if (res[0] && res[0].data) setTaxiReturning(res[0].data);
-      if (res[1] && res[1].data) setTaxiRoom(res[1].data);
-    });
-    return function () { live = false; };
-  }, [props.myTeamId]);
-
-  // 5.14(b): until this instant, an offer on a player who has never held an
-  // EDFL contract wins him outright rather than opening a 24-hour window. The
-  // database decides this for real on submit; here it only shapes what the
-  // owner is told before they click.
-  //
-  // THE DATABASE TURNS THIS ON; THE CLOCK CAN ONLY TURN IT OFF.
-  // firstOfferExemptionActive is league_calendar.is_past evaluated server-side
-  // at request time, so the badge and the notice render correctly on the server
-  // and on the first paint. The ticker's only job is to withdraw them if the
-  // page is still open when the instant passes, which is why it compares
-  // against the row's own starts_at rather than any hardcoded date. Both inputs
-  // come from the same calendar row, and either one missing reads as OFF.
-  const firstOfferUntil = props.firstOfferUntil
-    ? new Date(props.firstOfferUntil).getTime()
-    : null;
-  const exemptionLive = Boolean(props.firstOfferExemptionActive)
-    && (firstOfferUntil !== null && now < firstOfferUntil);
-  function signsInstantly(p) {
-    return Boolean(exemptionLive && p && p.hasPriorContract === false);
-  }
-
   const [pending, startTransition] = useTransition();
   const [notice, setNotice] = useState(null);
   const [failure, setFailure] = useState(null);
 
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
-  const [picked, setPicked] = useState(null);
   const [detail, setDetail] = useState(null);
-
-  // THE FINDER -- the search box and the ranked pool, behind the artboard's
-  // "OPEN A WINDOW ON A PLAYER" control.
-  //
-  // OPEN BY DEFAULT WHEN NOTHING IS LIVE. The artboard draws it collapsed under
-  // a live window, which is right when there is one to read; with an empty
-  // board -- which is the state right now, every window having resolved -- a
-  // collapsed panel leaves the screen with nothing on it but a heading. So the
-  // default follows the board and the owner can toggle either way. This is
-  // per-viewer chrome and nothing depends on it.
-  const [finderOpen, setFinderOpen] = useState(board.length === 0);
 
   // One entry per window. myOffers arrives newest first, so a plain assignment
   // would let an older non-live offer overwrite the live one an owner submitted
@@ -502,80 +175,11 @@ export default function FreeAgencyBoard(props) {
 
   function clearMessages() { setNotice(null); setFailure(null); }
 
-  function toForm(player, poach) {
-    clearMessages();
-    setPicked({ player: player, poach: poach || null });
-    setQuery('');
-    setResults([]);
-    // Runs in a click handler, so it is client-only by construction and never
-    // touches document during render.
-    const form = document.getElementById('offer-form');
-    if (form && form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  // THE PLAYERS SCREEN'S OFFER BUTTON (UI test batch 11, November 11, 2026):
-  // /free-agency?offer=<id> arrives with the player already read by the page
-  // (loadOfferTarget). Open the form on him once, after mount, and bring it
-  // into view. Nothing else about the board changes.
-  const initialOffer = props.initialOffer || null;
-  useEffect(
-    function () {
-      if (!initialOffer || props.readOnly) return;
-      setPicked({ player: initialOffer, poach: null });
-      const t = setTimeout(function () {
-        const form = document.getElementById('offer-form');
-        if (form && form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 50);
-      return function () {
-        clearTimeout(t);
-      };
-    },
-    // Once per arrival: the id is the only input that matters.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [initialOffer ? initialOffer.id : null]
-  );
-
-  function onSearch(text) {
-    setQuery(text);
-    setPicked(null);
-    if (text.trim().length < 2) { setResults([]); return; }
-    startTransition(async function () {
-      const res = await searchFreeAgents(text);
-      if (res.ok) setResults(res.data);
-    });
-  }
-
-  // The pool's Offer button and a search result land in the same place -- the
-  // form's player, in the shape searchFreeAgents returns -- so everything
-  // downstream is one path.
-  function pickFromPool(p) {
-    toForm({
-      id: p.player_id,
-      full_name: p.full_name,
-      position: p.position,
-      nfl_team: p.nfl_team,
-      hasPriorContract: p.hasPriorContract,
-    });
-  }
-
-  // A board row's Offer / Raise button.
-  //
-  // A POACH WINDOW SENDS THE OWNER TO /poaching AND DOES NOT OPEN THE FORM
-  // HERE. The bid needs the bar and the PO-17 cash floor, which live on
-  // poachable_players and are read by that screen, not this one. Rebuilding
-  // that read here to keep the button local would be a second source for two
-  // figures a bid is judged on -- the thing CLAUDE.md's "one source" rule
-  // exists to stop. The link is the honest answer and it lands on the row that
-  // carries both.
-  function pickFromBoard(w) {
-    if (w.window_kind === 'poach') return;
-    toForm({
-      id: w.player_id,
-      full_name: w.player_name,
-      position: w.position,
-      nfl_team: null,
-      hasPriorContract: true,
-    });
+  // The offer sheet on this player: an offer, a raise, or -- on a poach
+  // window -- a bid, whichever his contract makes it. A plain anchor, so
+  // SheetHost opens it in the pop-up sheet (ui-patterns.md).
+  function offerHref(w) {
+    return '/players/offer/' + w.player_id;
   }
 
   function onPreview(windowId) {
@@ -620,7 +224,7 @@ export default function FreeAgencyBoard(props) {
           <p className="mk-empty">
             {props.readOnly
               ? 'No window is open.'
-              : 'No window is open. Offer on anyone below and you will start one.'}
+              : 'No window is open. An offer on any free agent starts one.'}
           </p>
         )}
 
@@ -717,20 +321,12 @@ export default function FreeAgencyBoard(props) {
                 </span>
               </div>
 
-              {bidLabel && !isPoach && (
-                <button
-                  type="button"
+              {bidLabel && (
+                <a
                   className={'btn mk-cta ' + (live ? 'btn-secondary' : 'kit-cta')}
-                  onClick={function () { pickFromBoard(w); }}
-                  disabled={pending}
+                  href={offerHref(w)}
                 >
                   {bidLabel}
-                </button>
-              )}
-
-              {bidLabel && isPoach && (
-                <a className="btn mk-cta kit-cta" href="/poaching">
-                  {bidLabel + ' on Poaching'}
                 </a>
               )}
 
@@ -823,106 +419,14 @@ export default function FreeAgencyBoard(props) {
         </div>
       )}
 
-      {/* ---- OPEN A WINDOW ---- */}
-      <div className="edfl-hq-block">
-        <button
-          type="button"
-          className="btn mk-opener"
-          aria-expanded={finderOpen}
-          onClick={function () { setFinderOpen(!finderOpen); }}
-        >
-          {finderOpen
-            ? 'Hide the available players'
-            : props.readOnly
-            ? 'Show the available players'
-            : 'Open a window on a player'}
-        </button>
-
-        {finderOpen && (
-          <>
-            {!props.readOnly && (
-              <div className="admin-form mk-finder">
-                <div className="form-row">
-                  <label style={{ flex: '1 1 320px' }}>
-                    Find a player by name
-                    <input
-                      type="text"
-                      value={query}
-                      placeholder="Type at least two letters"
-                      onChange={function (e) { onSearch(e.target.value); }}
-                    />
-                  </label>
-                </div>
-
-                {results.length > 0 && (
-                  <div className="page-actions mk-finder-results">
-                    {results.map(function (p) {
-                      return (
-                        <button
-                          key={p.id}
-                          type="button"
-                          className="btn btn-quiet"
-                          onClick={function () {
-                            toForm({
-                              id: p.id,
-                              full_name: p.full_name,
-                              position: p.position,
-                              nfl_team: p.nfl_team,
-                              hasPriorContract: p.hasPriorContract,
-                            });
-                          }}
-                        >
-                          {p.full_name} · {p.position} · {p.nfl_team || 'FA'}
-                          {signsInstantly(p) ? ' · signs instantly' : ''}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/*
-              Drawn whether or not free agency is open: an owner planning for a
-              gap can browse the pool while the market is shut. Only the Offer
-              button is gated, because the form it feeds is not rendered until
-              the market opens.
-            */}
-            <AvailablePlayers
-              season={props.season}
-              pool={props.pool}
-              poolTotal={props.poolTotal}
-              isOpen={props.isOpen}
-              readOnly={props.readOnly}
-              signsInstantly={signsInstantly}
-              exemptionActive={exemptionLive}
-              firstOfferUntil={props.firstOfferUntil}
-              onPick={pickFromPool}
-            />
-          </>
-        )}
-      </div>
-
-      {/* ---- THE OFFER ----
-          The same form /poaching mounts. Keyed on the player so a second pick
-          re-seeds the form rather than carrying the previous player's figures
-          over. */}
-      {picked && !props.readOnly && (props.isOpen || picked.poach) && (
-        <OfferForm
-          key={picked.player.id}
-          season={props.season}
-          weightRows={props.weightRows}
-          wireLive={props.wireLive}
-          player={picked.player}
-          poach={picked.poach}
-          signsInstantly={signsInstantly(picked.player)}
-          firstOfferUntil={props.firstOfferUntil}
-          taxiReturning={taxiReturning}
-          taxiRoom={taxiRoom}
-          onCancel={function () { setPicked(null); clearMessages(); }}
-          onFail={function (m) { setFailure(m); }}
-          onDone={function (m) { setPicked(null); setNotice(m); }}
-        />
+      {/* ---- OPEN A WINDOW ----
+          The pool and the name search left this page with Option C
+          (December 3, 2026). The Players screen's Free agents view lists every
+          free agent and its Offer button opens the offer sheet. */}
+      {!props.readOnly && props.isOpen && (
+        <AppLink className="btn mk-opener" href="/players?view=fa">
+          Find a free agent to offer on
+        </AppLink>
       )}
 
       {/* ---- RESOLVED ---- */}

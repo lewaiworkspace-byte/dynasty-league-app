@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation';
 import { getCurrentViewer } from '../../../../lib/getCurrentTeamOwner';
 import { createSupabaseServerClient } from '../../../../lib/supabaseServerClient';
-import { formatShortDateTime } from '../../../../lib/formatDate';
 import { formatCost } from '../../../../lib/formatMoney';
 import { loadWaiverState } from '../../../waivers/actions';
 import { RosterFace } from '../../../team/[teamId]/RosterList';
 import ClaimSheet from './ClaimSheet';
+import DealBars, { DealLegend } from '../../../../components/DealBars';
 
 export const revalidate = 0;
 
@@ -85,23 +85,44 @@ export default async function ClaimPage({ params }) {
   const existing = (state.data.myClaims || []).find(function (c) {
     return c.placement_id === placementId;
   });
-  // Bonus columns are drawn only when a season carries one. Every figure is
-  // the database's; nothing is added up here (SR-23).
-  const showRoster = years.some(function (y) {
-    return Number(y.roster_bonus) !== 0;
+  // OPTION C (December 3, 2026): the deal card. One bar per season of what the
+  // claimer takes on, every figure the database's (SR-23): the segments are the
+  // preview's own columns and the cash above each bar is its season_total. The
+  // cap line is drawn only for a season with no option bonus, where the cap
+  // charge is that same salary; an option bonus prorates, and the preview does
+  // not say how, so that season's cap is not guessed at.
+  const bars = years.map(function (y) {
+    const ob = Number(y.option_bonus) || 0;
+    return {
+      season: y.season,
+      isVoid: false,
+      seg: {
+        g: Number(y.guaranteed_salary) || 0,
+        ng: Number(y.non_guaranteed_salary) || 0,
+        rb: Number(y.roster_bonus) || 0,
+        ob: ob,
+        sb: 0,
+      },
+      cash: Number(y.season_total) || 0,
+      cap: ob === 0 ? Number(y.season_total) || 0 : null,
+    };
   });
-  const showOption = years.some(function (y) {
-    return Number(y.option_bonus) !== 0;
-  });
+  const total = bars.reduce(function (t, r) { return t + r.cash; }, 0);
+  const span = years.length
+    ? years[0].season + (years.length > 1 ? '–' + String(years[years.length - 1].season).slice(2) : '')
+    : null;
+  const priority = state.data.priority;
   const name = player ? player.full_name : wireRow.player_name;
 
   return (
-    <main className="page mpc-page pl-claim">
+    <main className="page mpc-page pl-claim mk-oc-page">
       <div className="mpc-head">
         <RosterFace big sleeperId={player ? player.sleeper_player_id : null} name={name} />
         <div>
-          <div className="pl-eyb">Place a claim{runWeek ? ' · Week ' + runWeek + ' run' : ''}</div>
-          <h1 className="mpc-name">{name}</h1>
+          <div className="mk-oc-namerow">
+            <h1 className="mpc-name">{name}</h1>
+            <span className="mk-oc-tag">{'Waiver claim' + (runWeek ? ' · Week ' + runWeek : '')}</span>
+          </div>
           <div className="mpc-meta">
             {(player ? player.position : wireRow.position) || ''} &bull; {(player ? player.nfl_team : wireRow.nfl_team) || 'FA'}
             {' · waived by '}
@@ -110,54 +131,32 @@ export default async function ClaimPage({ params }) {
         </div>
       </div>
 
-      <div className="mpc-box">
-        <p className="mpc-boxh">Contract · what you take on if you win</p>
-        {previewRes.error ? (
+      {previewRes.error ? (
+        <div className="mpc-box">
           <div className="form-error">His contract could not be read: {previewRes.error.message}</div>
-        ) : years.length === 0 ? (
+        </div>
+      ) : years.length === 0 ? (
+        <div className="mpc-box">
           <p className="pl-sm">No salary remains on his contract.</p>
-        ) : (
-          <>
-            <div className="table-scroll">
-            <table className="pl-ctab">
-              <thead>
-                <tr>
-                  <th scope="col">Season</th>
-                  <th scope="col">Gtd</th>
-                  <th scope="col">Non-gtd</th>
-                  {showRoster ? <th scope="col">Roster bonus</th> : null}
-                  {showOption ? <th scope="col">Option bonus</th> : null}
-                  <th scope="col">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                {years.map(function (y) {
-                  return (
-                    <tr key={y.season}>
-                      <th scope="row">{y.season}</th>
-                      <td>{formatCost(y.guaranteed_salary)}</td>
-                      <td>{formatCost(y.non_guaranteed_salary)}</td>
-                      {showRoster ? <td>{formatCost(y.roster_bonus)}</td> : null}
-                      {showOption ? <td>{formatCost(y.option_bonus)}</td> : null}
-                      <td>
-                        <b>{formatCost(y.season_total)}</b>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+        </div>
+      ) : (
+        <div className="mk-oc-card">
+          <div className="mk-oc-card-head">
+            <div>
+              <div className="mk-oc-ppv">{formatCost(total)}</div>
+              <div className="mk-oc-sub">{'Salary you take on, ' + span}</div>
             </div>
-            <p className="pl-sm">
-              His salary from the waive onward, as the run would settle it. His signing bonus stays with {waivedBy}.
-              {runAt ? ' The run is ' + formatShortDateTime(runAt) + '.' : ''}
-            </p>
+          </div>
+          <DealBars rows={bars} />
+          <DealLegend rows={bars} />
+          <p className="mk-oc-note">
+            His salary from the waive onward, as the run would settle it. His signing bonus stays with {waivedBy}.{' '}
             <a className="pl-link" href={'/player/' + wireRow.player_id + '/contract'}>
               Full contract details
             </a>
-          </>
-        )}
-      </div>
+          </p>
+        </div>
+      )}
 
       {previewRes.error ? null : (
         <ClaimSheet
@@ -167,6 +166,8 @@ export default async function ClaimPage({ params }) {
           roster={state.data.roster || []}
           existingCut={existing ? existing.cut_contract_id || '' : ''}
           alreadyClaimed={Boolean(existing)}
+          priority={priority}
+          runAt={runAt}
         />
       )}
     </main>
