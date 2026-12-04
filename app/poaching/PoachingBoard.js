@@ -92,31 +92,6 @@ function floorText(v) {
   return (Math.ceil(Number(v) * 100 - 1e-9) / 100).toFixed(2);
 }
 
-// The seal marker. An inline SVG rather than a padlock emoji: an emoji is a
-// font question on every platform and renders at a different size and colour on
-// each, and this one sits inside a sentence. currentColor, so it takes the
-// notice's ink in both themes. Lifted from WaiverBoard, where 2D-2 drew it.
-function LockMark() {
-  return (
-    <svg
-      className="mk-lock"
-      viewBox="0 0 16 16"
-      width="14"
-      height="14"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
-      <path
-        d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
-}
-
 // READ-ONLY OBSERVER (October 7, 2026, batch 3). props.readOnly is true for the
 // registered observer login, which has no team: no row offers "Make a bid", "Bid"
 // or "Bid to keep him", and the offer form never mounts. The squads and their
@@ -179,8 +154,6 @@ export default function PoachingBoard(props) {
     if (!rule) return 'none';
     return rule.kind === 'bar' ? 'beat ' + ppvText(rule.value) : floorText(rule.value);
   }
-  const premium = props.rookiePremium === null || props.rookiePremium === undefined
-    ? null : Math.round(Number(props.rookiePremium) * 100) + '%';
 
   // One entry per window. myOffers arrives newest first, so a plain assignment
   // would let an older non-live offer overwrite the live one an owner submitted
@@ -296,31 +269,8 @@ export default function PoachingBoard(props) {
           <h2 className="section-heading">{'Your exposure · ' + mine.length}</h2>
         </div>
 
-        {/* THE RULE, STATED ONCE. It was inside each exposure card until it was
-            looked at: six practice squad players is the same paragraph six
-            times down one screen. Both cases are covered here and the card's
-            own floor figure -- a number, or "none" -- says which one he is. The
-            2D-2 call, for the 2D-2 reason. The percentage is league_config's,
-            never a literal. */}
-        {mine.length > 0 && (
-          <p className="kit-notice mk-notice-info mk-section-lead">
-            <span>
-              Another team&apos;s bid on a player on his rookie deal has to be worth at least{' '}
-              {premium ? premium + ' ' : ''}more than that contract &mdash; the{' '}
-              <strong>floor</strong> on his card &mdash; or it cannot be submitted. Once a window
-              is open, the only way to keep him is to bid yourself before it closes: your own bid
-              is not held to the floor, but to win it has to be worth at least as much as the best
-              rival bid. A floor of <strong>none</strong> is a practice squad contract with no
-              rookie deal behind it, so the best legal bid takes him. Either way a tie goes to
-              you. You may
-              mark up to <strong>two</strong> of these players <strong>exempt</strong> (rule
-              5.17(l)): nobody can open a window on an exempt player. The exemption ends when you
-              release it or promote him, and it does not come back on its own. A player just back
-              from your active roster cannot be poached for 24 hours (rule 5.17(m)).
-            </span>
-          </p>
-        )}
-
+        {/* THE RULE is stated once, in the explain card beside the page's
+            heading (December 4, 2026). */}
         {mine.length === 0 ? (
           <p className="mk-empty">
             Nobody on your practice squad, so you have nothing exposed. A player on your active
@@ -499,16 +449,6 @@ export default function PoachingBoard(props) {
           </>
         )}
 
-        <p className="kit-notice mk-notice-info mk-section-note">
-          <LockMark />
-          <span>
-            A bid is sealed exactly as a free agency offer is: nobody &mdash; including the
-            commissioner &mdash; sees the terms or who bid until the window resolves. A floor
-            of &ldquo;none&rdquo; means a practice squad contract with no rookie deal behind it, so
-            the best legal bid wins. Whether a bid is legal is decided by the database when you
-            submit; this list only helps you find him.
-          </span>
-        </p>
       </div>
 
     </div>

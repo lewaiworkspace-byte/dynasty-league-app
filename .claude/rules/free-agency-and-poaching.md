@@ -42,10 +42,11 @@ Sealed windows, the one offer form, and poaching as free agency on a practice sq
   Its cap and cash figures are a full-season preview of the deal as typed, and option-bonus
   proration past the last season is one "After" figure, never seasons the client invents
   (database-boundary.md).
-- **`/free-agency`'s rules live in the explain card beside its heading** (Lewis, December 4,
-  2026: the intro paragraph and the sealed-offers note combined, simplified and hidden behind
-  the info icon; the one-time "opened early" banner deleted). Do not put either paragraph back
-  on the page.
+- **`/free-agency`'s and `/poaching`'s rules live in the explain card beside each heading**
+  (Lewis, December 4, 2026: the intro paragraphs and the sealed-offer notes combined,
+  simplified and hidden behind the info icon; Free Agency's one-time "opened early" banner
+  deleted; Poaching's exposure rules moved into its card). Do not put the paragraphs back on
+  either page. Poaching's card reads the rookie premium from `league_config`, never a literal.
 - **Sealed things stay sealed, including from officers.** Open-window offers show a
   contested flag and never a count — in a ten-team league a count leaks who is in. **Do
   not add a count, and do not add a commissioner-only peek.**
