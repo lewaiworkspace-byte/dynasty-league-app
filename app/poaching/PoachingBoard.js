@@ -178,6 +178,7 @@ export default function PoachingBoard(props) {
   }
 
   const mine = squads.filter(function (r) { return r.team_id === props.myTeamId; });
+  const openWindows = squads.filter(function (r) { return Boolean(r.live_window_id); });
   const others = squads.filter(function (r) { return r.team_id !== props.myTeamId; });
 
   const teams = [];
@@ -258,6 +259,59 @@ export default function PoachingBoard(props) {
             Nothing below can be bid on yet. Until it opens, this is a look at what the
             opening exposes &mdash; yours and everyone else&apos;s.
           </p>
+        </div>
+      )}
+
+      {/* ---- OPEN WINDOWS ----
+          Every live poach window, first, so a window the header pill counts is
+          the first thing on the page (Lewis, December 4, 2026: "There is an open
+          poaching window, but the window is not showing up" -- it was only a
+          WINDOW OPEN chip far down the league list). The rows are the squads'
+          own (live_window_id), the clock is the board's closes_at. Sealed: no
+          count of bids and no opener, only whether this owner is in. */}
+      {openWindows.length > 0 && (
+        <div className="edfl-hq-block">
+          <div className="mk-head mk-head-lead">
+            <h2 className="section-heading">{'Open windows · ' + openWindows.length}</h2>
+          </div>
+          {openWindows.map(function (r) {
+            const w = windowByPlayer[r.player_id] || null;
+            const act = actionFor(r);
+            const standing = myOfferOn(r);
+            const isMine = r.team_id === props.myTeamId;
+            const rule = ruleFor(r);
+            return (
+              <div className="mk-item mk-window-live" key={'win-' + r.contract_id}>
+                <div className="kit-row">
+                  <div className="kit-row-main">
+                    <div className="kit-row-title">
+                      <PlayerLink playerId={r.player_id}>{r.player_name}</PlayerLink>
+                      {r.position && <span className="kit-chip">{r.position}</span>}
+                      {w && w.is_contested && <span className="kit-chip">CONTESTED</span>}
+                      {standing && <span className="kit-chip kit-chip-good">YOUR BID IN</span>}
+                    </div>
+                    <div className="kit-row-meta">
+                      {(isMine ? 'Your practice squad' : 'From ' + r.team_name) +
+                        (rule ? (rule.kind === 'bar'
+                          ? ' · bids must beat ' + ppvText(rule.value) + ' PPV'
+                          : ' · rival bids at least ' + floorText(rule.value) + ' PPV') : '')}
+                    </div>
+                  </div>
+                  <div className="kit-row-right">
+                    {w && w.closes_at ? countdown(w.closes_at, now) : '—'}
+                  </div>
+                </div>
+                {act.label && (
+                  <a
+                    className={'btn mk-cta ' + (standing ? 'btn-secondary' : 'kit-cta')}
+                    href={bidHref(r)}
+                  >
+                    {standing ? (isMine ? 'Raise your keep bid' : 'Raise your bid') : act.label}
+                  </a>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
 

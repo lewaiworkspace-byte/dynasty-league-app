@@ -47,6 +47,11 @@ Sealed windows, the one offer form, and poaching as free agency on a practice sq
   simplified and hidden behind the info icon; Free Agency's one-time "opened early" banner
   deleted; Poaching's exposure rules moved into its card). Do not put the paragraphs back on
   either page. Poaching's card reads the rookie premium from `league_config`, never a literal.
+- **`/poaching` leads with its open windows** (Lewis, December 4, 2026: "There is an open
+  poaching window, but the window is not showing up"; until then a live window was only a WINDOW
+  OPEN chip far down the league list). An "Open windows" section under the lead card lists every
+  squad row with a `live_window_id`, with its clock, the owner's own bid chip and the offer sheet
+  link. Drawn only when one is open; it shows no bid count and no opener.
 - **Sealed things stay sealed, including from officers.** Open-window offers show a
   contested flag and never a count — in a ten-team league a count leaks who is in. **Do
   not add a count, and do not add a commissioner-only peek.**
