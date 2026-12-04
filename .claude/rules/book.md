@@ -56,6 +56,11 @@ handoff EDFL_Book_Design_Phase2_Handoff_2026-11-15.zip; the boards marked BUILD 
   first, the top 8 then "Show all N players". A missing line reads "No line this week". Tap a name
   for every bet on him (the player sheet). From 1024px it is a table: Points · Yards · TDs · kicks ·
   Catches. **Your own players are overs only** (BT-31): the under is greyed "Your player".
+  Under each name, two lines that each end in an ellipsis: NFL team · EDFL team (or Pete's Picks ·
+  NFL team), then his game: kickoff, his NFL matchup beside it, then any injury
+  (`nfl_opp` from `book_week_props`: the opponent's tri-graph at home, "DAL", with an @ away,
+  "@TB"); the slip's Locks line shows it too (Lewis, December 3, 2026). It rides in the one
+  Players read: **never add a read or a per-player call for it.**
 - **Parlays are option B, the tray** (Phase 2): the single slip's "Add to a parlay" starts it; while
   the tray holds a leg, a tap adds or removes that leg. `BookBoard.js` stays mounted across the
   Games and Players tabs so the tray survives a switch. The tray rides at the foot of the screen

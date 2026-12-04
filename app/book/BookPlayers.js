@@ -20,6 +20,11 @@ import { IconBan, IconLock, IconSearch } from './bookIcons';
  * "No line this week". Your own players are teal and take overs only (BT-31): the
  * under is greyed "Your player". The board decides nothing; the price's tap goes to
  * BookBoard, which opens the slip or adds the leg to the parlay.
+ *
+ * Live, December 3, 2026 (Lewis): every player line shows his NFL game beside
+ * the kickoff, "Sun 1:00 PM @TB" away or "Sun 4:25 PM DAL" at home, on the
+ * board, the laptop table, the player sheet and the slip's Locks line. The line
+ * under the name became two (team, then game) so phones don't cut the matchup.
  */
 
 const POSITIONS = ['All', 'QB', 'RB', 'WR', 'TE', 'K'];
@@ -45,6 +50,7 @@ export function propCand(pl, prop, side) {
     name: pl.name,
     locked: Boolean(pl.locked),
     lock_at: pl.kickoff_at,
+    nfl_opp: pl.nfl_opp || '',
     label: pl.name + ' ' + (over ? 'over ' : 'under ') + lineText(prop.line, false),
     sub: lbl + ' · ' + pl.pos + ' · ' + (pl.nfl_team || '') + (pl.own_player ? ' · your player' : pl.team_abbrev ? ' · on ' + pl.team_abbrev : ''),
     lockWhy: '(' + shortFirst(pl.name) + '’s kickoff)',
@@ -124,17 +130,35 @@ function OU(props) {
   );
 }
 
-function subLine(pl) {
-  const ko = formatKickoff(pl.kickoff_at);
+// The player's NFL game beside its kickoff: the opponent's tri-graph when he is
+// home ("DAL"), with an @ when he is away ("@TB"). book_week_props sends it
+// ready-made as nfl_opp (Lewis, December 3, 2026).
+function kickoffWithOpp(ts, opp) {
+  return formatKickoff(ts) + (opp ? ' ' + opp : '');
+}
+
+// Under a player's name, two lines that each cut with an ellipsis: who he is
+// ("WR" badge aside: NFL team · EDFL team, or Pete's Picks · NFL team for your
+// own), then his game ("Sun 1:00 PM @TB · Questionable"). One line was cut
+// before the matchup on phones (measured December 3, 2026: 124-178px wide).
+function SubLines(props) {
+  const pl = props.pl;
   const inj = pl.injury_status && pl.injury_status !== 'NA' ? ' · ' + pl.injury_status : '';
-  if (pl.own_player)
-    return (
-      <>
-        <em className="bk-ppt">Pete&rsquo;s Picks</em> · {pl.nfl_team} · {ko}
-        {inj}
-      </>
-    );
-  return pl.nfl_team + ' · ' + (pl.team_abbrev || '') + ' · ' + ko + inj;
+  const game = kickoffWithOpp(pl.kickoff_at, pl.nfl_opp) + inj;
+  return (
+    <>
+      <span>
+        {pl.own_player ? (
+          <>
+            <em className="bk-ppt">Pete&rsquo;s Picks</em> · {pl.nfl_team}
+          </>
+        ) : (
+          pl.nfl_team + ' · ' + (pl.team_abbrev || '')
+        )}
+      </span>
+      <span>{game}</span>
+    </>
+  );
 }
 
 function Row(props) {
@@ -151,7 +175,7 @@ function Row(props) {
         }}
       >
         <b>{pl.name}</b>
-        <span>{subLine(pl)}</span>
+        <SubLines pl={pl} />
       </button>
       <OU pl={pl} market={chipMarket(props.chip, pl.pos)} stateOf={props.stateOf} onTap={props.onTap} watchOnly={props.watchOnly} />
     </div>
@@ -346,7 +370,7 @@ function PlayerTable(props) {
                         }}
                       >
                         <b>{pl.name}</b>
-                        <span>{subLine(pl)}</span>
+                        <SubLines pl={pl} />
                       </button>
                     </span>
                   </td>
@@ -381,7 +405,7 @@ export function PlayerBets(props) {
         <span className={'bk-pos' + (pl.own_player ? ' me' : '')}>{pl.pos}</span>
         <span className="bk-pick-t">
           <b>{pl.name}</b>
-          <span>{subLine(pl)}</span>
+          <SubLines pl={pl} />
         </span>
       </div>
       {pl.own_player ? (
