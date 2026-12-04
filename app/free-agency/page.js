@@ -5,6 +5,7 @@ import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
 import { loadFreeAgencyState } from './actions';
 import FreeAgencyBoard from './FreeAgencyBoard';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import ExplainButton from '../../components/ExplainButton';
 
 // Windows close on a wall clock and the board is sealed per viewer -- never cache.
 export const revalidate = 0;
@@ -77,7 +78,6 @@ export default async function FreeAgencyPage({ searchParams }) {
   };
   const opensAt = pick('5.14(a)') || pick('1.4(c)');
   const closesAt = pick('9.1(b)');
-  const earlyOpen = Boolean(pick('5.14(a)'));
   const isOpen = Boolean(opensAt) && new Date(opensAt).getTime() <= Date.now()
     && (!closesAt || new Date(closesAt).getTime() > Date.now());
 
@@ -96,14 +96,24 @@ export default async function FreeAgencyPage({ searchParams }) {
       <p className="eyebrow">
         {leagueName} &middot; Market &middot; {season}
       </p>
-      <h1>Free Agency</h1>
-      <p className="subhead">
-        Offer on any player nobody holds a contract on. The first offer starts a 24-hour
-        window; anyone may offer into it until it closes. Highest total PPV wins, and the
-        earliest offer breaks a tie. Nobody sees another owner&apos;s terms, or who opened the
-        window, until it is resolved. An offer cannot be withdrawn or lowered &mdash; you may
-        only replace it with a higher one before the window closes (Rule 5.14(d)).
-      </p>
+      {/* THE RULES, BEHIND THE EXPLAIN ICON (Lewis, December 4, 2026: "Combine the
+          language in boxes 1 and 3 and reduce it into a simpler explanation. Then hide
+          that information behind an info icon beside 'Free Agency'. Delete box 2
+          completely"). Box 1 was this page's subhead, box 3 the board's sealed-offers
+          note, box 2 the one-time "opened early" banner. ui-patterns.md: an
+          explanation lives in the icon's card, never as a paragraph on the page. */}
+      <div className="edfl-explain-h edfl-explain-host mk-fa-h">
+        <h1>Free Agency</h1>
+        <ExplainButton label="How free agency works" title="How free agency works">
+          <ul>
+            <li>Offer on any player without a contract. The first offer opens a 24-hour window, and any team can offer until it closes.</li>
+            <li>The highest total PPV wins. The earliest offer breaks a tie.</li>
+            <li>Offers are sealed: nobody, the commissioner included, sees who offered or how much until the window closes, or who opened it until it resolves.</li>
+            <li>Contested means another team has offered too. How many is never shown.</li>
+            <li>You can&apos;t withdraw or lower an offer, only replace it with a higher one before the window closes (Rule 5.14(d)).</li>
+          </ul>
+        </ExplainButton>
+      </div>
 
       {!state.ok && <div className="form-error">{state.message}</div>}
 
@@ -116,12 +126,6 @@ export default async function FreeAgencyPage({ searchParams }) {
         </p>
       )}
 
-      {state.ok && isOpen && earlyOpen && (
-        <p className="form-notice">
-          Free agency was opened early for {season} as a one-time league-startup measure. The
-          in-season rules apply exactly as written &mdash; the only thing that moved is the door.
-        </p>
-      )}
 
       {/*
         Gated on the database's own is_past, not on a clock here -- the same

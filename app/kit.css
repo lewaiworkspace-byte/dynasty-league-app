@@ -15653,3 +15653,9 @@ html[data-theme="light"] .edfl-app .oc-page { --oc-warm: #B4560F; --oc-out: #5A6
    theirs. Same specificity as the app's input rule, placed after it. */
 .edfl-app .mk-oc-card-head.edfl-explain-h { margin: 0; align-items: flex-start; }
 .edfl-app .mk-oc-step-row input[type="number"].mk-oc-step-input { border: 0; background: transparent; border-radius: 0; }
+
+/* ---- the Free Agency heading and its explain icon (December 4, 2026) ----
+   The page's rules moved from two paragraphs into the explain card beside the
+   heading, as on the trade desk (.tdk-h). */
+.edfl-app .mk-fa-h { margin: 8px 0 14px; }
+.edfl-app .mk-fa-h h1 { margin: 0; }

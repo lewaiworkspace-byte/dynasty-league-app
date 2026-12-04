@@ -114,30 +114,6 @@ const OUTCOME_CHIPS = {
   retained_on_rookie_contract: { label: 'RETAINED', cls: 'kit-chip' },
 };
 
-// The seal marker. An inline SVG rather than a padlock emoji, for the reason
-// 2D-2 recorded: an emoji is a font question on every platform and this one
-// sits inside a sentence. currentColor, so it takes the notice's ink.
-function LockMark() {
-  return (
-    <svg
-      className="mk-lock"
-      viewBox="0 0 16 16"
-      width="14"
-      height="14"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
-      <path
-        d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
-}
-
 export default function FreeAgencyBoard(props) {
   const board = props.board || [];
   const resolvedRows = props.resolved || [];
@@ -228,25 +204,10 @@ export default function FreeAgencyBoard(props) {
           </p>
         )}
 
-        {/* THE SEAL, STATED ONCE. The artboard puts this sentence inside each
-            window's card; with three windows open that is the same sentence
-            three times down one screen, which is the call 2D-2 already made
-            for the waiver wire and made the same way. The per-window half --
-            whether anyone else is in -- stays per-window, as the CONTESTED
-            chip on the row. A count never appears: in a ten-team league a
-            count says who. */}
-        {board.length > 0 && (
-          <p className="kit-notice mk-notice-info mk-section-lead">
-            <LockMark />
-            <span>
-              Offers are sealed. Nobody &mdash; including the commissioner &mdash; can see who has
-              offered, or how much, until a window closes; and who opened it stays sealed until it
-              resolves. A <strong>CONTESTED</strong> window has somebody else in it &mdash; how
-              many is never shown, because in a league this small a count could say who.
-            </span>
-          </p>
-        )}
-
+        {/* THE SEAL is stated once, in the explain card beside the page's
+            heading (December 4, 2026). The per-window half -- whether anyone else
+            is in -- stays per-window, as the CONTESTED chip. A count never appears:
+            in a ten-team league a count says who. */}
         {board.map(function (w) {
           const mine = offerByWindow[w.window_id];
           // Before the ticker moves, the clock is the server's instant. A
