@@ -506,6 +506,7 @@ export default async function PlayersPage({ searchParams }) {
           <PlayersBar
             source={shownView}
             roster={myTeamId ? { href: '/team/' + myTeamId + '?tab=roster' } : null}
+            fa={{ href: hrefFor(state, { view: 'fa', q: '', find: false, n: PAGE, sheet: '' }) }}
             watch={canWatch ? { href: '/watchlist' } : null}
             positions={posChips}
             title={{

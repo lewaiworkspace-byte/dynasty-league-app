@@ -9,7 +9,9 @@
 // market lists are /players):
 //
 //   1. THE FILTER LINE. One line that never scrolls sideways: the jersey (My
-//      roster), the watchlist clipboard, a divider, then QB RB WR TE Flex K. Each
+//      roster), FA (the free agents list, /players?view=fa; UI test batch 52,
+//      Lewis, December 5, 2026: "instead of having to go to the watchlist"),
+//      the watchlist clipboard, a divider, then QB RB WR TE Flex K. Each
 //      chip is drawn 32px tall inside a 44px tap area, so the line costs 32px of
 //      the screen and every chip is still 44px to hit. There is no "All" chip:
 //      no position lit means all positions; tapping the lit one clears it.
@@ -130,6 +132,7 @@ export default function PlayersBar(props) {
   const sort = props.sort || null;
   const roster = props.roster || null;
   const watch = props.watch || null;
+  const fa = props.fa || null;
 
   return (
     <div className="pb-bar">
@@ -139,12 +142,17 @@ export default function PlayersBar(props) {
             <Jersey />
           </Chip>
         ) : null}
+        {fa ? (
+          <Chip item={{ on: source === 'fa', href: fa.href, aria: 'Free agents' }} className="pb-fa">
+            FA
+          </Chip>
+        ) : null}
         {watch ? (
           <Chip item={{ on: source === 'watch', href: watch.href, onClick: watch.onClick, aria: 'Watchlist' }}>
             <img src="/brand/watchlist-on.webp" width="22" height="22" alt="" />
           </Chip>
         ) : null}
-        {roster || watch ? <span className="pb-div" aria-hidden="true" /> : null}
+        {roster || fa || watch ? <span className="pb-div" aria-hidden="true" /> : null}
         {positions.map(function (p) {
           return (
             <Chip key={p.key} item={p} className="pb-pos">
