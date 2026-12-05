@@ -282,7 +282,11 @@ export default function RosterList(props) {
               Rows are red for IR, Out, Doubtful or PUP, yellow for a lesser designation, grey on a bye
               week. Tap the white pill for the injury report.
             </li>
-            <li>A teal edge marks a rookie deal; a dashed edge a practice squad deal.</li>
+            <li>
+              The line down a row&rsquo;s left edge marks the contract: solid teal for a rookie deal,
+              solid orange for a practice squad deal, and half teal, half orange for a rookie deal that
+              is still practice squad eligible this season. A veteran deal has no line.
+            </li>
             <li>
               The trade block icon in each row&rsquo;s top-right corner: faint when he is not on the trade
               block and nobody has shown interest; the red arrow when other owners are interested; the
@@ -571,9 +575,17 @@ export default function RosterList(props) {
               const hasInj = Boolean(x && x.injury_flagged && r.playerId);
               const tradeState = isCurrent ? tradeIcons[r.id] : null;
               const tb = tradeState ? TRADE_ICON[tradeState] || null : null;
+              // A rookie deal still practice-squad eligible this season (TM
+              // 3.3(b)(i) per the view, and not under the 3.3(i) lock) draws a
+              // half-teal, half-orange edge (Lewis, Dec 5 2026). The view holds
+              // this season only, so the current season alone carries it.
+              const tx = isCurrent && props.taxiByContract ? props.taxiByContract[r.id] : null;
+              const rookiePs =
+                r.contractType === 'rookie' && tx && tx.ps_rule_subject === true && !tx.locked;
               const cls =
                 'rc-row' +
                 (CT[r.markerClass] ? ' ' + CT[r.markerClass] : '') +
+                (rookiePs ? ' rc-ct-rookie-ps' : '') +
                 (tint ? ' ' + tint : '') +
                 (hasInj ? ' has-inj' : '') +
                 (tb ? ' has-tb' : '') +

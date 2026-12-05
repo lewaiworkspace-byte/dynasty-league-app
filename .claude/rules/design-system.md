@@ -43,12 +43,17 @@ deletions away in `app/layout.js` — drop the `tokens.css` import for the old p
   Hence a matchup leader is *brighter* rather than coloured, and a bare link is body ink
   with an underline and neon only on hover.
 - **Colour on a roster row means CONTRACT TYPE, never position**, and marks the exceptions:
-  practice squad dimmed and dashed, veteran free agency unmarked; **a rookie deal is marked
+  practice squad marked, veteran free agency unmarked; **a rookie deal is marked
   by its word badge, not a colour** (October 10 — teal now means "press here", so
   `--ct-rookie` is plain ink). Keyed on `contract_type`, **not `roster_status`** — different
   facts, and the table shows the second as its own tag. The three-colour version is rejected
   permanently: its blue and violet were `--c-cap` and `--c-ppv`, and a currency colour means
-  one thing everywhere.
+  one thing everywhere. **The player-row edge (`.rc-row`) is the exception, by ruling (Lewis,
+  December 5, 2026: the ink edge "looks black"):** 6px, solid teal for a rookie deal, solid
+  orange for a practice squad deal (indigo read too close to teal), and half teal (top), half
+  orange (bottom) for a rookie deal still practice squad eligible this season (`rc-ct-rookie-ps`, from `taxi_eligibility_status`:
+  `ps_rule_subject` and not `locked`). Edge-only tokens `--rc-edge-*` in `kit.css`; the
+  `--ct-*` tokens, which also colour text, stay ink. Do not move the edge back to ink.
 - **`globals.css` has no rule for an unclassed `<a>`**, so every bare link rendered in the
   browser's default blue. `kit.css` fixes it with `.edfl-app a:not([class])`, and
   **`:not([class])` is the whole of the scoping** — anything with a class already has a
