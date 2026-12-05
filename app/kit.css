@@ -15472,3 +15472,11 @@ html[data-theme="light"] .edfl-app .oc-page { --oc-warm: #B4560F; --oc-out: #5A6
 .ag-mybid-h { font-weight: 700; }
 .ag-mybid-sub { font-size: 12px; color: var(--ink-2); }
 .ag-withdraw { min-height: 44px; }
+
+/* ── SIGNED CONTRACT on the Negotiation sheet -- UI test batch 47, December 5, 2026. ── */
+.ag-signed { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ag-signed-h { font-size: 15px; font-weight: 700; color: var(--ink); }
+.ag-signed-scroll { overflow-x: auto; min-width: 0; }
+.ag-signed-t { width: 100%; font-size: 13px; }
+.ag-signed-t th, .ag-signed-t td { white-space: nowrap; }
+.ag-signed-link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; }

@@ -28,3 +28,8 @@ answers, extension talks and offers, free-agency bids, and the conversation hist
 - **The switch is in the database** (`agency.settings` key `owner_screens`). Off, every write refuses
   and the inbox says nothing can be sent. The test site also has a test-only clock offset
   (`ui_clock`) so it acts as the review period; live ships neither row switched on.
+- **A signed extension writes its contract in the database** (Lewis ruled Dec 5: written
+  automatically, through the league's normal contract checks). `edfl_agency_make_offer` calls the
+  writer when he signs; a refused check refuses the whole offer and the page shows the sentence it
+  returns. The talk page draws the new contract from `edfl_agency_talk().contract`, every figure
+  (bonus, cap, PPV) as the database returns it. Raise talks do not write a contract yet.

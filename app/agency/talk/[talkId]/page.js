@@ -5,6 +5,7 @@ import { formatShortDateTime } from '../../../../lib/formatDate';
 import Breadcrumbs from '../../../../components/Breadcrumbs';
 import PlayerLink from '../../../../components/PlayerLink';
 import Notice from '../../../../components/ui/Notice';
+import { formatMoney } from '../../../../lib/formatMoney';
 import AgencyChat from '../../../../components/agency/AgencyChat';
 import OfferBuilder from '../../../../components/agency/OfferBuilder';
 import { TalkMoves, RevisitAnswer } from '../../../../components/agency/AgencyMoves';
@@ -13,7 +14,7 @@ export const revalidate = 0;
 export const metadata = { title: 'Negotiation' };
 
 /**
- * ONE TALK -- the contract sheet for an extension or raise talk (UI test batch 46, Dec 5, 2026).
+ * ONE TALK -- the contract sheet for an extension or raise talk (UI test batches 46 and 47, Dec 5, 2026).
  * Option C of the contract actions canvas, with Lewis's Dec 5 ruling: Negotiation is the first tab.
  * edfl_agency_talk() returns the talk only to the team it belongs to (another team gets null,
  * shown here as not found, worded so it does not say whether the talk exists). The agent's lines
@@ -26,6 +27,44 @@ const ENDING = {
   owner_ended: 'You walked away.', agreed_to_revisit: 'You agreed to revisit later.', lapsed: 'Talks lapsed.',
   owner_withdrew: 'You withdrew your offer.',
 };
+
+/**
+ * The contract the deal wrote (agency_24, Lewis's Dec 5 ruling: written automatically through the
+ * league's normal checks). Every figure is the database's own: contract_year_computed's cap and PPV.
+ * Money as ledger facts (formatMoney); PPV a bare number.
+ */
+function SignedContract({ c }) {
+  const years = c.years || [];
+  return (
+    <section className="ag-deal ag-signed" aria-label="His new contract">
+      <div className="ag-signed-h">His new contract</div>
+      <div className="ag-deal-sub">
+        {c.total_years} {c.total_years === 1 ? 'year' : 'years'} from {c.start_year}
+        {Number(c.signing_bonus) > 0 ? ' · signing bonus ' + formatMoney(c.signing_bonus) : ''}
+      </div>
+      <div className="ag-signed-scroll">
+        <table className="ledger ag-signed-t">
+          <thead>
+            <tr><th scope="col">Season</th><th scope="col">Guaranteed</th><th scope="col">Not guaranteed</th><th scope="col">Bonus</th><th scope="col">Cap</th><th scope="col">PPV</th></tr>
+          </thead>
+          <tbody>
+            {years.map((y) => (
+              <tr key={y.season}>
+                <th scope="row">{y.season}</th>
+                <td>{formatMoney(y.guaranteed)}</td>
+                <td>{formatMoney(y.non_guaranteed)}</td>
+                <td>{formatMoney(y.bonus)}</td>
+                <td>{formatMoney(y.cap)}</td>
+                <td>{Math.round(Number(y.ppv))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <PlayerLink playerId={c.player_id} className="ag-signed-link">Open his player card</PlayerLink>
+    </section>
+  );
+}
 
 export default async function TalkPage({ params }) {
   const viewer = await getCurrentViewer();
@@ -65,6 +104,7 @@ export default async function TalkPage({ params }) {
         </div>
         <div className="ag-who-sub">{t.pos} · {t.stance} · opened {formatShortDateTime(t.opened_at)}</div>
       </div>
+      {t.contract ? <SignedContract c={{ ...t.contract, player_id: t.player_id }} /> : null}
       <OfferBuilder mode="talk" targetId={t.id} canSend={Boolean(t.can_offer)} blockedNote={blocked} negotiation={chat} />
     </main>
   );
