@@ -15480,3 +15480,406 @@ html[data-theme="light"] .edfl-app .oc-page { --oc-warm: #B4560F; --oc-out: #5A6
 .ag-signed-t { width: 100%; font-size: 13px; }
 .ag-signed-t th, .ag-signed-t td { white-space: nowrap; }
 .ag-signed-link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; }
+
+/* ---- the page-loading screen (live speed batch 1, December 3, 2026) -----
+   components/PageLoading.js: drawn by each top-bar destination's loading.js
+   while the page's reads run. Grey blocks in the theme's own surfaces, so it
+   reads right in light and dark; a slow shimmer that stops under
+   prefers-reduced-motion. It shapes nothing else and nothing else wears it. */
+.edfl-app .edfl-pageload-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.edfl-app .edfl-pageload-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+  max-width: 100%;
+}
+.edfl-app .edfl-pageload-title,
+.edfl-app .edfl-pageload-line {
+  border-radius: 6px;
+  background: var(--surface-2);
+  animation: edfl-pageload-pulse 1.4s ease-in-out infinite;
+}
+.edfl-app .edfl-pageload-title {
+  width: 45%;
+  max-width: 260px;
+  height: 26px;
+}
+.edfl-app .edfl-pageload-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.edfl-app .edfl-pageload-line { height: 12px; width: 70%; }
+.edfl-app .edfl-pageload-line.is-wide { width: 92%; }
+.edfl-app .edfl-pageload-line.is-short { width: 40%; }
+@keyframes edfl-pageload-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edfl-app .edfl-pageload-title,
+  .edfl-app .edfl-pageload-line { animation: none; }
+}
+
+/* ============================================================================
+   OPTION C -- the contract deal card and the offer and claim sheets
+   (December 3, 2026). Lewis: "I like where we are with Option C. Lets deploy
+   this version of in season free agency, waiver claim, and poaching."
+   Worn by components/OfferForm.js, components/DealBars.js,
+   app/players/offer/[playerId] and app/players/claim/[placementId]. Every
+   colour is a token, so both themes follow. The bar segments are the player
+   card's contract colours (--pc-*); the cap figures are --c-cap, the app's
+   one colour for cap (markup-and-css.md), and PPV is --c-ppv through .v-ppv.
+   ========================================================================= */
+.edfl-app .mk-oc-page .mpc-head { margin-bottom: 12px; }
+.edfl-app .mk-oc-namerow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.edfl-app .mk-oc-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.edfl-app .mk-oc { display: flex; flex-direction: column; gap: 12px; }
+
+/* The deal card. */
+.edfl-app .mk-oc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.edfl-app .mk-oc-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.edfl-app .mk-oc-ppv { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.edfl-app .mk-oc-sub { margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.edfl-app .mk-oc-bars { display: flex; align-items: flex-end; gap: 4px; }
+.edfl-app .mk-oc-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.edfl-app .mk-oc-bar-cash { font-size: 12px; font-weight: 700; color: var(--ink); min-height: 15px; }
+.edfl-app .mk-oc-bar-stack {
+  width: 30px;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+}
+.edfl-app .mk-oc-seg { display: block; width: 100%; flex: 0 0 auto; }
+.edfl-app .mk-oc-seg-gtd { background: var(--pc-gtd); }
+.edfl-app .mk-oc-seg-non { background: var(--pc-non); }
+.edfl-app .mk-oc-seg-rost { background: var(--pc-rost); }
+.edfl-app .mk-oc-seg-opt { background: var(--pc-opt); }
+.edfl-app .mk-oc-seg-sign { background: var(--pc-sign); }
+.edfl-app .mk-oc-bar-yr { font-size: 11px; font-weight: 600; color: var(--ink-2); line-height: 1.2; }
+.edfl-app .mk-oc-bar-cap,
+.edfl-app .mk-oc-cap { color: var(--c-cap); }
+.edfl-app .mk-oc-bar-cap { font-size: 11px; font-weight: 700; line-height: 1.2; text-align: center; }
+.edfl-app .mk-oc-bars.is-mini { gap: 2px; justify-content: center; }
+.edfl-app .mk-oc-bars.is-mini .mk-oc-bar-stack { width: 14px; }
+.edfl-app .mk-oc-bars.is-mini .mk-oc-bar-cash { font-size: 9px; font-weight: 600; min-height: 11px; }
+.edfl-app .mk-oc-bars.is-mini .mk-oc-bar-yr { font-size: 9px; }
+.edfl-app .mk-oc-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--ink-2); }
+.edfl-app .mk-oc-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.edfl-app .mk-oc-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.edfl-app .mk-oc-standing { font-size: 12px; color: var(--ink-2); }
+
+/* The tabs. */
+.edfl-app .mk-oc-tabs { display: flex; border-bottom: 1px solid var(--line); }
+.edfl-app .mk-oc-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-height: var(--tap, 44px);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.edfl-app .mk-oc-tab.is-on { font-weight: 700; color: var(--ink); }
+.edfl-app .mk-oc-tab.is-on::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.edfl-app .mk-oc-pane { display: flex; flex-direction: column; gap: 12px; }
+
+/* Length: the roster-spot switch, the steppers and the tiles. */
+.edfl-app .mk-oc-seg-ctl {
+  display: flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.edfl-app .mk-oc-seg-btn {
+  flex: 1 1 0;
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.edfl-app .mk-oc-seg-btn.is-on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+.edfl-app .mk-oc-steps { display: flex; gap: 16px; }
+.edfl-app .mk-oc-step { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.edfl-app .mk-oc-step.is-off { opacity: 0.5; }
+.edfl-app .mk-oc-step-label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .mk-oc-step-row {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.edfl-app .mk-oc-step-btn {
+  width: var(--tap, 44px);
+  height: var(--tap, 44px);
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 20px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.edfl-app .mk-oc-step-btn:disabled { color: var(--ink-3); cursor: default; opacity: 0.5; }
+.edfl-app .mk-oc-step-val,
+.edfl-app .mk-oc-step-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.edfl-app .mk-oc-step-input {
+  height: var(--tap, 44px);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  -moz-appearance: textfield;
+}
+.edfl-app .mk-oc-step-input::-webkit-inner-spin-button,
+.edfl-app .mk-oc-step-input::-webkit-outer-spin-button,
+.edfl-app .mk-oc-cell::-webkit-inner-spin-button,
+.edfl-app .mk-oc-cell::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.edfl-app .mk-oc-step-note { font-size: 11px; color: var(--ink-2); }
+.edfl-app .mk-oc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.edfl-app .mk-oc-tile { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+.edfl-app .mk-oc-tile-label { font-size: 11px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .mk-oc-tile-val { margin-top: 2px; font-size: 15px; font-weight: 700; color: var(--ink); }
+
+/* Style: the three GM styles side by side. */
+.edfl-app .mk-oc-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.edfl-app .mk-oc-style {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+}
+.edfl-app .mk-oc-style.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.edfl-app .mk-oc-style.is-off { opacity: 0.55; cursor: default; }
+.edfl-app .mk-oc-style-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
+.edfl-app .mk-oc-style-who { font-size: 10px; color: var(--ink-2); line-height: 1.2; }
+.edfl-app .mk-oc-style .mk-oc-bars { margin: 6px 0 2px; width: 100%; }
+.edfl-app .mk-oc-style-ppv { font-size: 13px; font-weight: 700; }
+.edfl-app .mk-oc-style-fig { font-size: 11px; color: var(--ink-2); }
+.edfl-app .mk-oc-style-fig.mk-oc-cap { color: var(--c-cap); }
+.edfl-app .mk-oc-style-off { margin-top: 6px; font-size: 11px; line-height: 1.35; color: var(--ink-2); }
+.edfl-app .mk-oc-about { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.edfl-app .mk-oc-about-h { font-size: 13px; font-weight: 700; color: var(--ink); }
+.edfl-app .mk-oc-about p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+
+/* Money: the season grid and the cap and cash table. */
+.edfl-app .mk-oc-grid-wrap { overflow-x: auto; }
+.edfl-app .mk-oc-grid,
+.edfl-app .mk-oc-impact { width: 100%; border-collapse: collapse; font-size: 13px; }
+.edfl-app .mk-oc-grid th,
+.edfl-app .mk-oc-impact th {
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: left;
+  white-space: nowrap;
+}
+.edfl-app .mk-oc-grid tbody th { font-size: 13px; font-weight: 700; color: var(--ink); }
+.edfl-app .mk-oc-min { display: block; font-size: 10px; font-weight: 500; color: var(--ink-2); }
+.edfl-app .mk-oc-grid td { padding: 3px 2px; }
+.edfl-app .mk-oc-cell {
+  width: 100%;
+  min-width: 52px;
+  height: var(--tap, 44px);
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  text-align: right;
+  -moz-appearance: textfield;
+}
+.edfl-app .mk-oc-cell:disabled { background: var(--surface-2); color: var(--ink-3); }
+.edfl-app .mk-oc-impact td { padding: 6px 4px; text-align: right; font-weight: 600; color: var(--ink); }
+.edfl-app .mk-oc-impact td.mk-oc-cap { color: var(--c-cap); }
+.edfl-app .mk-oc-impact thead th:not(:first-child) { text-align: right; }
+.edfl-app .mk-oc-impact tbody tr { border-top: 1px solid var(--line); }
+.edfl-app .mk-oc-impact tr.is-void th,
+.edfl-app .mk-oc-impact tr.is-void td { color: var(--ink-2); font-weight: 500; }
+.edfl-app .mk-oc-impact tr.mk-oc-total th,
+.edfl-app .mk-oc-impact tr.mk-oc-total td { font-weight: 800; border-top: 2px solid var(--line-strong, var(--line)); }
+.edfl-app .mk-oc-note,
+.edfl-app .mk-oc-final { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+
+/* The footer: Cancel and the submit, side by side. */
+.edfl-app .mk-oc-foot { display: flex; gap: 10px; margin-top: 4px; }
+.edfl-app .mk-oc-foot > .btn { flex: 1 1 0; min-height: var(--tap, 44px); justify-content: center; text-align: center; }
+.edfl-app .mk-oc-foot > .kit-cta { flex: 2 1 0; }
+/* The deal card's head carries .edfl-explain-h for the icon's card, and that
+   class brings a section heading's 36px top margin; the card's own padding
+   spaces it instead. The stepper's box is the row, so its input loses the app's
+   input border and ground (they read as a box inside a box). The grid cells keep
+   theirs. Same specificity as the app's input rule, placed after it. */
+.edfl-app .mk-oc-card-head.edfl-explain-h { margin: 0; align-items: flex-start; }
+.edfl-app .mk-oc-step-row input[type="number"].mk-oc-step-input { border: 0; background: transparent; border-radius: 0; }
+
+/* ---- the Free Agency heading and its explain icon (December 4, 2026) ----
+   The page's rules moved from two paragraphs into the explain card beside the
+   heading, as on the trade desk (.tdk-h). */
+.edfl-app .mk-fa-h { margin: 8px 0 14px; }
+.edfl-app .mk-fa-h h1 { margin: 0; }
+
+/* ---- the app bar's top gap in the installed app (December 4, 2026) -------
+   Lewis, on an iPhone: "the icons at the top of the screen are slightly
+   obscured ... so that I don't have to pull down on the screen to see them".
+   The tab row started exactly at env(safe-area-inset-top), so the logos and
+   tab icons sat against the status bar and iOS's fade under it. In the
+   installed app only (a browser tab has Safari's own bar above the page, and
+   the inset is 0 there), the bar gets 24px of black above the row (12px first, then 24px at Lewis's "Please move it down a little further"); the row
+   itself stays 60px. The sign-out box under the logo moves down by the same. */
+@media (display-mode: standalone) {
+  .edfl-app .edfl-bar.edfl-topbar.edfl-blackbar.edfl-tabbar {
+    padding-top: calc(24px + env(safe-area-inset-top));
+  }
+  .edfl-app .edfl-acct-box { top: calc(env(safe-area-inset-top) + 90px); }
+}
+
+/* ---- the player row everywhere (December 5, 2026) ------------------------
+   Lewis, on an iPhone, under the Team page's "On waivers" card: "Go through
+   the app and update everywhere that has this old version of displaying
+   players to the updated version." Every list of players that was a .ledger
+   table (stacked into PLAYER / POS / TYPE label-value cards below 640px) now
+   draws components/PlayerRow.js, which wears the Roster tab's own rc-* classes.
+   These rules add only what that row needs beyond the Roster tab's:
+   - the money on the right keeps its currency colour (.v-cap etc. lose to
+     .rc-pts b's ink on specificity alone);
+   - detail lines wrap (.edfl-pr-wrap marks the ones that always must);
+   - .edfl-pr-act: the row's buttons, under the link and never inside it;
+   - .edfl-pr-dim: an auction row the owner has hidden from his own view. */
+.edfl-app .edfl-pr-right .v-cap { color: var(--c-cap); }
+.edfl-app .edfl-pr-right .v-cash { color: var(--c-cash); }
+.edfl-app .edfl-pr-right .v-ppv { color: var(--c-ppv); }
+.edfl-app .edfl-pr-right .v-dead,
+.edfl-app .edfl-pr-right .negative { color: var(--c-dead); }
+.edfl-app .edfl-pr-right .positive { color: var(--c-cash); }
+/* Dead money in dark is lifted off the list's ground, where --c-dead measured
+   4.33 (the trade cards' fix, Nov 14, same mix). */
+html:not([data-theme="light"]) .edfl-app .edfl-pr-right .v-dead,
+html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
+  color: color-mix(in srgb, var(--c-dead) 72%, #ffffff);
+}
+.edfl-app .edfl-pr-right b { font-size: 15px; }
+.edfl-app .edfl-pr-right span { font-weight: 600; }
+
+/* Every detail line wraps rather than ending in an ellipsis: on these lists
+   the lines carry the facts the old table's columns did (when claims
+   resolve, a contract's span), and at 390px the Roster tab's one-line cut
+   lost them (measured on the fixture). The name keeps its ellipsis. */
+.edfl-app .edfl-pr .rc-line {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.edfl-app .edfl-pr .rc-line .row-note { margin: 0; }
+
+.edfl-app .edfl-pr-tags .void-tag,
+.edfl-app .edfl-pr-tags .status,
+.edfl-app .edfl-pr-tags .kit-chip { margin-right: 4px; }
+
+.edfl-app .edfl-pr-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 12px 14px;
+}
+
+.edfl-app .edfl-pr.edfl-pr-dim > .rc-rowlink { opacity: 0.45; }

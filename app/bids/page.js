@@ -3,6 +3,7 @@ import PlayerLink from '../../components/PlayerLink';
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { getCurrentTeamOwner } from '../../lib/getCurrentTeamOwner';
 import TierPlayerList from './TierPlayerList';
+import PlayerRow from '../../components/PlayerRow';
 import { isStandingBidNote } from '../../lib/delegationNotes';
 import { buildTierRows, tierRowStatus, tierRowTone } from '../../lib/tierRows';
 import { formatDateTime, formatShortDateTime } from '../../lib/formatDate';
@@ -134,7 +135,7 @@ function DelegationPanel({ activeTier, teamOwner, delegationRows, settings }) {
 // Sealed-bid RLS already lets an owner read their own rows at any time.
 // Because pass-over can still turn a lost bid into a winning one, the
 // warning below is load-bearing, not decoration.
-function ClosedTierRecap({ tier, teamOwner, bidRows, delegationRows, playerNames }) {
+function ClosedTierRecap({ tier, teamOwner, bidRows, delegationRows, playerNames, playerInfo }) {
   if (!tier || !teamOwner) return null;
 
   const rows = buildTierRows({
@@ -158,40 +159,40 @@ function ClosedTierRecap({ tier, teamOwner, bidRows, delegationRows, playerNames
         Results are not final until verified by the Commissioner.
       </p>
 
-      <table className="ledger year-table">
-        <thead>
-          <tr>
-            <th>Player</th>
-            <th className="col-status">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.playerId}>
-              <td data-label="Player">
-                <div className="team-name">
-                  <PlayerLink playerId={row.playerId}>{row.playerName}</PlayerLink>
+      {/* THE PLAYER ROW (December 5, 2026): the Roster tab's row in place of
+          the stacked label/value table. */}
+      <ul className="rc-list" aria-label={tierLabel + ' results'}>
+        {rows.map((row) => {
+          const info = (playerInfo && playerInfo.get(row.playerId)) || {};
+          return (
+            <PlayerRow
+              key={row.playerId}
+              playerId={row.playerId}
+              name={row.playerName}
+              position={info.position}
+              sleeperId={info.sleeper_player_id}
+              nflTeam={info.nfl_team}
+              tags={
+                <>
+                  <span className={'status status-' + tierRowTone(row)}>{tierRowStatus(row)}</span>
                   {row.delegation && <span className="void-tag"> AUTO-BID</span>}
-                </div>
-                {row.delegation && row.delegation.error_message && (
-                  <p
+                </>
+              }
+              notes={[
+                row.delegation && row.delegation.error_message ? (
+                  <span
                     className={
-                      isStandingBidNote(row.delegation.error_message)
-                        ? 'row-note warn'
-                        : 'row-note'
+                      isStandingBidNote(row.delegation.error_message) ? 'row-note warn' : 'row-note'
                     }
                   >
                     {row.delegation.error_message}
-                  </p>
-                )}
-              </td>
-              <td className="col-status" data-label="Status">
-                <span className={'status status-' + tierRowTone(row)}>{tierRowStatus(row)}</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                  </span>
+                ) : null,
+              ]}
+            />
+          );
+        })}
+      </ul>
     </section>
   );
 }
@@ -265,6 +266,7 @@ export default async function BidsPage() {
   let closedBidRows = [];
   let closedDelegationRows = [];
   let closedPlayerNames = new Map();
+  let closedPlayerInfo = new Map();
   if (closedTier && teamOwner) {
     const sessionSupabase = await createSupabaseServerClient();
     const [{ data: closedBids }, { data: closedDelegations }, { data: closedTierPlayers }] =
@@ -282,7 +284,7 @@ export default async function BidsPage() {
           .order('priority'),
         sessionSupabase
           .from('auction_tier_players')
-          .select('player_id, players(full_name)')
+          .select('player_id, players(full_name, position, nfl_team, sleeper_player_id)')
           .eq('tier_id', closedTier.id),
       ]);
     closedBidRows = closedBids || [];
@@ -293,6 +295,10 @@ export default async function BidsPage() {
         (tp.players && tp.players.full_name) || 'Unknown Player',
       ])
     );
+    // The player row's badge, team line and face (December 5, 2026).
+    closedPlayerInfo = new Map(
+      (closedTierPlayers || []).map((tp) => [tp.player_id, tp.players || {}])
+    );
   }
 
   const closedTierRecap = (
@@ -302,6 +308,7 @@ export default async function BidsPage() {
       bidRows={closedBidRows}
       delegationRows={closedDelegationRows}
       playerNames={closedPlayerNames}
+      playerInfo={closedPlayerInfo}
     />
   );
 
@@ -336,7 +343,7 @@ export default async function BidsPage() {
   const [{ data: tierPlayers, error: tpError }, { data: interest }] = await Promise.all([
     supabase
       .from('auction_tier_players')
-      .select('player_id, players(id, full_name, position, nfl_team)')
+      .select('player_id, players(id, full_name, position, nfl_team, sleeper_player_id)')
       .eq('tier_id', activeTier.id),
     supabase.from('auction_interest').select('player_id, bid_count').eq('tier_id', activeTier.id),
   ]);
@@ -441,6 +448,7 @@ export default async function BidsPage() {
       playerName: tp.players?.full_name || 'Unknown Player',
       position: tp.players?.position || '',
       nflTeam: tp.players?.nfl_team || '',
+      sleeperId: tp.players?.sleeper_player_id || null,
       bidCount: countByPlayer.get(tp.player_id) || 0,
       bid: own ? own.bid : null,
       delegation: own ? own.delegation : null,

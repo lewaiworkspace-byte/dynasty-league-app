@@ -2,13 +2,13 @@
 
 import { useState, useEffect, useTransition } from 'react';
 import {
-  submitClaim,
   withdrawClaim,
   reorderClaims,
   withdrawPendingCut,
 } from './actions';
 import { formatDate, formatDateTime, formatShortDateTime } from '../../lib/formatDate';
 import PlayerLink from '../../components/PlayerLink';
+import PlayerRow from '../../components/PlayerRow';
 import { formatCost, formatRoom } from '../../lib/formatMoney';
 
 /**
@@ -88,13 +88,6 @@ function claimStatusClass(v) {
   return 'kit-chip';
 }
 
-function posTeam(row) {
-  const parts = [];
-  if (row.position) parts.push(row.position);
-  if (row.nfl_team) parts.push(row.nfl_team);
-  return parts.length > 0 ? parts.join(' · ') : '—';
-}
-
 // DAYS, THEN HOURS, THEN MINUTES. The free agency countdown is hours and minutes
 // because a window is 24 hours long; a waiver run can be six days out, and "137h"
 // is not a readable answer to "when". Never seconds: the ticker runs every thirty,
@@ -160,7 +153,6 @@ function LockMark() {
 export default function WaiverBoard(props) {
   const wire = props.wire || [];
   const myClaims = props.myClaims || [];
-  const roster = props.roster || [];
   const nextRun = props.nextRun || null;
   const lastRun = props.lastRun || null;
   const priority = props.priority || null;
@@ -181,48 +173,15 @@ export default function WaiverBoard(props) {
   const [notice, setNotice] = useState(null);
   const [failure, setFailure] = useState(null);
 
-  // The claim form: which placement it is open on, the cut chosen in it, and the
-  // refusal (if any) the last submit on that placement came back with. One form open
-  // at a time.
-  const [openFor, setOpenFor] = useState(null);
-  const [cutChoice, setCutChoice] = useState('');
-  const [rowFailure, setRowFailure] = useState({});
-
+  // THE CLAIM IS THE CLAIM SHEET (Option C, December 3, 2026). This board drew
+  // its own inline claim form, a second form against submit_waiver_claim without
+  // the 5.15(i) acknowledgement the sheet carries. Place a claim and Change
+  // your claim are now plain links to /players/claim/<placement>, which
+  // SheetHost opens in the pop-up sheet; closing it refreshes this board.
   const claimByPlacement = {};
   myClaims.forEach(function (c) { claimByPlacement[c.placement_id] = c; });
 
   function clearMessages() { setNotice(null); setFailure(null); }
-
-  function openClaim(placementId) {
-    clearMessages();
-    const existing = claimByPlacement[placementId];
-    setCutChoice(existing && existing.cut_contract_id ? existing.cut_contract_id : '');
-    setRowFailure({});
-    setOpenFor(placementId);
-  }
-
-  function closeClaim() {
-    setOpenFor(null);
-    setCutChoice('');
-  }
-
-  function onSubmitClaim(row) {
-    clearMessages();
-    const placementId = row.placement_id;
-    startTransition(async function () {
-      const res = await submitClaim(placementId, cutChoice || null);
-      if (!res.ok) {
-        // Drawn on the card that asked, verbatim. The database names the rule.
-        const next = {};
-        next[placementId] = res.message;
-        setRowFailure(next);
-        return;
-      }
-      setRowFailure({});
-      closeClaim();
-      setNotice('Claim on ' + row.player_name + ' is in. Order it below if you have more than one.');
-    });
-  }
 
   function onWithdrawClaim(c) {
     clearMessages();
@@ -331,7 +290,6 @@ export default function WaiverBoard(props) {
 
           {wire.map(function (w) {
             const mine = claimByPlacement[w.placement_id];
-            const isOpen = openFor === w.placement_id;
             return (
               <div className="mk-item" key={w.placement_id}>
                 <div className="kit-row">
@@ -356,69 +314,19 @@ export default function WaiverBoard(props) {
                   </div>
                 </div>
 
-                {signedIn && !isOpen && (
-                  <button
-                    type="button"
+                {signedIn && (
+                  <a
                     // NEON IS FOR THE NEW ACTION. A player already claimed gets
                     // the quiet bordered variant: the loud one belongs to the
                     // players an owner has not acted on yet, and five neon slabs
                     // down a page is five shouts and no priority.
                     className={'btn mk-cta ' + (mine ? 'btn-secondary' : 'kit-cta')}
-                    onClick={function () { openClaim(w.placement_id); }}
-                    disabled={pending}
+                    href={'/players/claim/' + w.placement_id}
                   >
                     {mine ? 'Change your claim' : 'Place a claim'}
-                  </button>
+                  </a>
                 )}
 
-                {signedIn && isOpen && (
-                  <div className="mk-form">
-                    <label htmlFor={'cut-' + w.placement_id} className="stat-label">
-                      Cut this player if I win
-                    </label>
-                    <select
-                      id={'cut-' + w.placement_id}
-                      value={cutChoice}
-                      disabled={pending}
-                      onChange={function (e) { setCutChoice(e.target.value); }}
-                    >
-                      <option value="">Nobody</option>
-                      {roster.map(function (r) {
-                        return (
-                          <option key={r.id} value={r.id}>
-                            {r.name +
-                              (r.position ? ' (' + r.position + ')' : '') +
-                              reliefText(r.capRelief)}
-                          </option>
-                        );
-                      })}
-                    </select>
-                    <div className="mk-form-actions">
-                      <button
-                        type="button"
-                        className="btn kit-cta"
-                        onClick={function () { onSubmitClaim(w); }}
-                        disabled={pending}
-                      >
-                        {pending ? 'Submitting…' : mine ? 'Update claim' : 'Submit claim'}
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-quiet"
-                        onClick={closeClaim}
-                        disabled={pending}
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {rowFailure[w.placement_id] && (
-                  <div className="form-error" style={{ margin: '10px 13px 13px' }}>
-                    {rowFailure[w.placement_id]}
-                  </div>
-                )}
               </div>
             );
           })}
@@ -541,66 +449,47 @@ export default function WaiverBoard(props) {
               <p className="mk-empty">Nobody was on the wire for that run.</p>
             )}
             {lastRun.placements.length > 0 && (
-              <div className="table-scroll">
-                <table className="ledger">
-                  <thead>
-                    <tr>
-                      <th>Player</th>
-                      <th>Pos &middot; NFL</th>
-                      <th>Waived by</th>
-                      <th>Outcome</th>
-                      <th>Awarded to</th>
-                      <th>Claims</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {lastRun.placements.map(function (p) {
-                      return (
-                        <tr key={p.placement_id}>
-                          <td data-label="Player">
-                            <PlayerLink playerId={p.player_id}>{p.player_name}</PlayerLink>
-                          </td>
-                          <td data-label="Pos · NFL">{posTeam(p)}</td>
-                          <td data-label="Waived by">{p.waived_by || '—'}</td>
-                          <td data-label="Outcome">
-                            <span className={outcomeClass(p.outcome)}>{outcomeLabel(p.outcome)}</span>
-                          </td>
-                          <td data-label="Awarded to">{p.awarded_to || '—'}</td>
-                          {/*
-                            One line per claim, stacked. Every child of this cell is a flex
-                            item; bare siblings would lay out side by side.
-                          */}
-                          <td data-label="Claims">
-                            {p.claims.length === 0 && !lastRun.claimsError && (
-                              <span className="row-note" style={{ marginTop: 0 }}>No claims</span>
-                            )}
-                            {p.claims.length > 0 && (
-                              <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                                {p.claims.map(function (c) {
-                                  return (
-                                    <span key={c.id}>
-                                      {c.team_name || 'Unknown'}
-                                      {' — '}
-                                      <span className={claimStatusClass(c.status)}>
-                                        {claimStatusLabel(c.status)}
-                                      </span>
-                                      {c.cut_player_name
-                                        ? <span className="row-note" style={{ display: 'block', marginTop: 2 }}>
-                                            {'cut if won: ' + c.cut_player_name}
-                                          </span>
-                                        : null}
-                                    </span>
-                                  );
-                                })}
+              // THE PLAYER ROW (December 5, 2026): one row per player, the
+              // Roster tab's shape, in place of the stacked label/value table.
+              // The claims are one line each under the outcome.
+              <ul className="rc-list" aria-label={'Week ' + lastRun.week_number + ' run'}>
+                {lastRun.placements.map(function (p) {
+                  const claimLines =
+                    p.claims.length === 0
+                      ? lastRun.claimsError
+                        ? []
+                        : ['No claims']
+                      : p.claims.map(function (c) {
+                          return (
+                            <>
+                              {(c.team_name || 'Unknown') + ' — '}
+                              <span className={claimStatusClass(c.status)}>
+                                {claimStatusLabel(c.status)}
                               </span>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                              {c.cut_player_name ? ' · cut if won: ' + c.cut_player_name : null}
+                            </>
+                          );
+                        });
+                  return (
+                    <PlayerRow
+                      key={p.placement_id}
+                      playerId={p.player_id}
+                      name={p.player_name}
+                      position={p.position}
+                      sleeperId={p.sleeper_id}
+                      nflTeam={p.nfl_team}
+                      tags={
+                        <>
+                          <span className={outcomeClass(p.outcome)}>{outcomeLabel(p.outcome)}</span>
+                          {p.awarded_to ? ' to ' + p.awarded_to : null}
+                        </>
+                      }
+                      lines={['Waived by ' + (p.waived_by || '—')]}
+                      notes={claimLines}
+                    />
+                  );
+                })}
+              </ul>
             )}
           </>
         )}

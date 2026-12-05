@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { withFaces } from '../../lib/playerFaces';
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { getCurrentTeamOwner, getCurrentViewer } from '../../lib/getCurrentTeamOwner';
 
@@ -59,6 +60,10 @@ export async function loadFifthYearOptionBoard() {
 
   if (error) {
     return refusal(error, 'The option board could not be loaded.');
+  }
+  // The player row's headshots (lib/playerFaces.js; fails open).
+  if (data && Array.isArray(data.rows)) {
+    return { ok: true, data: Object.assign({}, data, { rows: await withFaces(supabase, data.rows, 'player_id') }) };
   }
   return { ok: true, data };
 }

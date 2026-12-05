@@ -1,6 +1,7 @@
 'use client';
 
 import PlayerLink from '../../../../components/PlayerLink';
+import PlayerRow from '../../../../components/PlayerRow';
 import Breadcrumbs from '../../../../components/Breadcrumbs';
 import { useState } from 'react';
 import { evaluateTier, passOverWinner, verifyTier } from '../actions';
@@ -266,46 +267,36 @@ export default function TierResultsPanel({ tier, players, flags, recommendations
                     : 'Even surrendering every win in this tier would not bring them into compliance — they were already over before bidding. Worth a direct conversation.'}
                 </p>
 
-                <table className="ledger year-table">
-                  <thead>
-                    <tr>
-                      <th>Order</th>
-                      <th>Player</th>
-                      <th>Bid Submitted</th>
-                      <th style={{ textAlign: 'right' }}>Cap After</th>
-                      <th style={{ textAlign: 'right' }}>Cash Needed After</th>
-                      <th>Result</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {list.map((r) => (
-                      <tr key={r.bidId}>
-                        <td className="num" style={{ fontWeight: r.recommendOrder === 1 ? 600 : 400 }}>
-                          {r.recommendOrder === 1 ? '1 ← start here' : r.recommendOrder}
-                        </td>
-                        <td className="team-name">
-                          <PlayerLink playerId={r.playerId}>{r.playerName}</PlayerLink>
-                        </td>
-                        <td className="empty-note">{formatDateTime(r.submittedAt)}</td>
-                        <td
-                          className={'num ' + (r.capAfter > r.capLimit ? 'negative' : 'positive')}
-                          style={{ textAlign: 'right' }}
-                        >
-                          {formatCost(r.capAfter)}
-                        </td>
-                        <td
-                          className={'num ' + (r.cashNeededAfter > r.cashAvailable ? 'negative' : 'positive')}
-                          style={{ textAlign: 'right' }}
-                        >
-                          {formatCost(r.cashNeededAfter)}
-                        </td>
-                        <td style={{ color: r.clearsHere ? 'var(--accent-gold)' : 'var(--accent-rust)' }}>
+                {/* THE PLAYER ROW (December 5, 2026): the Roster tab's row in
+                    place of the stacked label/value table. */}
+                <div className="rc-colhead">CAP AFTER / CASH NEEDED AFTER</div>
+                <ul className="rc-list" aria-label={teamName + ' wins'}>
+                  {list.map((r) => (
+                    <PlayerRow
+                      key={r.bidId}
+                      playerId={r.playerId}
+                      name={r.playerName}
+                      position={r.position}
+                      sleeperId={r.sleeperId}
+                      line={
+                        (r.recommendOrder === 1 ? '#1, start here' : '#' + r.recommendOrder) +
+                        ' · bid ' +
+                        formatDateTime(r.submittedAt)
+                      }
+                      tags={
+                        <span style={{ color: r.clearsHere ? 'var(--accent-gold)' : 'var(--accent-rust)' }}>
                           {r.clearsHere ? 'Clears' : 'Still over'}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                        </span>
+                      }
+                      right={{
+                        top: formatCost(r.capAfter),
+                        topClass: r.capAfter > r.capLimit ? 'negative' : 'positive',
+                        bottom: formatCost(r.cashNeededAfter),
+                        bottomClass: r.cashNeededAfter > r.cashAvailable ? 'negative' : 'positive',
+                      }}
+                    />
+                  ))}
+                </ul>
               </div>
             );
           })}

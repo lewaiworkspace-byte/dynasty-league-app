@@ -2,6 +2,7 @@
 paths:
   - "app/waivers/**"
   - "lib/waiverPriority.js"
+  - "app/players/claim/**"
 ---
 
 # The waiver wire
@@ -18,6 +19,16 @@ The wire shows what the run will do.
   `nextScheduledWaiverRun()` and `waiverPriorityArgs()` in `lib/waiverPriority.js`, which Team
   HQ's tile calls too. If `waiver_run_preview()` changes its call, `waiverPriorityArgs()`
   changes in the same batch.
+- **The claim sheet is the only claim form** (Option C, December 3, 2026). The wire's Place a
+  claim and Change your claim are plain links to `/players/claim/<placement>`; the board's own
+  inline form, which lacked the 5.15(i) acknowledgement, is gone. The sheet draws the claimed
+  contract as an Option C deal card (`components/DealBars.js`) from `edfl_waiver_claim_preview`'s
+  own figures, with no cap line on a season that carries an option bonus (the preview does not
+  say how it prorates), and the priority the run will use. **Do not add a second claim form.**
+- **`loadWaiverState()` reads in rounds of what each read depends on** (December 3, 2026):
+  runs, roster, cut previews and teams; then what the runs carry; then the players named. It was
+  fourteen reads one after another, and the claim sheet waits on it too. Keep each round to a
+  handful (data-fetching.md).
 - **The Players screen's claim sheet submits through `submitClaim` here** (UI test batch 11), and
   takes its cut options from `loadWaiverState()` and its relief wording from `reliefText()`
   (exported from `WaiverBoard.js`). One path into `submit_waiver_claim()`; do not add a second

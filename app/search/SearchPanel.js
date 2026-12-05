@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import PlayerLink from '../../components/PlayerLink';
+import PlayerRow from '../../components/PlayerRow';
 import { designationFor } from '../../lib/injuryReport';
 import { MIN_QUERY_LENGTH, RESULT_CAP, edflStanding } from '../../lib/playerSearch';
 import { searchPlayers } from './actions';
@@ -173,60 +173,39 @@ export default function SearchPanel(props) {
       )}
 
       {!error && rows.length > 0 && (
-        <div className="table-scroll">
-          <table className="ledger">
-            <thead>
-              <tr>
-                <th>Player</th>
-                <th>Pos</th>
-                <th>NFL</th>
-                <th>EDFL</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(function (r) {
-                const standing = edflStanding(r);
-                const d = designationFor(r.injury_status);
-                return (
-                  <tr key={r.player_id}>
-                    {/* Through PlayerLink like every other player name in the
-                        app, so the card opens in its own window exactly the
-                        way it does from a cap sheet row. */}
-                    <td data-label="Player">
-                      <PlayerLink playerId={r.player_id}>{r.full_name}</PlayerLink>
-                    </td>
-                    {/* Position and NFL team are not decoration. Twenty
-                        full_name values in the player pool are duplicates, and
-                        these two columns are the only thing on the row that
-                        tells them apart. */}
-                    <td data-label="Pos">{r.position || ''}</td>
-                    <td data-label="NFL">{r.nfl_team || ''}</td>
-                    {/* One wrapper element, not two siblings: below 640px the
-                        cell becomes a flex row and every child becomes an
-                        item, so bare siblings would sit beside each other with
-                        the label wedged between them. */}
-                    <td data-label="EDFL">
-                      <span>
-                        <strong>{standing.primary}</strong>
-                        {standing.secondary ? (
-                          <span className="row-note"> &middot; {standing.secondary}</span>
-                        ) : null}
-                      </span>
-                    </td>
-                    <td data-label="Status">
-                      {d ? (
-                        <span className={toneClass(d.tone)} title={d.full}>
-                          {d.label}
-                        </span>
-                      ) : null}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        // THE PLAYER ROW (December 5, 2026): the Roster tab's row in place of
+        // the stacked label/value table. Position and NFL team stay on the
+        // row: twenty full_name values in the player pool are duplicates, and
+        // those two are what tell them apart.
+        <ul className="rc-list" aria-label="Search results">
+          {rows.map(function (r) {
+            const standing = edflStanding(r);
+            const d = designationFor(r.injury_status);
+            return (
+              <PlayerRow
+                key={r.player_id}
+                playerId={r.player_id}
+                name={r.full_name}
+                position={r.position}
+                sleeperId={r.sleeper_id}
+                nflTeam={r.nfl_team}
+                tags={
+                  d ? (
+                    <span className={toneClass(d.tone)} title={d.full}>
+                      {d.label}
+                    </span>
+                  ) : null
+                }
+                lines={[
+                  <>
+                    <strong>{standing.primary}</strong>
+                    {standing.secondary ? <> &middot; {standing.secondary}</> : null}
+                  </>,
+                ]}
+              />
+            );
+          })}
+        </ul>
       )}
 
       {/* THE TRUNCATION NOTICE IS REQUIRED, NOT OPTIONAL. search_players()

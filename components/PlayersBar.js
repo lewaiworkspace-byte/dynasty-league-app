@@ -19,14 +19,19 @@
 //      "+" on the Watchlist, and the sort.
 //   3. THE FILTERS TAB and its sheet: a small tab at the foot of the screen
 //      that pulls up everything else (which list, squad, season, who to leave
-//      out, team, contract). The tab sits at the foot of the screen (above the
-//      TEST SITE banner) since UI test batch 38 took the office row away.
+//      out, team, contract). The tab sits at the foot of the screen since UI
+//      test batch 38 took the office row away.
 //
 // PRESENTATION ONLY. It decides nothing and computes nothing: every label,
 // count, link and state is handed in. It has no hooks and no 'use client', so a
 // server page and the client RosterList both draw it. An item with `href` is a
-// plain link (the server pages: the URL is the state); an item with `onClick`
-// is a button (the roster list, which filters on the device).
+// link (the server pages: the URL is the state); an item with `onClick` is a
+// button (the roster list, which filters on the device). Since live speed
+// batch 2 (December 3, 2026) every link here is components/AppLink.js: a fast
+// next/link that swaps only the page (the URL is still the state and the
+// server still reads again), and a menu item closes its <details> on the tap.
+
+import AppLink from './AppLink';
 
 function Chevron({ size }) {
   return (
@@ -69,9 +74,9 @@ function Chip({ item, className, children }) {
   const inner = <span className={'pb-chip-in' + (on ? ' is-on' : '')}>{children}</span>;
   if (item.href) {
     return (
-      <a className={cls} href={item.href} aria-current={on ? 'true' : undefined} aria-label={item.aria || undefined}>
+      <AppLink className={cls} href={item.href} aria-current={on ? 'true' : undefined} aria-label={item.aria || undefined}>
         {inner}
-      </a>
+      </AppLink>
     );
   }
   return (
@@ -95,9 +100,9 @@ function MenuItem({ item }) {
   );
   if (item.href) {
     return (
-      <a className={'pb-mi' + (item.on ? ' is-on' : '')} href={item.href} role="menuitem" aria-current={item.on ? 'true' : undefined}>
+      <AppLink closeDetails className={'pb-mi' + (item.on ? ' is-on' : '')} href={item.href} role="menuitem" aria-current={item.on ? 'true' : undefined}>
         {body}
-      </a>
+      </AppLink>
     );
   }
   return (
@@ -173,9 +178,9 @@ export default function PlayersBar(props) {
           {props.info ? <span className="pb-info">{props.info}</span> : null}
           {search ? (
             search.href ? (
-              <a className="pb-tool" href={search.href} aria-label="Search players" aria-current={search.on ? 'true' : undefined}>
+              <AppLink className="pb-tool" href={search.href} aria-label="Search players" aria-current={search.on ? 'true' : undefined}>
                 <SearchIcon />
-              </a>
+              </AppLink>
             ) : (
               <button type="button" className="pb-tool" aria-label="Search players" aria-pressed={search.on ? 'true' : 'false'} onClick={search.onClick}>
                 <SearchIcon />
@@ -183,19 +188,19 @@ export default function PlayersBar(props) {
             )
           ) : null}
           {add ? (
-            <a className="pb-tool" href={add.href} aria-label="Add players to your watchlist">
+            <AppLink className="pb-tool" href={add.href} aria-label="Add players to your watchlist">
               <span className="pb-add" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
                   <path d="M10 4v12M4 10h12" />
                 </svg>
               </span>
-            </a>
+            </AppLink>
           ) : null}
           {sort ? (
-            <a className="pb-sort" href={sort.href} aria-haspopup="dialog" aria-label={'Sort: ' + sort.label}>
+            <AppLink className="pb-sort" href={sort.href} aria-haspopup="dialog" aria-label={'Sort: ' + sort.label}>
               {sort.label}
               <Chevron size={14} />
-            </a>
+            </AppLink>
           ) : null}
         </span>
       </div>
@@ -221,9 +226,9 @@ export function FiltersTab(props) {
   );
   if (props.href) {
     return (
-      <a className="pb-peek" href={props.href} aria-haspopup="dialog" aria-label="Open filters">
+      <AppLink className="pb-peek" href={props.href} aria-haspopup="dialog" aria-label="Open filters">
         {inner}
-      </a>
+      </AppLink>
     );
   }
   return (
@@ -242,7 +247,7 @@ export function FiltersSheet(props) {
   return (
     <>
       {props.closeHref ? (
-        <a className="pb-scrim" href={props.closeHref} aria-label="Close the filters" />
+        <AppLink className="pb-scrim" href={props.closeHref} aria-label="Close the filters" />
       ) : (
         <button type="button" className="pb-scrim" aria-label="Close the filters" onClick={props.onClose} />
       )}
@@ -253,9 +258,9 @@ export function FiltersSheet(props) {
         <div className="pb-sheet-head">
           <h2 id="pb-sheet-title">Filters</h2>
           {props.reset ? (
-            <a className="pb-sheet-reset" href={props.reset}>
+            <AppLink className="pb-sheet-reset" href={props.reset}>
               Reset
-            </a>
+            </AppLink>
           ) : null}
         </div>
         <div className="pb-sheet-body">
@@ -273,9 +278,9 @@ export function FiltersSheet(props) {
                       </>
                     );
                     return it.href ? (
-                      <a key={it.key} className={cls} href={it.href} aria-current={it.on ? 'true' : undefined}>
+                      <AppLink key={it.key} className={cls} href={it.href} aria-current={it.on ? 'true' : undefined}>
                         {body}
-                      </a>
+                      </AppLink>
                     ) : (
                       <button key={it.key} type="button" className={cls} aria-pressed={it.on ? 'true' : 'false'} onClick={it.onClick}>
                         {body}
@@ -289,9 +294,9 @@ export function FiltersSheet(props) {
         </div>
         <div className="pb-sheet-foot">
           {props.closeHref ? (
-            <a className="pb-done" href={props.closeHref}>
+            <AppLink className="pb-done" href={props.closeHref}>
               {props.doneLabel || 'Done'}
-            </a>
+            </AppLink>
           ) : (
             <button type="button" className="pb-done" onClick={props.onClose}>
               {props.doneLabel || 'Done'}

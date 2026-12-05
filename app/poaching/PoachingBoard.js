@@ -5,18 +5,19 @@ import { useRouter } from 'next/navigation';
 import { formatShortDateTime } from '../../lib/formatDate';
 import { formatCost } from '../../lib/formatMoney';
 import PlayerLink from '../../components/PlayerLink';
-import OfferForm from '../../components/OfferForm';
-import { supabase } from '../../lib/supabaseClient';
+import { poachActionFor, poachRuleFor } from '../../lib/poachAction';
 import { setPoachExemption } from '../team/[teamId]/actions';
 
 /**
  * POACHING -- rule 5.17. Phase 2D-3, September 19 2026 (ET).
  *
  * The approved artboard, in three blocks: when the market is, who of YOURS is
- * exposed, and who around the league is. The bid itself is
- * components/OfferForm.js, the same form /free-agency mounts, because a poach
- * bid is an ordinary free agency offer and the database is what makes it a
- * poach.
+ * exposed, and who around the league is. The bid itself is the offer sheet,
+ * /players/offer/<player id> (Option C, December 3, 2026): every Bid button
+ * here is a plain link that opens it in the pop-up sheet, the same sheet the
+ * Players screen's Poach button opens, because a poach bid is an ordinary free
+ * agency offer and the database is what makes it a poach. Until then this
+ * board mounted the form itself.
  *
  * WHAT THE ARTBOARD ASKED FOR AND THIS DOES NOT DRAW, and why:
  *
@@ -91,31 +92,6 @@ function floorText(v) {
   return (Math.ceil(Number(v) * 100 - 1e-9) / 100).toFixed(2);
 }
 
-// The seal marker. An inline SVG rather than a padlock emoji: an emoji is a
-// font question on every platform and renders at a different size and colour on
-// each, and this one sits inside a sentence. currentColor, so it takes the
-// notice's ink in both themes. Lifted from WaiverBoard, where 2D-2 drew it.
-function LockMark() {
-  return (
-    <svg
-      className="mk-lock"
-      viewBox="0 0 16 16"
-      width="14"
-      height="14"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
-      <path
-        d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
-}
-
 // READ-ONLY OBSERVER (October 7, 2026, batch 3). props.readOnly is true for the
 // registered observer login, which has no team: no row offers "Make a bid", "Bid"
 // or "Bid to keep him", and the offer form never mounts. The squads and their
@@ -135,31 +111,6 @@ export default function PoachingBoard(props) {
     const t = setInterval(function () { setNow(Date.now()); }, 30000);
     return function () { clearInterval(t); };
   }, []);
-
-  // Rule 3.3(d)/(e). Who drops back to this team's practice squad at Tuesday
-  // 00:00, and how full that squad is now. Both are database reads: the RPC is
-  // granted to authenticated only, and ps_count / taxi_squad_size are the same
-  // view the compliance banner prints, so the offer form's notice and the
-  // banner cannot disagree about how many slots a team holds.
-  const [taxiReturning, setTaxiReturning] = useState([]);
-  const [taxiRoom, setTaxiRoom] = useState(null);
-  useEffect(function () {
-    if (!props.myTeamId) return undefined;
-    let live = true;
-    Promise.all([
-      supabase.rpc('edfl_taxi_origin_actives', { p_team_id: props.myTeamId }),
-      supabase
-        .from('team_inseason_compliance')
-        .select('ps_count, taxi_squad_size')
-        .eq('team_id', props.myTeamId)
-        .maybeSingle(),
-    ]).then(function (res) {
-      if (!live) return;
-      if (res[0] && res[0].data) setTaxiReturning(res[0].data);
-      if (res[1] && res[1].data) setTaxiRoom(res[1].data);
-    });
-    return function () { live = false; };
-  }, [props.myTeamId]);
 
   const [notice, setNotice] = useState(null);
   const [failure, setFailure] = useState(null);
@@ -187,43 +138,22 @@ export default function PoachingBoard(props) {
 
   // Rule 5.17(m): the grace instant, as a sentence. The instant is the view's;
   // only the wording is here.
-  function graceText(r) {
-    if (!r.poachable_from) return null;
-    if (new Date(r.poachable_from).getTime() <= now) return null;
-    return 'Back from the active roster · poachable ' + formatShortDateTime(r.poachable_from);
+  function graceText(until) {
+    return 'Back from the active roster · poachable ' + formatShortDateTime(until);
   }
-
-  // The player the form is open on, in the shape OfferForm wants, plus its
-  // poach context. One at a time.
-  const [picked, setPicked] = useState(null);
 
   const windowByPlayer = {};
   windows.forEach(function (w) { windowByPlayer[w.player_id] = w; });
 
-  // WHICH 5.17 FIGURE A BID ON THIS PLAYER FACES -- the database decides, this
-  // only picks the figure to print. A live window carries its own: the old bar
-  // (retain_bar_ppv) on a window opened before PO-19, otherwise the floor
-  // stamped when it opened. With no window, the floor a new one would stamp
-  // (poachable_players.bid_floor_ppv). A practice squad contract has neither.
+  // lib/poachAction.js -- shared with the offer sheet, so the sheet can never
+  // offer a bid this board would not.
   function ruleFor(r) {
-    const w = windowByPlayer[r.player_id];
-    if (w && w.retain_bar_ppv !== null && w.retain_bar_ppv !== undefined) {
-      return { kind: 'bar', value: Number(w.retain_bar_ppv) };
-    }
-    if (w && w.rookie_bid_floor_ppv !== null && w.rookie_bid_floor_ppv !== undefined) {
-      return { kind: 'floor', value: Number(w.rookie_bid_floor_ppv) };
-    }
-    if (!w && r.bid_floor_ppv !== null && r.bid_floor_ppv !== undefined) {
-      return { kind: 'floor', value: Number(r.bid_floor_ppv) };
-    }
-    return null;
+    return poachRuleFor(r, windowByPlayer[r.player_id] || null);
   }
   function ruleText(rule) {
     if (!rule) return 'none';
     return rule.kind === 'bar' ? 'beat ' + ppvText(rule.value) : floorText(rule.value);
   }
-  const premium = props.rookiePremium === null || props.rookiePremium === undefined
-    ? null : Math.round(Number(props.rookiePremium) * 100) + '%';
 
   // One entry per window. myOffers arrives newest first, so a plain assignment
   // would let an older non-live offer overwrite the live one an owner submitted
@@ -241,32 +171,14 @@ export default function PoachingBoard(props) {
 
   function clearMessages() { setNotice(null); setFailure(null); }
 
-  function pick(r) {
-    clearMessages();
-    setPicked({
-      player: {
-        id: r.player_id,
-        full_name: r.player_name,
-        position: r.position,
-        nfl_team: r.nfl_team,
-        hasPriorContract: true,
-      },
-      poach: {
-        teamId: r.team_id,
-        teamName: r.team_name,
-        isMine: r.team_id === props.myTeamId,
-        rule: ruleFor(r),
-        seasonCash: Number(r.season_cash) || 0,
-        windowOpen: Boolean(r.live_window_id),
-      },
-    });
-    // Runs in a click handler, so it is client-only by construction and never
-    // touches document during render.
-    const form = document.getElementById('offer-form');
-    if (form && form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // The offer sheet on this player. A plain anchor, so SheetHost opens it in
+  // the pop-up sheet over this board; closing the sheet refreshes the board.
+  function bidHref(r) {
+    return '/players/offer/' + r.player_id;
   }
 
   const mine = squads.filter(function (r) { return r.team_id === props.myTeamId; });
+  const openWindows = squads.filter(function (r) { return Boolean(r.live_window_id); });
   const others = squads.filter(function (r) { return r.team_id !== props.myTeamId; });
 
   const teams = [];
@@ -277,52 +189,19 @@ export default function PoachingBoard(props) {
   });
   const shown = others.filter(function (r) { return team === 'ALL' || r.team_id === team; });
 
-  // What a row can do, in the order the database applies its exclusions. None
-  // of it is a gate -- edfl_poach_eligible decides on submit.
+  // What a row can do, in the order the database applies its exclusions
+  // (lib/poachAction.js). None of it is a gate -- edfl_poach_eligible decides
+  // on submit.
   function actionFor(r) {
-    if (r.on_waivers) return { label: null, status: 'On waivers' };
-    if (r.pending_cut) return { label: null, status: 'Being cut' };
-    // Rule 5.17(l)-(m), in the order edfl_poach_eligible applies them. A window
-    // already open on him outranks both (an exemption cannot close a window).
-    if (!r.live_window_id && r.poach_exempt) return { label: null, status: 'Exempt from poaching (rule 5.17(l))' };
-    if (!r.live_window_id && graceText(r)) return { label: null, status: graceText(r) };
-    if (!props.poachingOpen) return { label: null, status: null };
-    if (props.readOnly) return { label: null, status: null };
-    const isMine = r.team_id === props.myTeamId;
-    if (isMine) {
-      return r.live_window_id
-        ? { label: 'Bid to keep him', status: null }
-        : { label: null, status: 'Your player' };
-    }
-    return { label: r.live_window_id ? 'Bid' : 'Make a bid', status: null };
+    const act = poachActionFor(r, {
+      poachingOpen: props.poachingOpen,
+      readOnly: props.readOnly,
+      myTeamId: props.myTeamId,
+      now: now,
+    });
+    if (act.graceUntil) return { label: null, status: graceText(act.graceUntil) };
+    return act;
   }
-
-  // THE PLAYERS SCREEN'S POACH BUTTON (UI test batch 11, November 11, 2026):
-  // /poaching?bid=<player id> opens today's bid form on him, once, after mount
-  // -- but only where this board would itself draw a bid button on his row
-  // (actionFor), so the link can never offer what the board would not.
-  // edfl_poach_eligible decides on submit, as for any bid.
-  const initialBid = props.initialBid || null;
-  useEffect(
-    function () {
-      if (!initialBid) return undefined;
-      const r = others.find(function (x) {
-        return x.player_id === initialBid;
-      });
-      if (!r || !actionFor(r).label) return undefined;
-      pick(r);
-      const t = setTimeout(function () {
-        const form = document.getElementById('offer-form');
-        if (form && form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 50);
-      return function () {
-        clearTimeout(t);
-      };
-    },
-    // Once per arrival.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [initialBid]
-  );
 
   function myOfferOn(r) {
     if (!r.live_window_id) return null;
@@ -383,6 +262,59 @@ export default function PoachingBoard(props) {
         </div>
       )}
 
+      {/* ---- OPEN WINDOWS ----
+          Every live poach window, first, so a window the header pill counts is
+          the first thing on the page (Lewis, December 4, 2026: "There is an open
+          poaching window, but the window is not showing up" -- it was only a
+          WINDOW OPEN chip far down the league list). The rows are the squads'
+          own (live_window_id), the clock is the board's closes_at. Sealed: no
+          count of bids and no opener, only whether this owner is in. */}
+      {openWindows.length > 0 && (
+        <div className="edfl-hq-block">
+          <div className="mk-head mk-head-lead">
+            <h2 className="section-heading">{'Open windows · ' + openWindows.length}</h2>
+          </div>
+          {openWindows.map(function (r) {
+            const w = windowByPlayer[r.player_id] || null;
+            const act = actionFor(r);
+            const standing = myOfferOn(r);
+            const isMine = r.team_id === props.myTeamId;
+            const rule = ruleFor(r);
+            return (
+              <div className="mk-item mk-window-live" key={'win-' + r.contract_id}>
+                <div className="kit-row">
+                  <div className="kit-row-main">
+                    <div className="kit-row-title">
+                      <PlayerLink playerId={r.player_id}>{r.player_name}</PlayerLink>
+                      {r.position && <span className="kit-chip">{r.position}</span>}
+                      {w && w.is_contested && <span className="kit-chip">CONTESTED</span>}
+                      {standing && <span className="kit-chip kit-chip-good">YOUR BID IN</span>}
+                    </div>
+                    <div className="kit-row-meta">
+                      {(isMine ? 'Your practice squad' : 'From ' + r.team_name) +
+                        (rule ? (rule.kind === 'bar'
+                          ? ' · bids must beat ' + ppvText(rule.value) + ' PPV'
+                          : ' · rival bids at least ' + floorText(rule.value) + ' PPV') : '')}
+                    </div>
+                  </div>
+                  <div className="kit-row-right">
+                    {w && w.closes_at ? countdown(w.closes_at, now) : '—'}
+                  </div>
+                </div>
+                {act.label && (
+                  <a
+                    className={'btn mk-cta ' + (standing ? 'btn-secondary' : 'kit-cta')}
+                    href={bidHref(r)}
+                  >
+                    {standing ? (isMine ? 'Raise your keep bid' : 'Raise your bid') : act.label}
+                  </a>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
       {/* ---- YOUR EXPOSURE ----
           First, because it is the thing an owner needs to know and the one
           thing he cannot read off another team's screen. */}
@@ -391,31 +323,8 @@ export default function PoachingBoard(props) {
           <h2 className="section-heading">{'Your exposure · ' + mine.length}</h2>
         </div>
 
-        {/* THE RULE, STATED ONCE. It was inside each exposure card until it was
-            looked at: six practice squad players is the same paragraph six
-            times down one screen. Both cases are covered here and the card's
-            own floor figure -- a number, or "none" -- says which one he is. The
-            2D-2 call, for the 2D-2 reason. The percentage is league_config's,
-            never a literal. */}
-        {mine.length > 0 && (
-          <p className="kit-notice mk-notice-info mk-section-lead">
-            <span>
-              Another team&apos;s bid on a player on his rookie deal has to be worth at least{' '}
-              {premium ? premium + ' ' : ''}more than that contract &mdash; the{' '}
-              <strong>floor</strong> on his card &mdash; or it cannot be submitted. Once a window
-              is open, the only way to keep him is to bid yourself before it closes: your own bid
-              is not held to the floor, but to win it has to be worth at least as much as the best
-              rival bid. A floor of <strong>none</strong> is a practice squad contract with no
-              rookie deal behind it, so the best legal bid takes him. Either way a tie goes to
-              you. You may
-              mark up to <strong>two</strong> of these players <strong>exempt</strong> (rule
-              5.17(l)): nobody can open a window on an exempt player. The exemption ends when you
-              release it or promote him, and it does not come back on its own. A player just back
-              from your active roster cannot be poached for 24 hours (rule 5.17(m)).
-            </span>
-          </p>
-        )}
-
+        {/* THE RULE is stated once, in the explain card beside the page's
+            heading (December 4, 2026). */}
         {mine.length === 0 ? (
           <p className="mk-empty">
             Nobody on your practice squad, so you have nothing exposed. A player on your active
@@ -506,13 +415,12 @@ export default function PoachingBoard(props) {
                 )}
 
                 {act.label && (
-                  <button
-                    type="button"
+                  <a
                     className={'btn mk-cta ' + (standing ? 'btn-secondary' : 'kit-cta')}
-                    onClick={function () { pick(r); }}
+                    href={bidHref(r)}
                   >
                     {standing ? 'Raise your keep bid' : act.label}
-                  </button>
+                  </a>
                 )}
               </div>
             );
@@ -577,13 +485,12 @@ export default function PoachingBoard(props) {
                     {(act.label || act.status) && (
                       <div className="mk-rowaction">
                         {act.label ? (
-                          <button
-                            type="button"
+                          <a
                             className={'btn ' + (standing ? 'btn-secondary' : 'btn-quiet')}
-                            onClick={function () { pick(r); }}
+                            href={bidHref(r)}
                           >
                             {standing ? 'Raise' : act.label}
-                          </button>
+                          </a>
                         ) : (
                           <span className="kit-row-meta">{act.status}</span>
                         )}
@@ -596,40 +503,8 @@ export default function PoachingBoard(props) {
           </>
         )}
 
-        <p className="kit-notice mk-notice-info mk-section-note">
-          <LockMark />
-          <span>
-            A bid is sealed exactly as a free agency offer is: nobody &mdash; including the
-            commissioner &mdash; sees the terms or who bid until the window resolves. A floor
-            of &ldquo;none&rdquo; means a practice squad contract with no rookie deal behind it, so
-            the best legal bid wins. Whether a bid is legal is decided by the database when you
-            submit; this list only helps you find him.
-          </span>
-        </p>
       </div>
 
-      {/* ---- THE BID ----
-          The same form /free-agency mounts. Keyed on the player so a second
-          pick re-seeds the poach defaults -- a $2 signing bonus and a first
-          year that clears both the league minimum and his current cash --
-          rather than carrying the previous player's figures over. */}
-      {picked && !props.readOnly && (
-        <OfferForm
-          key={picked.player.id}
-          season={props.season}
-          weightRows={props.weightRows}
-          wireLive={props.wireLive}
-          player={picked.player}
-          poach={picked.poach}
-          signsInstantly={false}
-          firstOfferUntil={null}
-          taxiReturning={taxiReturning}
-          taxiRoom={taxiRoom}
-          onCancel={function () { setPicked(null); clearMessages(); }}
-          onFail={function (m) { setFailure(m); }}
-          onDone={function (m) { setPicked(null); setNotice(m); }}
-        />
-      )}
     </div>
   );
 }

@@ -30,7 +30,7 @@ titles in `app/layout.js` and `app/manifest.js`). **Never push this branch to `m
 merge it there.** UI work proven here reaches the live app as a normal batch re-cut against `main`,
 without the banner. Push nothing but `ui-test` from here.
 
-**UI test batch 1 (October 17, 2026) put Lewis's sketch shell on this branch:** Design System v2
+**The shell (UI test batch 1, October 17, 2026; on `main` from release-1, December 2026):** Design System v2
 (teal, Poppins, theme follows the phone) in `app/tokens.css` and the foot of `app/kit.css`; the
 app bar (one black 60px row since batch 38: the league logo opens League Office, then Players ·
 Team · League · Matchups · EDFL Bets, then the team logo opens Settings) sits over the compliance
@@ -92,9 +92,11 @@ or rename it to carry a version.
    only `node_modules`, `.next`, `.env.local` and `.vercel`, so **anything else that lands
    in the working tree is a candidate for the index**, including files a script or an
    import writes.
-8. **Line endings are normalised on checkout.** To compare a file against a source,
-   hash the committed blob (`git show HEAD:<file>`), never the working copy — the
-   working copy's byte count will differ and mean nothing.
+8. **The repo normalises line endings for shell scripts only.** `.gitattributes` pins
+   `*.sh` to LF and sets nothing else, so every other file's working-copy line endings
+   depend on the machine's own git config. To compare a file against a source, hash the
+   committed blob (`git show HEAD:<file>`), never the working copy — its byte count may
+   differ and mean nothing.
 9. **Server Actions RETURN refusals; they do not throw them.** A **production build**
     masks every thrown message behind a generic render error, so a carefully-worded
     database refusal never reaches the owner — and dev shows the real message, so this
@@ -164,16 +166,17 @@ notebook. A session-start hook prints where this checkout stands against `origin
 edit hook reports, right after an edit, when this file passes 200 lines or a rule file has no
 `paths:`. It does not undo the edit, so fix the breach at once. **If a denial or a hook fires,
 report it — never work around it.** A GitHub check on every push to `main` and every pull
-request runs the production build and the same instruction-file checks; nothing requires it
-to pass before a push lands.
+request runs the production build, `npm test` and the edit hook's two checks, plus two the
+hook does not make: no skill file over 500 lines, and no Windows line endings in a hook or CI
+script. Nothing requires it to pass before a push lands.
 
 ## The rule files (`.claude/rules/`)
 
 **Cross-cutting**, loaded once you open app code: `money-and-dates`, `data-fetching`,
 `ui-patterns`, `markup-and-css`, `libraries`. `database-boundary` loads with Server Actions,
 route handlers, `lib/` and the admin pages.
-**Platform:** `access`, `navigation`, `pwa`, `design-system`, and `instructions` (how to
-maintain these files).
+**Platform:** `access`, `navigation`, `pwa`, `design-system`, `tests` (`npm test`), and
+`instructions` (how to maintain these files).
 **Areas:** `team-hq`, `league-page`, `cap-and-money-pages`, `cuts-and-contracts`, `free-agency-and-poaching`,
 `auction`, `trades`, `waivers`, `scoreboard-and-matchups`, `stats-and-imports`, `injuries`,
 `library`, `data-center`, `settings-and-owner-info`, `transaction-log`, `player-card`,

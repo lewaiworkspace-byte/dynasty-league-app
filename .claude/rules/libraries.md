@@ -25,7 +25,9 @@ vocabulary) · `bidMath.js` · `contractMath.js` · `contractAssistant.js` ·
 `leagueMinimum.js` · `bidPayload.js` · `delegationNotes.js` · `thirtyPercentRule.js`
 (the only client implementation of the 30% Rule; all three forms import it) ·
 `ppvMath.js` · `deadCapPreview.js` · `optionBonusApply.js` · `statsHelpers.js` ·
-`injuryReport.js` · `injurySync.js` · `freeAgentPool.js` · `restructureRoster.js` ·
+`fetchAllRows.js` (the page-until-exhausted pager for server reads; returns `{ rows, error }`
+and appends the unique tiebreaker column -- it was two copies in the trades pages) ·
+`injuryReport.js` · `injurySync.js` · `poachAction.js` (whether a practice squad row may be bid on, and the 5.17 figure a bid faces; the poaching board and the offer sheet) · `restructureRoster.js` ·
 `tradeStatus.js` · `featureFlags.js` · `playerSearch.js` (the shared minimum-query
 length and result cap — the page, the Server Action and the app bar box all import
 them rather than each picking a number) · `statsImport.js` (the one nflverse importer -- admin button and daily cron) · `dataExports.js` (the Data Center's datasets -- the only reads behind `/data/export` and
@@ -34,10 +36,11 @@ connector's tools) · `sleeperProjections.js` (the projections
 pull and its filter — a player with only an ADP is not a projection) · `playerHeadshot.js`
 (the Sleeper CDN URL and the initials fallback) · `library.js` (the only markdown renderer; reads `content/library/`) ·
 `waiverPriority.js` (which run's order a page shows, and that run's arguments; the wire and
-Team HQ both call it)
+Team HQ both call it) · `playerFaces.js` (`withFaces()`: Sleeper ids for a list's player rows, one filtered read, fails open)
 
-**Shared components worth knowing by name:** `components/OfferForm.js` (the only offer
-form), `components/InjuryCross.js` (renders a label, decides nothing),
+**Shared components worth knowing by name:** `components/PlayerRow.js` (the only row for a list of
+players, ui-patterns.md), `components/OfferForm.js` (the only offer
+form), `components/DealBars.js` (the Option C deal card's per-season cash and cap bars), `components/InjuryCross.js` (renders a label, decides nothing),
 `components/PracticeSquadWarning.js` (renders on non-null), `components/LibraryFeedback.js` (decides nothing; the database gates withdraw and reply), `components/InstallPrompt.js`
 and `components/ServiceWorkerRegistrar.js` (the PWA shell; the registrar's
 `updateViaCache: 'none'` is half the kill switch).

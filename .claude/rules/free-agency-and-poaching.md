@@ -5,8 +5,10 @@ paths:
   - "app/bids/**"
   - "components/OfferForm.js"
   - "components/PoachAlert.js"
-  - "lib/freeAgentPool.js"
   - "lib/contractAssistant.js"
+  - "lib/poachAction.js"
+  - "components/DealBars.js"
+  - "app/players/offer/**"
 ---
 
 # Free agency and poaching
@@ -15,15 +17,41 @@ Sealed windows, the one offer form, and poaching as free agency on a practice sq
 
 - **The read-only observer sees both boards with no offer control** (October 7, 2026): both
   pages pass `readOnly={Boolean(viewer.observer)}`, and the boards then draw no "Make an
-  offer", "Bid", pool Offer button, name search or offer form. Presentation only; the writes
+  offer" or "Bid", and the offer sheet draws no form for an observer. Presentation only; the writes
   refuse the observer on their own. Key it on the viewer's observer flag, never on a missing
   `myTeamId`.
-- **`/free-agency?offer=<player id>` and `/poaching?bid=<player id>` open today's form on that
-  player** (UI test batch 11: the Players screen's Offer and Poach buttons, while the canvas's
-  offer sheet is on hold). The offer target is read by `loadOfferTarget()` (no form for a
-  player who holds a contract, as the search leaves him out); the bid opens only where the
-  board would draw a bid button on his row (`actionFor`). Both open once, after mount. The
-  database decides everything again on submit.
+- **Every offer and every poach bid is made in the offer sheet, `/players/offer/<player id>`**
+  (Option C, December 3, 2026; Lewis: "Lets deploy this version of in season free agency,
+  waiver claim, and poaching"). SheetHost opens it in the pop-up sheet from the Players screen,
+  the Watchlist, both player cards and both boards; every one of those is a plain link to it.
+  `loadOfferSheet()` reads one player in at most three short rounds: a practice squad row makes
+  it a poach bid, no active contract an offer, anything else no form. The bid is offered only
+  where the poaching board would offer one (`poachActionFor()` in `lib/poachAction.js`, shared
+  with the board, in `edfl_poach_eligible()`'s order). `/free-agency?offer=` and
+  `/poaching?bid=` redirect to it. **Do not mount the form on a board again or bring back the
+  pool, the name search or the contract index**: each load of `/free-agency` walked every
+  contract in the league for them, and the Players screen's Free agents view replaces them.
+- **The form is Option C: a deal card over Length, Style and Money tabs** (the contract actions
+  canvas). The card always shows PPV and, per season, a stacked cash bar with the cash above and
+  the cap charge below (`components/DealBars.js`, which the claim sheet draws too). Style is the
+  three GM styles from `lib/contractAssistant.js`, built at the deal's current value; on a poach
+  bid only Pay As You Go is offered, because the other two need roster or option bonuses
+  (5.17(d)). Money holds the bonus, void seasons, one grid of every season's four figures, and
+  the cap and cash per season, because owners change money and bonuses together. **Tab order is
+  Length, Style, Money by ruling.** The form reads nothing; a tab or stepper costs no request.
+  Its cap and cash figures are a full-season preview of the deal as typed, and option-bonus
+  proration past the last season is one "After" figure, never seasons the client invents
+  (database-boundary.md).
+- **`/free-agency`'s and `/poaching`'s rules live in the explain card beside each heading**
+  (Lewis, December 4, 2026: the intro paragraphs and the sealed-offer notes combined,
+  simplified and hidden behind the info icon; Free Agency's one-time "opened early" banner
+  deleted; Poaching's exposure rules moved into its card). Do not put the paragraphs back on
+  either page. Poaching's card reads the rookie premium from `league_config`, never a literal.
+- **`/poaching` leads with its open windows** (Lewis, December 4, 2026: "There is an open
+  poaching window, but the window is not showing up"; until then a live window was only a WINDOW
+  OPEN chip far down the league list). An "Open windows" section under the lead card lists every
+  squad row with a `live_window_id`, with its clock, the owner's own bid chip and the offer sheet
+  link. Drawn only when one is open; it shows no bid count and no opener.
 - **Sealed things stay sealed, including from officers.** Open-window offers show a
   contested flag and never a count — in a ten-team league a count leaks who is in. **Do
   not add a count, and do not add a commissioner-only peek.**
@@ -83,13 +111,13 @@ Sealed windows, the one offer form, and poaching as free agency on a practice sq
   The lead card now says *"what the opening exposes"*; the opening instant is the calendar
   row's, read through `league_calendar` (`opensAt`), and it moved once already (to Wednesday
   noon). **Never write a weekday into poaching copy.**
-- **`actionFor()` on the poaching board applies the exclusions in the database's order** —
+- **`poachActionFor()` (`lib/poachAction.js`, the board's `actionFor()` and the offer sheet) applies the exclusions in the database's order** —
   waivers, pending cut, exempt, grace, market closed, own player. A live window outranks the
   exemption and the grace (an exemption cannot close a window), which is why both tests carry
   `!r.live_window_id`. Keep the order in step with `edfl_poach_eligible()`.
 
 - **There is exactly one offer form and exactly one `submit_fa_offer` caller in the repo.**
-  `components/OfferForm.js` is mounted by both `/free-agency` and `/poaching`; a poach bid is
-  an ordinary free agency offer that the database routes. **Do not add a second form, a
+  `components/OfferForm.js` is mounted only by the offer sheet; a poach bid is an ordinary free
+  agency offer that the database routes. **Do not add a second form, a
   second payload builder or a second caller** — two forms against one RPC is how the two
   screens start disagreeing about what a legal offer is.

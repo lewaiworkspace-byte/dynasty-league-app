@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import PlayerLink from '../../../components/PlayerLink';
+import PlayerRow from '../../../components/PlayerRow';
 import { formatExactMoney } from '../../../lib/formatMoney';
 import { formatShortDateTime } from '../../../lib/formatDate';
 import { reverseFifthYearOption } from '../../fifth-year-option/actions';
@@ -100,63 +101,48 @@ export default function AdminFifthYearOptionPanel({ rows, optionSeason }) {
       {done && <div className="form-notice">{done}</div>}
       {error && !target && <div className="form-error">{error}</div>}
 
-      <div className="table-scroll">
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>Player</th>
-              <th>Team</th>
-              <th>Decision</th>
-              <th>When</th>
-              <th className="col-num">{optionSeason} Option</th>
-              <th>Note</th>
-              <th>Reverse</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(function (row) {
-              const d = row.decision;
-              return (
-                <tr key={d.event_id}>
-                  <td className="team-name" data-label="Player">
-                    <PlayerLink playerId={row.player_id}>{row.player_name}</PlayerLink>
-                  </td>
-                  <td data-label="Team">{row.team_name}</td>
-                  <td data-label="Decision">
-                    {d.outcome === 'exercised' ? (
-                      <span className="status status-good">EXERCISED</span>
-                    ) : (
-                      <span className="status status-off">DECLINED</span>
-                    )}
-                  </td>
-                  <td data-label="When">{formatShortDateTime(d.decided_at)}</td>
-                  <td className="num v-cap col-num" data-label={optionSeason + ' Option'}>
-                    {formatExactMoney(row.option_value)}
-                  </td>
-                  <td data-label="Note">
-                    {d.note ? d.note : <span className="empty-note">&mdash;</span>}
-                  </td>
-                  <td data-label="Reverse">
-                    <button
-                      type="button"
-                      className="btn btn-danger"
-                      disabled={working}
-                      onClick={function () {
-                        setTarget(row);
-                        setReason('');
-                        setError('');
-                        setDone('');
-                      }}
-                    >
-                      Reverse
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      {/* THE PLAYER ROW (December 5, 2026): the Roster tab's row in place of
+          the stacked label/value table; Reverse sits under the row. */}
+      <div className="rc-colhead">{optionSeason + ' OPTION'}</div>
+      <ul className="rc-list" aria-label="Option decisions">
+        {rows.map(function (row) {
+          const d = row.decision;
+          return (
+            <PlayerRow
+              key={d.event_id}
+              playerId={row.player_id}
+              name={row.player_name}
+              position={row.position}
+              line={(row.position ? row.position + ' \u2022 ' : '') + (row.team_name || '')}
+              tags={
+                d.outcome === 'exercised' ? (
+                  <span className="status status-good">EXERCISED</span>
+                ) : (
+                  <span className="status status-off">DECLINED</span>
+                )
+              }
+              lines={[formatShortDateTime(d.decided_at)]}
+              notes={[d.note || null]}
+              right={{ top: formatExactMoney(row.option_value), topClass: 'v-cap' }}
+              action={
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  disabled={working}
+                  onClick={function () {
+                    setTarget(row);
+                    setReason('');
+                    setError('');
+                    setDone('');
+                  }}
+                >
+                  Reverse
+                </button>
+              }
+            />
+          );
+        })}
+      </ul>
 
       <p className="empty-note">
         A decision can be reversed for a limited window after it is made. The exact window is

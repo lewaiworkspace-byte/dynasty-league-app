@@ -237,7 +237,7 @@ export default function MiniPlayerCard(props) {
                 props.actions && props.actions.tradeContractId && c ? '/trades/new?with=' + props.actions.tradeContractId : null
               }
               tradeIcon={props.actions ? props.actions.tradeIcon : null}
-              poachHref={props.actions && props.actions.row && props.actions.row.action === 'poach' ? '/poaching?bid=' + p.id : null}
+              poachHref={props.actions && props.actions.row && props.actions.row.action === 'poach' ? '/players/offer/' + p.id : null}
               claimHref={
                 props.actions && props.actions.row && props.actions.row.action === 'claim' && props.actions.row.placement_id
                   ? '/players/claim/' + props.actions.row.placement_id

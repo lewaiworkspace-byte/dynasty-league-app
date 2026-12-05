@@ -9,7 +9,8 @@ export const revalidate = 0;
 export const metadata = { title: 'EDFL Bets' };
 
 /**
- * THE BOOK -- UI test batch 24, November 15, 2026. TEST SITE ONLY (BT-9).
+ * THE BOOK -- UI test batch 24, November 15, 2026; on the live site from
+ * release-1 (December 2, 2026, BT-74).
  *
  * Lewis's approved Phase 1 design (canvas BpZzrSduVRZtxsfRu5D98e, version
  * 1794772617-41fa; handoff EDFL_Book_Design_Phase1_Handoff_2026-11-15.zip):

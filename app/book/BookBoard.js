@@ -719,7 +719,8 @@ function Slip(props) {
         <div>
           <span>Locks</span>
           <b>
-            {formatKickoff(p.lock_at)} <em>{p.lockWhy}</em>
+            {formatKickoff(p.lock_at)}
+            {p.kind === 'prop' && p.nfl_opp ? ' ' + p.nfl_opp : ''} <em>{p.lockWhy}</em>
           </b>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import PlayerLink from '../../components/PlayerLink';
+import PlayerRow from '../../components/PlayerRow';
 import { formatExactMoney } from '../../lib/formatMoney';
 import { exerciseFifthYearOption, declineFifthYearOption } from './actions';
 
@@ -171,45 +172,37 @@ export default function FifthYearOptionBoard({ board }) {
 
       {error && !pending && <div className="form-error">{error}</div>}
 
-      <div className="table-scroll">
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>Player</th>
-              <th>Pos</th>
-              <th>Team</th>
-              <th className="col-num">Pro Bowls</th>
-              <th>Tier</th>
-              <th className="col-num">{season} Cap</th>
-              <th className="col-num">{optionSeason} Option</th>
-              <th>Decision</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(function (row) {
-              const decided = row.decision && row.decision.outcome;
-              const why = tierWhy(row.tier);
-              return (
-                <tr key={row.contract_id}>
-                  <td className="team-name" data-label="Player">
-                    <PlayerLink playerId={row.player_id}>{row.player_name}</PlayerLink>
-                    {row.is_my_team && <span className="status status-live">YOUR TEAM</span>}
-                  </td>
-                  <td data-label="Pos">{row.position}</td>
-                  <td data-label="Team">{row.team_name}</td>
-                  <td className="num col-num" data-label="Pro Bowls">
-                    {row.pro_bowls}
-                  </td>
-                  <td data-label="Tier">
-                    <span title={why || undefined}>{tierLabel(row.tier)}</span>
-                  </td>
-                  <td className="num v-cap col-num" data-label={season + ' Cap'}>
-                    {formatExactMoney(row.current_cap_charge)}
-                  </td>
-                  <td className="num v-cap col-num" data-label={optionSeason + ' Option'}>
-                    {formatExactMoney(row.option_value)}
-                  </td>
-                  <td data-label="Decision">
+      {/* THE PLAYER ROW (December 5, 2026): the Roster tab's row in place of
+          the stacked label/value table. The decision (or its buttons) sits
+          under the row, never inside its link. */}
+      <div className="rc-colhead">{season + ' CAP / ' + optionSeason + ' OPTION'}</div>
+      <ul className="rc-list" aria-label="Fifth year options">
+        {rows.map(function (row) {
+          const decided = row.decision && row.decision.outcome;
+          const why = tierWhy(row.tier);
+          return (
+            <PlayerRow
+              key={row.contract_id}
+              playerId={row.player_id}
+              name={row.player_name}
+              position={row.position}
+              sleeperId={row.sleeper_id}
+              line={(row.position ? row.position + ' \u2022 ' : '') + (row.team_name || '')}
+              tags={
+                row.is_my_team ? <span className="status status-live">YOUR TEAM</span> : null
+              }
+              lines={[
+                <span key="t" title={why || undefined}>
+                  {tierLabel(row.tier) + ' · ' + row.pro_bowls + ' Pro Bowl' + (Number(row.pro_bowls) === 1 ? '' : 's')}
+                </span>,
+              ]}
+              right={{
+                top: formatExactMoney(row.current_cap_charge),
+                topClass: 'v-cap',
+                bottom: formatExactMoney(row.option_value),
+                bottomClass: 'v-cap',
+              }}
+              action={<>
                     {decided === 'exercised' && (
                       <span className="status status-good">EXERCISED</span>
                     )}
@@ -225,7 +218,7 @@ export default function FifthYearOptionBoard({ board }) {
                       not the same fact.
                     */}
                     {!decided && row.can_decide && (
-                      <span className="page-actions">
+                      <>
                         <button
                           type="button"
                           className="btn"
@@ -246,7 +239,7 @@ export default function FifthYearOptionBoard({ board }) {
                         >
                           Decline
                         </button>
-                      </span>
+                      </>
                     )}
                     {!decided && !row.can_decide && !row.eligible && (
                       <span className="empty-note">
@@ -256,13 +249,11 @@ export default function FifthYearOptionBoard({ board }) {
                     {!decided && !row.can_decide && row.eligible && (
                       <span className="empty-note">Undecided</span>
                     )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+              </>}
+            />
+          );
+        })}
+      </ul>
 
       <section className="legend">
         <h2 className="section-heading">How the price is set</h2>

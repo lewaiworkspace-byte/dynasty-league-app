@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '../../../lib/supabaseServerClient';
 import { getCurrentTeamOwner } from '../../../lib/getCurrentTeamOwner';
+import { fetchAllRows } from '../../../lib/fetchAllRows';
 import TradeDesk from './TradeDesk';
 import Breadcrumbs from '../../../components/Breadcrumbs';
 
@@ -24,21 +25,8 @@ export const metadata = { title: 'Find a Trade' };
 // trade an owner cannot propose, so it PAGES UNTIL EXHAUSTED, as the old
 // contract read did. Picks are read as before.
 
-async function fetchAllRows(buildQuery, orderColumn) {
-  const pageSize = 1000;
-  let from = 0;
-  let all = [];
-  for (;;) {
-    let q = buildQuery();
-    if (orderColumn) q = q.order(orderColumn);
-    const { data, error } = await q.range(from, from + pageSize - 1);
-    if (error) return { rows: all, error };
-    all = all.concat(data || []);
-    if (!data || data.length < pageSize) break;
-    from += pageSize;
-  }
-  return { rows: all, error: null };
-}
+// The pager is lib/fetchAllRows.js (October 30, 2026 audit): both reads page
+// until exhausted rather than bound-and-warn.
 
 // UI TEST BATCH 22, November 15, 2026: ?with=<contract id> opens the builder
 // with that player already on his team's side (the Watchlist's Trade button).

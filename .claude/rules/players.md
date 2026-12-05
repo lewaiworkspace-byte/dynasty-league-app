@@ -68,8 +68,11 @@ One player list behind the Players button, and the claim sheet. Loads with `app/
   re-sort the rows. "Injured" means Questionable, Doubtful, Out or PUP (Lewis's reading,
   November 11); the database applies it. A search term searches every player whatever the
   switch says ("Search every player").
-- **The URL is the state.** Every control is a plain link that changes the query string and the
-  server reads again; only the search box is a client component. A failed list read shows its
+- **The URL is the state.** Every control is a link that changes the query string and the
+  server reads again; only the search box is a client component. Since live speed batch 2
+  (December 3, 2026) those links are `components/AppLink.js` (in `PlayersBar.js`): a fast
+  `next/link` that swaps only the page and keeps the scroll on a same-page change; a menu item
+  closes its `<details>` on the tap. Links to the sheet's pages stay plain `<a>` (AppLink decides). A failed list read shows its
   error and no list (a content read fails closed, ui-patterns.md); a failed counts read says the market status is unknown.
 - **Rows reuse the Roster tab's row** (`.rc-*` classes and `RosterFace` from
   `app/team/[teamId]/RosterList.js`), so the two lists cannot drift: the face is ringed in the

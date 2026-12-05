@@ -4,6 +4,7 @@ import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
 import { loadPoachingState } from './actions';
 import PoachingBoard from './PoachingBoard';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import ExplainButton from '../../components/ExplainButton';
 
 // A poach window closes on a wall clock and the board is sealed per viewer --
 // never cache.
@@ -36,6 +37,11 @@ export const metadata = { title: 'Poaching' };
 // is_past; both are evaluated in the database at query time. There is no clock
 // comparison here and there must not be one.
 export default async function PoachingPage({ searchParams }) {
+  // /poaching?bid=<player id> was the Players screen's Poach link until Option C
+  // (December 3, 2026). The bid is the offer sheet now; an old link lands there.
+  const bid = searchParams && typeof searchParams.bid === 'string' ? searchParams.bid : null;
+  if (bid && /^[0-9a-f-]{36}$/i.test(bid)) redirect('/players/offer/' + bid);
+
   // READ-ONLY OBSERVER (October 6, 2026): a registered observer login may read this
   // page as well as an owner. getCurrentViewer() in lib/getCurrentTeamOwner.js says why
   // the gate, and only the gate, widens; every write on the page still refuses it.
@@ -62,6 +68,11 @@ export default async function PoachingPage({ searchParams }) {
   // served. The 2D-2 pattern.
   const nowIso = new Date().toISOString();
 
+  const premium =
+    state.ok && state.data.rookiePremium !== null && state.data.rookiePremium !== undefined
+      ? Math.round(Number(state.data.rookiePremium) * 100) + '%'
+      : null;
+
   return (
     <main className="page">
       <Breadcrumbs trail={[{ label: 'Poaching' }]} />
@@ -69,18 +80,28 @@ export default async function PoachingPage({ searchParams }) {
       <p className="eyebrow">
         {leagueName} &middot; Market &middot; Rule 5.17
       </p>
-      <h1>Poaching</h1>
+      {/* THE RULES, BEHIND THE EXPLAIN ICON (Lewis, December 4, 2026, the same
+          treatment as /free-agency): the intro paragraph, the exposure rules and
+          the sealed-bid note, combined and simplified. The percentage is
+          league_config's (poach_rookie_bid_premium), never a literal. */}
+      <div className="edfl-explain-h edfl-explain-host mk-fa-h">
+        <h1>Poaching</h1>
+        <ExplainButton label="How poaching works" title="How poaching works">
+          <ul>
+            <li>A bid on another team&apos;s practice squad player opens a sealed 24-hour window. Any team can bid, including the team that holds him, and a tie goes to that team.</li>
+            <li>A winning bid puts him on the winner&apos;s active roster.</li>
+            <li>On a rookie deal, a rival bid must be worth at least {premium ? premium + ' ' : ''}more than his contract: the floor on his card. A floor of none means no rookie deal, so the best legal bid wins.</li>
+            <li>To keep your player once a window opens, bid before it closes. Your own bid isn&apos;t held to the floor.</li>
+            <li>Bids are sealed: nobody, the commissioner included, sees who bid or how much until the window resolves.</li>
+            <li>You can exempt up to two of your practice squad players (rule 5.17(l)). A player just back from your active roster can&apos;t be poached for 24 hours (rule 5.17(m)).</li>
+          </ul>
+        </ExplainButton>
+      </div>
 
       {!state.ok && <div className="form-error">{state.message}</div>}
 
       {state.ok && (
         <>
-          <p className="subhead">
-            A bid on another team&apos;s practice squad player opens a sealed 24-hour window that
-            any team may bid into, including the team that holds him. A poach bid is an active
-            roster contract, and a tie goes to the team that holds him.
-          </p>
-
           <PoachingBoard
             season={season}
             nowIso={nowIso}
@@ -90,15 +111,9 @@ export default async function PoachingPage({ searchParams }) {
             closesAt={state.data.closesAt}
             windowHasOpened={state.data.windowHasOpened}
             windows={state.data.windows}
-            rookiePremium={state.data.rookiePremium}
             myOffers={state.data.myOffers}
             myTeamId={state.data.teamId}
-            weightRows={state.data.weightRows}
-            wireLive={state.data.wireLive}
             readOnly={Boolean(viewer.observer)}
-            initialBid={
-              searchParams && typeof searchParams.bid === 'string' ? searchParams.bid : null
-            }
           />
         </>
       )}

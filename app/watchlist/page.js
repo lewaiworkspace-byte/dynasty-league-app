@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { nextScheduledWaiverRun, waiverPriorityArgs } from '../../lib/waiverPriority';
 import { formatShortDateTime, formatMonthDay, formatKickoff } from '../../lib/formatDate';
 import { formatCost } from '../../lib/formatMoney';
+import AppLink from '../../components/AppLink';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import TeamDisc from '../../components/TeamDisc';
 import PlayersBar, { FiltersTab, FiltersSheet } from '../../components/PlayersBar';
@@ -44,9 +45,8 @@ export const metadata = { title: 'Watchlist' };
 //     the same tier.
 //
 // WHAT THE BUTTONS OPEN (as Players): Trade -> the trade builder with him on
-// his team's side (/trades/new?with=<contract>); Make an offer ->
-// /free-agency?offer=<id>; Poach -> /poaching?bid=<id> (today's forms; the
-// offer sheet waits for the contract-building chat); Claim ->
+// his team's side (/trades/new?with=<contract>); Make an offer and Poach ->
+// the offer sheet, /players/offer/<id> (Option C, December 3, 2026); Claim ->
 // /players/claim/<placement>, the pop-up with the 5.15(i) wording; the player
 // card -> /player/<id> (the Mini Player Card, through the sheet).
 //
@@ -61,6 +61,13 @@ export const metadata = { title: 'Watchlist' };
 // failed read shows its error and no list (a content read fails closed); the
 // poaching close, the claim order and the team list only inform, so they fail
 // open.
+//
+// LIVE SPEED BATCH 2, December 3, 2026: every link on this page is
+// components/AppLink.js. Links to the sheet's pages (the player card, the
+// injury report, the claim sheet) stay plain <a> so the sheet still catches
+// them; every other link (sort, filters, the tier sheet, Players, the trade
+// builder, the offer and poach forms) swaps only the page, and a link that only
+// changes this page's query keeps the scroll position.
 //
 // UI TEST BATCH 33, November 21, 2026 -- ONE PLAYERS TAB (Lewis's canvas "EDFL
 // compact top bar options", page "Round 3", Option 6). The Watchlist is a
@@ -280,7 +287,7 @@ function TierRow({ r, state }) {
   const label = tierLabel(r);
   return (
     <div className="wl-cf">
-      <a
+      <AppLink
         className={'wl-tier is-' + t}
         href={hrefFor(state, { sheet: 'tier', p: r.player_id })}
         aria-haspopup="dialog"
@@ -292,7 +299,7 @@ function TierRow({ r, state }) {
         <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 8l5 5 5-5" />
         </svg>
-      </a>
+      </AppLink>
       <span className="wl-added">Added {formatMonthDay(r.watched_at)}</span>
     </div>
   );
@@ -320,10 +327,8 @@ function ActCard({ r, state, sdef, statSort, week, season, poachCloses, claimOrd
   const isFa = r.watch_group === 'fa';
   const isClaim = r.watch_group === 'waivers';
   const actHref =
-    r.action === 'poach'
-      ? '/poaching?bid=' + r.player_id
-      : r.action === 'offer'
-      ? '/free-agency?offer=' + r.player_id
+    r.action === 'poach' || r.action === 'offer'
+      ? '/players/offer/' + r.player_id
       : r.action === 'claim' && r.placement_id
       ? '/players/claim/' + r.placement_id
       : null;
@@ -334,9 +339,9 @@ function ActCard({ r, state, sdef, statSort, week, season, poachCloses, claimOrd
       <header className="wl-head">
         <Face r={r} />
         <div className="wl-id">
-          <a className="wl-nm" href={'/player/' + r.player_id}>
+          <AppLink className="wl-nm" href={'/player/' + r.player_id}>
             {r.full_name}
-          </a>
+          </AppLink>
           <div className="wl-ln">
             <PosLine r={r} season={season} />
             {r.injury_flagged ? <span className={'wl-ij' + (r.injury_qualifies ? ' is-severe' : '')}>{r.injury_short}</span> : null}
@@ -407,15 +412,15 @@ function ActCard({ r, state, sdef, statSort, week, season, poachCloses, claimOrd
       <TierRow r={r} state={state} />
       <div className="wl-ab">
         {actHref ? (
-          <a className="wl-go" href={actHref}>
+          <AppLink className="wl-go" href={actHref}>
             {actLabel}
-          </a>
+          </AppLink>
         ) : (
           <span className="wl-go-none">{isClaim ? 'On a later run' : ''}</span>
         )}
-        <a className="wl-pc" href={'/player/' + r.player_id}>
+        <AppLink className="wl-pc" href={'/player/' + r.player_id}>
           Player card
-        </a>
+        </AppLink>
       </div>
     </article>
   );
@@ -432,7 +437,7 @@ function TradeCard({ r, state, sdef, statSort, season }) {
   return (
     <article className="wl-card wl-trade" data-wl-card="">
       <div className={'rc-row pl-row wl-trow' + (tint ? ' ' + tint : '') + (hasInj ? ' has-inj' : '')}>
-        <a className="rc-rowlink pl-rowlink" href={'/player/' + r.player_id} aria-label={r.full_name}>
+        <AppLink className="rc-rowlink pl-rowlink" href={'/player/' + r.player_id} aria-label={r.full_name}>
           <Face r={r} />
           <span className="rc-id">
             <span className="rc-name" style={{ display: 'block' }}>
@@ -461,19 +466,19 @@ function TradeCard({ r, state, sdef, statSort, season }) {
               <span>{sp ? sp + ' pts' : 'no pts'}</span>
             </span>
           )}
-        </a>
+        </AppLink>
         <span className="pl-acts has-watch wl-tacts">
           <RemoveButton playerId={r.player_id} name={r.full_name} />
           {r.contract_id ? (
-            <a className="pl-act" href={'/trades/new?with=' + r.contract_id} aria-label={'Trade for ' + r.full_name}>
+            <AppLink className="pl-act" href={'/trades/new?with=' + r.contract_id} aria-label={'Trade for ' + r.full_name}>
               Trade
-            </a>
+            </AppLink>
           ) : (
             <span className="pl-act-none" aria-hidden="true" />
           )}
         </span>
         {hasInj ? (
-          <a
+          <AppLink
             className={'rc-injpill' + (r.injury_qualifies ? ' is-severe' : '')}
             href={'/player/' + r.player_id + '/injury'}
             aria-label={'Injury report: ' + r.full_name + ', ' + (r.injury_status || r.injury_short)}
@@ -482,7 +487,7 @@ function TradeCard({ r, state, sdef, statSort, season }) {
               <path d="M4.6 0.6h2.8v3.2h3.2v2.8H7.4v3.2H4.6V6.6H1.4V3.8h3.2z" fill="currentColor" />
             </svg>
             <span>{r.injury_short}</span>
-          </a>
+          </AppLink>
         ) : null}
       </div>
       <div className="wl-cin">
@@ -527,9 +532,9 @@ export default async function WatchlistPage({ searchParams }) {
       <main className="page wl-page">
         <Breadcrumbs trail={[{ label: 'Watchlist' }]} />
         <p className="empty-note">Only a team owner keeps a watchlist. This login is not linked to a team.</p>
-        <a className="wl-addp" href="/players">
+        <AppLink className="wl-addp" href="/players">
           Open Players
-        </a>
+        </AppLink>
       </main>
     );
   }
@@ -712,12 +717,12 @@ export default async function WatchlistPage({ searchParams }) {
           <img src="/brand/watchlist-off.webp" width="56" height="56" alt="" />
           <b>Nobody on your watchlist yet</b>
           <p>Tap the clipboard on any player in Players and he’ll show up here with the right button.</p>
-          <a href="/players">Add players to your watchlist</a>
+          <AppLink href="/players">Add players to your watchlist</AppLink>
         </div>
       ) : rows.length === 0 ? (
         <div className="wl-nobody wl-none">
           Nobody on your watchlist matches these filters.{' '}
-          <a href="/watchlist">Clear filters</a>
+          <AppLink href="/watchlist">Clear filters</AppLink>
         </div>
       ) : (
         <>
@@ -770,7 +775,7 @@ export default async function WatchlistPage({ searchParams }) {
 
       {state.sheet === 'sort' ? (
         <>
-          <a className="pl-sort-scrim" href={closeHref} aria-label="Close the sort" />
+          <AppLink className="pl-sort-scrim" href={closeHref} aria-label="Close the sort" />
           <section className="pl-sort-sheet" role="dialog" aria-modal="true" aria-labelledby="wl-sort-title">
             <div className="pl-sort-grab" aria-hidden="true">
               <span />
@@ -782,12 +787,12 @@ export default async function WatchlistPage({ searchParams }) {
             <div className="pl-sort-body">
               <span className="pl-sort-fl">Order</span>
               <nav className="pl-sort-dir" aria-label="Order">
-                <a href={hrefFor(state, { asc: false })} className={!state.asc ? 'is-on' : ''} aria-current={!state.asc ? 'true' : undefined}>
+                <AppLink href={hrefFor(state, { asc: false })} className={!state.asc ? 'is-on' : ''} aria-current={!state.asc ? 'true' : undefined}>
                   High to low
-                </a>
-                <a href={hrefFor(state, { asc: true })} className={state.asc ? 'is-on' : ''} aria-current={state.asc ? 'true' : undefined}>
+                </AppLink>
+                <AppLink href={hrefFor(state, { asc: true })} className={state.asc ? 'is-on' : ''} aria-current={state.asc ? 'true' : undefined}>
                   Low to high
-                </a>
+                </AppLink>
               </nav>
               {SORT_GROUPS.map(function (g) {
                 return (
@@ -798,9 +803,9 @@ export default async function WatchlistPage({ searchParams }) {
                         const on = state.sort === i.key;
                         const label = i.key === 'proj' ? 'Wk ' + (week || '–') + ' proj' : i.key === 'pts' ? season + ' pts' : i.label;
                         return (
-                          <a key={i.key} href={hrefFor(state, { sort: i.key, sheet: '' })} className={on ? 'is-on' : ''} aria-current={on ? 'true' : undefined}>
+                          <AppLink key={i.key} href={hrefFor(state, { sort: i.key, sheet: '' })} className={on ? 'is-on' : ''} aria-current={on ? 'true' : undefined}>
                             {label}
-                          </a>
+                          </AppLink>
                         );
                       })}
                     </nav>
@@ -809,12 +814,12 @@ export default async function WatchlistPage({ searchParams }) {
               })}
             </div>
             <div className="pl-sort-foot">
-              <a className="pl-sort-reset" href={hrefFor(state, { sort: 'proj', asc: false, sheet: '' })}>
+              <AppLink className="pl-sort-reset" href={hrefFor(state, { sort: 'proj', asc: false, sheet: '' })}>
                 Reset
-              </a>
-              <a className="pl-sort-done" href={closeHref}>
+              </AppLink>
+              <AppLink className="pl-sort-done" href={closeHref}>
                 Done
-              </a>
+              </AppLink>
             </div>
           </section>
         </>
@@ -833,7 +838,7 @@ export default async function WatchlistPage({ searchParams }) {
 
       {tierRow ? (
         <>
-          <a className="pl-sort-scrim" href={closeHref} aria-label="Close" />
+          <AppLink className="pl-sort-scrim" href={closeHref} aria-label="Close" />
           <section className="pl-sort-sheet" role="dialog" aria-modal="true" aria-labelledby="wl-tier-title">
             <div className="pl-sort-grab" aria-hidden="true">
               <span />

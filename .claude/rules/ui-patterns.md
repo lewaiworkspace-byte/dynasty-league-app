@@ -51,8 +51,9 @@ Decisions about how pages read, fail and render that apply across the app.
   Next reloads on back). The sheet decides and reads nothing; every gate stays on the page.
   **Batch 10:** a plain `/player/<id>` link opens `/player/<id>/mini` (the Mini Player Card,
   player-card.md); `data-full-card`, a query or a hash keeps the full card. `/player/<id>/injury`
-  is a sheet page too, and so is `/players/claim/<placement>` (batch 11, the Players screen's
-  claim sheet; closing it refreshes the list behind). An iframe named `edfl-panel` (the Roster tab's laptop panel) is marked
+  is a sheet page too, and so are `/players/claim/<placement>` (batch 11, the Players screen's
+  claim sheet) and `/players/offer/<player id>` (Option C, December 3, 2026, the offer sheet);
+  closing either refreshes the page behind. An iframe named `edfl-panel` (the Roster tab's laptop panel) is marked
   in-sheet the same way (`app/layout.js`), and its links open the sheet over the page.
 - **Do not re-sort or re-key an already-sorted list** returned ordered by the view.
 - **Unrecognised statuses fall through to the raw string** rather than being guessed at.
@@ -61,3 +62,12 @@ Decisions about how pages read, fail and render that apply across the app.
   `public/team-logos/<ABBREV>.webp` over the tri-graph, so a team without a logo file still
   shows its letters; it keeps no list of teams. Pass the disc's own size class (`kit-disc`,
   `lgx-disc`, `tdk-disc`). A new logo is a 128px circle-cut WebP named by the tri-graph.
+- **A list of players is `components/PlayerRow.js` in a `ul.rc-list`, never a `.ledger` table**
+  (Lewis, December 5, 2026: "update everywhere that has this old version of displaying players").
+  Below 640px a `.ledger` stacks each player into a card of upper-case label/value lines; the
+  row is the Roster tab's own (badge, face, name, dim lines, figures right), wearing its `rc-*`
+  classes so the two cannot drift. Buttons go in its `action`, under the link and never inside
+  it; a figure on the right names its unit in an `rc-colhead` line above the list. A sortable
+  grid of figures (`/stats`, `/values`) is a grid, not a list of players, and stays a table.
+  Faces come from `lib/playerFaces.js` (one filtered read, fails open to initials) or a Sleeper
+  id the page already reads.

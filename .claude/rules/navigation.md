@@ -51,6 +51,21 @@ function behind it will run happily.
   the `<header>` and hands in the team, its logo and the compliance state. **There is no view
   row and no office row** (`components/OfficeBar.js` and the Owner's Suite, Analyst's Office and
   The Book buttons are gone), so **do not add a second row of tabs, top or bottom.**
+  - **The bar's doors are `next/link`, `prefetch={false}`** (live speed batch 1, December 3,
+    2026). They were plain `<a>`, so every tap reloaded the whole app before the page's own
+    reads began. A `<Link>` tap swaps only the page; **the bar itself is not redrawn**, so
+    `staleClick()` turns a tap into a full load once the bar is five minutes
+    old, which keeps the compliance dot and the windows pills at most five minutes stale.
+    **Never turn prefetch on** (data-fetching.md) and **do not drop or raise the five-minute
+    guard** without weighing those pills (the guard is `lib/staleNav.js` since batch 2).
+  - **In-page links are `components/AppLink.js`, one area at a time** (live speed batch 2,
+    December 3, 2026: `PlayersBar.js` and the Watchlist page). AppLink decides from the href:
+    **a link the sheet opens stays a plain `<a>`** (`sheetKindOf()` in `SheetHost.js` is the one
+    list; a `next/link` would take the click first and the sheet would never open), and so do
+    `/api/`, `#hash`, other sites and any `target` or `download` link; everything else is a
+    `next/link` with prefetch off and the five-minute guard. **Never put a bare `next/link` in a
+    page**; use AppLink so the sheet's links stay plain. The breadcrumbs and `PlayerLink.js`
+    stay plain `<a>` on purpose. Areas not yet converted are still plain `<a>`.
   - **League logo → `/office`**, lit (teal ring) on `/office`, `/library`, `/data`, `/install`,
     `/admin`, `/roster-audit`, `/analyst`, `/stats` and `/values` (Statistics and the Value Chart
     are League Office's by the page-map ruling; `/analyst` has no door and stays for old links).
@@ -65,7 +80,7 @@ function behind it will run happily.
     back a GM's Office hub.**
   - **League → `/league`** and **Matchups → `/matchups`**, lit as before (League on its pages
     and `/draft-picks`; Matchups on every `/matchup/<week>/<id>` and the old `/scoreboard`).
-  - **EDFL Bets → `/book`** (test site only), wearing the betting logo; owners see "EDFL Bets"
+  - **EDFL Bets → `/book`**, wearing the betting logo; owners see "EDFL Bets"
     everywhere (book.md).
   - **Team logo → `/settings`**, a teal ring there and on `/notifications`, and a compliance dot
     from the same `my_compliance_alert()` read as the pill (green in, red out, grey when the read
@@ -145,7 +160,8 @@ function behind it will run happily.
   `#edfl-crumbtarget` in `AppBar.js` after mount. The slot shows "Home" until then, so the row
   never changes height. A page without the bar gets the trail inline, as before.
 
-- **The app bar makes ONE database call per page** (UI test batch 40, November 22, 2026):
+- **The app bar makes ONE database call per full page load** (UI test batch 40, November 22,
+  2026; a top-bar tab tap since live speed batch 1 redraws only the page and makes none):
   `edfl_topbar_state()` through the session client, after `getAuthUser()` (no Auth call). It
   used to make five, one after another, on every page, and that was the floor under every page's
   load time. **Do not add a read to `AppBar.js`**; a new top-bar fact goes into

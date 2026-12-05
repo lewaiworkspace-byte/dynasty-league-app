@@ -3,14 +3,14 @@ paths:
   - "app/book/**"
 ---
 
-# The Book (betting tab, test site)
+# The Book (betting tab; EDFL Bets)
 
 **Owners see it as EDFL Bets** (Lewis, November 21, 2026; UI test batch 38 renamed every label,
 title and message, and the top bar's EDFL Bets tab opens `/book`). The route, the `bk-` classes,
 the `book_*` functions and this file keep the old name.
 
 Loads with `app/book/`. UI test batch 24, November 15, 2026: Lewis's approved Phase 1 design
-(canvas BpZzrSduVRZtxsfRu5D98e, version 1794772617-41fa) on the test site only (ruling BT-9).
+(canvas BpZzrSduVRZtxsfRu5D98e, version 1794772617-41fa) on the test site first (ruling BT-9); on the live site from release-1 (BT-74).
 UI test batch 25, the same day: Phase 2, player bets and parlays (canvas YLHTHMMNbmi7fwWyLvRND6,
 handoff EDFL_Book_Design_Phase2_Handoff_2026-11-15.zip; the boards marked BUILD in its §1).
 
@@ -56,9 +56,14 @@ handoff EDFL_Book_Design_Phase2_Handoff_2026-11-15.zip; the boards marked BUILD 
   first, the top 8 then "Show all N players". A missing line reads "No line this week". Tap a name
   for every bet on him (the player sheet). From 1024px it is a table: Points · Yards · TDs · kicks ·
   Catches. **Your own players are overs only** (BT-31): the under is greyed "Your player".
+  Under each name, two lines that each end in an ellipsis: NFL team · EDFL team (or Pete's Picks ·
+  NFL team), then his game: kickoff, his NFL matchup beside it, then any injury
+  (`nfl_opp` from `book_week_props`: the opponent's tri-graph at home, "DAL", with an @ away,
+  "@TB"); the slip's Locks line shows it too (Lewis, December 3, 2026). It rides in the one
+  Players read: **never add a read or a per-player call for it.**
 - **Parlays are option B, the tray** (Phase 2): the single slip's "Add to a parlay" starts it; while
   the tray holds a leg, a tap adds or removes that leg. `BookBoard.js` stays mounted across the
-  Games and Players tabs so the tray survives a switch. The tray rides above the TEST SITE banner
+  Games and Players tabs so the tray survives a switch. The tray rides at the foot of the screen
   on a phone (the office row left in UI test batch 38); from 1024px the parlay slip is docked instead. The parlay slip: legs with remove, Add a leg,
   combined price, stake and to-win, quick stakes, the max-win ladder (1-5 legs; 4-5 in the Reserve
   colour), the weekly-limit bar, Balance after, Backed by, Locks, Place parlay. A stake over the cap

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import PlayerLink from '../../../components/PlayerLink';
+import PlayerRow from '../../../components/PlayerRow';
 import CutPlayerDialog from '../../team/[teamId]/CutPlayerDialog';
 import RosterMoveDialog from '../../team/[teamId]/RosterMoveDialog';
 import { formatDateTime } from '../../../lib/formatDate';
@@ -181,85 +182,66 @@ export default function AdminCutPanel({ players, seasonYear }) {
         {visible.length} active contract(s) shown for {seasonYear}.
       </p>
 
-      <div className="table-scroll">
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>Player</th>
-              <th>Team</th>
-              <th>Type</th>
-              <th>Contract</th>
-              <th>Acquired</th>
-              <th>Last move</th>
-              <th>Squad</th>
-              <th>&nbsp;</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visible.map(function (p) {
-              return (
-                <tr key={p.id}>
-                  <td className="team-name" data-label="Player">
-                    <PlayerLink playerId={p.playerId}>{p.name}</PlayerLink>
-                    {p.position ? <span className="empty-note"> {p.position}</span> : null}
-                  </td>
-                  <td data-label="Team">{p.teamName}</td>
-                  <td data-label="Type">{p.typeLabel}</td>
-                  <td data-label="Contract">{p.span}</td>
-                  <td data-label="Acquired">
-                    {formatDateTime(p.acquiredAt)}
-                    <span className="empty-note" style={{ display: 'block' }}>
-                      {viaLabel(p.acquiredVia)}
-                      {p.acquiredTierName ? ' · ' + p.acquiredTierName : ''}
-                    </span>
-                  </td>
-                  <td data-label="Last move">
-                    {p.lastMoveAt ? (
-                      <span>
-                        {formatDateTime(p.lastMoveAt)}
-                        <span className="empty-note" style={{ display: 'block' }}>
-                          {statusWord(p.lastMoveFrom)} &rarr; {statusWord(p.lastMoveTo)}
-                          {p.movesCount > 1 ? ' · ' + p.movesCount + ' moves' : ''}
-                        </span>
-                      </span>
-                    ) : (
-                      <span className="empty-note">No roster moves</span>
-                    )}
-                  </td>
-                  <td data-label="Squad">
-                    {/*
-                      Same idiom as the team page: shown only when it is not
-                      'active', because a column of "Active" on every row is
-                      noise.
-                    */}
-                    {p.rosterStatus === 'taxi' ? 'Practice squad' : null}
-                    {p.rosterStatus === 'ir' ? 'Injured reserve' : null}
-                    {p.rosterStatus !== 'taxi' && p.rosterStatus !== 'ir' ? (
-                      <span className="empty-note">—</span>
-                    ) : null}
-                  </td>
-                  <td data-label="Actions">
-                    <button
-                      type="button"
-                      className="btn btn-quiet"
-                      onClick={function () { setMoveTarget(p); }}
-                    >
-                      Move
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-quiet btn-danger"
-                      onClick={function () { setCutTarget(p); }}
-                    >
-                      Cut
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      {/* THE PLAYER ROW (December 5, 2026): the Roster tab's row in place of
+          the stacked label/value table; Move and Cut sit under the row. No
+          headshots on this officer list (initials): it holds every active
+          contract, and faces would cost a read per hundred rows. */}
+      <ul className="rc-list" aria-label={'Active contracts, ' + seasonYear}>
+        {visible.map(function (p) {
+          return (
+            <PlayerRow
+              key={p.id}
+              playerId={p.playerId}
+              name={p.name}
+              position={p.position}
+              line={(p.position ? p.position + ' \u2022 ' : '') + p.teamName}
+              tags={
+                p.rosterStatus === 'taxi' || p.rosterStatus === 'ir' ? (
+                  // Shown only when it is not 'active', as on the team page.
+                  <span className="void-tag">
+                    {p.rosterStatus === 'taxi' ? 'PRACTICE SQUAD' : 'INJURED RESERVE'}
+                  </span>
+                ) : null
+              }
+              lines={[
+                p.typeLabel + ' · ' + p.span,
+                'Acquired ' +
+                  formatDateTime(p.acquiredAt) +
+                  ' · ' +
+                  viaLabel(p.acquiredVia) +
+                  (p.acquiredTierName ? ' · ' + p.acquiredTierName : ''),
+                p.lastMoveAt ? (
+                  <>
+                    {'Last move ' + formatDateTime(p.lastMoveAt) + ' · '}
+                    {statusWord(p.lastMoveFrom)} &rarr; {statusWord(p.lastMoveTo)}
+                    {p.movesCount > 1 ? ' · ' + p.movesCount + ' moves' : ''}
+                  </>
+                ) : (
+                  'No roster moves'
+                ),
+              ]}
+              action={
+                <>
+                  <button
+                    type="button"
+                    className="btn btn-quiet"
+                    onClick={function () { setMoveTarget(p); }}
+                  >
+                    Move
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-quiet btn-danger"
+                    onClick={function () { setCutTarget(p); }}
+                  >
+                    Cut
+                  </button>
+                </>
+              }
+            />
+          );
+        })}
+      </ul>
 
       {visible.length === 0 && (
         <p className="empty-note">No active contracts match that filter.</p>

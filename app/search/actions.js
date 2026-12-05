@@ -1,5 +1,6 @@
 'use server';
 
+import { withFaces } from '../../lib/playerFaces';
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
 import { MIN_QUERY_LENGTH, RESULT_CAP } from '../../lib/playerSearch';
@@ -17,7 +18,7 @@ import { MIN_QUERY_LENGTH, RESULT_CAP } from '../../lib/playerSearch';
 // authenticated and to service_role, and it is not SECURITY DEFINER -- so it
 // runs with the caller's privileges and RLS applies as them. A service-role
 // call would work by grant and would be reading as nobody, which is not what
-// this is. Same client as searchFreeAgents next door, for the same reason.
+// this is. The session client, as every free agency read uses.
 //
 // ONE RPC AND NOTHING ELSE. Do not reach past it to players with a select:
 // that table is 3,253 rows, /admin/fix-contracts already failed that way once,
@@ -51,6 +52,9 @@ export async function searchPlayers(query) {
     p_limit: RESULT_CAP,
   });
   if (error) return { ok: false, message: error.message };
+  const rows = data || [];
 
-  return { ok: true, data: data || [] };
+  // THE FACES (December 5, 2026): the player row's headshot; fails open.
+  return { ok: true, data: await withFaces(supabase, rows, 'player_id') };
 }
+

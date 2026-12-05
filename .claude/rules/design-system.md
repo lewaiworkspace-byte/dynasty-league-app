@@ -64,9 +64,12 @@ deletions away in `app/layout.js` — drop the `tokens.css` import for the old p
   compliance and windows pills are rows of their own beneath it. **There is no view row and no
   office row**, so nothing is fixed to the foot but the TEST SITE banner, and anything that
   floats at the foot (the Players Filters tab's `--pb-foot`, the Undo bar, the bet slip tray)
-  sits above that banner. **Do not bring back a second row of tabs, top or bottom.** **Adding a control to the bar
+  sits above that banner (on `main`, without the banner, on the safe-area inset alone). **Do not bring back a second row of tabs, top or bottom.** **Adding a control to the bar
   means measuring it at 390px**, not looking at it; batch 1 measured the shell at 390 and 1280
   in both themes on a static fixture (scrollWidth = clientWidth, every ink at 4.5:1).
+  **In the installed app the bar pays 24px of black above the row, on top of the safe-area inset**
+  (Lewis, December 4, 2026: the icons sat against the iPhone status bar and looked obscured, and 12px was not enough; the
+  dated `display-mode: standalone` block at the foot of kit.css). Do not take it back to the bare inset.
 - **The team badge in the bar is never hidden, at any width** (batch 2, October 18: an old
   `.edfl-whoami{display:none}` under 641px hid it on every phone). Since batch 17 it is the
   team's logo disc (`TeamDisc`, the tri-graph underneath for a team without a logo), with the

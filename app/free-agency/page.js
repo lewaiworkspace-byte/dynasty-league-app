@@ -2,9 +2,10 @@ import { redirect } from 'next/navigation';
 import { supabase } from '../../lib/supabaseClient';
 import { formatDate, formatDateTime } from '../../lib/formatDate';
 import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
-import { loadFreeAgencyState, loadOfferTarget } from './actions';
+import { loadFreeAgencyState } from './actions';
 import FreeAgencyBoard from './FreeAgencyBoard';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import ExplainButton from '../../components/ExplainButton';
 
 // Windows close on a wall clock and the board is sealed per viewer -- never cache.
 export const revalidate = 0;
@@ -37,33 +38,38 @@ export default async function FreeAgencyPage({ searchParams }) {
   const viewer = await getCurrentViewer();
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/free-agency');
 
-  const [{ data: config }, state] = await Promise.all([
-    supabase
-      .from('league_config')
-      .select('league_short_name, current_season_year')
-      .eq('id', true)
-      .single(),
-    loadFreeAgencyState(),
-  ]);
-
-  const season = config?.current_season_year || 2026;
-  const leagueName = config?.league_short_name || 'Dynasty League';
-
-  // THE PLAYERS SCREEN'S OFFER BUTTON (UI test batch 11): ?offer=<player id>
-  // opens today's form on that free agent. A failed or empty read opens
-  // nothing and says so only if it failed.
+  // /free-agency?offer=<player id> was the Players screen's Offer link until
+  // Option C (December 3, 2026). The offer is the offer sheet now; an old link
+  // lands there.
   const offerParam = searchParams && typeof searchParams.offer === 'string' ? searchParams.offer : null;
-  const offerTarget = offerParam ? await loadOfferTarget(offerParam) : null;
+  if (offerParam && /^[0-9a-f-]{36}$/i.test(offerParam)) redirect('/players/offer/' + offerParam);
 
+  // THE CALENDAR READ NO LONGER WAITS FOR THE BOARD (December 3, 2026). It
+  // needs only the season, so it chains off the config read and the pair runs
+  // beside the board's reads instead of after them.
+  //
   // When free agency opens, and when it shuts. 5.14(a) is published only when
   // the commissioner has opened the market early; otherwise the In-Season
   // boundary governs.
-  const { data: marks } = await supabase
-    .from('league_calendar_events')
-    .select('rule_ref, starts_at, title')
-    .eq('season_year', season)
-    .in('rule_ref', ['5.14(a)', '1.4(c)', '9.1(b)'])
-    .order('starts_at', { ascending: true });
+  const configAndMarks = supabase
+    .from('league_config')
+    .select('league_short_name, current_season_year')
+    .eq('id', true)
+    .single()
+    .then(async function (res) {
+      const yr = res.data?.current_season_year || 2026;
+      const m = await supabase
+        .from('league_calendar_events')
+        .select('rule_ref, starts_at, title')
+        .eq('season_year', yr)
+        .in('rule_ref', ['5.14(a)', '1.4(c)', '9.1(b)'])
+        .order('starts_at', { ascending: true });
+      return { config: res.data, marks: m.data };
+    });
+  const [{ config, marks }, state] = await Promise.all([configAndMarks, loadFreeAgencyState()]);
+
+  const season = config?.current_season_year || 2026;
+  const leagueName = config?.league_short_name || 'Dynasty League';
 
   const rows = marks || [];
   const pick = function (ref) {
@@ -72,7 +78,6 @@ export default async function FreeAgencyPage({ searchParams }) {
   };
   const opensAt = pick('5.14(a)') || pick('1.4(c)');
   const closesAt = pick('9.1(b)');
-  const earlyOpen = Boolean(pick('5.14(a)'));
   const isOpen = Boolean(opensAt) && new Date(opensAt).getTime() <= Date.now()
     && (!closesAt || new Date(closesAt).getTime() > Date.now());
 
@@ -91,19 +96,26 @@ export default async function FreeAgencyPage({ searchParams }) {
       <p className="eyebrow">
         {leagueName} &middot; Market &middot; {season}
       </p>
-      <h1>Free Agency</h1>
-      <p className="subhead">
-        Offer on any player nobody holds a contract on. The first offer starts a 24-hour
-        window; anyone may offer into it until it closes. Highest total PPV wins, and the
-        earliest offer breaks a tie. Nobody sees another owner&apos;s terms, or who opened the
-        window, until it is resolved. An offer cannot be withdrawn or lowered &mdash; you may
-        only replace it with a higher one before the window closes (Rule 5.14(d)).
-      </p>
+      {/* THE RULES, BEHIND THE EXPLAIN ICON (Lewis, December 4, 2026: "Combine the
+          language in boxes 1 and 3 and reduce it into a simpler explanation. Then hide
+          that information behind an info icon beside 'Free Agency'. Delete box 2
+          completely"). Box 1 was this page's subhead, box 3 the board's sealed-offers
+          note, box 2 the one-time "opened early" banner. ui-patterns.md: an
+          explanation lives in the icon's card, never as a paragraph on the page. */}
+      <div className="edfl-explain-h edfl-explain-host mk-fa-h">
+        <h1>Free Agency</h1>
+        <ExplainButton label="How free agency works" title="How free agency works">
+          <ul>
+            <li>Offer on any player without a contract. The first offer opens a 24-hour window, and any team can offer until it closes.</li>
+            <li>The highest total PPV wins. The earliest offer breaks a tie.</li>
+            <li>Offers are sealed: nobody, the commissioner included, sees who offered or how much until the window closes, or who opened it until it resolves.</li>
+            <li>Contested means another team has offered too. How many is never shown.</li>
+            <li>You can&apos;t withdraw or lower an offer, only replace it with a higher one before the window closes (Rule 5.14(d)).</li>
+          </ul>
+        </ExplainButton>
+      </div>
 
       {!state.ok && <div className="form-error">{state.message}</div>}
-      {offerTarget && !offerTarget.ok && (
-        <div className="form-error">The player could not be read: {offerTarget.message}</div>
-      )}
 
       {state.ok && !isOpen && (
         <p className="empty-note">
@@ -114,12 +126,6 @@ export default async function FreeAgencyPage({ searchParams }) {
         </p>
       )}
 
-      {state.ok && isOpen && earlyOpen && (
-        <p className="form-notice">
-          Free agency was opened early for {season} as a one-time league-startup measure. The
-          in-season rules apply exactly as written &mdash; the only thing that moved is the door.
-        </p>
-      )}
 
       {/*
         Gated on the database's own is_past, not on a clock here -- the same
@@ -140,20 +146,13 @@ export default async function FreeAgencyPage({ searchParams }) {
         <FreeAgencyBoard
           season={season}
           nowIso={nowIso}
-          firstOfferUntil={state.data.firstOfferUntil}
-          firstOfferExemptionActive={state.data.firstOfferExemptionActive}
           board={state.data.board}
           resolved={state.data.resolved}
           myOffers={state.data.myOffers}
           myTeamId={state.data.teamId}
-          wireLive={state.data.wireLive}
           canResolve={state.data.canResolve}
           isOpen={isOpen}
           readOnly={Boolean(viewer.observer)}
-          pool={state.data.pool}
-          poolTotal={state.data.poolTotal}
-          weightRows={state.data.weightRows}
-          initialOffer={offerTarget && offerTarget.ok ? offerTarget.data : null}
         />
       )}
     </main>
