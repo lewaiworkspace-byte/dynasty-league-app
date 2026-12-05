@@ -42,19 +42,21 @@ export default async function OwnerSuitePage() {
 
   const teamId = viewer.owner && viewer.owner.team_id ? viewer.owner.team_id : null;
 
+  // UI test batch 48, Dec 5, 2026 (Lew: drop the tiles "covered in other
+  // areas now"): Your roster left (the top bar's Players tab opens it), Find a
+  // trade folded into Trades (its page has "+ Propose a Trade"), Poaching
+  // left (Free agency's page, the Players tab's Poachable view and the
+  // windows pill open it), Waiver wire left (the Players tab's Waivers view
+  // and its "Your claims" link), and the Trade block placeholder left (the
+  // player card carries it). Every route is still in lib/siteIndex.js.
   const roster = [];
   if (teamId) {
     roster.push({ href: '/team/' + teamId, label: 'Team overview' });
-    roster.push({ href: '/team/' + teamId + '?tab=roster', label: 'Your roster', note: 'Move and Cut; ••• opens a player’s actions' });
     roster.push({ href: '/restructure', label: 'Restructure a contract', note: 'Turn salary into signing bonus' });
-    roster.push({ href: '/trades/new', label: 'Find a trade', note: 'Your needs, every team’s players, and the trade builder' });
   }
-  roster.push({ href: '/trades', label: 'All trades' });
-  roster.push({ href: '/free-agency', label: 'Free agency', note: 'Open windows and the pool' });
-  roster.push({ href: '/poaching', label: 'Poaching' });
-  roster.push({ href: '/waivers', label: 'Waiver wire' });
+  roster.push({ href: '/trades', label: 'Trades', note: 'Every trade, and the trade builder' });
+  roster.push({ href: '/free-agency', label: 'Free agency', note: 'Open windows, the pool and poaching' });
   if (teamId) roster.push({ href: '/agency', label: 'Player talks', note: 'Requests, extension talks, free-agent bids and conversations' });
-  roster.push({ label: 'Trade block', note: 'Coming soon · tell the league a player is available' });
 
   const money = [];
   if (teamId) {
