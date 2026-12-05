@@ -8734,7 +8734,7 @@ html:root[data-theme="light"] .edfl-app .lc-ph-dead { color: var(--ink); }
   --rc-pos-k: #ee8fbb;
   --rc-pos-ink: #161a24;
   /* Contract edges on a player row (Lewis, Dec 5 2026): the line was ink and
-     read as black. Rookie deal teal, practice squad deal orange (indigo sat
+     read as black. Rookie deal solid teal, practice squad deal solid orange (indigo sat
      too close to teal, same day), 6px. A rookie deal still practice-squad
      eligible this season is half teal (top), half orange (bottom). Edge-only
      tokens: the --ct-* tokens also colour text elsewhere and stay as they are. */
@@ -8870,9 +8870,7 @@ html:root:not([data-theme="light"]) .edfl-app {
 }
 
 .edfl-app .rc-row.rc-ct-practice {
-  background-image: repeating-linear-gradient(180deg, var(--rc-edge-ps) 0 8px, transparent 8px 12px);
-  background-size: var(--rc-edge-w) 100%;
-  background-repeat: no-repeat;
+  box-shadow: inset var(--rc-edge-w) 0 0 0 var(--rc-edge-ps);
 }
 
 /* A rookie deal that is still practice-squad eligible (RosterList adds the

@@ -284,7 +284,7 @@ export default function RosterList(props) {
             </li>
             <li>
               The line down a row&rsquo;s left edge marks the contract: solid teal for a rookie deal,
-              dashed orange for a practice squad deal, and half teal, half orange for a rookie deal that
+              solid orange for a practice squad deal, and half teal, half orange for a rookie deal that
               is still practice squad eligible this season. A veteran deal has no line.
             </li>
             <li>
