@@ -32,7 +32,7 @@ export default async function MarketPage({ params }) {
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/agency/fa/' + params.marketId);
 
   const r = await agencyRead('edfl_agency_market', { p_market: params.marketId });
-  const crumbs = (label) => <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Player talks', href: '/agency' }, { label }]} />;
+  const crumbs = (label) => <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Contract Negotiations', href: '/agency' }, { label }]} />;
   if (!r.ok) {
     return (<main className="page">{crumbs('Free agent')}<Notice tone="bad">This market could not be loaded. {r.message || ''}</Notice></main>);
   }

@@ -8,7 +8,7 @@ import Notice from '../../components/ui/Notice';
 import { RequestAnswers, StartTalk } from '../../components/agency/AgencyMoves';
 
 export const revalidate = 0;
-export const metadata = { title: 'Player talks' };
+export const metadata = { title: 'Contract Negotiations' };
 
 /**
  * PLAYER TALKS -- the owner's Player Agency inbox (UI test batch 46, December 5, 2026).
@@ -30,13 +30,13 @@ export default async function AgencyPage() {
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/agency');
   const teamId = viewer.owner && viewer.owner.team_id ? viewer.owner.team_id : null;
 
-  const crumbs = <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Player talks' }]} />;
+  const crumbs = <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Contract Negotiations' }]} />;
   if (!teamId) {
     return (
       <main className="page">
         {crumbs}
-        <h1>Player talks</h1>
-        <p className="empty-note">Player talks belong to a team. Your login is not linked to one.</p>
+        <h1>Contract Negotiations</h1>
+        <p className="empty-note">Contract negotiations belong to a team. Your login is not linked to one.</p>
       </main>
     );
   }
@@ -46,8 +46,8 @@ export default async function AgencyPage() {
     return (
       <main className="page">
         {crumbs}
-        <h1>Player talks</h1>
-        <Notice tone="bad">Player talks could not be loaded. {r.message || ''}</Notice>
+        <h1>Contract Negotiations</h1>
+        <Notice tone="bad">Contract negotiations could not be loaded. {r.message || ''}</Notice>
       </main>
     );
   }
@@ -58,14 +58,14 @@ export default async function AgencyPage() {
     <main className="page ag-page">
       {crumbs}
       <div className="ag-head">
-        <h1>Player talks</h1>
+        <h1>Contract Negotiations</h1>
         <a className="btn btn-secondary ag-head-b" href="/agency/conversations">Conversations</a>
       </div>
       <p className="subhead">
         {PHASE[h.phase] || h.phase}
         {h.clock_set ? ' · test clock ' + formatDate(h.at) : ''}
       </p>
-      {!h.on ? <Notice>Player talks are not switched on yet. You can look, but nothing can be sent.</Notice> : null}
+      {!h.on ? <Notice>Contract negotiations are not switched on yet. You can look, but nothing can be sent.</Notice> : null}
 
       <h2 className="section-heading">Requests</h2>
       {(h.requests || []).length === 0 ? (

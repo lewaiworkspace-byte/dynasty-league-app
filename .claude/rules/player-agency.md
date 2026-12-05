@@ -5,7 +5,7 @@ paths:
   - "lib/agencyRead.js"
 ---
 
-# Player talks (Player Agency owner screens)
+# Contract Negotiations (Player Agency owner screens; named "Player talks" until Dec 5)
 
 UI test batch 46, December 5, 2026. The owner's side of the Player Agency engine: requests and his
 answers, extension talks and offers, free-agency bids, and the conversation history.

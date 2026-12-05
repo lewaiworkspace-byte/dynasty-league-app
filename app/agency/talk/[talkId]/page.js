@@ -71,7 +71,7 @@ export default async function TalkPage({ params }) {
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/agency/talk/' + params.talkId);
 
   const r = await agencyRead('edfl_agency_talk', { p_talk: params.talkId });
-  const crumbs = (label) => <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Player talks', href: '/agency' }, { label }]} />;
+  const crumbs = (label) => <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Contract Negotiations', href: '/agency' }, { label }]} />;
   if (!r.ok) {
     return (<main className="page">{crumbs('Negotiation')}<Notice tone="bad">This talk could not be loaded. {r.message || ''}</Notice></main>);
   }

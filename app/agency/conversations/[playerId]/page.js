@@ -17,7 +17,7 @@ export const metadata = { title: 'Conversation' };
 export default async function ConversationPage({ params }) {
   const viewer = await getCurrentViewer();
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/agency/conversations/' + params.playerId);
-  const trail = (label) => <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Player talks', href: '/agency' }, { label: 'Conversations', href: '/agency/conversations' }, { label }]} />;
+  const trail = (label) => <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Contract Negotiations', href: '/agency' }, { label: 'Conversations', href: '/agency/conversations' }, { label }]} />;
   const r = await agencyRead('edfl_agency_conversation', { p_player: params.playerId });
   if (!r.ok) {
     return (<main className="page">{trail('Conversation')}<Notice tone="bad">This conversation could not be loaded. {r.message || ''}</Notice></main>);

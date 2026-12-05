@@ -17,7 +17,7 @@ export const metadata = { title: 'Conversations' };
 export default async function ConversationsPage() {
   const viewer = await getCurrentViewer();
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/agency/conversations');
-  const crumbs = <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Player talks', href: '/agency' }, { label: 'Conversations' }]} />;
+  const crumbs = <Breadcrumbs trail={[{ label: 'Team', href: '/owner' }, { label: 'Contract Negotiations', href: '/agency' }, { label: 'Conversations' }]} />;
   if (!viewer.owner || !viewer.owner.team_id) {
     return (<main className="page">{crumbs}<h1>Conversations</h1><p className="empty-note">Conversations belong to a team. Your login is not linked to one.</p></main>);
   }

@@ -58,7 +58,7 @@ export default async function OwnerSuitePage() {
   if (teamId) roster.push({ href: '/team/' + teamId, label: 'Team overview' });
   roster.push({ href: '/trades', label: 'Trades', note: 'Every trade, and the trade builder' });
   roster.push({ href: '/free-agency', label: 'Free agency', note: 'Open windows, the pool and poaching' });
-  if (teamId) roster.push({ href: '/agency', label: 'Player talks', note: 'Requests, extension talks, free-agent bids and conversations' });
+  if (teamId) roster.push({ href: '/agency', label: 'Contract Negotiations', note: 'Requests, extension talks, free-agent bids and conversations' });
 
   const money = [];
   if (teamId) {
