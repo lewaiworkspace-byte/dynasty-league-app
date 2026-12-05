@@ -20,7 +20,8 @@ A team's page (no longer Home since batch 42): its three views, the Overview's b
   Home is Matchups), and **the Media view is gone** (batch 42; `access.md` says what is kept):
   `?tab=media`, like any unknown value, opens the Overview. `TeamCapSheet` takes it as a constant from `page.js`; every way in
   is a plain link: the top bar's Players tab (`?tab=roster`, own team), the Team hub's "Team
-  overview" and "Money" tiles (`/owner`; Team is lit on the own team's Overview and Money),
+  overview" tile (`/owner`; Team is lit on the own team's Overview and Money; its Money tile left in
+  UI test batch 49),
   and on ANY team's Overview the Roster heading and meters (`?tab=roster`) and "Exact figures on
   Money" under the cap bar (`?tab=money`). **Do not bring the tab row back, and do not make a
   view reachable only by an in-page button.** Money is the old Overview grid unchanged.

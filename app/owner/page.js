@@ -49,24 +49,22 @@ export default async function OwnerSuitePage() {
   // windows pill open it), Waiver wire left (the Players tab's Waivers view
   // and its "Your claims" link), and the Trade block placeholder left (the
   // player card carries it). Every route is still in lib/siteIndex.js.
+  // UI test batch 49, same day (Lew: "Yes trim"): Restructure left (every
+  // own player's card has the button), and the Money group lost Money (Team
+  // overview's "Exact figures on Money" opens it), Salary Cap (the League
+  // page's Cap Space box), League Finances (League Office) and the Fines
+  // placeholder (fines are in the Owner Cash history).
   const roster = [];
-  if (teamId) {
-    roster.push({ href: '/team/' + teamId, label: 'Team overview' });
-    roster.push({ href: '/restructure', label: 'Restructure a contract', note: 'Turn salary into signing bonus' });
-  }
+  if (teamId) roster.push({ href: '/team/' + teamId, label: 'Team overview' });
   roster.push({ href: '/trades', label: 'Trades', note: 'Every trade, and the trade builder' });
   roster.push({ href: '/free-agency', label: 'Free agency', note: 'Open windows, the pool and poaching' });
   if (teamId) roster.push({ href: '/agency', label: 'Player talks', note: 'Requests, extension talks, free-agent bids and conversations' });
 
   const money = [];
   if (teamId) {
-    money.push({ href: '/team/' + teamId + '?tab=money', label: 'Money', note: 'Cap and cash, five seasons' });
     money.push({ href: '/cash', label: 'Owner Cash Accounting', note: 'Ledger, Team and Betting Budgets, five-season cash flow' });
     money.push({ href: '/fifth-year-option', label: 'Fifth Year Option' });
   }
-  money.push({ href: '/cap-sheet', label: 'Salary Cap', note: 'Every team' });
-  money.push({ href: '/league-finances', label: 'League Finances' });
-  money.push({ label: 'Fines', note: 'Coming soon · your fines this season in one place (they are in your cash history today)' });
   money.push({ label: 'Revenue estimate', note: 'To be built' });
 
   return (
