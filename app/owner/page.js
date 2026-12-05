@@ -15,7 +15,8 @@ export const metadata = { title: 'Team' };
  * Office's place in the office row. So this hub now holds both: first what a
  * general manager does to his roster (GM's Office's tiles, in their order:
  * Your roster, Restructure, Find a trade, All trades, Free agency,
- * Poaching, Waiver wire, and the Extend a contract and Trade block placeholders;
+ * Poaching, Waiver wire, Player talks (UI test batch 46, Dec 5, 2026: it replaced the Extend a
+ * contract placeholder; /agency) and the Trade block placeholder;
  * Players left for the view row in UI test batch 33),
  * then the money (the five-season cap and cash table, Owner Cash Accounting, the Fifth
  * Year Option, the league's money pages, and the Fines and Revenue estimate
@@ -52,7 +53,7 @@ export default async function OwnerSuitePage() {
   roster.push({ href: '/free-agency', label: 'Free agency', note: 'Open windows and the pool' });
   roster.push({ href: '/poaching', label: 'Poaching' });
   roster.push({ href: '/waivers', label: 'Waiver wire' });
-  roster.push({ label: 'Extend a contract', note: 'Coming soon · contract extensions are not built yet' });
+  if (teamId) roster.push({ href: '/agency', label: 'Player talks', note: 'Requests, extension talks, free-agent bids and conversations' });
   roster.push({ label: 'Trade block', note: 'Coming soon · tell the league a player is available' });
 
   const money = [];
