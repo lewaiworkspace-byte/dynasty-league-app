@@ -284,8 +284,8 @@ export default function RosterList(props) {
             </li>
             <li>
               The line down a row&rsquo;s left edge marks the contract: solid teal for a rookie deal,
-              dashed indigo for a practice squad deal, and teal and indigo dots for a rookie deal that is
-              still practice squad eligible this season. A veteran deal has no line.
+              dashed orange for a practice squad deal, and half teal, half orange for a rookie deal that
+              is still practice squad eligible this season. A veteran deal has no line.
             </li>
             <li>
               The trade block icon in each row&rsquo;s top-right corner: faint when he is not on the trade
@@ -577,7 +577,7 @@ export default function RosterList(props) {
               const tb = tradeState ? TRADE_ICON[tradeState] || null : null;
               // A rookie deal still practice-squad eligible this season (TM
               // 3.3(b)(i) per the view, and not under the 3.3(i) lock) draws a
-              // dotted teal/indigo edge (Lewis, Dec 5 2026). The view holds
+              // half-teal, half-orange edge (Lewis, Dec 5 2026). The view holds
               // this season only, so the current season alone carries it.
               const tx = isCurrent && props.taxiByContract ? props.taxiByContract[r.id] : null;
               const rookiePs =
