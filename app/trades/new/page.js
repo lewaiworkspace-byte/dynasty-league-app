@@ -54,8 +54,15 @@ export default async function NewTradePage({ searchParams }) {
   const [playersResult, picksResult, needsResult, capResult] = await Promise.all([
     teamIds.length > 0
       ? fetchAllRows(function () {
-          return supabase.rpc('edfl_trade_targets', { p_team_ids: teamIds });
-        }, null)
+          // The function's own display order (rank, then name), restated so the
+          // pager's unique tiebreaker can follow it. fetchAllRows always calls
+          // .order(orderColumn): a null here became ORDER BY "null" and the
+          // whole desk failed to load ("column record null does not exist").
+          return supabase
+            .rpc('edfl_trade_targets', { p_team_ids: teamIds })
+            .order('pos_rank', { ascending: true, nullsFirst: false })
+            .order('full_name');
+        }, 'contract_id')
       : Promise.resolve({ rows: [], error: null }),
     fetchAllRows(function () {
       return supabase
