@@ -14,7 +14,8 @@ One player list behind the Players button, and the claim sheet. Loads with `app/
   **Watchlist** (`/watchlist`, watchlist.md) and **the market lists** (this page). Each source
   keeps its own page, data and rules; **all three draw `components/PlayersBar.js`**, so the
   controls are the same everywhere: (1) **the filter line**, one line that never scrolls
-  sideways: the jersey (My roster), the watchlist clipboard (`watchlist-on.webp`, Lewis: "match
+  sideways: the jersey (My roster), **FA** (the Free agents view, `/players?view=fa`; UI test
+  batch 52, December 5, 2026, Lewis: "instead of having to go to the watchlist"), the watchlist clipboard (`watchlist-on.webp`, Lewis: "match
   our watch list icon"), a divider, then QB RB WR TE Flex K. **No "All" chip**: nothing lit is
   every position, and tapping the lit chip clears it. Each chip is drawn 32px inside a 44px tap
   area (Lewis: the pills were "too big"; all six positions must fit, "Kicker filter isn't

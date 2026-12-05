@@ -314,6 +314,7 @@ export default function RosterList(props) {
             setFinding(false);
           },
         }}
+        fa={{ href: '/players?view=fa' }}
         watch={{ href: '/watchlist' }}
         positions={PILLS.filter(function (p) {
           return p.key !== 'all';

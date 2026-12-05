@@ -690,6 +690,7 @@ export default async function WatchlistPage({ searchParams }) {
       <PlayersBar
         source="watch"
         roster={{ href: '/team/' + myTeamId + '?tab=roster' }}
+        fa={{ href: '/players?view=fa' }}
         watch={{ href: hrefFor(state, { view: 'all', pos: 'ALL', team: '', thru: 'any', noinj: false, q: '', find: false, sheet: '' }) }}
         positions={posChips}
         title={{
