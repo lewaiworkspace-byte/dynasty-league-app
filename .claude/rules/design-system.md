@@ -48,7 +48,12 @@ deletions away in `app/layout.js` — drop the `tokens.css` import for the old p
   `--ct-rookie` is plain ink). Keyed on `contract_type`, **not `roster_status`** — different
   facts, and the table shows the second as its own tag. The three-colour version is rejected
   permanently: its blue and violet were `--c-cap` and `--c-ppv`, and a currency colour means
-  one thing everywhere.
+  one thing everywhere. **The player-row edge (`.rc-row`) is the exception, by ruling (Lewis,
+  December 5, 2026: the ink edge "looks black"):** 6px, solid teal for a rookie deal, dashed
+  indigo for a practice squad deal, and teal/indigo dots for a rookie deal still practice
+  squad eligible this season (`rc-ct-rookie-ps`, from `taxi_eligibility_status`:
+  `ps_rule_subject` and not `locked`). Edge-only tokens `--rc-edge-*` in `kit.css`; the
+  `--ct-*` tokens, which also colour text, stay ink. Do not move the edge back to ink.
 - **`globals.css` has no rule for an unclassed `<a>`**, so every bare link rendered in the
   browser's default blue. `kit.css` fixes it with `.edfl-app a:not([class])`, and
   **`:not([class])` is the whole of the scoping** — anything with a class already has a

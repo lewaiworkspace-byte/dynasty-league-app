@@ -8733,6 +8733,14 @@ html:root[data-theme="light"] .edfl-app .lc-ph-dead { color: var(--ink); }
   --rc-pos-te: #f2d04b;
   --rc-pos-k: #ee8fbb;
   --rc-pos-ink: #161a24;
+  /* Contract edges on a player row (Lewis, Dec 5 2026): the line was ink and
+     read as black. Rookie deal teal, practice squad deal indigo, 6px. A rookie
+     deal still practice-squad eligible this season is dotted, the dots
+     alternating teal and indigo. Edge-only tokens: the --ct-* tokens also
+     colour text elsewhere and stay as they are. */
+  --rc-edge-rookie: var(--teal);
+  --rc-edge-ps: #4f46e5;
+  --rc-edge-w: 6px;
   /* The injury pill is white in both themes (Lewis, Nov 11 3:40 PM). */
   --rc-pill-bg: #ffffff;
   --rc-pill-line: rgba(22, 26, 36, 0.14);
@@ -8749,6 +8757,7 @@ html:root:not([data-theme="light"]) .edfl-app {
   --rc-warn-red: #5e2530;
   --rc-warn-yel: #524419;
   --rc-warn-bye: #3b4356;
+  --rc-edge-ps: #8b83ff;
 }
 
 /* ---- the head: Season, explain icon, squad switch, pills ---------------- */
@@ -8857,12 +8866,28 @@ html:root:not([data-theme="light"]) .edfl-app {
 }
 
 .edfl-app .rc-row.rc-ct-rookie {
-  box-shadow: inset 4px 0 0 0 var(--ct-rookie);
+  box-shadow: inset var(--rc-edge-w) 0 0 0 var(--rc-edge-rookie);
 }
 
 .edfl-app .rc-row.rc-ct-practice {
-  background-image: repeating-linear-gradient(180deg, var(--ct-practice) 0 4px, transparent 4px 8px);
-  background-size: 4px 100%;
+  background-image: repeating-linear-gradient(180deg, var(--rc-edge-ps) 0 8px, transparent 8px 12px);
+  background-size: var(--rc-edge-w) 100%;
+  background-repeat: no-repeat;
+}
+
+/* A rookie deal that is still practice-squad eligible (RosterList adds the
+   class from taxi_eligibility_status: ps_rule_subject and not locked). Square
+   dots, teal then indigo; the solid rookie edge is switched off. */
+.edfl-app .rc-row.rc-ct-rookie.rc-ct-rookie-ps {
+  box-shadow: none;
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--rc-edge-rookie) 0 6px,
+    transparent 6px 9px,
+    var(--rc-edge-ps) 9px 15px,
+    transparent 15px 18px
+  );
+  background-size: var(--rc-edge-w) 100%;
   background-repeat: no-repeat;
 }
 
