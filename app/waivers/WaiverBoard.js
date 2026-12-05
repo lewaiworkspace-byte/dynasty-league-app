@@ -8,6 +8,7 @@ import {
 } from './actions';
 import { formatDate, formatDateTime, formatShortDateTime } from '../../lib/formatDate';
 import PlayerLink from '../../components/PlayerLink';
+import PlayerRow from '../../components/PlayerRow';
 import { formatCost, formatRoom } from '../../lib/formatMoney';
 
 /**
@@ -85,13 +86,6 @@ function claimStatusClass(v) {
     return 'kit-chip kit-chip-bad';
   }
   return 'kit-chip';
-}
-
-function posTeam(row) {
-  const parts = [];
-  if (row.position) parts.push(row.position);
-  if (row.nfl_team) parts.push(row.nfl_team);
-  return parts.length > 0 ? parts.join(' · ') : '—';
 }
 
 // DAYS, THEN HOURS, THEN MINUTES. The free agency countdown is hours and minutes
@@ -455,66 +449,47 @@ export default function WaiverBoard(props) {
               <p className="mk-empty">Nobody was on the wire for that run.</p>
             )}
             {lastRun.placements.length > 0 && (
-              <div className="table-scroll">
-                <table className="ledger">
-                  <thead>
-                    <tr>
-                      <th>Player</th>
-                      <th>Pos &middot; NFL</th>
-                      <th>Waived by</th>
-                      <th>Outcome</th>
-                      <th>Awarded to</th>
-                      <th>Claims</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {lastRun.placements.map(function (p) {
-                      return (
-                        <tr key={p.placement_id}>
-                          <td data-label="Player">
-                            <PlayerLink playerId={p.player_id}>{p.player_name}</PlayerLink>
-                          </td>
-                          <td data-label="Pos · NFL">{posTeam(p)}</td>
-                          <td data-label="Waived by">{p.waived_by || '—'}</td>
-                          <td data-label="Outcome">
-                            <span className={outcomeClass(p.outcome)}>{outcomeLabel(p.outcome)}</span>
-                          </td>
-                          <td data-label="Awarded to">{p.awarded_to || '—'}</td>
-                          {/*
-                            One line per claim, stacked. Every child of this cell is a flex
-                            item; bare siblings would lay out side by side.
-                          */}
-                          <td data-label="Claims">
-                            {p.claims.length === 0 && !lastRun.claimsError && (
-                              <span className="row-note" style={{ marginTop: 0 }}>No claims</span>
-                            )}
-                            {p.claims.length > 0 && (
-                              <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                                {p.claims.map(function (c) {
-                                  return (
-                                    <span key={c.id}>
-                                      {c.team_name || 'Unknown'}
-                                      {' — '}
-                                      <span className={claimStatusClass(c.status)}>
-                                        {claimStatusLabel(c.status)}
-                                      </span>
-                                      {c.cut_player_name
-                                        ? <span className="row-note" style={{ display: 'block', marginTop: 2 }}>
-                                            {'cut if won: ' + c.cut_player_name}
-                                          </span>
-                                        : null}
-                                    </span>
-                                  );
-                                })}
+              // THE PLAYER ROW (December 5, 2026): one row per player, the
+              // Roster tab's shape, in place of the stacked label/value table.
+              // The claims are one line each under the outcome.
+              <ul className="rc-list" aria-label={'Week ' + lastRun.week_number + ' run'}>
+                {lastRun.placements.map(function (p) {
+                  const claimLines =
+                    p.claims.length === 0
+                      ? lastRun.claimsError
+                        ? []
+                        : ['No claims']
+                      : p.claims.map(function (c) {
+                          return (
+                            <>
+                              {(c.team_name || 'Unknown') + ' — '}
+                              <span className={claimStatusClass(c.status)}>
+                                {claimStatusLabel(c.status)}
                               </span>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                              {c.cut_player_name ? ' · cut if won: ' + c.cut_player_name : null}
+                            </>
+                          );
+                        });
+                  return (
+                    <PlayerRow
+                      key={p.placement_id}
+                      playerId={p.player_id}
+                      name={p.player_name}
+                      position={p.position}
+                      sleeperId={p.sleeper_id}
+                      nflTeam={p.nfl_team}
+                      tags={
+                        <>
+                          <span className={outcomeClass(p.outcome)}>{outcomeLabel(p.outcome)}</span>
+                          {p.awarded_to ? ' to ' + p.awarded_to : null}
+                        </>
+                      }
+                      lines={['Waived by ' + (p.waived_by || '—')]}
+                      notes={claimLines}
+                    />
+                  );
+                })}
+              </ul>
             )}
           </>
         )}

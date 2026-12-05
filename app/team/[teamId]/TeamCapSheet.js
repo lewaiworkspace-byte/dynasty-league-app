@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import PlayerLink from '../../../components/PlayerLink';
+import PlayerRow from '../../../components/PlayerRow';
 import CutPlayerDialog from './CutPlayerDialog';
 import RosterList from './RosterList';
 import TeamOverview from './TeamOverview';
@@ -496,64 +496,52 @@ export default function TeamCapSheet(props) {
                 run: if a team claims him, that team takes his contract; if he clears, he is
                 released and the cut settlement is charged here.
               </p>
-              <div className="table-scroll">
-                <table className="ledger roster-ledger">
-                  <thead>
-                    <tr>
-                      <th>Player</th>
-                      <th>Pos</th>
-                      <th>Type</th>
-                      <th>Contract</th>
-                      <th className="col-num">Cap Hit</th>
-                      <th className="col-num">Cash</th>
-                      <th>Waived</th>
-                      <th>Claims resolve</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {waivedRows.map(function (c) {
-                      const w = c.waiver || {};
-                      return (
-                        <tr key={c.id} className={c.markerClass || undefined}>
-                          <td className="team-name" data-label="Player">
-                            <span className="roster-player">
-                              <span className={c.markerClass ? 'ct-name' : undefined}>
-                                <PlayerLink playerId={c.playerId}>{c.name}</PlayerLink>
-                              </span>
-                            </span>
-                            {c.isVoidYear && <span className="void-tag"> VOID YR</span>}
+              {/* THE PLAYER ROW (December 5, 2026; Lewis: every list of players
+                  in the Roster tab's row, never the stacked label/value table).
+                  Every word and figure is the one the table drew. */}
+              <div className="rc-colhead">CAP HIT / CASH</div>
+              <ul className="rc-list" aria-label="On waivers">
+                {waivedRows.map(function (c) {
+                  const w = c.waiver || {};
+                  return (
+                    <PlayerRow
+                      key={c.id}
+                      playerId={c.playerId}
+                      name={c.name}
+                      position={c.position}
+                      sleeperId={c.sleeperId}
+                      nflTeam={c.nflTeam}
+                      markerClass={c.markerClass}
+                      tags={
+                        c.isVoidYear || c.rosterStatus === 'taxi' || c.rosterStatus === 'ir' ? (
+                          <>
+                            {c.isVoidYear && <span className="void-tag">VOID YR </span>}
                             {/* Where he was when he was cut -- history, not a slot. */}
                             {c.rosterStatus === 'taxi' && (
-                              <span className="void-tag"> CUT FROM PRACTICE SQUAD</span>
+                              <span className="void-tag">CUT FROM PRACTICE SQUAD</span>
                             )}
-                            {c.rosterStatus === 'ir' && <span className="void-tag"> CUT FROM IR</span>}
-                          </td>
-                          <td data-label="Pos">{c.position}</td>
-                          <td data-label="Type">{c.typeLabel}</td>
-                          <td data-label="Contract">
-                            {c.span}
-                            <span className="empty-note" style={{ marginLeft: 6 }}>
-                              (Yr {c.yearInDeal}/{c.totalSpan})
-                            </span>
-                          </td>
-                          <td className="num v-cap col-num" data-label="Cap Hit">
-                            {money(c.capCharge)}
-                          </td>
-                          <td className="num v-cash col-num" data-label="Cash">
-                            {money(c.cashValue)}
-                          </td>
-                          <td data-label="Waived">{w.waivedAtLabel || '—'}</td>
-                          <td data-label="Claims resolve">
-                            {w.runAtLabel
-                              ? (w.runWeek ? 'Week ' + w.runWeek + ' run · ' : '') + w.runAtLabel
-                              : '—'}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                            {c.rosterStatus === 'ir' && <span className="void-tag">CUT FROM IR</span>}
+                          </>
+                        ) : null
+                      }
+                      lines={[
+                        c.typeLabel + ' · ' + c.span + ' (Yr ' + c.yearInDeal + '/' + c.totalSpan + ')',
+                        'Waived ' + (w.waivedAtLabel || '—'),
+                        'Claims resolve ' +
+                          (w.runAtLabel
+                            ? (w.runWeek ? 'Week ' + w.runWeek + ' run · ' : '') + w.runAtLabel
+                            : '—'),
+                      ]}
+                      right={{
+                        top: money(c.capCharge),
+                        topClass: 'v-cap',
+                        bottom: money(c.cashValue),
+                        bottomClass: 'v-cash',
+                      }}
+                    />
+                  );
+                })}
+              </ul>
             </div>
           )}
 

@@ -36,9 +36,10 @@ connector's tools) · `sleeperProjections.js` (the projections
 pull and its filter — a player with only an ADP is not a projection) · `playerHeadshot.js`
 (the Sleeper CDN URL and the initials fallback) · `library.js` (the only markdown renderer; reads `content/library/`) ·
 `waiverPriority.js` (which run's order a page shows, and that run's arguments; the wire and
-Team HQ both call it)
+Team HQ both call it) · `playerFaces.js` (`withFaces()`: Sleeper ids for a list's player rows, one filtered read, fails open)
 
-**Shared components worth knowing by name:** `components/OfferForm.js` (the only offer
+**Shared components worth knowing by name:** `components/PlayerRow.js` (the only row for a list of
+players, ui-patterns.md), `components/OfferForm.js` (the only offer
 form), `components/DealBars.js` (the Option C deal card's per-season cash and cap bars), `components/InjuryCross.js` (renders a label, decides nothing),
 `components/PracticeSquadWarning.js` (renders on non-null), `components/LibraryFeedback.js` (decides nothing; the database gates withdraw and reply), `components/InstallPrompt.js`
 and `components/ServiceWorkerRegistrar.js` (the PWA shell; the registrar's

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import PlayerRow from '../../components/PlayerRow';
 import PlayerLink from '../../components/PlayerLink';
 import { formatCell, exportRowsToExcel } from '../../lib/statsHelpers';
 import { formatDate } from '../../lib/formatDate';
@@ -287,26 +288,21 @@ export default function ValuesTable({ snapshots, selectedSnapshot, historyRows, 
           <summary className="section-heading" style={{ margin: 0, cursor: 'pointer' }}>
             {'Removed Since Last Chart (' + removalRows.length + ')'}
           </summary>
-          <table className="ledger year-table" style={{ marginTop: 16 }}>
-            <thead>
-              <tr>
-                <th>Player</th>
-                <th>Position</th>
-                <th>NFL Team</th>
-                <th style={{ textAlign: 'right' }}>Last Total PPV</th>
-              </tr>
-            </thead>
-            <tbody>
-              {removalRows.map((r, i) => (
-                <tr key={i}>
-                  <td className="team-name">{r.chart_name}</td>
-                  <td>{r.chart_position}</td>
-                  <td>{r.chart_nfl_team}</td>
-                  <td className="num">{formatCell(r.last_total_ppv, 'dec2')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {/* THE PLAYER ROW (December 5, 2026): the Roster tab's row in place
+              of the stacked label/value table. A removed chart row has no
+              player id, so the row is not a link. */}
+          <div className="rc-colhead" style={{ marginTop: 16 }}>LAST TOTAL PPV</div>
+          <ul className="rc-list" aria-label="Removed since last chart">
+            {removalRows.map((r, i) => (
+              <PlayerRow
+                key={i}
+                name={r.chart_name}
+                position={r.chart_position}
+                nflTeam={r.chart_nfl_team}
+                right={{ top: formatCell(r.last_total_ppv, 'dec2'), topClass: 'v-ppv' }}
+              />
+            ))}
+          </ul>
         </details>
       )}
 

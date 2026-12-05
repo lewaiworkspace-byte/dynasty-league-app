@@ -62,3 +62,12 @@ Decisions about how pages read, fail and render that apply across the app.
   `public/team-logos/<ABBREV>.webp` over the tri-graph, so a team without a logo file still
   shows its letters; it keeps no list of teams. Pass the disc's own size class (`kit-disc`,
   `lgx-disc`, `tdk-disc`). A new logo is a 128px circle-cut WebP named by the tri-graph.
+- **A list of players is `components/PlayerRow.js` in a `ul.rc-list`, never a `.ledger` table**
+  (Lewis, December 5, 2026: "update everywhere that has this old version of displaying players").
+  Below 640px a `.ledger` stacks each player into a card of upper-case label/value lines; the
+  row is the Roster tab's own (badge, face, name, dim lines, figures right), wearing its `rc-*`
+  classes so the two cannot drift. Buttons go in its `action`, under the link and never inside
+  it; a figure on the right names its unit in an `rc-colhead` line above the list. A sortable
+  grid of figures (`/stats`, `/values`) is a grid, not a list of players, and stays a table.
+  Faces come from `lib/playerFaces.js` (one filtered read, fails open to initials) or a Sleeper
+  id the page already reads.

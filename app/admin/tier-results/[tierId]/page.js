@@ -62,7 +62,7 @@ export default async function TierResultsPage({ params }) {
   if (playerIds.length > 0) {
     const { data: playerRows } = await supabase
       .from('players')
-      .select('id, full_name, position')
+      .select('id, full_name, position, sleeper_player_id')
       .in('id', playerIds);
     playersById = new Map((playerRows || []).map((p) => [p.id, p]));
   }
@@ -110,6 +110,8 @@ export default async function TierResultsPage({ params }) {
     teamName: nameByTeam.get(r.team_id) || '?',
     playerId: r.player_id,
     playerName: playersById.get(r.player_id)?.full_name || 'Unknown player',
+    position: playersById.get(r.player_id)?.position || '',
+    sleeperId: playersById.get(r.player_id)?.sleeper_player_id || null,
     submittedAt: r.submitted_at,
     recommendOrder: r.recommend_order,
     bidCap: Number(r.bid_cap),

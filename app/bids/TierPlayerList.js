@@ -6,6 +6,7 @@ import { hidePlayer, unhidePlayer, unhideAllPlayers } from './hideActions';
 import { isStandingBidNote } from '../../lib/delegationNotes';
 import { tierRowStatus, tierRowTone } from '../../lib/tierRows';
 import PlayerLink from '../../components/PlayerLink';
+import PlayerRow from '../../components/PlayerRow';
 
 // THE single table for an open tier. Every player in the tier appears
 // exactly once, whether or not this owner has touched him.
@@ -350,68 +351,58 @@ export default function TierPlayerList({
 
       {error && <div className="form-error" style={{ marginBottom: 12 }}>{error}</div>}
 
-      <table className="ledger year-table">
-        <thead>
-          <tr>
-            <th>Player</th>
-            <th>Pos</th>
-            <th>NFL Team</th>
-            <th>Interest</th>
-            {canAct && <th className="col-status">Your Bid</th>}
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {visible.map((row) => {
-            const band = interestBand(row.bidCount);
-            const hidden = isHidden(row);
-            return (
-              <tr key={row.playerId} style={hidden ? { opacity: 0.45 } : null}>
-                {/* .team-name on the inner div, not the cell: the class sets
-                    white-space: nowrap, so a long error_message would run
-                    off the table instead of wrapping. */}
-                <td data-label="Player">
-                  <div className="team-name">
-                    <PlayerLink playerId={row.playerId}>{row.playerName}</PlayerLink>
-                    {row.delegation && <span className="void-tag"> AUTO-BID</span>}
-                    {hidden && <span className="void-tag"> HIDDEN</span>}
-                  </div>
-                  {row.delegation && row.delegation.error_message && (
-                    <p
-                      className={
-                        isStandingBidNote(row.delegation.error_message)
-                          ? 'row-note warn'
-                          : 'row-note'
-                      }
-                    >
-                      {row.delegation.error_message}
-                    </p>
-                  )}
-                </td>
-                <td data-label="Pos">{row.position || '—'}</td>
-                <td data-label="NFL Team">{row.nflTeam || 'FA'}</td>
-                <td data-label="Interest">
+      {/* THE PLAYER ROW (December 5, 2026; Lewis: every list of players in the
+          Roster tab's row, never the stacked label/value table). Interest and
+          your bid are tags under the name; the controls sit under the row,
+          never inside its link. */}
+      <ul className="rc-list" aria-label="Players in this tier">
+        {visible.map((row) => {
+          const band = interestBand(row.bidCount);
+          const hidden = isHidden(row);
+          const showHide = canAct && tierIsOpen && !row.bid && !row.delegation;
+          const controls = renderControls(row);
+          return (
+            <PlayerRow
+              key={row.playerId}
+              playerId={row.playerId}
+              name={row.playerName}
+              position={row.position}
+              sleeperId={row.sleeperId}
+              nflTeam={row.nflTeam}
+              rowClass={hidden ? 'edfl-pr-dim' : undefined}
+              tags={
+                <>
                   <span className="void-tag" style={{ color: band.color }}>
                     {band.label}
                   </span>
-                </td>
-                {canAct && (
-                  <td className="col-status" data-label="Your Bid">
-                    {row.bid || row.delegation ? (
+                  {canAct && (row.bid || row.delegation) ? (
+                    <>
+                      {' '}
                       <span className={'status status-' + tierRowTone(row)}>
                         {tierRowStatus(row)}
                       </span>
-                    ) : (
-                      <span className="empty-note">—</span>
-                    )}
-                  </td>
-                )}
-                <td data-label="" style={{ textAlign: 'right' }}>
+                    </>
+                  ) : null}
+                  {row.delegation && <span className="void-tag"> AUTO-BID</span>}
+                  {hidden && <span className="void-tag"> HIDDEN</span>}
+                </>
+              }
+              notes={[
+                row.delegation && row.delegation.error_message ? (
                   <span
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}
+                    className={
+                      isStandingBidNote(row.delegation.error_message) ? 'row-note warn' : 'row-note'
+                    }
                   >
-                    {renderControls(row)}
-                    {canAct && tierIsOpen && !row.bid && !row.delegation && (
+                    {row.delegation.error_message}
+                  </span>
+                ) : null,
+              ]}
+              action={
+                controls || showHide ? (
+                  <>
+                    {controls}
+                    {showHide && (
                       <button
                         type="button"
                         className="btn btn-quiet"
@@ -420,29 +411,23 @@ export default function TierPlayerList({
                         {hidden ? 'Unhide' : 'Hide'}
                       </button>
                     )}
-                  </span>
-                </td>
-              </tr>
-            );
-          })}
+                  </>
+                ) : null
+              }
+            />
+          );
+        })}
 
-          {/* The seam. Hidden rows collapse to a single line that states how
-              many are missing, the way a spreadsheet leaves a visible gap in
-              its row numbers rather than pretending the rows never existed.
-              Only rendered when hidden rows are actually collapsed. */}
-          {canAct && hiddenCount > 0 && !showHidden && (
-            <tr>
-              <td
-                colSpan={canAct ? 6 : 5}
-                className="empty-note"
-                style={{ textAlign: 'center', borderTop: '2px dashed var(--border)' }}
-              >
-                {hiddenCount + ' player' + (hiddenCount === 1 ? '' : 's') + ' hidden from your view'}
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+        {/* The seam. Hidden rows collapse to a single line that states how
+            many are missing, the way a spreadsheet leaves a visible gap in
+            its row numbers rather than pretending the rows never existed.
+            Only rendered when hidden rows are actually collapsed. */}
+        {canAct && hiddenCount > 0 && !showHidden && (
+          <li className="rc-empty" style={{ borderTop: '2px dashed var(--border)' }}>
+            {hiddenCount + ' player' + (hiddenCount === 1 ? '' : 's') + ' hidden from your view'}
+          </li>
+        )}
+      </ul>
 
       {visible.length === 0 && (
         <p className="empty-note">

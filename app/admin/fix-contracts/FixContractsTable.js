@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { deleteContract } from './actions';
 import { formatMoney } from '../../../lib/formatMoney';
+import PlayerRow from '../../../components/PlayerRow';
 
 export default function FixContractsTable({ rows, teams }) {
   const [teamFilter, setTeamFilter] = useState('');
@@ -104,33 +105,28 @@ export default function FixContractsTable({ rows, teams }) {
       {filtered.length === 0 ? (
         <p className="empty-note">No contracts match.</p>
       ) : (
-        <table className="ledger year-table">
-          <thead>
-            <tr>
-              <th>Player</th>
-              <th>Team</th>
-              <th>Type</th>
-              <th>Status</th>
-              <th>Contract</th>
-              <th style={{ textAlign: 'right' }}>Signing Bonus</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((r) => (
-              <tr key={r.id}>
-                <td className="team-name">
-                  {r.playerName} <span className="empty-note">{r.position}</span>
-                </td>
-                <td>{r.teamName}</td>
-                <td className="empty-note">{r.contractType?.replace(/_/g, ' ')}</td>
-                <td className="empty-note">{r.status}</td>
-                <td className="num">
-                  {r.startYear}–{r.startYear + r.totalYears - 1}
-                  {r.voidYears > 0 ? ' +' + r.voidYears + 'v' : ''}
-                </td>
-                <td className="num" style={{ textAlign: 'right' }}>{formatMoney(r.signingBonusTotal)}</td>
-                <td>
+        // THE PLAYER ROW (December 5, 2026): the Roster tab's row in place of
+        // the stacked label/value table. Not a link (the table had none);
+        // Delete sits under the row.
+        <ul className="rc-list" aria-label="Contracts">
+          {filtered.map((r) => (
+            <PlayerRow
+              key={r.id}
+              name={r.playerName}
+              position={r.position}
+              line={(r.position ? r.position + ' \u2022 ' : '') + (r.teamName || '')}
+              lines={[
+                (r.contractType ? r.contractType.replace(/_/g, ' ') : '') +
+                  ' · ' +
+                  r.status +
+                  ' · ' +
+                  r.startYear +
+                  '–' +
+                  (r.startYear + r.totalYears - 1) +
+                  (r.voidYears > 0 ? ' +' + r.voidYears + 'v' : ''),
+              ]}
+              right={{ top: formatMoney(r.signingBonusTotal), bottom: 'bonus' }}
+              action={<>
                   {pendingId === r.id ? (
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                       <input
@@ -173,11 +169,10 @@ export default function FixContractsTable({ rows, teams }) {
                       Delete
                     </button>
                   )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              </>}
+            />
+          ))}
+        </ul>
       )}
     </div>
   );

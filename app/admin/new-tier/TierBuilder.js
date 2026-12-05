@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from 'react';
 import { createTier } from './actions';
 import { supabase } from '../../../lib/supabaseClient';
 import PlayerAutocomplete from '../new-contract/PlayerAutocomplete';
+import PlayerRow from '../../../components/PlayerRow';
 import { formatDateTime, browserTimeZone, EASTERN_TIME_ZONE } from '../../../lib/formatDate';
 
 // A datetime-local input value carries no zone, so new Date(value) below
@@ -194,44 +195,37 @@ export default function TierBuilder() {
       </div>
 
       {players.length > 0 && (
-        <table className="ledger" style={{ marginBottom: 24 }}>
-          <thead>
-            <tr>
-              <th>Player</th>
-              <th>Pos</th>
-              <th>NFL Team</th>
-              <th>Status</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {players.map(({ player, rosteredTo, checking }) => (
-              <tr key={player.id}>
-                <td className="team-name">{player.full_name}</td>
-                <td>{player.position || '—'}</td>
-                <td>{player.nfl_team || 'FA'}</td>
-                <td>
-                  {checking && <span className="empty-note">checking roster…</span>}
-                  {!checking && rosteredTo && (
-                    <span className="form-error" style={{ padding: '2px 8px' }}>
-                      ⚠ Already rostered — {rosteredTo}
-                    </span>
-                  )}
-                  {!checking && !rosteredTo && (
-                    <span className="empty-note" style={{ color: 'var(--accent-gold)' }}>
-                      Free agent
-                    </span>
-                  )}
-                </td>
-                <td style={{ textAlign: 'right' }}>
-                  <button type="button" className="btn" onClick={() => removePlayer(player.id)}>
-                    Remove
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        // THE PLAYER ROW (December 5, 2026): the Roster tab's row in place of
+        // the stacked label/value table.
+        <ul className="rc-list" style={{ marginBottom: 24 }} aria-label="Players in the new tier">
+          {players.map(({ player, rosteredTo, checking }) => (
+            <PlayerRow
+              key={player.id}
+              name={player.full_name}
+              position={player.position}
+              sleeperId={player.sleeper_player_id}
+              nflTeam={player.nfl_team}
+              notes={[
+                checking ? (
+                  <span className="empty-note">checking roster…</span>
+                ) : rosteredTo ? (
+                  <span className="form-error" style={{ padding: '2px 8px' }}>
+                    ⚠ Already rostered — {rosteredTo}
+                  </span>
+                ) : (
+                  <span className="empty-note" style={{ color: 'var(--accent-gold)' }}>
+                    Free agent
+                  </span>
+                ),
+              ]}
+              action={
+                <button type="button" className="btn" onClick={() => removePlayer(player.id)}>
+                  Remove
+                </button>
+              }
+            />
+          ))}
+        </ul>
       )}
 
       {rosteredCount > 0 && (

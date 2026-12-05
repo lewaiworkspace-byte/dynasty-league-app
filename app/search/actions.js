@@ -1,5 +1,6 @@
 'use server';
 
+import { withFaces } from '../../lib/playerFaces';
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
 import { MIN_QUERY_LENGTH, RESULT_CAP } from '../../lib/playerSearch';
@@ -51,6 +52,9 @@ export async function searchPlayers(query) {
     p_limit: RESULT_CAP,
   });
   if (error) return { ok: false, message: error.message };
+  const rows = data || [];
 
-  return { ok: true, data: data || [] };
+  // THE FACES (December 5, 2026): the player row's headshot; fails open.
+  return { ok: true, data: await withFaces(supabase, rows, 'player_id') };
 }
+

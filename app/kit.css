@@ -15674,3 +15674,55 @@ html[data-theme="light"] .edfl-app .oc-page { --oc-warm: #B4560F; --oc-out: #5A6
   }
   .edfl-app .edfl-acct-box { top: calc(env(safe-area-inset-top) + 90px); }
 }
+
+/* ---- the player row everywhere (December 5, 2026) ------------------------
+   Lewis, on an iPhone, under the Team page's "On waivers" card: "Go through
+   the app and update everywhere that has this old version of displaying
+   players to the updated version." Every list of players that was a .ledger
+   table (stacked into PLAYER / POS / TYPE label-value cards below 640px) now
+   draws components/PlayerRow.js, which wears the Roster tab's own rc-* classes.
+   These rules add only what that row needs beyond the Roster tab's:
+   - the money on the right keeps its currency colour (.v-cap etc. lose to
+     .rc-pts b's ink on specificity alone);
+   - detail lines wrap (.edfl-pr-wrap marks the ones that always must);
+   - .edfl-pr-act: the row's buttons, under the link and never inside it;
+   - .edfl-pr-dim: an auction row the owner has hidden from his own view. */
+.edfl-app .edfl-pr-right .v-cap { color: var(--c-cap); }
+.edfl-app .edfl-pr-right .v-cash { color: var(--c-cash); }
+.edfl-app .edfl-pr-right .v-ppv { color: var(--c-ppv); }
+.edfl-app .edfl-pr-right .v-dead,
+.edfl-app .edfl-pr-right .negative { color: var(--c-dead); }
+.edfl-app .edfl-pr-right .positive { color: var(--c-cash); }
+/* Dead money in dark is lifted off the list's ground, where --c-dead measured
+   4.33 (the trade cards' fix, Nov 14, same mix). */
+html:not([data-theme="light"]) .edfl-app .edfl-pr-right .v-dead,
+html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
+  color: color-mix(in srgb, var(--c-dead) 72%, #ffffff);
+}
+.edfl-app .edfl-pr-right b { font-size: 15px; }
+.edfl-app .edfl-pr-right span { font-weight: 600; }
+
+/* Every detail line wraps rather than ending in an ellipsis: on these lists
+   the lines carry the facts the old table's columns did (when claims
+   resolve, a contract's span), and at 390px the Roster tab's one-line cut
+   lost them (measured on the fixture). The name keeps its ellipsis. */
+.edfl-app .edfl-pr .rc-line {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.edfl-app .edfl-pr .rc-line .row-note { margin: 0; }
+
+.edfl-app .edfl-pr-tags .void-tag,
+.edfl-app .edfl-pr-tags .status,
+.edfl-app .edfl-pr-tags .kit-chip { margin-right: 4px; }
+
+.edfl-app .edfl-pr-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 12px 14px;
+}
+
+.edfl-app .edfl-pr.edfl-pr-dim > .rc-rowlink { opacity: 0.45; }

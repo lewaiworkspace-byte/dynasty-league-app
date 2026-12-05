@@ -54,7 +54,7 @@ async function fetchPlayersById(supabase, playerIds) {
     const chunk = playerIds.slice(i, i + size);
     const { data, error } = await supabase
       .from('players')
-      .select('id, full_name, position, nfl_team')
+      .select('id, full_name, position, nfl_team, sleeper_player_id')
       .in('id', chunk);
     if (error) return { ok: false, message: error.message };
     (data || []).forEach(function (p) { byId.set(p.id, p); });
@@ -103,6 +103,8 @@ function playerFields(p) {
     player_name: p ? p.full_name : 'Unknown Player',
     position: p ? p.position : null,
     nfl_team: p ? p.nfl_team : null,
+    // The face on the player row (components/PlayerRow.js); null draws initials.
+    sleeper_id: p ? p.sleeper_player_id : null,
   };
 }
 

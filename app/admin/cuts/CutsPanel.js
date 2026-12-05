@@ -1,6 +1,7 @@
 'use client';
 
 import PlayerLink from '../../../components/PlayerLink';
+import PlayerRow from '../../../components/PlayerRow';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { reverseCut } from './actions';
@@ -113,111 +114,78 @@ export default function CutsPanel(props) {
         </p>
       )}
 
-      <div className="table-scroll">
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>Player</th>
-              <th>Team</th>
-              <th>When</th>
-              <th className="col-num">Dead Cap</th>
-              <th className="col-num">Dead Cash</th>
-              <th>Status</th>
-              <th>&nbsp;</th>
-            </tr>
-          </thead>
-          <tbody>
-            {cuts.map(function (c) {
-              const reversed = !c.is_active_cut;
-              return (
-                <tr key={c.event_id}>
-                  <td className="team-name" data-label="Player">
-                    <PlayerLink playerId={c.player_id}>{c.player_name}</PlayerLink>
-                    <span className="empty-note" style={{ marginLeft: 6 }}>
-                      {c.position}
+      {/* THE PLAYER ROW (December 5, 2026): the Roster tab's row in place of
+          the stacked label/value table. Dead cap and dead cash on the right;
+          the status and Reverse under the row. */}
+      <div className="rc-colhead">DEAD CAP / DEAD CASH</div>
+      <ul className="rc-list" aria-label="Cuts">
+        {cuts.map(function (c) {
+          const reversed = !c.is_active_cut;
+          return (
+            <PlayerRow
+              key={c.event_id}
+              playerId={c.player_id}
+              name={c.player_name}
+              position={c.position}
+              line={(c.position ? c.position + ' \u2022 ' : '') + (c.team_name || '')}
+              tags={
+                reversed ? (
+                  <span className="status status-off">REVERSED</span>
+                ) : (
+                  <>
+                    <span className="status status-live">CUT</span>
+                    {c.june1_designated ? ' June 1st designation' : null}
+                    {!c.june1_designated && c.june1_split ? ' auto split' : null}
+                  </>
+                )
+              }
+              lines={[
+                formatDateTime(c.created_at) + (c.created_by_email ? ' · ' + c.created_by_email : ''),
+                Number(c.dead_cap_next_year) > 0
+                  ? '+' + formatCost(c.dead_cap_next_year) + ' dead cap in ' + (c.event_season_year + 1)
+                  : null,
+              ]}
+              notes={[
+                reversed
+                  ? 'Reversed ' +
+                    formatDateTime(c.reversed_at) +
+                    (c.reversed_by_email ? ' by ' + c.reversed_by_email : '') +
+                    (c.reversal_reason ? ' — ' + c.reversal_reason : '')
+                  : null,
+                c.notes || null,
+              ]}
+              right={{
+                top: formatCost(c.dead_cap_current_year),
+                topClass: 'v-dead',
+                bottom: formatCost(c.dead_cash_current_year),
+                bottomClass: 'v-cash',
+              }}
+              action={
+                c.is_reversible ? (
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-danger"
+                      onClick={function () {
+                        setTarget(c);
+                        setReason('');
+                        setError('');
+                      }}
+                    >
+                      Reverse
+                    </button>
+                    <span className="empty-note">
+                      {Number(c.reversal_hours_left).toFixed(1)}h left
                     </span>
-                  </td>
-                  <td data-label="Team">{c.team_name}</td>
-                  <td data-label="When">
-                    {formatDateTime(c.created_at)}
-                    {c.created_by_email && (
-                      <span className="empty-note" style={{ display: 'block' }}>
-                        {c.created_by_email}
-                      </span>
-                    )}
-                  </td>
-                  <td className="num v-dead col-num" data-label="Dead Cap">
-                    {formatCost(c.dead_cap_current_year)}
-                    {Number(c.dead_cap_next_year) > 0 && (
-                      <span className="empty-note" style={{ marginLeft: 6 }}>
-                        +{formatCost(c.dead_cap_next_year)} in {c.event_season_year + 1}
-                      </span>
-                    )}
-                  </td>
-                  <td className="num v-cash col-num" data-label="Dead Cash">
-                    {formatCost(c.dead_cash_current_year)}
-                  </td>
-                  <td data-label="Status">
-                    {reversed ? (
-                      <span>
-                        <span className="status status-off">REVERSED</span>
-                        <span className="empty-note" style={{ marginLeft: 6 }}>
-                          {formatDateTime(c.reversed_at)}
-                          {c.reversed_by_email ? ' by ' + c.reversed_by_email : ''}
-                          {c.reversal_reason ? ' — ' + c.reversal_reason : ''}
-                        </span>
-                      </span>
-                    ) : (
-                      <span>
-                        <span className="status status-live">CUT</span>
-                        {c.june1_designated && (
-                          <span className="empty-note" style={{ marginLeft: 6 }}>
-                            June 1st designation
-                          </span>
-                        )}
-                        {!c.june1_designated && c.june1_split && (
-                          <span className="empty-note" style={{ marginLeft: 6 }}>
-                            auto split
-                          </span>
-                        )}
-                      </span>
-                    )}
-                    {c.notes && (
-                      <span className="empty-note" style={{ display: 'block' }}>
-                        {c.notes}
-                      </span>
-                    )}
-                  </td>
-                  <td data-label="Reverse">
-                    {c.is_reversible ? (
-                      <button
-                        type="button"
-                        className="btn btn-danger"
-                        onClick={function () {
-                          setTarget(c);
-                          setReason('');
-                          setError('');
-                        }}
-                      >
-                        Reverse
-                      </button>
-                    ) : (
-                      <span className="empty-note">
-                        {blockedReason(c, seasonYear, windowHours)}
-                      </span>
-                    )}
-                    {c.is_reversible && (
-                      <span className="empty-note" style={{ display: 'block' }}>
-                        {Number(c.reversal_hours_left).toFixed(1)}h left
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+                  </>
+                ) : (
+                  <span className="empty-note">{blockedReason(c, seasonYear, windowHours)}</span>
+                )
+              }
+            />
+          );
+        })}
+      </ul>
 
       {target && (
         <div className="modal-backdrop" role="presentation">
