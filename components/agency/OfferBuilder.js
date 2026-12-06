@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { previewTerms, makeOffer, faBid } from '../../app/agency/actions';
+import { previewTerms, makeOffer, lastOffer as sendLastOffer, faBid } from '../../app/agency/actions';
 import { formatMoney } from '../../lib/formatMoney';
 
 // THE CONTRACT SHEET for a Player Agency offer (UI test batch 46, December 5, 2026).
@@ -48,7 +48,7 @@ function buildTerms(n, rows, bonus, mode) {
 
 const str = (v) => (v ? String(v) : '');
 
-export default function OfferBuilder({ mode, targetId, canSend, blockedNote, negotiation, standing, startTerms }) {
+export default function OfferBuilder({ mode, targetId, lastOffer, canSend, blockedNote, negotiation, standing, startTerms }) {
   const router = useRouter();
   const tabs = mode === 'talk' ? ['Negotiation', 'Length', 'Money'] : ['Length', 'Money'];
   const [tab, setTab] = useState(tabs[0]);
@@ -82,7 +82,7 @@ export default function OfferBuilder({ mode, targetId, canSend, blockedNote, neg
     setResult(null);
     const terms = buildTerms(n, rows, bonus, mode);
     start(async () => {
-      const r = mode === 'talk' ? await makeOffer(targetId, terms) : await faBid(targetId, terms);
+      const r = mode === 'talk' ? await (lastOffer ? sendLastOffer : makeOffer)(targetId, terms) : await faBid(targetId, terms);
       setResult(r);
       if (r && r.ok) {
         if (mode === 'talk') setTab('Negotiation');
@@ -202,11 +202,14 @@ export default function OfferBuilder({ mode, targetId, canSend, blockedNote, neg
       {result && result.ok && mode === 'talk' && result.signs ? (
         <div className="kit-notice kit-notice-good"><div>He signs.</div></div>
       ) : null}
+      {result && result.ok && lastOffer && !result.signs ? (
+        <div className="kit-notice kit-notice-bad"><div>Not enough. Talks are over.</div></div>
+      ) : null}
 
       <div className="ag-foot">
         {canSend ? (
           <button type="button" className="btn ag-send" disabled={pending || !hasMoney} onClick={send}>
-            {pending ? 'Sending…' : (mode === 'talk' ? 'Send offer' : 'Place bid') + (ppv != null && hasMoney ? ' · ' + ppv + ' PPV' : '')}
+            {pending ? 'Sending…' : (mode === 'talk' ? (lastOffer ? 'Send last offer' : 'Send offer') : 'Place bid') + (ppv != null && hasMoney ? ' · ' + ppv + ' PPV' : '')}
           </button>
         ) : (
           <p className="ag-blocked">{blockedNote}</p>

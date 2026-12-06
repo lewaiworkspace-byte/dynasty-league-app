@@ -44,7 +44,11 @@ answers, extension talks and offers, free-agency bids, and the conversation hist
   from the last offer's terms. Do not remove it: an owner building a counter must not have to
   remember the ask.
 - **No wait between offers** (Lewis, Dec 6 9:29 AM; amends PAM-82): the sizes' wait_days are 0, so no
-  next-offer time is stored or shown. **Player negotiating patience** (same morning) draws, per level,
-  the offers used and the one that ends talks from `edfl_agency_talk().patience` (the engine's counts;
-  PAM-81 limits), as ONE bar (Lewis, Dec 6): low offers the lower half, close offers the upper half,
-  red to yellow to green in fixed hues, used slots grey from the top of their half down.
+  next-offer time is stored or shown.
+- **Offers: a first offer and up to three counters** (Lewis, Dec 6 6:49 PM; amends PAM-81). The talk page
+  draws one solid chip per counter left (`edfl_agency_talk().counters`); a used counter's chip is
+  removed, never greyed or hollow (Lewis rejected the patience bar and its mockups). Low offers are not
+  tracked on screen: the agent warns in the conversation. He walks on an offensively low offer, a
+  second low offer, or a failed third counter. **After a walk the owner gets one last offer**
+  (`edfl_agency_talk().last_offer`, `edfl_agency_last_offer`), which signs only at 125% of his ask or
+  more (Lewis, Dec 6 6:53 PM). The builder sends it in place of a normal offer; the database decides.

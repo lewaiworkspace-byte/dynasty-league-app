@@ -73,90 +73,33 @@ function SignedContract({ c }) {
  * is the owner's own terms with the database's total, PPV and share. No sealed figure.
  */
 /**
- * PLAYER NEGOTIATING PATIENCE (Lewis, Dec 6: "a small bar graph ... red, yellow, green and numbers", then
- * "combine all 5 attempts into a single smooth bar", the two low offers the lower 50% and the three close
- * offers the upper 50%). One bar, red to yellow to green; each slot is one offer at that level; used slots go grey
- * from the top of their half down. The last offer of each half ends talks (PAM-81). Counts and limits are
- * edfl_agency_talk().patience, the engine's own figures (each level counted separately; no level adds to the other).
+ * COUNTER OFFERS LEFT (Lewis, Dec 6, 6:49 PM ET, replacing the patience bar and its mockups): an owner gets a first
+ * offer and up to three counters. One chip per counter left; a used counter's chip disappears (no hollow or grey
+ * chip). Low offers are not tracked here: the agent warns in the conversation. Figures are
+ * edfl_agency_talk().counters, the engine's own count.
  */
-function Patience({ p }) {
-  if (!p || !p.low || !p.close) return null;
-  const lowN = Number(p.low.ends_on) || 0;
-  const closeN = Number(p.close.ends_on) || 0;
-  if (lowN === 0 || closeN === 0) return null;
-  const lowUsed = Math.min(Number(p.low.used) || 0, lowN);
-  const closeUsed = Math.min(Number(p.close.used) || 0, closeN);
-  const left = (n, used) => (used >= n - 1 ? 'the next one ends talks' : (n - 1 - used) + ' before the last');
-  const slots = [];
-  // A half drains from its top (right) end, so what is left of the colour is the patience left.
-  for (let i = 0; i < lowN; i += 1) slots.push({ k: 'l' + i, w: 50 / lowN, used: i >= lowN - lowUsed });
-  for (let i = 0; i < closeN; i += 1) slots.push({ k: 'c' + i, w: 50 / closeN, used: i >= closeN - closeUsed });
+function Counters({ c }) {
+  if (!c || !(Number(c.total) > 0)) return null;
+  const left = Math.max(0, Number(c.left) || 0);
   return (
-    <section className="ag-pat" aria-label="Player negotiating patience">
-      <div className="ag-stand-h">Player negotiating patience</div>
-      <div className="ag-pat-bar" aria-hidden="true">
-        {slots.map((x) => (
-          <span key={x.k} className={'ag-pat-seg' + (x.used ? ' is-used' : '')} style={{ flexBasis: x.w + '%' }} />
-        ))}
+    <section className="ag-ctr" aria-label={'Counter offers left: ' + left}>
+      <div className="ag-stand-h">{c.first_made ? 'Counter offers left' : 'After your first offer, counter offers'}</div>
+      <div className="ag-ctr-row">
+        {Array.from({ length: left }, (_, i) => <span key={i} className="ag-ctr-chip" aria-hidden="true" />)}
+        <span className="ag-ctr-n">{left}</span>
       </div>
-      <div className="ag-pat-legend">
-        <span>Low offers: {lowUsed} of {lowN} used, {left(lowN, lowUsed)}</span>
-        <span>Close offers: {closeUsed} of {closeN} used, {left(closeN, closeUsed)}</span>
-      </div>
-      <div className="ag-pat-foot">An offensively low offer ends talks at once.</div>
     </section>
   );
 }
 
-/**
- * MOCKUP (Lewis, Dec 6, 6:16 PM ET: "mock up your recommendation of 2 + 4"): offer chips plus the agent's tone
- * line, drawn under the current bar so he can compare. Same figures (edfl_agency_talk().patience). A filled chip is
- * an offer used; the ringed chip is the one that ends talks. The tone sentence is composed here only for the
- * mockup: if Lewis picks it, the sentence moves into the database (a sentence the league reads is built in SQL).
- */
-function PatienceChips({ p }) {
-  if (!p || !p.low || !p.close) return null;
-  const lowN = Number(p.low.ends_on) || 0;
-  const closeN = Number(p.close.ends_on) || 0;
-  if (lowN === 0 || closeN === 0) return null;
-  const lowUsed = Math.min(Number(p.low.used) || 0, lowN);
-  const closeUsed = Math.min(Number(p.close.used) || 0, closeN);
-  const lowLeft = lowN - lowUsed;
-  const closeLeft = closeN - closeUsed;
-  let tone = "He's open to talking.";
-  let mood = 'is-good';
-  if (lowLeft <= 1 && closeLeft <= 1) { tone = 'One more miss and he walks.'; mood = 'is-bad'; }
-  else if (lowLeft <= 1) { tone = 'One more low offer and he walks.'; mood = 'is-bad'; }
-  else if (closeLeft <= 1) { tone = 'One more close offer and he walks.'; mood = 'is-bad'; }
-  else if (lowUsed + closeUsed > 0) { tone = "He's losing patience."; mood = 'is-warn'; }
-  const group = (label, n, used) => (
-    <div className="ag-chp-g">
-      <div className="ag-chp-gl">{label}</div>
-      <div className="ag-chp-row">
-        {Array.from({ length: n }, (_, i) => (
-          <span key={i} className={'ag-chp' + (i < used ? ' is-used' : '') + (i === n - 1 ? ' is-last' : '')} />
-        ))}
-      </div>
+/** After he walks: one last offer (Lewis, Dec 6, 6:53 PM ET: it signs only at 125% of his ask or more). */
+function LastOfferNote({ lo }) {
+  if (!lo || !lo.can) return null;
+  return (
+    <div className="kit-notice ag-last">
+      <div>He walked. You get one last offer. To bring him back it must be worth at least {lo.premium_pct}% of his ask; if it falls short, talks are over.</div>
     </div>
   );
-  const plural = (k, w) => k + ' ' + w + (k === 1 ? '' : 's');
-  return (
-    <section className="ag-chp-box" aria-label="Player negotiating patience (mockup)">
-      <div className="ag-chp-tag">Mockup: offer chips and the agent&rsquo;s tone</div>
-      <div className={'ag-chp-tone ' + mood}>{tone}</div>
-      <div className="ag-chp-groups" aria-hidden="true">
-        {group('Low', lowN, lowUsed)}
-        {group('Close', closeN, closeUsed)}
-      </div>
-      <div className="ag-chp-left">
-        {plural(lowLeft, 'low offer')} left · {plural(closeLeft, 'close offer')} left · the ringed one ends talks
-      </div>
-    </section>
-  );
-}
-
-function PatienceCompare({ p }) {
-  return (<><Patience p={p} /><PatienceChips p={p} /></>);
 }
 
 function Standing({ s, patience }) {
@@ -202,7 +145,7 @@ export default async function TalkPage({ params }) {
   const chat = (
     <>
       <AgencyChat lines={t.lines} />
-      {open ? <PatienceCompare p={t.patience} /> : null}
+      {open ? <Counters c={t.counters} /> : <LastOfferNote lo={t.last_offer} />}
       {open ? <TalkMoves talkId={t.id} /> : null}
       {!open && t.can_answer_revisit ? <RevisitAnswer talkId={t.id} /> : null}
     </>
@@ -224,8 +167,9 @@ export default async function TalkPage({ params }) {
         <div className="ag-who-sub">{t.pos} · {t.stance} · opened {formatShortDateTime(t.opened_at)}</div>
       </div>
       {t.contract ? <SignedContract c={{ ...t.contract, player_id: t.player_id }} /> : null}
-      <OfferBuilder mode="talk" targetId={t.id} canSend={Boolean(t.can_offer)} blockedNote={blocked} negotiation={chat}
-        standing={<Standing s={t.standing} patience={open ? <PatienceCompare p={t.patience} /> : null} />}
+      <OfferBuilder mode="talk" targetId={t.id} lastOffer={Boolean(!open && t.last_offer && t.last_offer.can)}
+        canSend={Boolean(t.can_offer || (!open && t.last_offer && t.last_offer.can))} blockedNote={blocked} negotiation={chat}
+        standing={<Standing s={t.standing} patience={open ? <Counters c={t.counters} /> : <LastOfferNote lo={t.last_offer} />} />}
         startTerms={t.standing && t.standing.last_offer ? t.standing.last_offer.terms : null} />
     </main>
   );

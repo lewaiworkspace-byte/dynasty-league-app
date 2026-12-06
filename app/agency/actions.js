@@ -49,6 +49,11 @@ export async function makeOffer(talkId, terms) {
   return call('edfl_agency_make_offer', { p_talk: talkId, p_terms: terms }, ['/agency', '/agency/talk/' + talkId]);
 }
 
+/** One last offer after he walks (Lewis, Dec 6, 2026); the database decides whether it is open and whether it signs. */
+export async function lastOffer(talkId, terms) {
+  return call('edfl_agency_last_offer', { p_talk: talkId, p_terms: terms }, ['/agency', '/agency/talk/' + talkId]);
+}
+
 export async function endTalk(talkId, how) {
   return call('edfl_agency_end_talk', { p_talk: talkId, p_how: how }, ['/agency', '/agency/talk/' + talkId]);
 }

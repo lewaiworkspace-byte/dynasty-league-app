@@ -15512,20 +15512,6 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 .ag-stand-t { font-size: 14px; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
 .ag-stand-t .player-link { color: var(--ink); text-decoration: underline; font-weight: 600; }
 
-/* Player negotiating patience (UI test batches 58-59, Dec 6, 2026): ONE smooth bar, red to yellow to green.
-   The two low-offer slots fill the lower half, the three close-offer slots the upper half; a used slot goes grey.
-   Fixed hues, not the status inks: those are dark in the light theme and read as red and brown (Lewis). */
-.ag-pat { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.ag-stand .ag-pat { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.ag-pat-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; min-width: 0;
-  background: linear-gradient(90deg, #E5484D 0%, #F5A524 35%, #F5D90A 50%, #8BD346 70%, #30A46C 100%); }
-.ag-pat-seg { flex: 0 0 auto; min-width: 0; box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.18); }
-.ag-pat-seg:last-child { box-shadow: none; }
-.ag-pat-seg.is-used { background: var(--line-strong); }
-.ag-pat-legend { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--ink-2); }
-.ag-pat-legend span { flex: 1 1 0; min-width: 0; }
-.ag-pat-legend span:last-child { text-align: right; }
-.ag-pat-foot { font-size: 11px; color: var(--ink-2); }
 
 .ag-foot { position: sticky; bottom: calc(var(--pb-foot, 30px) + 8px); z-index: 5; padding: 10px 0; background: var(--field); }
 .ag-send { width: 100%; min-height: 48px; border-radius: 999px; font-size: 15px; font-weight: 700; }
@@ -16078,22 +16064,6 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
   background: var(--field); border-top: 1px solid var(--line); text-align: center;
 }
 
-/* Patience MOCKUP (Dec 6, 2026: Lewis "mock up ... 2 + 4"): offer chips and the agent's tone line, beside the bar. */
-.ag-chp-box { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: 12px; }
-.ag-chp-tag { font-size: 11px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; }
-.ag-chp-tone { font-size: 16px; font-weight: 700; color: var(--ink); }
-.ag-chp-tone.is-warn::before, .ag-chp-tone.is-bad::before, .ag-chp-tone.is-good::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
-.ag-chp-tone.is-good::before { background: #30A46C; }
-.ag-chp-tone.is-warn::before { background: #F5A524; }
-.ag-chp-tone.is-bad::before { background: #E5484D; }
-.ag-chp-groups { display: flex; gap: 20px; flex-wrap: wrap; }
-.ag-chp-g { display: flex; flex-direction: column; gap: 4px; }
-.ag-chp-gl { font-size: 12px; font-weight: 600; color: var(--ink-2); }
-.ag-chp-row { display: flex; gap: 8px; }
-.ag-chp { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line-strong); background: transparent; box-sizing: border-box; }
-.ag-chp.is-used { background: var(--ink-2); border-color: var(--ink-2); }
-.ag-chp.is-last:not(.is-used) { border-color: #E5484D; }
-.ag-chp-left { font-size: 12px; color: var(--ink-2); }
 
 /* =========================================================================
    DECEMBER 6, 2026 -- THE LEAGUE PAGE'S PLAYOFF PREVIEW (Option C).
@@ -16132,3 +16102,11 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
   align-self: flex-start; margin: 0; padding: 4px 10px; border-radius: 999px;
   background: var(--st-live-bg); color: var(--st-live-fg); font-size: 12px; font-weight: 600;
 }
+
+/* Counter offers left (Dec 6, 2026, Lewis): one solid chip per counter left; a used chip is removed, not greyed. */
+.ag-ctr { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ag-stand .ag-ctr { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.ag-ctr-row { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.ag-ctr-chip { width: 22px; height: 22px; border-radius: 50%; background: var(--neon); flex: none; }
+.ag-ctr-n { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.ag-last { margin-top: 4px; }
