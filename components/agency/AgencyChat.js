@@ -12,7 +12,7 @@ import { formatShortDateTime } from '../../lib/formatDate';
 //
 // No hooks, no reads: it renders in a server page.
 
-function LineText({ line }) {
+export function LineText({ line }) {
   const name = line.comparable_player_name;
   const id = line.comparable_player_id;
   if (!id || !name) return line.line;

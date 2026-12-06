@@ -35,3 +35,11 @@ answers, extension talks and offers, free-agency bids, and the conversation hist
   (bonus, cap, PPV) as the database returns it. A signed raise writes its contract the same way
   (Lewis, Dec 6; PAM-36). Mid-season it splits the season by weeks: weeks already played at the old
   pay, the rest at the new. No raise covers a contract's final season or a rookie contract.
+- **Offers take roster and option bonuses** (Lewis, Dec 5 11:50 PM; batch 52): terms keys `roster`
+  and `option` per year. No option bonus in year 1; no year-1 roster bonus on a free-agency bid or a
+  raise signed in season (FA-14). The contract writer files option bonuses in `contract_option_bonuses`,
+  whose own triggers build the proration and void years. The form mirrors these; the database decides.
+- **The builder shows where it stands** (same message): his last stated ask (`standing.ask`, verbatim)
+  and the owner's last offer (`standing.last_offer`) on the Length and Money tabs, and a counter starts
+  from the last offer's terms. Do not remove it: an owner building a counter must not have to
+  remember the ask.

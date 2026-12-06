@@ -14,23 +14,41 @@ import { formatMoney } from '../../lib/formatMoney';
 // from edfl_agency_terms_preview() on every change; the player's answer comes back from the
 // engine. The form only collects whole-dollar amounts. The GM-styles builder (canvas page
 // "Contract builder") is not here yet: that look is Lewis's pick.
+//
+// BONUSES (Lewis, Dec 5 11:50 PM ET; UI test batch 52): each year also takes a roster bonus and,
+// from year 2, an option bonus (terms keys 'roster' and 'option', the keys the engine's PPV and the
+// contract writer read). Year 1 never takes an option bonus (check_option_bonus_not_year1); a
+// free-agency bid takes no year-1 roster bonus (FA-14, as components/OfferForm.js). The database
+// refuses either anyway; the form only agrees with it.
+//
+// WHERE IT STANDS (same message): the page hands in `standing`, his last stated ask and the owner's
+// last offer, drawn on the Length and Money tabs so the owner never builds a counter blind.
 
 const MAX_YEARS = 5;
-const blankYear = () => ({ g: '', ng: '' });
+const blankYear = () => ({ g: '', ng: '', rb: '', ob: '' });
 
 function toInt(s) {
   const t = String(s == null ? '' : s).replace(/[^0-9]/g, '');
   return t === '' ? 0 : parseInt(t, 10);
 }
 
-function buildTerms(n, rows, bonus) {
+function buildTerms(n, rows, bonus, mode) {
   return {
     signing_bonus: toInt(bonus),
-    years: rows.slice(0, n).map((r) => ({ g: toInt(r.g), ng: toInt(r.ng) })),
+    years: rows.slice(0, n).map((r, i) => {
+      const y = { g: toInt(r.g), ng: toInt(r.ng) };
+      const rb = i === 0 && mode === 'fa' ? 0 : toInt(r.rb);
+      const ob = i === 0 ? 0 : toInt(r.ob);
+      if (rb > 0) y.roster = rb;
+      if (ob > 0) y.option = ob;
+      return y;
+    }),
   };
 }
 
-export default function OfferBuilder({ mode, targetId, canSend, blockedNote, negotiation, startTerms }) {
+const str = (v) => (v ? String(v) : '');
+
+export default function OfferBuilder({ mode, targetId, canSend, blockedNote, negotiation, standing, startTerms }) {
   const router = useRouter();
   const tabs = mode === 'talk' ? ['Negotiation', 'Length', 'Money'] : ['Length', 'Money'];
   const [tab, setTab] = useState(tabs[0]);
@@ -38,7 +56,7 @@ export default function OfferBuilder({ mode, targetId, canSend, blockedNote, neg
   const [n, setN] = useState(seed ? Math.min(MAX_YEARS, Math.max(1, seed.years.length)) : 2);
   const [rows, setRows] = useState(() => {
     const r = Array.from({ length: MAX_YEARS }, blankYear);
-    if (seed) seed.years.slice(0, MAX_YEARS).forEach((y, i) => { r[i] = { g: String(y.g || ''), ng: String(y.ng || '') }; });
+    if (seed) seed.years.slice(0, MAX_YEARS).forEach((y, i) => { r[i] = { g: str(y.g), ng: str(y.ng), rb: str(y.roster), ob: str(y.option) }; });
     return r;
   });
   const [bonus, setBonus] = useState(seed && seed.signing_bonus ? String(seed.signing_bonus) : '');
@@ -50,11 +68,11 @@ export default function OfferBuilder({ mode, targetId, canSend, blockedNote, neg
   useEffect(() => {
     const my = ++seq.current;
     const t = setTimeout(async () => {
-      const p = await previewTerms(buildTerms(n, rows, bonus));
+      const p = await previewTerms(buildTerms(n, rows, bonus, mode));
       if (my === seq.current) setPreview(p && p.ok ? p : null);
     }, 250);
     return () => clearTimeout(t);
-  }, [n, rows, bonus]);
+  }, [n, rows, bonus, mode]);
 
   function setCell(i, k, v) {
     setRows((old) => old.map((r, j) => (j === i ? { ...r, [k]: v.replace(/[^0-9]/g, '') } : r)));
@@ -62,7 +80,7 @@ export default function OfferBuilder({ mode, targetId, canSend, blockedNote, neg
 
   function send() {
     setResult(null);
-    const terms = buildTerms(n, rows, bonus);
+    const terms = buildTerms(n, rows, bonus, mode);
     start(async () => {
       const r = mode === 'talk' ? await makeOffer(targetId, terms) : await faBid(targetId, terms);
       setResult(r);
@@ -99,6 +117,7 @@ export default function OfferBuilder({ mode, targetId, canSend, blockedNote, neg
 
       {tab === 'Length' ? (
         <div className="ag-pane">
+          {standing}
           <div className="ag-len" role="radiogroup" aria-label="Contract length">
             {Array.from({ length: MAX_YEARS }, (_, i) => i + 1).map((y) => (
               <button key={y} type="button" role="radio" aria-checked={n === y}
@@ -114,6 +133,7 @@ export default function OfferBuilder({ mode, targetId, canSend, blockedNote, neg
 
       {tab === 'Money' ? (
         <div className="ag-pane">
+          {standing}
           <div className="ag-money">
             <div className="ag-money-h">
               <span>Year</span><span>Guaranteed</span><span>Not guaranteed</span>
@@ -141,6 +161,36 @@ export default function OfferBuilder({ mode, targetId, canSend, blockedNote, neg
                 <input inputMode="numeric" value={bonus} placeholder="0" onChange={(e) => setBonus(e.target.value.replace(/[^0-9]/g, ''))} />
               </label>
             </div>
+          </div>
+
+          <div className="ag-money ag-money-bon">
+            <div className="ag-money-h">
+              <span>Year</span><span>Roster bonus</span><span>Option bonus</span>
+            </div>
+            {rows.slice(0, n).map((r, i) => {
+              const noRb = i === 0 && mode === 'fa';
+              const noOb = i === 0;
+              return (
+                <div key={i} className="ag-money-r">
+                  <span className="ag-money-y">Year {i + 1}</span>
+                  {noRb ? <span className="ag-in-none" aria-label="No roster bonus in year 1">—</span> : (
+                    <label className="ag-in">
+                      <span className="ag-sr">Year {i + 1} roster bonus</span>
+                      <span aria-hidden="true">$</span>
+                      <input inputMode="numeric" value={r.rb} placeholder="0" onChange={(e) => setCell(i, 'rb', e.target.value)} />
+                    </label>
+                  )}
+                  {noOb ? <span className="ag-in-none" aria-label="No option bonus in year 1">—</span> : (
+                    <label className="ag-in">
+                      <span className="ag-sr">Year {i + 1} option bonus</span>
+                      <span aria-hidden="true">$</span>
+                      <input inputMode="numeric" value={r.ob} placeholder="0" onChange={(e) => setCell(i, 'ob', e.target.value)} />
+                    </label>
+                  )}
+                </div>
+              );
+            })}
+            <p className="ag-money-note">Option bonuses start in year 2.</p>
           </div>
         </div>
       ) : null}

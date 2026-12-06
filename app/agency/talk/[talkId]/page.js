@@ -6,7 +6,7 @@ import Breadcrumbs from '../../../../components/Breadcrumbs';
 import PlayerLink from '../../../../components/PlayerLink';
 import Notice from '../../../../components/ui/Notice';
 import { formatMoney } from '../../../../lib/formatMoney';
-import AgencyChat from '../../../../components/agency/AgencyChat';
+import AgencyChat, { LineText } from '../../../../components/agency/AgencyChat';
 import OfferBuilder from '../../../../components/agency/OfferBuilder';
 import { TalkMoves, RevisitAnswer } from '../../../../components/agency/AgencyMoves';
 
@@ -66,6 +66,36 @@ function SignedContract({ c }) {
   );
 }
 
+/**
+ * WHERE IT STANDS (Lewis, Dec 5 11:50 PM ET: "the player's current ask or the owner's last offer
+ * needs to be on the page"). Drawn on the Length and Money tabs. His ask is the agent's latest stated
+ * position, verbatim (edfl_agency_talk 'standing.ask', a demand or a comparable line); the last offer
+ * is the owner's own terms with the database's total, PPV and share. No sealed figure.
+ */
+function Standing({ s }) {
+  const ask = s && s.ask;
+  const last = s && s.last_offer;
+  if (!ask && !last) return null;
+  return (
+    <section className="ag-stand" aria-label="Where it stands">
+      {ask ? (
+        <div className="ag-stand-r">
+          <div className="ag-stand-h">His ask</div>
+          <div className="ag-stand-t"><LineText line={ask} /></div>
+        </div>
+      ) : null}
+      {last ? (
+        <div className="ag-stand-r">
+          <div className="ag-stand-h">Your last offer{last.reaction ? ' · ' + last.reaction : ''}{last.withdrawn ? ' · withdrawn' : ''}</div>
+          <div className="ag-stand-t">
+            {last.years} {last.years === 1 ? 'year' : 'years'} · {formatMoney(last.total)} · {last.ppv} PPV · {last.guaranteed_share}% guaranteed
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 export default async function TalkPage({ params }) {
   const viewer = await getCurrentViewer();
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/agency/talk/' + params.talkId);
@@ -105,7 +135,9 @@ export default async function TalkPage({ params }) {
         <div className="ag-who-sub">{t.pos} · {t.stance} · opened {formatShortDateTime(t.opened_at)}</div>
       </div>
       {t.contract ? <SignedContract c={{ ...t.contract, player_id: t.player_id }} /> : null}
-      <OfferBuilder mode="talk" targetId={t.id} canSend={Boolean(t.can_offer)} blockedNote={blocked} negotiation={chat} />
+      <OfferBuilder mode="talk" targetId={t.id} canSend={Boolean(t.can_offer)} blockedNote={blocked} negotiation={chat}
+        standing={<Standing s={t.standing} />}
+        startTerms={t.standing && t.standing.last_offer ? t.standing.last_offer.terms : null} />
     </main>
   );
 }
