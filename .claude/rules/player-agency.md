@@ -33,4 +33,5 @@ answers, extension talks and offers, free-agency bids, and the conversation hist
   writer when he signs; a refused check refuses the whole offer and the page shows the sentence it
   returns. The talk page draws the new contract from `edfl_agency_talk().contract`, every figure
   (bonus, cap, PPV) as the database returns it. A signed raise writes its contract the same way
-  (Lewis, Dec 6; PAM-36); a raise during the season is refused until it has its own design.
+  (Lewis, Dec 6; PAM-36). Mid-season it splits the season by weeks: weeks already played at the old
+  pay, the rest at the new. No raise covers a contract's final season or a rookie contract.
