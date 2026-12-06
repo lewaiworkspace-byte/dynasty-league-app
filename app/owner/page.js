@@ -15,7 +15,8 @@ export const metadata = { title: 'Team' };
  * Office's place in the office row. So this hub now holds both: first what a
  * general manager does to his roster (GM's Office's tiles, in their order:
  * Your roster, Restructure, Find a trade, All trades, Free agency,
- * Poaching, Waiver wire, and the Extend a contract and Trade block placeholders;
+ * Poaching, Waiver wire, Player talks (UI test batch 46, Dec 5, 2026: it replaced the Extend a
+ * contract placeholder; /agency) and the Trade block placeholder;
  * Players left for the view row in UI test batch 33),
  * then the money (the five-season cap and cash table, Owner Cash Accounting, the Fifth
  * Year Option, the league's money pages, and the Fines and Revenue estimate
@@ -41,29 +42,29 @@ export default async function OwnerSuitePage() {
 
   const teamId = viewer.owner && viewer.owner.team_id ? viewer.owner.team_id : null;
 
+  // UI test batch 48, Dec 5, 2026 (Lew: drop the tiles "covered in other
+  // areas now"): Your roster left (the top bar's Players tab opens it), Find a
+  // trade folded into Trades (its page has "+ Propose a Trade"), Poaching
+  // left (Free agency's page, the Players tab's Poachable view and the
+  // windows pill open it), Waiver wire left (the Players tab's Waivers view
+  // and its "Your claims" link), and the Trade block placeholder left (the
+  // player card carries it). Every route is still in lib/siteIndex.js.
+  // UI test batch 49, same day (Lew: "Yes trim"): Restructure left (every
+  // own player's card has the button), and the Money group lost Money (Team
+  // overview's "Exact figures on Money" opens it), Salary Cap (the League
+  // page's Cap Space box), League Finances (League Office) and the Fines
+  // placeholder (fines are in the Owner Cash history).
   const roster = [];
-  if (teamId) {
-    roster.push({ href: '/team/' + teamId, label: 'Team overview' });
-    roster.push({ href: '/team/' + teamId + '?tab=roster', label: 'Your roster', note: 'Move and Cut; ••• opens a player’s actions' });
-    roster.push({ href: '/restructure', label: 'Restructure a contract', note: 'Turn salary into signing bonus' });
-    roster.push({ href: '/trades/new', label: 'Find a trade', note: 'Your needs, every team’s players, and the trade builder' });
-  }
-  roster.push({ href: '/trades', label: 'All trades' });
-  roster.push({ href: '/free-agency', label: 'Free agency', note: 'Open windows and the pool' });
-  roster.push({ href: '/poaching', label: 'Poaching' });
-  roster.push({ href: '/waivers', label: 'Waiver wire' });
-  roster.push({ label: 'Extend a contract', note: 'Coming soon · contract extensions are not built yet' });
-  roster.push({ label: 'Trade block', note: 'Coming soon · tell the league a player is available' });
+  if (teamId) roster.push({ href: '/team/' + teamId, label: 'Team overview' });
+  roster.push({ href: '/trades', label: 'Trades', note: 'Every trade, and the trade builder' });
+  roster.push({ href: '/free-agency', label: 'Free agency', note: 'Open windows, the pool and poaching' });
+  if (teamId) roster.push({ href: '/agency', label: 'Contract Negotiations', note: 'Requests, extension talks, free-agent bids and conversations' });
 
   const money = [];
   if (teamId) {
-    money.push({ href: '/team/' + teamId + '?tab=money', label: 'Money', note: 'Cap and cash, five seasons' });
     money.push({ href: '/cash', label: 'Owner Cash Accounting', note: 'Ledger, Team and Betting Budgets, five-season cash flow' });
     money.push({ href: '/fifth-year-option', label: 'Fifth Year Option' });
   }
-  money.push({ href: '/cap-sheet', label: 'Salary Cap', note: 'Every team' });
-  money.push({ href: '/league-finances', label: 'League Finances' });
-  money.push({ label: 'Fines', note: 'Coming soon · your fines this season in one place (they are in your cash history today)' });
   money.push({ label: 'Revenue estimate', note: 'To be built' });
 
   return (
