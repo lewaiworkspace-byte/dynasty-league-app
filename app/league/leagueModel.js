@@ -251,3 +251,99 @@ export function signed(n) {
   if (n < 0) return '−' + Math.abs(n).toLocaleString('en-US');
   return '0';
 }
+
+/**
+ * THE PLAYOFF PREVIEW (Lewis, December 6, 2026: Option C of the canvas
+ * "EDFL League tab: playoff preview options").
+ *
+ * Shapes the 'playoffs' part of edfl_league_page_reads. Every seed comes from
+ * edfl_playoff_seeds in the database, which holds the whole seeding rule
+ * (including the 2026 ruling PB-4/PB-5, stored per season in
+ * playoff_seeding_rules); nothing here decides who is in. What this does is
+ * display only: the bracket's fixed pairings (3 v 6 and 4 v 5, the Toilet
+ * Bowl's 7 v 10 and 8 v 9, as edfl_playoff_bracket_advance pairs them), the
+ * points-for gaps in the race for seed 6, and whether the next unfinished
+ * week pairs two teams in that race.
+ *
+ * Returns { empty: true } before any week is final (a 0-0 table seeds nothing
+ * worth showing), and null when the part carries no seeds at all.
+ */
+export const RACE_ROWS = 3;
+
+function pts2(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '—';
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+export function playoffPreview(data, myTeamId) {
+  if (!data || !Array.isArray(data.seeds) || data.seeds.length === 0) return null;
+  const weeksFinal = Number(data.weeks_final) || 0;
+  if (weeksFinal === 0) return { empty: true };
+
+  const bySeed = {};
+  const codeById = {};
+  data.seeds.forEach(function (s) {
+    const record = s.wins + '–' + s.losses + (s.ties ? '–' + s.ties : '');
+    bySeed[s.seed] = {
+      seed: s.seed,
+      team_id: s.team_id,
+      code: s.team_code || '',
+      name: s.team_name || s.team_code || 'Team',
+      record: record,
+      pfNum: Number(s.points_for),
+      pf: pts2(s.points_for),
+      mine: myTeamId !== null && s.team_id === myTeamId,
+    };
+    codeById[s.team_id] = s.team_code || '';
+  });
+  function pair(a, b) {
+    return bySeed[a] && bySeed[b] ? [bySeed[a], bySeed[b]] : null;
+  }
+
+  const byes = [bySeed[1], bySeed[2]].filter(Boolean);
+  const wc = [pair(3, 6), pair(4, 5)].filter(Boolean);
+  const tb = [pair(7, 10), pair(8, 9)].filter(Boolean);
+
+  // The race for seed 6: seed 6 and everyone seeded below it, most points
+  // for first (the seeding's own order for that spot).
+  const chasers = data.seeds
+    .filter(function (s) { return s.seed >= 6; })
+    .map(function (s) { return bySeed[s.seed]; })
+    .sort(function (a, b) { return b.pfNum - a.pfNum || a.seed - b.seed; })
+    .slice(0, RACE_ROWS);
+  const top = chasers.length ? chasers[0].pfNum : null;
+  const race = chasers.map(function (r, i) {
+    return Object.assign({}, r, {
+      gap: i === 0 ? 'In' : '−' + pts2(top - r.pfNum),
+    });
+  });
+
+  // This week's game between two teams in the race, if there is one.
+  let raceGame = null;
+  const final = data.seeds[0].regular_season_final === true;
+  if (!final && Array.isArray(data.next_games)) {
+    const inRace = {};
+    race.forEach(function (r) { inRace[r.team_id] = true; });
+    const g = data.next_games.find(function (m) { return inRace[m.home] && inRace[m.away]; });
+    if (g) raceGame = 'Week ' + data.next_week + ': ' + codeById[g.home] + ' v ' + codeById[g.away];
+  }
+
+  const total = Number(data.weeks_total) || 0;
+  const left = Math.max(total - weeksFinal, 0);
+  const sub = final
+    ? 'Final seeds'
+    : 'If the season ended today' + (left > 0 ? ' · ' + left + (left === 1 ? ' week' : ' weeks') + ' left' : '');
+
+  return {
+    empty: false,
+    sub: sub,
+    wcWeek: data.first_playoff_week || null,
+    coinToss: data.seeds.some(function (s) { return s.coin_toss === true && s.seed <= 6; }),
+    byes: byes,
+    wc: wc,
+    race: race,
+    raceGame: raceGame,
+    tb: tb,
+  };
+}

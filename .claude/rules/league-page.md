@@ -8,9 +8,9 @@ paths:
 Five summary boxes, each linking to its full page (UI test batch 15, Lewis, November 14,
 2026, Option B of the Claude Design canvas "EDFL League tab (test site)").
 
-- **The boxes and their order are Lewis's**: Standings, Key Injuries, Recent Transactions,
-  Cap Space, Key Dates (phone order; from 1024px the grid puts Standings, Key Injuries and Cap
-  Space across the top). **Matchups and scores are not on this page** and do not come back
+- **The boxes and their order are Lewis's**: Standings, Playoff Preview, Key Injuries, Recent
+  Transactions, Cap Space, Key Dates (phone order; from 1024px the Playoff Preview runs across the
+  top, then Standings, Key Injuries and Cap Space, then Recent Transactions and Key Dates). **Matchups and scores are not on this page** and do not come back
   here: they get a section of their own. Each box is a summary; the full page it links to
   is the authority, and a figure here never disagrees with it because both read the same view.
 - **Every read is one call, `edfl_league_page_reads(since, now, tx_cap)`, through the session
@@ -42,3 +42,12 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
   toward zero (Lewis: "round down to whole numbers"), so a -56.21 difference reads -56.
 - **The explanations are behind the explain icon beside the heading**, never a paragraph on the
   page (ui-patterns.md). A team count in them comes from data, never a literal.
+- **The Playoff Preview (Lewis, December 6, 2026: Option C of the canvas "EDFL League tab:
+  playoff preview options") draws seeds it is given and decides none.** Every seed is
+  `edfl_playoff_seeds` through the `playoffs` part of `edfl_league_page_reads`; the seeding rule,
+  including a season's method (the 2026 ruling PB-4/PB-5 ranks everyone together), lives in the
+  database (`playoff_seeding_rules`). `playoffPreview` in `leagueModel.js` only lays the seeds
+  into the bracket's fixed pairings (byes 1 and 2; wild card 3 v 6, 4 v 5; Toilet Bowl 7 v 10,
+  8 v 9), works out the points-for gaps in the race for seed 6 (seed 6 goes on points for), and
+  names the next week's game between two teams in that race. **Never compute a seed in
+  JavaScript**, even to fill a gap: a missing part is an error line in the box.

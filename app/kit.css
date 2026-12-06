@@ -16094,3 +16094,41 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 .ag-chp.is-used { background: var(--ink-2); border-color: var(--ink-2); }
 .ag-chp.is-last:not(.is-used) { border-color: #E5484D; }
 .ag-chp-left { font-size: 12px; color: var(--ink-2); }
+
+/* =========================================================================
+   DECEMBER 6, 2026 -- THE LEAGUE PAGE'S PLAYOFF PREVIEW (Option C).
+   Lewis's pick on the canvas "EDFL League tab: playoff preview options":
+   byes, the wild card games, the race for seed 6 (points for) and the
+   Toilet Bowl. Phone: right after Standings, four blocks stacked. From
+   1024px: across the top of the page, four blocks side by side; Standings,
+   Key Injuries and Cap Space move to the second row.
+   ========================================================================= */
+@media (min-width: 1024px) {
+  .edfl-app .lgx-grid { grid-template-areas: "po po po" "st inj cap" "tx tx dt"; }
+  .edfl-app .lgx-po { grid-area: po; }
+}
+.edfl-app .lgx-posub { margin: -6px 2px 10px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.edfl-app .lgx-pog { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 640px) { .edfl-app .lgx-pog { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .edfl-app .lgx-pog { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.edfl-app .lgx-poc { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.edfl-app .lgx-poh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 2px; }
+.edfl-app .lgx-poh b { font-size: 13px; font-weight: 700; color: var(--ink); }
+.edfl-app .lgx-poh span { font-size: 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.edfl-app .lgx-pob { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.edfl-app .lgx-pob li + li .lgx-por { border-top: 1px solid var(--line); }
+.edfl-app .lgx-por {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px;
+  color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.edfl-app .lgx-por.is-mine { background: var(--neon-soft); }
+.edfl-app .lgx-por .lgx-disc { width: 28px; height: 28px; }
+.edfl-app .lgx-pos { flex: none; width: 18px; text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .lgx-pon { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edfl-app .lgx-porec { flex: none; font-size: 13px; color: var(--ink-2); }
+.edfl-app .lgx-popf { flex: none; font-size: 14px; font-weight: 600; }
+.edfl-app .lgx-pogap { flex: none; width: 64px; text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .lgx-pochip {
+  align-self: flex-start; margin: 0; padding: 4px 10px; border-radius: 999px;
+  background: var(--st-live-bg); color: var(--st-live-fg); font-size: 12px; font-weight: 600;
+}
