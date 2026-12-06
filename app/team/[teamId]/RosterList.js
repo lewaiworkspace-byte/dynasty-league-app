@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import ExplainButton from '../../../components/ExplainButton';
+import TradeIconButton from '../../../components/TradeIconButton';
 import PlayersBar, { FiltersTab, FiltersSheet } from '../../../components/PlayersBar';
 import { headshotUrl, playerInitials } from '../../../lib/playerHeadshot';
 import { formatKickoff } from '../../../lib/formatDate';
@@ -104,8 +105,9 @@ function gameLine(x) {
 }
 
 // THE TRADE BLOCK ICON (Lewis, Roster canvas, November 15, 2026: four states,
-// approved "perfect"; display only -- putting a player on the block and seeing
-// who is interested belong to the separate Trade Block page). The state word is
+// approved "perfect"). Since the Trades rework (December 2026) it is a button:
+// components/TradeIconButton.js, the same tap everywhere (your player: on or off
+// the block; anyone else's: your interest on or off). The state word is
 // a column of edfl_team_roster_trade_icons() (props.tradeIcons, keyed by
 // contract id); this file only picks the picture. Lewis's Trade_Block_Icon.png
 // in four versions, an "off" arrow recoloured grey; 'none' is drawn faint.
@@ -663,14 +665,15 @@ export default function RosterList(props) {
                     </a>
                   ) : null}
                   {tb ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <TradeIconButton
                       className={'rc-tb is-' + tradeState}
-                      src={tb.src}
-                      width="22"
-                      height="22"
-                      alt={tb.label}
-                      title={tb.label}
+                      state={tradeState}
+                      mine={Boolean(props.isMine)}
+                      contractId={r.id}
+                      playerId={r.playerId}
+                      teamId={props.teamId}
+                      name={r.name}
+                      canTap={Boolean(props.canTradeTap)}
                     />
                   ) : null}
                 </li>

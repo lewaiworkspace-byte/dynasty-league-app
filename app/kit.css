@@ -15905,3 +15905,134 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 }
 
 .edfl-app .edfl-pr.edfl-pr-dim > .rc-rowlink { opacity: 0.45; }
+
+/* =========================================================================
+   TRADES REWORK -- UI test, December 2026 (test site only)
+   Lewis's "Trades rework (Sleeper layout)" canvas: the Trades page (trade
+   block, interest in your players, trade cards), Pick trade partners, the
+   season-by-season table on every trade card, and the trade icon as a button.
+   ========================================================================= */
+
+/* The trade icon is a button wherever it is drawn (components/TradeIconButton.js).
+   On the Roster rows and the player rows it keeps the batch-23 spot (top 8,
+   right 12, 22px picture) but the tap target is 36px around it. */
+.edfl-app .tib {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+}
+.edfl-app button.tib { cursor: pointer; border-radius: 8px; }
+.edfl-app button.tib:focus-visible { outline: 2px solid var(--neon); outline-offset: 1px; }
+.edfl-app .tib.is-busy { opacity: 0.55; cursor: progress; }
+.edfl-app .tib-img { display: block; border-radius: 5px; }
+.edfl-app .tib-img.is-none { opacity: 0.35; }
+.edfl-app .rc-tb.tib {
+  position: absolute;
+  top: 1px;
+  right: 5px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  pointer-events: auto;
+}
+.edfl-app .rc-tb.tib .tib-img { width: 22px; height: 22px; }
+.edfl-app .ca-btn.ca-tib { display: flex; align-items: center; justify-content: center; }
+.edfl-app .ca-btn.ca-tib .tib-img.is-none { opacity: 0.6; }
+.edfl-app .ca-tradelink { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; }
+
+/* One team's money by season (app/trades/SeasonImpact.js). */
+.edfl-app .sim { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.edfl-app .sim-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.edfl-app .sim-seg { display: inline-flex; gap: 6px; }
+.edfl-app .sim-seg button {
+  min-height: 36px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font: 600 12.5px var(--font-body), sans-serif; cursor: pointer;
+}
+.edfl-app .sim-seg button.is-on { background: var(--neon); border-color: var(--neon); color: var(--neon-ink); }
+.edfl-app .sim-seg button:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.edfl-app table.sim-table th[scope="row"] { white-space: nowrap; text-align: left; }
+.edfl-app table.sim-table td { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* The Trades page. */
+.edfl-app .trh-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.edfl-app .trh-top h1 { margin: 0; }
+.edfl-app .trh-sec { margin-top: 24px; }
+.edfl-app .trh-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.edfl-app .trh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.edfl-app .trh-chips button {
+  min-height: 36px; min-width: 44px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font: 600 13px var(--font-body), sans-serif; cursor: pointer;
+}
+.edfl-app .trh-chips button.is-on { background: var(--neon); border-color: var(--neon); color: var(--neon-ink); }
+.edfl-app .trh-chips button:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.edfl-app .trh-sort select {
+  min-height: 36px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--ink); font: 500 13px var(--font-body), sans-serif; padding: 0 8px;
+}
+.edfl-app .trh-interest { color: var(--c-dead); font-weight: 600; }
+.edfl-app .btn.trh-mini { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.edfl-app .trh-sm { display: block; font-size: 12px; color: var(--ink-2); }
+.edfl-app .trh-int { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.edfl-app .trh-int > li { padding: 10px 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.edfl-app .trh-int > li:first-child { border-top: 0; }
+.edfl-app .trh-int-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.edfl-app .trh-int-h .tib { width: 36px; height: 36px; }
+.edfl-app .trh-int-name { font-weight: 600; }
+.edfl-app .trh-int-t { display: flex; align-items: center; gap: 10px; padding-left: 46px; }
+.edfl-app .trh-int-t .trade-team { flex: 1; min-width: 0; }
+.edfl-app .trh-cards { display: grid; gap: 10px; }
+@media (min-width: 1024px) { .edfl-app .trh-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.edfl-app .trh-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.edfl-app .trh-card.is-incoming { border-color: var(--neon); }
+.edfl-app .trh-card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+.edfl-app .trh-dir { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.edfl-app .trh-gets { display: grid; gap: 6px; margin: 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.edfl-app .trh-side { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.edfl-app .trh-who { font-size: 12px; color: var(--ink-2); }
+.edfl-app .trh-what { font-weight: 600; overflow-wrap: anywhere; }
+.edfl-app .trh-pad { padding: 6px 12px 0; margin: 0; }
+.edfl-app .trh-acts { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px 12px; }
+
+/* Pick trade partners. */
+.edfl-app .trp-h h1 { margin: 0 0 4px; }
+.edfl-app .trp-sm { display: block; font-size: 12px; color: var(--ink-2); }
+.edfl-app .trp-cols {
+  display: flex; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  padding: 12px 0 110px; scroll-snap-type: x proximity;
+}
+.edfl-app .trp-col { flex: 0 0 168px; display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; }
+.edfl-app .trp-team {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px; border-radius: 10px;
+  border: 1px solid transparent; background: transparent; color: var(--ink); text-align: left; cursor: pointer;
+  font: inherit;
+}
+.edfl-app .trp-team:disabled { cursor: default; opacity: 1; }
+.edfl-app .trp-col.is-in .trp-team { background: color-mix(in srgb, var(--neon) 14%, transparent); }
+.edfl-app .trp-team:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.edfl-app .trp-team-id { display: flex; flex-direction: column; min-width: 0; }
+.edfl-app .trp-team-nm { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edfl-app .trp-tile { position: relative; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); opacity: 0.75; }
+.edfl-app .trp-col.is-in .trp-tile { opacity: 1; }
+.edfl-app .trp-tile.is-on { border: 2px solid var(--neon); }
+.edfl-app .trp-tile.is-off { opacity: 0.55; }
+.edfl-app .trp-pick {
+  display: flex; flex-direction: column; gap: 2px; width: 100%; min-height: 44px; padding: 8px 36px 8px 10px;
+  border: 0; background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer; border-radius: 10px;
+}
+.edfl-app .trp-tile.is-pick .trp-pick { padding-right: 10px; }
+.edfl-app .trp-pick:disabled { cursor: default; }
+.edfl-app .trp-pick:focus-visible { outline: 2px solid var(--neon); outline-offset: 1px; }
+.edfl-app .trp-nm { font-weight: 600; font-size: 14px; }
+.edfl-app .trp-blocked { font-size: 11px; font-weight: 600; color: var(--c-dead); }
+.edfl-app .trp-check { font-size: 11px; font-weight: 600; color: var(--neon); }
+.edfl-app .trp-tib { position: absolute; top: 2px; right: 2px; width: 32px; height: 32px; }
+.edfl-app .trp-dock {
+  position: sticky; bottom: 30px; display: flex; flex-direction: column; gap: 6px; padding: 12px 0;
+  background: var(--field); border-top: 1px solid var(--line); text-align: center;
+}

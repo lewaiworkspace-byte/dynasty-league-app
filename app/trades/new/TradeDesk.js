@@ -96,25 +96,52 @@ function Chips({ label, items, picked, onToggle }) {
   );
 }
 
-export default function TradeDesk({ teams, players, picks, needs, needsError, capRoom, capError, myTeamId, seasonYear, startWith }) {
+export default function TradeDesk({ teams, players, picks, needs, needsError, capRoom, capError, myTeamId, seasonYear, startWith, startPicks, startTeams, counter }) {
   const teamById = {};
   (teams || []).forEach(function (t) { teamById[t.id] = t; });
 
   // ---- The trade being built (owned here, so a "+" in the search adds to it).
-  // startWith (UI test batch 22, the Watchlist's Trade button): a contract id
-  // from ?with=. If it is one of the rows edfl_trade_targets() returned and not
-  // the owner's own, the trade starts with him on his team's side, exactly as
-  // addPlayer() below would put him; otherwise the desk opens empty.
-  const startRow = startWith
-    ? (players || []).find(function (p) { return p.contract_id === startWith && p.team_id !== myTeamId; }) || null
-    : null;
-  const [partners, setPartners] = useState(startRow ? [startRow.team_id] : []);
-  const [assets, setAssets] = useState(
-    startRow
-      ? [{ assetType: 'player', contractId: startRow.contract_id, playerId: startRow.player_id, fromTeamId: startRow.team_id, toTeamId: myTeamId }]
-      : []
-  );
-  const [view, setView] = useState(startRow ? 'build' : 'find'); // phone only: 'find' or 'build'
+  // The starting trade (trades.md): ?with= contract ids (the Watchlist's Trade
+  // button, the Pick partners screen; own players included), ?picks= pick ids
+  // and ?teams= partner teams, or ?counter= an offer awaiting this owner. Only
+  // ids that are rows this page read are used; anything else is dropped. With
+  // two teams the builder routes every asset to the other side itself.
+  const start = (function () {
+    if (counter && Array.isArray(counter.assets) && counter.assets.length > 0) {
+      return { partners: counter.partners.slice(), assets: counter.assets.slice() };
+    }
+    const byContract = {};
+    (players || []).forEach(function (p) { byContract[p.contract_id] = p; });
+    const byPick = {};
+    (picks || []).forEach(function (k) { byPick[k.id] = k; });
+    const partnerList = [];
+    function addPartner(t) { if (t && t !== myTeamId && partnerList.indexOf(t) === -1 && teamById[t]) partnerList.push(t); }
+    (startTeams || []).forEach(addPartner);
+    const list = [];
+    (startWith || []).forEach(function (id) {
+      const p = byContract[id];
+      if (!p) return;
+      addPartner(p.team_id);
+      list.push({ assetType: 'player', contractId: p.contract_id, playerId: p.player_id, fromTeamId: p.team_id, toTeamId: '' });
+    });
+    (startPicks || []).forEach(function (id) {
+      const k = byPick[id];
+      if (!k) return;
+      addPartner(k.teamId);
+      list.push({ assetType: 'pick', draftPickId: k.id, fromTeamId: k.teamId, toTeamId: '' });
+    });
+    const involved = myTeamId ? [myTeamId].concat(partnerList) : partnerList;
+    const keep = list.filter(function (a) { return involved.indexOf(a.fromTeamId) >= 0; }).map(function (a) {
+      if (partnerList.length === 1) {
+        return Object.assign({}, a, { toTeamId: a.fromTeamId === myTeamId ? partnerList[0] : myTeamId });
+      }
+      return a;
+    });
+    return { partners: partnerList, assets: keep };
+  })();
+  const [partners, setPartners] = useState(start.partners);
+  const [assets, setAssets] = useState(start.assets);
+  const [view, setView] = useState(start.partners.length > 0 ? 'build' : 'find'); // phone only: 'find' or 'build'
 
   // ---- The search.
   const [search, setSearch] = useState('');
@@ -432,6 +459,7 @@ export default function TradeDesk({ teams, players, picks, needs, needsError, ca
             assets={assets}
             setAssets={setAssets}
             onFindMore={function () { setView('find'); }}
+            counterOf={counter ? counter.tradeId : null}
           />
         </div>
       </div>

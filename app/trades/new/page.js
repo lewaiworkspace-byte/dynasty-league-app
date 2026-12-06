@@ -7,7 +7,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs';
 
 export const revalidate = 0;
 
-export const metadata = { title: 'Find a Trade' };
+export const metadata = { title: 'Build a Trade' };
 
 // THE TRADE DESK -- UI test batch 14, November 14, 2026 (test site only).
 //
@@ -34,13 +34,38 @@ export const metadata = { title: 'Find a Trade' };
 // him exactly as a "+" in the search would, and only if the id is one of the
 // rows edfl_trade_targets() returned and not the owner's own; anything else is
 // ignored. Everything about the trade is still judged by the same functions.
-const CONTRACT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+//
+// TRADES REWORK (UI test, December 2026; Lewis's "Trades rework (Sleeper
+// layout)" canvas): ?with= may name several contracts (comma separated, from
+// the Pick partners screen, own players included), ?picks= draft picks and
+// ?teams= partner teams; ?counter=<trade id> opens the builder with an offer
+// awaiting the owner already in it, to change and send back as a counter
+// (counter_trade() declines the offer and sends the counter together). All of
+// it is a starting point: TradeDesk keeps only ids that are rows this page
+// read, and the database judges the trade as it always has.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MAX_START = 30;
+
+function idList(v) {
+  if (typeof v !== 'string' || !v) return [];
+  return v.split(',').map(function (x) { return x.trim(); }).filter(function (x) { return UUID.test(x); }).slice(0, MAX_START);
+}
 
 export default async function NewTradePage({ searchParams }) {
   const me = await getCurrentTeamOwner();
-  const withParam = searchParams && typeof searchParams.with === 'string' ? searchParams.with : '';
-  const withId = CONTRACT_ID.test(withParam) ? withParam : null;
-  if (!me) redirect('/login?next=' + encodeURIComponent('/trades/new' + (withId ? '?with=' + withId : '')));
+  const sp = searchParams || {};
+  const withIds = idList(sp.with);
+  const pickIds = idList(sp.picks);
+  const teamParam = idList(sp.teams);
+  const counterId = idList(sp.counter)[0] || null;
+  if (!me) {
+    const qs = [];
+    if (withIds.length) qs.push('with=' + withIds.join(','));
+    if (pickIds.length) qs.push('picks=' + pickIds.join(','));
+    if (teamParam.length) qs.push('teams=' + teamParam.join(','));
+    if (counterId) qs.push('counter=' + counterId);
+    redirect('/login?next=' + encodeURIComponent('/trades/new' + (qs.length ? '?' + qs.join('&') : '')));
+  }
 
   const supabase = await createSupabaseServerClient();
 
@@ -112,6 +137,32 @@ export default async function NewTradePage({ searchParams }) {
     return a.round - b.round;
   });
 
+  // ?counter=: the offer's own rows, read through RLS (a party may read it).
+  // Used only while it is still open and the owner's team has not answered.
+  let counter = null;
+  if (counterId) {
+    const [{ data: ct }, { data: cParties }, { data: cAssets }] = await Promise.all([
+      supabase.from('trades').select('id, status').eq('id', counterId).maybeSingle(),
+      supabase.from('trade_parties').select('team_id, accepted_at, declined_at').eq('trade_id', counterId),
+      supabase
+        .from('trade_assets')
+        .select('asset_type, contract_id, player_id, draft_pick_id, from_team_id, to_team_id')
+        .eq('trade_id', counterId),
+    ]);
+    const mine = (cParties || []).find(function (p) { return p.team_id === me.team_id; });
+    if (ct && ct.status === 'proposed' && mine && !mine.accepted_at && !mine.declined_at) {
+      counter = {
+        tradeId: counterId,
+        partners: (cParties || []).map(function (p) { return p.team_id; }).filter(function (t) { return t !== me.team_id; }),
+        assets: (cAssets || []).map(function (a) {
+          return a.asset_type === 'player'
+            ? { assetType: 'player', contractId: a.contract_id, playerId: a.player_id, fromTeamId: a.from_team_id, toTeamId: a.to_team_id }
+            : { assetType: 'pick', draftPickId: a.draft_pick_id, fromTeamId: a.from_team_id, toTeamId: a.to_team_id };
+        }),
+      };
+    }
+  }
+
   const capRoom = {};
   (capResult.data || []).forEach(function (r) { capRoom[r.team_id] = r.cap_space_remaining; });
 
@@ -128,7 +179,10 @@ export default async function NewTradePage({ searchParams }) {
         capError={capResult.error ? capResult.error.message || 'unknown error' : null}
         myTeamId={me.team_id}
         seasonYear={seasonYear}
-        startWith={withId}
+        startWith={withIds}
+        startPicks={pickIds}
+        startTeams={teamParam}
+        counter={counter}
       />
     </main>
   );

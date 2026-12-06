@@ -9,11 +9,25 @@ paths:
 
 The shared impact cards and what each trade table answers.
 
-- **`/trades`' list rows break between teams, never inside a name** (UI test batch 3, October
-  19): each name in the Teams cell is its own `.trade-team` nowrap span, because `.team-name`
-  is nowrap and one long pairing held the table 91px wider than a 641px screen. On a phone the
-  Status cell (`.trade-status`) may wrap, so a draft's Discard drops below "Draft — not sent"
-  instead of running off its card. Keep both if the row is rebuilt.
+- **`/trades` is the Trades home** (Trades rework, UI test, December 2026; Lewis's "Trades rework
+  (Sleeper layout)" canvas): the league trade block (`TradeBlockList.js`, rows from
+  `edfl_trade_block_rows()`, a position filter and a sort that only choose and order those rows),
+  "Interest in your players" (`edfl_my_trade_interest()`: only the holder sees which teams), and
+  every trade as a card (waiting on you with Review and Counter, in progress, your drafts,
+  history). Each team name on a card is its own `.trade-team` nowrap span (batch 3's lesson).
+  Lewis deletes explanatory footnotes on these screens: an explanation goes in the explain icon.
+- **The trade icon is one button everywhere** (`components/TradeIconButton.js`,
+  `iconActions.js`): your player, on or off the block (`trade_block_set`, source `card`); anyone
+  else's, your interest on or off (`edfl_trade_interest_toggle()`: league-visible, back to
+  private when withdrawn). The picture after a tap is re-read from
+  `edfl_team_roster_trade_icons()`, never guessed.
+- **`/trades/partners` is Pick trade partners** (Sleeper's Select Trade Partners): a column per
+  team from `edfl_trade_partner_rows()`, which also says whether each contract can be traded now
+  (`can_trade`, `blocked_label` "No longer under contract", Lewis, December 5, 2026). Start trade
+  proposal opens `/trades/new?teams=&with=&picks=`.
+- **A counter is `/trades/new?counter=<trade id>`**: the builder starts with the offer's own
+  assets (read only while it is open and this team has not answered) and Send calls
+  `counter_trade()`, which declines the offer as "Countered" and sends the draft together.
 - **A shared impact component stays shared.** An owner reads those figures before
   accepting; the officer reads them before executing. Two renderers would drift and an
   owner would accept one set of numbers while another was acted on.
@@ -34,12 +48,17 @@ The shared impact cards and what each trade table answers.
   database, Database Reference §15): `app/trades/NeedsTiles.js` draws and words their rows and
   never counts a starter, and the filters' OR-within / AND-across rule is the function's. Do not
   add a client copy of the need definition or of the filter logic.
-- **`/trades/new?with=<contract id>` starts the trade with that player on his team's side**
-  (UI test batch 22, November 15, 2026: the Watchlist's Trade button). TradeDesk takes it as
-  `startWith` and only uses an id that is one of `edfl_trade_targets()`'s rows and not the
-  owner's own, building the same asset `addPlayer()` builds; anything else opens the desk empty.
-  It is a starting point, never a decision.
+- **`/trades/new?with=<contract ids>` starts the trade with those players in it** (UI test batch
+  22, the Watchlist's Trade button; since the Trades rework a comma list, own players included,
+  with `?picks=` and `?teams=`). TradeDesk only uses ids that are rows the page read
+  (`edfl_trade_targets()`, the unused picks); anything else is dropped. It is a starting point,
+  never a decision.
 - **No trade balance, odds of acceptance or "worth" on the desk** (Lewis, November 11, 2026). The
   builder's money chart draws `trade_savings()`'s own fields for your team (`cap_added`,
   `cap_if_kept`, `dead_cap`) once the trade is reviewed; nothing is netted in JavaScript.
   "Review trade" is the draft write and `TradeImpactCards` the rule checks, as before.
+- **Every trade card shows every applicable season** (Lewis, December 5, 2026: "impacts for all
+  applicable years"): `SeasonImpact.js` inside `TradeImpactCards`, one column per season, rows
+  Takes on / Sheds / Dead money / Net and a Total, with a Cap / Owner Cash switch, all
+  `trade_savings()` verbatim. It is drawn on the builder, the trade page and the officer's page
+  alike; keep it inside the shared component.

@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import ExplainButton from '../../../components/ExplainButton';
+import TradeIconButton from '../../../components/TradeIconButton';
 import { toggleWatchlist } from '../../players/actions';
 
 // THE CARDS' ACTION BOXES -- UI test batch 32, November 21, 2026.
@@ -21,14 +22,18 @@ import { toggleWatchlist } from '../../players/actions';
 // ink, disabled), never hidden and never a link that opens on nothing.
 //
 //   OwnActions    the owner's own player: Restructure, Extend, Pay cut, Trade
-//                 block, Trade, Cut/Waive. Extend, Pay cut and Trade block are
-//                 not built (greyed). Trade opens the Trade desk (the Mini card
-//                 shows it as his trade-block icon, the Full card as a word).
+//                 block, Trade, Cut/Waive. Extend and Pay cut are not built
+//                 (greyed). Trade block is his trade-block icon, and a tap puts
+//                 him on or off the block (Trades rework, December 2026). Trade
+//                 opens the Trade desk.
 //   OtherActions  another owner's player: Watch (the Roster/Players
-//                 clipboard), Trade (his trade-block icon; opens the desk with
-//                 him added), Poach (opens the bid form at his floor), Claim
-//                 (opens the waiver claim). Poach and Claim are open only when
-//                 the Players screen would offer them.
+//                 clipboard), Trade (his trade-block icon; a tap shows or
+//                 withdraws your interest, Lewis, December 5, 2026; "Propose a
+//                 trade" under the grid opens the desk with him added), Poach
+//                 (opens the bid form at his floor), Claim (opens the waiver
+//                 claim). Poach and Claim are open only when the Players screen
+//                 would offer them.
+//   The icon's tap is components/TradeIconButton.js, the same everywhere.
 
 const TRADE_ICON = {
   none: { src: '/icons/trade-block/trade-block-none.png', words: 'not on the trade block, no interest' },
@@ -45,11 +50,7 @@ function TradeImg({ state }) {
   );
 }
 
-function tradeWords(state) {
-  return (TRADE_ICON[state] || TRADE_ICON.none).words;
-}
-
-export function OwnActions({ variant, teamId, contractId, tradeIcon }) {
+export function OwnActions({ variant, teamId, contractId, playerId, name, tradeIcon }) {
   const mini = variant === 'mini';
   return (
     <div className={'ca-grid is-three' + (mini ? ' is-mini' : '')}>
@@ -62,23 +63,19 @@ export function OwnActions({ variant, teamId, contractId, tradeIcon }) {
       <button type="button" className="ca-btn is-off" disabled title="Take less money for the rest of his contract. Not built yet.">
         Pay cut
       </button>
-      <button type="button" className="ca-btn is-off" disabled title="Tell the league he is available. Not built yet.">
-        Trade block
-      </button>
-      {mini ? (
-        <a
-          className="ca-btn is-icon"
-          href="/trades/new"
-          aria-label={'Trade. He is ' + tradeWords(tradeIcon) + '.'}
-          title={'Opens the Trade desk. He is ' + tradeWords(tradeIcon) + '.'}
-        >
-          <TradeImg state={tradeIcon} />
-        </a>
-      ) : (
-        <a className="ca-btn" href="/trades/new" title="Opens the Trade desk.">
-          Trade
-        </a>
-      )}
+      <TradeIconButton
+        className="ca-btn is-icon ca-tib"
+        size={30}
+        state={tradeIcon || 'none'}
+        mine
+        contractId={contractId}
+        playerId={playerId}
+        teamId={teamId}
+        name={name}
+      />
+      <a className="ca-btn" href="/trades/new" title="Opens the Trade desk.">
+        Trade
+      </a>
       {teamId ? (
         <a
           className="ca-btn"
@@ -153,7 +150,7 @@ function Cell({ label, about, children }) {
   );
 }
 
-export function OtherActions({ playerId, name, canWatch, watching, tradeHref, tradeIcon, poachHref, claimHref, error }) {
+export function OtherActions({ playerId, name, canWatch, watching, tradeHref, tradeIcon, contractId, holderTeamId, poachHref, claimHref, error }) {
   return (
     <>
       <div className="ca-grid is-four edfl-explain-host">
@@ -179,16 +176,24 @@ export function OtherActions({ playerId, name, canWatch, watching, tradeHref, tr
           label="Trade"
           about={
             <p>
-              Opens a trade with his owner, with him already added. The icon is his trade block status: faint, not
-              on the block; red arrow, other owners are interested; green arrow, on the block; both arrows, on the
-              block with interest.
+              His trade block status: faint, not on the block; red arrow, other owners are interested; green arrow,
+              on the block; both arrows, on the block with interest. Tap it to show or withdraw your interest: the
+              whole league sees that there is interest, and only his owner sees that it is you. Withdrawing leaves
+              him on your private watchlist.
             </p>
           }
         >
           {tradeHref ? (
-            <a className="ca-btn is-icon" href={tradeHref} aria-label={'Trade. He is ' + tradeWords(tradeIcon) + '.'}>
-              <TradeImg state={tradeIcon} />
-            </a>
+            <TradeIconButton
+              className="ca-btn is-icon ca-tib"
+              size={30}
+              state={tradeIcon || 'none'}
+              contractId={contractId}
+              playerId={playerId}
+              teamId={holderTeamId}
+              name={name}
+              canTap={Boolean(canWatch)}
+            />
           ) : (
             <button type="button" className="ca-btn is-icon is-off" disabled title="He is not on a roster, so there is no one to trade with.">
               <TradeImg state="none" />
@@ -234,6 +239,11 @@ export function OtherActions({ playerId, name, canWatch, watching, tradeHref, tr
           )}
         </Cell>
       </div>
+      {tradeHref ? (
+        <a className="ca-tradelink" href={tradeHref}>
+          Propose a trade for him
+        </a>
+      ) : null}
       {error ? <p className="form-error">The buttons&rsquo; states could not be read: {error}. They are greyed until they can.</p> : null}
     </>
   );

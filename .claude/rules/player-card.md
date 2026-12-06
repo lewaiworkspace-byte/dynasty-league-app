@@ -100,11 +100,14 @@ Opened in the pop-up sheet, rounded two ways on purpose, and honest about a play
   notes "Just grey out things that aren't a capability yet" and "Yes, add an Actions box"; this
   supersedes the batch 6 and batch 10 notes that the Actions box was the owner's only and that the
   Mini card had none). **Own player:** Restructure (`/restructure`), Extend, Pay cut, Trade block,
-  Trade (the Trade desk, `/trades/new`; the Mini card draws it as his trade-block icon) and
-  Cut/Waive (the Roster tab's Cut dialog, `?tab=roster&cut=<contract>`). Extend, Pay cut and Trade
-  block are **not built and are drawn greyed** (dashed, disabled); Move left the Full card (the Mini
+  Trade (the Trade desk, `/trades/new`) and
+  Cut/Waive (the Roster tab's Cut dialog, `?tab=roster&cut=<contract>`). Extend and Pay cut are
+  **not built and are drawn greyed** (dashed, disabled); Trade block is his trade-block icon as a
+  button (`components/TradeIconButton.js`, Trades rework, December 2026: a tap puts him on or off
+  the block). Move left the Full card (the Mini
   card's Roster spot buttons do it). **Another owner's player:** Watch (the Roster/Players clipboard,
-  `toggleWatchlist`), Trade (his trade-block icon, opens `/trades/new?with=<contract id>`), Poach
+  `toggleWatchlist`), Trade (his trade-block icon as the same button: a tap shows or withdraws
+  your interest; "Propose a trade for him" under the grid opens `/trades/new?with=<contract id>`), Poach
   (`/poaching?bid=<id>`) and Claim (`/players/claim/<placement>`), each with an explain icon; Poach
   and Claim are open only when `edfl_players_rows_v3()` (p_ids) says `action` is `poach` / `claim`,
   otherwise greyed. **The buttons decide nothing:** `loadActions.js` reads the database's columns

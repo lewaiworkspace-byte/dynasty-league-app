@@ -137,15 +137,16 @@ A team's page (no longer Home since batch 42): its three views, the Overview's b
 - **The trade block icon on every Roster row** (UI test batch 23, November 15, 2026: Lewis's
   Roster canvas, board OptC-390-TradeKey, "perfect"). Lewis's `Trade_Block_Icon.png` in four
   versions (`public/icons/trade-block/`): `none` drawn faint (not on the block, no interest),
-  `interest` (red arrow), `block` (green arrow), `both`. 22px at the row's top-right (top 8,
-  right 12, `.rc-tb` in kit.css), the points below it. **Display only: an `<img>` with alt and
-  title, never a button.** Putting a player on the block and seeing who is interested belong
-  to the separate Trade Block page (Lewis, Nov 15: "I will build a separate Trade Block page").
-  **The state word is a column of `edfl_team_roster_trade_icons(team)`** (`page.js`, session
-  client, passed as `tradeIcons` keyed by contract id); interest counts only other teams'
-  markers that are not private and that both the holder and the person looking may already
-  see. **Do not work out the state in JavaScript**, and do not count private markers until
-  the Trade Block page rules on them. A failed read is shown in red and draws no icon.
+  `interest` (red arrow), `block` (green arrow), `both`. 22px at the row's top-right (`.rc-tb`
+  in kit.css), the points below it. **Since the Trades rework (December 2026) it is a button,
+  `components/TradeIconButton.js`, the same tap everywhere** (Lewis, December 5: on your own
+  player it puts him on or off the block; on another team's player it shows or withdraws your
+  interest, league-visible, and only the holder sees which teams). **The state word is a column
+  of `edfl_team_roster_trade_icons(team)`** (`page.js`, session client, passed as `tradeIcons`
+  keyed by contract id); interest counts only other teams' markers that are not private and
+  that both the holder and the person looking may already see. **Do not work out the state in
+  JavaScript**: after a tap the picture is re-read from the same function. A failed read is
+  shown in red and draws no icon.
 - **The roster's order is the projection, set in `page.js` and never re-sorted** (Lewis's
   ruling, batch 5: "the row order should be by highest projected fantasy points"). Highest
   `player_week_projections.proj_points` for the projection week first (the matchup tile's week,

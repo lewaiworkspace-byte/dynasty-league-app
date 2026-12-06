@@ -143,6 +143,38 @@ export async function submitTrade(tradeId) {
 }
 
 /**
+ * Send a draft as a counter to an offer awaiting you (Trades rework, UI test,
+ * December 2026). counter_trade() declines the offer with the reason
+ * "Countered" and sends the draft, together or not at all; it returns its
+ * refusal as { ok:false, message }, and submit_trade()'s and decline_trade()'s
+ * refusals come back through it verbatim.
+ */
+export async function counterTrade(originalTradeId, draftTradeId) {
+  const me = await getCurrentTeamOwner();
+  if (!me) {
+    return { ok: false, message: 'You must be signed in as a team owner to counter a trade.' };
+  }
+  if (!originalTradeId || !draftTradeId) {
+    return { ok: false, message: 'Review your counter before sending it.' };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc('counter_trade', {
+    p_original: originalTradeId,
+    p_draft: draftTradeId,
+  });
+
+  if (error) {
+    return { ok: false, message: error.message || 'The counter could not be sent.' };
+  }
+  if (!data || data.ok !== true) {
+    return { ok: false, message: (data && data.message) || 'The counter could not be sent.' };
+  }
+  revalidateTradeSurfaces();
+  return { ok: true, data };
+}
+
+/**
  * Accept, as one of the parties.
  *
  * THE LAST ACCEPTANCE FREEZES THE SETTLEMENT. When the final party accepts,

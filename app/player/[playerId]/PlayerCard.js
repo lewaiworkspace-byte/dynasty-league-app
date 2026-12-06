@@ -476,6 +476,8 @@ export default function PlayerCard({
                   variant="full"
                   teamId={header.current_team_id}
                   contractId={header.current_contract_id}
+                  playerId={header.player_id}
+                  name={header.full_name}
                   tradeIcon={actions ? actions.tradeIcon : null}
                 />
               ) : (
@@ -490,6 +492,8 @@ export default function PlayerCard({
                       : null
                   }
                   tradeIcon={actions ? actions.tradeIcon : null}
+                  contractId={actions ? actions.tradeContractId : null}
+                  holderTeamId={header.current_team_id}
                   poachHref={
                     actions && actions.row && actions.row.action === 'poach' ? '/players/offer/' + header.player_id : null
                   }

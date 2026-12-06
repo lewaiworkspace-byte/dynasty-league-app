@@ -11,6 +11,7 @@ import {
   updateDraft,
   discardDraft,
   submitTrade,
+  counterTrade,
   loadTradePreview,
   loadNeedsAfter,
 } from '../actions';
@@ -19,6 +20,12 @@ import NeedsTiles, { NeedsKey, rowsBySlot, shortNow, spareNow, shortSentence, SL
 import { ContractStrip, PlayerTags, RankChip, contractWords } from './deskBits';
 
 // THE TRADE BUILDER -- UI test batch 14, November 14, 2026 (board TrG-390).
+//
+// Trades rework (UI test, December 2026): with counterOf (the desk's
+// ?counter=<trade id>) the builder is a counter: titled "Counter <team>", and
+// Send calls counter_trade(), which declines the offer as "Countered" and sends
+// this draft together. A refusal now sits above the Review / Send buttons and
+// clears as soon as the trade changes.
 //
 // "Trade with <team>": a card per team ("You send", "<Team> sends") with its cap
 // room and its Short / Spare chips, the assets moving, and an "Add another
@@ -55,7 +62,7 @@ const NEEDS_DEBOUNCE_MS = 300;
 
 export default function TradeBuilder({
   teams, players, picks, needs, capRoom, capError, myTeamId,
-  partners, setPartners, assets, setAssets, onFindMore,
+  partners, setPartners, assets, setAssets, onFindMore, counterOf,
 }) {
   const router = useRouter();
   const teamById = {};
@@ -107,6 +114,10 @@ export default function TradeBuilder({
     function () {
       setStale(true);
       setConfirmingSend(false);
+      // A refusal is about the trade as it was; once the trade changes it no
+      // longer applies, so it goes (it used to stay after the player it named
+      // had been taken out).
+      setError('');
     },
     [assets, partners, note]
   );
@@ -217,7 +228,9 @@ export default function TradeBuilder({
     if (!confirmingSend) { setConfirmingSend(true); return; }
     setBusy(true);
     setError('');
-    submitTrade(tradeId)
+    // A counter (Trades rework, December 2026) is sent by counter_trade(),
+    // which declines the offer as "Countered" and sends this draft together.
+    (counterOf ? counterTrade(counterOf, tradeId) : submitTrade(tradeId))
       .then(function (result) {
         if (!result.ok) { setError(result.message); setConfirmingSend(false); return; }
         router.push('/trades/' + tradeId);
@@ -245,9 +258,10 @@ export default function TradeBuilder({
 
   const legalityBlocking = preview && preview.legality && preview.legality.length > 0;
   const partnerNames = partners.map(function (t) { return (teamById[t] || {}).name || 'Unknown team'; });
+  const partnerWords = partnerNames.length <= 1 ? partnerNames.join('') : partnerNames.slice(0, -1).join(', ') + ' and ' + partnerNames[partnerNames.length - 1];
   const title = partners.length === 0
     ? 'Start a trade'
-    : 'Trade with ' + (partnerNames.length <= 1 ? partnerNames.join('') : partnerNames.slice(0, -1).join(', ') + ' and ' + partnerNames[partnerNames.length - 1]);
+    : (counterOf ? 'Counter ' : 'Trade with ') + partnerWords;
 
   // ---- "What this trade does": starters before and after, in words.
   function changeLines(teamId) {
@@ -323,8 +337,6 @@ export default function TradeBuilder({
         <h2 className="tdk-btitle">{title}</h2>
         <button type="button" className="tdk-linkb tdk-ph" onClick={onFindMore}>&larr; Find more players</button>
       </div>
-
-      {error ? <div className="form-error">{error}</div> : null}
 
       <div className="tdk-fg">
         <span className="tdk-fl">Trade with<span className="tdk-any">pick one or more teams</span></span>
@@ -602,6 +614,8 @@ export default function TradeBuilder({
         <TradeImpactCards rows={preview.impact} legality={preview.legality} savings={preview.savings} savingsError={preview.savingsError} />
       ) : null}
 
+      {error ? <div className="form-error" role="alert">{error}</div> : null}
+
       {partners.length > 0 ? (
         <div className="tdk-bdock">
           {!preview || stale ? (
@@ -614,10 +628,14 @@ export default function TradeBuilder({
           ) : (
             <>
               <button type="button" className="btn" onClick={handleSend} disabled={busy || legalityBlocking}>
-                {busy ? 'Working…' : confirmingSend ? 'Press again to send' : 'Send to ' + partnerNames.join(' and ')}
+                {busy ? 'Working…' : confirmingSend ? 'Press again to send' : (counterOf ? 'Send counter to ' : 'Send to ') + partnerNames.join(' and ')}
               </button>
               {legalityBlocking ? (
                 <div className="tdk-sm">This trade cannot be sent while it breaks a rule. Change the assets and review again.</div>
+              ) : confirmingSend && counterOf ? (
+                <div className="tdk-sm">
+                  Sending turns down their offer with the reason &ldquo;Countered&rdquo; and sends yours, which counts as your acceptance.
+                </div>
               ) : confirmingSend ? (
                 <div className="tdk-sm">
                   Sending shows the trade to the other owners in it and counts as your acceptance. You may offer the same players or picks in other trades; once one naming them is accepted by every party, the others are cancelled.

@@ -225,6 +225,8 @@ export default function MiniPlayerCard(props) {
               variant="mini"
               teamId={props.teamId}
               contractId={c ? c.id : null}
+              playerId={p.id}
+              name={p.full_name}
               tradeIcon={props.actions ? props.actions.tradeIcon : null}
             />
           ) : (
@@ -237,6 +239,8 @@ export default function MiniPlayerCard(props) {
                 props.actions && props.actions.tradeContractId && c ? '/trades/new?with=' + props.actions.tradeContractId : null
               }
               tradeIcon={props.actions ? props.actions.tradeIcon : null}
+              contractId={props.actions ? props.actions.tradeContractId : null}
+              holderTeamId={props.teamId || null}
               poachHref={props.actions && props.actions.row && props.actions.row.action === 'poach' ? '/players/offer/' + p.id : null}
               claimHref={
                 props.actions && props.actions.row && props.actions.row.action === 'claim' && props.actions.row.placement_id

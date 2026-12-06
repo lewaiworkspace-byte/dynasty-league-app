@@ -213,6 +213,14 @@ export default function TradePanel(props) {
                   {busy ? 'Working…' : confirming ? 'Press again to accept' : 'Accept'}
                 </button>
               )}
+              {/* Trades rework (December 2026): Counter opens the builder with this
+                  offer in it; counter_trade() declines it and sends the counter
+                  together, so it is offered only while this team can still answer. */}
+              {canAccept && (
+                <a className="btn btn-quiet" href={'/trades/new?counter=' + tradeId}>
+                  Counter
+                </a>
+              )}
               {canDecline && (
                 <button
                   type="button"

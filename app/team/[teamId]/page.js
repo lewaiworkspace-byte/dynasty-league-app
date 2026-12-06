@@ -1315,6 +1315,7 @@ export default async function TeamPage({ params, searchParams }) {
           rowExtraError={rowExtraError}
           tradeIcons={tradeIcons}
           tradeIconsError={tradeIconsError}
+          canTradeTap={Boolean(me)}
           comingUp={comingUpRows}
           positionRankings={positionRankings}
           positionRankingsError={positionRankingsError}

@@ -27,6 +27,10 @@ import { RosterFace } from '../app/team/[teamId]/RosterList';
 //   action     buttons or a form for the row. Drawn UNDER the link, never in
 //              it: a button inside a link swallows its own click.
 //   rowClass   extra classes on the <li> (rc-ct-rookie, rc-ct-practice ...)
+//   corner     an element pinned to the row's top-right corner, outside the
+//              link (Trades rework, December 2026: the trade icon button, as on
+//              the Roster tab's rows). The row gains has-tb so the figures on
+//              the right sit below it.
 
 const POSITIONS = ['QB', 'RB', 'WR', 'TE', 'K'];
 const CT = { 'ct-rookie': 'rc-ct-rookie', 'ct-practice': 'rc-ct-practice' };
@@ -48,7 +52,8 @@ export default function PlayerRow(props) {
     'rc-row edfl-pr' +
     (props.markerClass && CT[props.markerClass] ? ' ' + CT[props.markerClass] : '') +
     (props.rowClass ? ' ' + props.rowClass : '') +
-    (props.action ? ' has-act' : '');
+    (props.action ? ' has-act' : '') +
+    (props.corner ? ' has-tb' : '');
 
   const inner = (
     <>
@@ -107,6 +112,7 @@ export default function PlayerRow(props) {
       ) : (
         <div className="rc-rowlink">{inner}</div>
       )}
+      {props.corner || null}
       {props.action ? <div className="edfl-pr-act">{props.action}</div> : null}
     </li>
   );
