@@ -72,12 +72,53 @@ function SignedContract({ c }) {
  * position, verbatim (edfl_agency_talk 'standing.ask', a demand or a comparable line); the last offer
  * is the owner's own terms with the database's total, PPV and share. No sealed figure.
  */
-function Standing({ s }) {
+/**
+ * PLAYER NEGOTIATING PATIENCE (Lewis, Dec 6 9:30 AM ET: "a small bar graph ... with red, yellow, green and
+ * numbers"). One row per level the engine counts (PAM-81): each segment is one offer at that level, the last
+ * segment is the offer that ends talks. Counts and limits are edfl_agency_talk().patience, the engine's own
+ * figures; the colour only says how many offers at that level are left before the one that ends talks
+ * (two or more green, one yellow, none red).
+ */
+const LEVEL = { low: 'Low offers', close: 'Close offers' };
+function Patience({ p }) {
+  if (!p) return null;
+  const rows = ['low', 'close'].filter((k) => p[k] && Number(p[k].ends_on) > 0);
+  if (rows.length === 0) return null;
+  return (
+    <section className="ag-pat" aria-label="Player negotiating patience">
+      <div className="ag-stand-h">Player negotiating patience</div>
+      {rows.map((k) => {
+        const ends = Number(p[k].ends_on);
+        const used = Math.min(Number(p[k].used) || 0, ends);
+        const safe = Math.max(ends - 1 - used, 0);
+        const tone = safe >= 2 ? 'good' : safe === 1 ? 'warn' : 'bad';
+        const note = safe === 0
+          ? 'the next one ends talks'
+          : safe + ' more before the one that ends talks';
+        return (
+          <div key={k} className="ag-pat-r">
+            <span className="ag-pat-l">{LEVEL[k]}</span>
+            <span className={'ag-pat-bar is-' + tone} aria-hidden="true">
+              {Array.from({ length: ends }, (_, i) => (
+                <span key={i} className={'ag-pat-seg' + (i < used ? ' is-used' : '') + (i === ends - 1 ? ' is-last' : '')} />
+              ))}
+            </span>
+            <span className="ag-pat-n">{used} of {ends} used · {note}</span>
+          </div>
+        );
+      })}
+      <div className="ag-pat-foot">An offensively low offer ends talks at once.</div>
+    </section>
+  );
+}
+
+function Standing({ s, patience }) {
   const ask = s && s.ask;
   const last = s && s.last_offer;
-  if (!ask && !last) return null;
+  if (!ask && !last && !patience) return null;
   return (
     <section className="ag-stand" aria-label="Where it stands">
+      {patience}
       {ask ? (
         <div className="ag-stand-r">
           <div className="ag-stand-h">His ask</div>
@@ -114,6 +155,7 @@ export default async function TalkPage({ params }) {
   const chat = (
     <>
       <AgencyChat lines={t.lines} />
+      {open ? <Patience p={t.patience} /> : null}
       {open ? <TalkMoves talkId={t.id} /> : null}
       {!open && t.can_answer_revisit ? <RevisitAnswer talkId={t.id} /> : null}
     </>
@@ -136,7 +178,7 @@ export default async function TalkPage({ params }) {
       </div>
       {t.contract ? <SignedContract c={{ ...t.contract, player_id: t.player_id }} /> : null}
       <OfferBuilder mode="talk" targetId={t.id} canSend={Boolean(t.can_offer)} blockedNote={blocked} negotiation={chat}
-        standing={<Standing s={t.standing} />}
+        standing={<Standing s={t.standing} patience={open ? <Patience p={t.patience} /> : null} />}
         startTerms={t.standing && t.standing.last_offer ? t.standing.last_offer.terms : null} />
     </main>
   );
