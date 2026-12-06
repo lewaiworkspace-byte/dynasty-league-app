@@ -42,12 +42,3 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
   toward zero (Lewis: "round down to whole numbers"), so a -56.21 difference reads -56.
 - **The explanations are behind the explain icon beside the heading**, never a paragraph on the
   page (ui-patterns.md). A team count in them comes from data, never a literal.
-- **The Standings box is split by division** (Lewis, December 6, 2026: "the regular standings in
-  the League tab need to be by division"), because the playoff byes go to division winners. Each
-  division is ordered by `division_pos`, which the standings part of `edfl_league_page_reads`
-  takes from `edfl_rank_teams` over that division: the same order the playoff seeding uses, so
-  the box never names a different division leader than the seeding. **Do not order a division
-  in JavaScript, and do not use the view's `division_rank`** (record and points for only, no
-  tie-breakers). If a row comes back without `division` or `division_pos`, the box shows the
-  one overall table (`standingsByDivision` returns null) rather than guess a split. The full
-  `/standings` page is still one overall table.

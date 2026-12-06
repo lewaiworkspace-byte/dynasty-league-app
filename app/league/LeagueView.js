@@ -4,7 +4,7 @@ import { formatRoom } from '../../lib/formatMoney';
 import { formatMonthDay } from '../../lib/formatDate';
 import { designationFor, CHANGE_LABELS } from '../../lib/injuryReport';
 import { daysBetween } from '../calendar/calendarModel';
-import { RECENT_DAYS, shortDay, weekdayOf, standingsBar, signed, standingsByDivision } from './leagueModel';
+import { RECENT_DAYS, shortDay, weekdayOf, standingsBar, signed } from './leagueModel';
 
 /**
  * THE LEAGUE PAGE'S MARKUP -- November 14, 2026 (UI test batch 15).
@@ -73,12 +73,6 @@ export default function LeagueView(props) {
     dates, calError,
   } = props;
   const TX_CAP = txCap;
-  // Standings by division (Lewis, December 6, 2026); one overall table only
-  // when the read carries no division order (leagueModel.standingsByDivision).
-  const divisions = standingsByDivision(standings);
-  const groups = divisions
-    ? divisions.map(function (d) { return { key: 'd' + d.division, label: 'Division ' + d.division, rows: d.rows }; })
-    : [{ key: 'all', label: null, rows: standings }];
 
   function teamOf(r) {
     return r.team_to_id || r.team_from_id || null;
@@ -123,8 +117,7 @@ export default function LeagueView(props) {
         <ExplainButton label="What the League page shows" title="What this page shows">
           <ul>
             <li>Five summaries, each linking to its full page.</li>
-            <li>Standings: each division in the order the playoff seeding uses (record, then the
-              Rule Book tie-breakers). The bar sets points
+            <li>Standings: the official table, as the Standings page ranks it. The bar sets points
               for against points against; the figure on it is the difference. Per game or season
               totals, whole numbers, cut toward zero.</li>
             <li>Key Injuries: rostered players with an injury designation, most {season} points
@@ -167,53 +160,46 @@ export default function LeagueView(props) {
                       <span>{perGame ? 'Per game' : 'Difference'}</span>
                       <span>{perGame ? 'Avg against' : 'Points against'}</span>
                     </div>
-                    {groups.map(function (g) {
-                      return (
-                        <div className="lgx-div" key={g.key}>
-                          {g.label ? <h3 className="lgx-divh">{g.label}</h3> : null}
-                          <ul className="lgx-stl">
-                            {g.rows.map(function (r) {
-                              const mine = myTeamId !== null && r.team_id === myTeamId;
-                              const bar = standingsBar(r, perGame);
-                              const record = r.wins + '–' + r.losses + (r.ties ? '–' + r.ties : '');
-                              return (
-                                <li key={r.team_id}>
-                                  <a className={'lgx-sr' + (mine ? ' is-mine' : '')} href={'/team/' + r.team_id}
-                                    aria-label={(r.team_name || 'Team') + ', ' + record +
-                                      (bar ? ', ' + (perGame ? 'per game ' : '') + 'points for ' + bar.forText +
-                                        ', against ' + bar.againstText + ', difference ' + signed(bar.diff) : '')}>
-                                    <span className="lgx-rk">{divisions ? r.division_pos : r.league_rank}</span>
-                                    <span className="lgx-cd">
-                                      {abbrevById[r.team_id] || ''}
-                                      <em>{r.games > 0 ? record : '—'}</em>
+                    <ul className="lgx-stl">
+                      {standings.map(function (r) {
+                        const mine = myTeamId !== null && r.team_id === myTeamId;
+                        const bar = standingsBar(r, perGame);
+                        const record = r.wins + '–' + r.losses + (r.ties ? '–' + r.ties : '');
+                        return (
+                          <li key={r.team_id}>
+                            <a className={'lgx-sr' + (mine ? ' is-mine' : '')} href={'/team/' + r.team_id}
+                              aria-label={(r.team_name || 'Team') + ', ' + record +
+                                (bar ? ', ' + (perGame ? 'per game ' : '') + 'points for ' + bar.forText +
+                                  ', against ' + bar.againstText + ', difference ' + signed(bar.diff) : '')}>
+                              <span className="lgx-rk">{r.league_rank}</span>
+                              <span className="lgx-cd">
+                                {abbrevById[r.team_id] || ''}
+                                <em>{r.games > 0 ? record : '—'}</em>
+                              </span>
+                              {bar ? (
+                                <span className="lgx-tugw" aria-hidden="true">
+                                  <span className="lgx-tugv">
+                                    <b>{bar.forText}</b>
+                                    <span>{bar.againstText}</span>
+                                  </span>
+                                  <span className="lgx-tug">
+                                    <span className="lgx-pf" style={{ width: bar.share.toFixed(2) + '%' }} />
+                                    <span className="lgx-pa" />
+                                    <span className="lgx-mid" />
+                                    <span className={'lgx-knob' + (bar.diff < 0 ? ' is-neg' : '')}
+                                      style={{ left: bar.share.toFixed(2) + '%' }}>
+                                      {signed(bar.diff)}
                                     </span>
-                                    {bar ? (
-                                      <span className="lgx-tugw" aria-hidden="true">
-                                        <span className="lgx-tugv">
-                                          <b>{bar.forText}</b>
-                                          <span>{bar.againstText}</span>
-                                        </span>
-                                        <span className="lgx-tug">
-                                          <span className="lgx-pf" style={{ width: bar.share.toFixed(2) + '%' }} />
-                                          <span className="lgx-pa" />
-                                          <span className="lgx-mid" />
-                                          <span className={'lgx-knob' + (bar.diff < 0 ? ' is-neg' : '')}
-                                            style={{ left: bar.share.toFixed(2) + '%' }}>
-                                            {signed(bar.diff)}
-                                          </span>
-                                        </span>
-                                      </span>
-                                    ) : (
-                                      <span className="lgx-nog">No games yet</span>
-                                    )}
-                                  </a>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      );
-                    })}
+                                  </span>
+                                </span>
+                              ) : (
+                                <span className="lgx-nog">No games yet</span>
+                              )}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
                 );
               })}
