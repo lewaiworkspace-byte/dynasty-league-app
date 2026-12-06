@@ -32,4 +32,5 @@ answers, extension talks and offers, free-agency bids, and the conversation hist
   automatically, through the league's normal contract checks). `edfl_agency_make_offer` calls the
   writer when he signs; a refused check refuses the whole offer and the page shows the sentence it
   returns. The talk page draws the new contract from `edfl_agency_talk().contract`, every figure
-  (bonus, cap, PPV) as the database returns it. Raise talks do not write a contract yet.
+  (bonus, cap, PPV) as the database returns it. A signed raise writes its contract the same way
+  (Lewis, Dec 6; PAM-36); a raise during the season is refused until it has its own design.
