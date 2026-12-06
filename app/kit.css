@@ -16077,3 +16077,20 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
   position: sticky; bottom: 30px; display: flex; flex-direction: column; gap: 6px; padding: 12px 0;
   background: var(--field); border-top: 1px solid var(--line); text-align: center;
 }
+
+/* Patience MOCKUP (Dec 6, 2026: Lewis "mock up ... 2 + 4"): offer chips and the agent's tone line, beside the bar. */
+.ag-chp-box { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: 12px; }
+.ag-chp-tag { font-size: 11px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.ag-chp-tone { font-size: 16px; font-weight: 700; color: var(--ink); }
+.ag-chp-tone.is-warn::before, .ag-chp-tone.is-bad::before, .ag-chp-tone.is-good::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.ag-chp-tone.is-good::before { background: #30A46C; }
+.ag-chp-tone.is-warn::before { background: #F5A524; }
+.ag-chp-tone.is-bad::before { background: #E5484D; }
+.ag-chp-groups { display: flex; gap: 20px; flex-wrap: wrap; }
+.ag-chp-g { display: flex; flex-direction: column; gap: 4px; }
+.ag-chp-gl { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.ag-chp-row { display: flex; gap: 8px; }
+.ag-chp { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line-strong); background: transparent; box-sizing: border-box; }
+.ag-chp.is-used { background: var(--ink-2); border-color: var(--ink-2); }
+.ag-chp.is-last:not(.is-used) { border-color: #E5484D; }
+.ag-chp-left { font-size: 12px; color: var(--ink-2); }
