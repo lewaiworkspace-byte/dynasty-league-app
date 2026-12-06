@@ -15987,18 +15987,18 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 .ag-signed-link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; }
 
 
-/* Player negotiating patience (UI test batch 58, Dec 6, 2026): one segmented bar per offer level. */
+/* Player negotiating patience (UI test batches 58-59, Dec 6, 2026): ONE smooth bar, red to yellow to green.
+   The two low-offer slots fill the lower half, the three close-offer slots the upper half; a used slot goes grey.
+   Fixed hues, not the status inks: those are dark in the light theme and read as red and brown (Lewis). */
 .ag-pat { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ag-stand .ag-pat { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.ag-pat-r { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: center; }
-.ag-pat-l { font-size: 13px; font-weight: 600; color: var(--ink); }
-.ag-pat-bar { display: flex; gap: 3px; min-width: 0; height: 10px; }
-.ag-pat-seg { flex: 1 1 0; min-width: 0; border-radius: 3px; background: var(--pat-fill); }
+.ag-pat-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; min-width: 0;
+  background: linear-gradient(90deg, #E5484D 0%, #F5A524 35%, #F5D90A 50%, #8BD346 70%, #30A46C 100%); }
+.ag-pat-seg { flex: 0 0 auto; min-width: 0; box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.18); }
+.ag-pat-seg:last-child { box-shadow: none; }
 .ag-pat-seg.is-used { background: var(--line-strong); }
-.ag-pat-seg.is-last:not(.is-used) { box-shadow: inset 0 0 0 2px var(--st-bad-fg); }
-.ag-pat-bar.is-good { --pat-fill: var(--st-good-fg); }
-.ag-pat-bar.is-warn { --pat-fill: var(--st-live-fg); }
-.ag-pat-bar.is-bad { --pat-fill: var(--st-bad-fg); }
-.ag-pat-n { grid-column: 1 / -1; font-size: 12px; color: var(--ink-2); }
+.ag-pat-legend { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--ink-2); }
+.ag-pat-legend span { flex: 1 1 0; min-width: 0; }
+.ag-pat-legend span:last-child { text-align: right; }
 .ag-pat-foot { font-size: 11px; color: var(--ink-2); }
 

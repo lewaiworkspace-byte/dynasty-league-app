@@ -73,40 +73,36 @@ function SignedContract({ c }) {
  * is the owner's own terms with the database's total, PPV and share. No sealed figure.
  */
 /**
- * PLAYER NEGOTIATING PATIENCE (Lewis, Dec 6 9:30 AM ET: "a small bar graph ... with red, yellow, green and
- * numbers"). One row per level the engine counts (PAM-81): each segment is one offer at that level, the last
- * segment is the offer that ends talks. Counts and limits are edfl_agency_talk().patience, the engine's own
- * figures; the colour only says how many offers at that level are left before the one that ends talks
- * (two or more green, one yellow, none red).
+ * PLAYER NEGOTIATING PATIENCE (Lewis, Dec 6: "a small bar graph ... red, yellow, green and numbers", then
+ * "combine all 5 attempts into a single smooth bar", the two low offers the lower 50% and the three close
+ * offers the upper 50%). One bar, red to yellow to green; each slot is one offer at that level; used slots go grey
+ * from the top of their half down. The last offer of each half ends talks (PAM-81). Counts and limits are
+ * edfl_agency_talk().patience, the engine's own figures (each level counted separately; no level adds to the other).
  */
-const LEVEL = { low: 'Low offers', close: 'Close offers' };
 function Patience({ p }) {
-  if (!p) return null;
-  const rows = ['low', 'close'].filter((k) => p[k] && Number(p[k].ends_on) > 0);
-  if (rows.length === 0) return null;
+  if (!p || !p.low || !p.close) return null;
+  const lowN = Number(p.low.ends_on) || 0;
+  const closeN = Number(p.close.ends_on) || 0;
+  if (lowN === 0 || closeN === 0) return null;
+  const lowUsed = Math.min(Number(p.low.used) || 0, lowN);
+  const closeUsed = Math.min(Number(p.close.used) || 0, closeN);
+  const left = (n, used) => (used >= n - 1 ? 'the next one ends talks' : (n - 1 - used) + ' before the last');
+  const slots = [];
+  // A half drains from its top (right) end, so what is left of the colour is the patience left.
+  for (let i = 0; i < lowN; i += 1) slots.push({ k: 'l' + i, w: 50 / lowN, used: i >= lowN - lowUsed });
+  for (let i = 0; i < closeN; i += 1) slots.push({ k: 'c' + i, w: 50 / closeN, used: i >= closeN - closeUsed });
   return (
     <section className="ag-pat" aria-label="Player negotiating patience">
       <div className="ag-stand-h">Player negotiating patience</div>
-      {rows.map((k) => {
-        const ends = Number(p[k].ends_on);
-        const used = Math.min(Number(p[k].used) || 0, ends);
-        const safe = Math.max(ends - 1 - used, 0);
-        const tone = safe >= 2 ? 'good' : safe === 1 ? 'warn' : 'bad';
-        const note = safe === 0
-          ? 'the next one ends talks'
-          : safe + ' more before the one that ends talks';
-        return (
-          <div key={k} className="ag-pat-r">
-            <span className="ag-pat-l">{LEVEL[k]}</span>
-            <span className={'ag-pat-bar is-' + tone} aria-hidden="true">
-              {Array.from({ length: ends }, (_, i) => (
-                <span key={i} className={'ag-pat-seg' + (i < used ? ' is-used' : '') + (i === ends - 1 ? ' is-last' : '')} />
-              ))}
-            </span>
-            <span className="ag-pat-n">{used} of {ends} used · {note}</span>
-          </div>
-        );
-      })}
+      <div className="ag-pat-bar" aria-hidden="true">
+        {slots.map((x) => (
+          <span key={x.k} className={'ag-pat-seg' + (x.used ? ' is-used' : '')} style={{ flexBasis: x.w + '%' }} />
+        ))}
+      </div>
+      <div className="ag-pat-legend">
+        <span>Low offers: {lowUsed} of {lowN} used, {left(lowN, lowUsed)}</span>
+        <span>Close offers: {closeUsed} of {closeN} used, {left(closeN, closeUsed)}</span>
+      </div>
       <div className="ag-pat-foot">An offensively low offer ends talks at once.</div>
     </section>
   );
