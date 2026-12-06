@@ -43,3 +43,7 @@ answers, extension talks and offers, free-agency bids, and the conversation hist
   and the owner's last offer (`standing.last_offer`) on the Length and Money tabs, and a counter starts
   from the last offer's terms. Do not remove it: an owner building a counter must not have to
   remember the ask.
+- **No wait between offers** (Lewis, Dec 6 9:29 AM; amends PAM-82): the sizes' wait_days are 0, so no
+  next-offer time is stored or shown. **Player negotiating patience** (same morning) draws, per level,
+  the offers used and the one that ends talks from `edfl_agency_talk().patience` (the engine's counts;
+  PAM-81 limits). Green two or more left, yellow one, red when the next one ends talks.

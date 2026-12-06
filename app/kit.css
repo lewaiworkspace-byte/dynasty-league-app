@@ -15986,3 +15986,19 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 .ag-signed-t th, .ag-signed-t td { white-space: nowrap; }
 .ag-signed-link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; }
 
+
+/* Player negotiating patience (UI test batch 58, Dec 6, 2026): one segmented bar per offer level. */
+.ag-pat { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ag-stand .ag-pat { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.ag-pat-r { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: center; }
+.ag-pat-l { font-size: 13px; font-weight: 600; color: var(--ink); }
+.ag-pat-bar { display: flex; gap: 3px; min-width: 0; height: 10px; }
+.ag-pat-seg { flex: 1 1 0; min-width: 0; border-radius: 3px; background: var(--pat-fill); }
+.ag-pat-seg.is-used { background: var(--line-strong); }
+.ag-pat-seg.is-last:not(.is-used) { box-shadow: inset 0 0 0 2px var(--st-bad-fg); }
+.ag-pat-bar.is-good { --pat-fill: var(--st-good-fg); }
+.ag-pat-bar.is-warn { --pat-fill: var(--st-live-fg); }
+.ag-pat-bar.is-bad { --pat-fill: var(--st-bad-fg); }
+.ag-pat-n { grid-column: 1 / -1; font-size: 12px; color: var(--ink-2); }
+.ag-pat-foot { font-size: 11px; color: var(--ink-2); }
+
