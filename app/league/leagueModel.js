@@ -251,3 +251,35 @@ export function signed(n) {
   if (n < 0) return '−' + Math.abs(n).toLocaleString('en-US');
   return '0';
 }
+
+/**
+ * THE STANDINGS BOX BY DIVISION (Lewis, December 6, 2026: "the regular
+ * standings in the League tab need to be by division"). Each division in the
+ * order edfl_league_page_reads gives as division_pos, which is
+ * edfl_rank_teams over that division: the same RB 9.1(c) order the playoff
+ * seeding reads, so the box never shows a different division leader than the
+ * seeding does. No ordering is decided here. Returns null when any row has
+ * no division or no division_pos (an older read): the box then falls back to
+ * the one overall table rather than guess a split.
+ */
+export function standingsByDivision(rows) {
+  if (!rows || rows.length === 0) return null;
+  const groups = [];
+  const byDiv = {};
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (r.division === null || r.division === undefined ||
+        r.division_pos === null || r.division_pos === undefined) return null;
+    const k = String(r.division);
+    if (!byDiv[k]) {
+      byDiv[k] = { division: r.division, rows: [] };
+      groups.push(byDiv[k]);
+    }
+    byDiv[k].rows.push(r);
+  }
+  groups.sort(function (a, b) { return Number(a.division) - Number(b.division); });
+  groups.forEach(function (g) {
+    g.rows.sort(function (a, b) { return a.division_pos - b.division_pos; });
+  });
+  return groups;
+}

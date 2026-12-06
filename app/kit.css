@@ -16094,3 +16094,12 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 .ag-chp.is-used { background: var(--ink-2); border-color: var(--ink-2); }
 .ag-chp.is-last:not(.is-used) { border-color: #E5484D; }
 .ag-chp-left { font-size: 12px; color: var(--ink-2); }
+
+/* =========================================================================
+   DECEMBER 6, 2026 -- THE LEAGUE PAGE'S STANDINGS BY DIVISION.
+   Lewis: "the regular standings in the League tab need to be by division".
+   Each division is a small heading over its own list; the heading row of
+   the bar (Avg for / Per game / Avg against) stays once, above both.
+   ========================================================================= */
+.edfl-app .lgx-div + .lgx-div { margin-top: 12px; }
+.edfl-app .lgx-divh { margin: 4px 2px 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
