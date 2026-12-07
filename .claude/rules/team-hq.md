@@ -17,7 +17,7 @@ A team's page (no longer Home since batch 42): its three views, the Overview's b
   Team HQ canvas: "Drop these tabs, they have been replaced by the new tabs at the top and
   bottom"). The view is the URL's `?tab=`: none is the Overview, then `roster` and `money`.
   **It is not Home** (Lewis, November 22, 2026, batch 42: the Team page "isn't that important";
-  Home is Matchups), and **the Media view is gone** (batch 42; `access.md` says what is kept):
+  Home is League since December 7, 2026), and **the Media view is gone** (batch 42; `access.md` says what is kept):
   `?tab=media`, like any unknown value, opens the Overview. `TeamCapSheet` takes it as a constant from `page.js`; every way in
   is a plain link: the top bar's Players tab (`?tab=roster`, own team), the Team hub's "Team
   overview" and "Money" tiles (`/owner`; Team is lit on the own team's Overview and Money),

@@ -42,7 +42,7 @@ session client, deploy, confirm, *then* revoke. **Revoking first blanks thirteen
 
 | Route | What | Access |
 |---|---|---|
-| `/` | **Renders nothing.** Redirects every signed-in login to `/matchups` (Lewis, November 22, 2026, UI test batch 42: Home is Matchups; it was the owner's own Team HQ). There is no index page. **`middleware.js` makes this redirect itself**, so the app shell is never built for `/`; `app/page.js` holds the same rule as the fallback. Change the two together | Any logged-in owner |
+| `/` | **Renders nothing.** Redirects every signed-in login to `/league` (Lewis, December 7, 2026: Home is the League tab; it was Matchups from UI test batch 42, November 22, 2026, and the owner's own Team HQ before that). There is no index page. **`middleware.js` makes this redirect itself**, so the app shell is never built for `/`; `app/page.js` holds the same rule as the fallback. Change the two together | Any logged-in owner |
 | `/league` | Five summary boxes (Standings, Key Injuries, Recent Transactions, Cap Space, Key Dates), each linking to its full page; no gate of its own. Its reads are one session-client call (`league-page.md`) | Any logged-in owner |
 | `/cap-sheet` `/team/[teamId]` `/stats` `/stats/player/[playerId]` `/bids` `/bids/results/[tierId]` `/bids/results/[tierId]/export` `/calendar` `/actions` `/scoreboard` `/standings` | Formerly public, now gated by the middleware alone — **no redirect of their own** | Any logged-in owner |
 | The Scoreboard's refresh control | **Removed in batch 5** (SR-72): it reached a retired engine. Scores and projections refresh on their own. Read `scoreboard-and-matchups.md` before adding any control back to `/scoreboard` | — |

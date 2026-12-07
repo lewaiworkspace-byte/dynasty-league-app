@@ -37,8 +37,8 @@
  *
  * start_url IS '/', NOT A TEAM HQ URL, and this corrects the Mobile Delivery
  * Brief v0.2 §7.5, which was written before R-8 shipped. '/' is a redirect
- * (middleware.js and app/page.js): to /matchups since UI test batch 42, to the
- * owner's own Team HQ before it. Keeping '/' here means Home moves with that
+ * (middleware.js and app/page.js): to /league since December 7, 2026, to
+ * /matchups from UI test batch 42, and to the owner's own Team HQ before that. Keeping '/' here means Home moves with that
  * one rule -- one manifest is served to all ten owners.
  *
  * NO shortcuts[] IN v1.0. Long-press shortcuts are Android-only, want their

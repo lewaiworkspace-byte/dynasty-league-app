@@ -96,12 +96,12 @@ import { AUTH_UID_HEADER, NO_USER } from './lib/authHeader'
  * 2. THE THREE PUBLIC FILES SKIP THE AUTH CALL. The manifest, the worker and
  *    the offline card are static, fetched without cookies, and need no
  *    session; asking Auth for each cost a round trip on every page load.
- * 3. "/" REDIRECTS HERE, TO /matchups. app/page.js renders nothing and only
+ * 3. "/" REDIRECTS HERE, TO /league. app/page.js renders nothing and only
  *    redirects, but reaching it built the whole app shell first. Home is the
- *    Matchups tab for every signed-in login since UI test batch 42 (Lewis,
- *    November 22, 2026: the Team page "isn't that important"); it was the
- *    owner's own Team page before. app/page.js holds the same rule as the
- *    fallback. Change the two together.
+ *    League tab for every signed-in login since December 7, 2026 (Lewis);
+ *    it was the Matchups tab from UI test batch 42 (November 22, 2026) and
+ *    the owner's own Team page before that. app/page.js holds the same rule
+ *    as the fallback. Change the two together.
  */
 
 const PUBLIC_PREFIXES = ['/login', '/auth/callback', '/api/cron', '/install', '/api/mcp']
@@ -193,7 +193,7 @@ export async function middleware(request) {
   // "/" renders nothing; send the visitor on from here (see the header, item 3).
   if (user && pathname === '/') {
     const dest = request.nextUrl.clone()
-    dest.pathname = '/matchups'
+    dest.pathname = '/league'
     dest.search = ''
     return withCookies(NextResponse.redirect(dest), response)
   }

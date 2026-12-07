@@ -7,11 +7,12 @@ export const revalidate = 0;
  * THE FRONT DOOR -- commissioner ruling R-8, phase 2C; changed by Lewis on
  * November 22, 2026 (UI test batch 42).
  *
- * `/` REDIRECTS EVERY SIGNED-IN LOGIN TO /matchups. There is no index page.
- * Until batch 42 it sent a linked owner to his own Team HQ and anyone else to
- * /league; Lewis: the design put "too much emphasis on the Team Page, it isn't
- * that important", and he chose Matchups as Home. An owner, an owner with no
- * team_owners row and the read-only observer all land there.
+ * `/` REDIRECTS EVERY SIGNED-IN LOGIN TO /league. There is no index page.
+ * Lewis moved Home from the Matchups tab to the League tab on December 7,
+ * 2026. From batch 42 it was /matchups (Lewis: the design put "too much
+ * emphasis on the Team Page, it isn't that important"); before that it sent a
+ * linked owner to his own Team HQ and anyone else to /league. An owner, an
+ * owner with no team_owners row and the read-only observer all land there.
  *
  * middleware.js makes this same redirect before the page is reached (so the app
  * shell is never built for `/`). This file is the fallback and must say the
@@ -24,5 +25,5 @@ export const revalidate = 0;
  * follow it in this function.
  */
 export default async function HomePage() {
-  redirect('/matchups');
+  redirect('/league');
 }
