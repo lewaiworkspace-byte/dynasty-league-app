@@ -8,9 +8,10 @@ paths:
 Five summary boxes, each linking to its full page (UI test batch 15, Lewis, November 14,
 2026, Option B of the Claude Design canvas "EDFL League tab (test site)").
 
-- **The boxes and their order are Lewis's**: Standings, Playoff Preview, Key Injuries, Recent
-  Transactions, Cap Space, Key Dates (phone order; from 1024px the Playoff Preview runs across the
-  top, then Standings, Key Injuries and Cap Space, then Recent Transactions and Key Dates). **Matchups and scores are not on this page** and do not come back
+- **The boxes and their order are Lewis's**: Playoff Preview, Standings, Key Injuries, Recent
+  Transactions, Cap Space, Key Dates (phone order; Lewis, December 7, 2026: "Move the Playoff
+  Preview to the top of the League tab". From 1024px the Playoff Preview runs across the top,
+  then Standings, Key Injuries and Cap Space, then Recent Transactions and Key Dates). **Matchups and scores are not on this page** and do not come back
   here: they get a section of their own. Each box is a summary; the full page it links to
   is the authority, and a figure here never disagrees with it because both read the same view.
 - **Every read is one call, `edfl_league_page_reads(since, now, tx_cap)`, through the session
@@ -37,7 +38,9 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
 - **The cap in the Cap Space title is `league_cap_settings.fantasy_salary_cap` for the current
   season, never a literal** (Lewis: "set it up so that it automatically updates each year").
   Room is `formatRoom`, as on the Salary Cap page.
-- **The Per game | Total switch is two radio inputs and CSS** (kit.css, November 14 block). It
+- **The Record | Per game | Total switch is three radio inputs and CSS** (Record added and made the
+  default by Lewis's ask of December 7, 2026: record, win percentage, games back from the first row;
+  the same rows in the same order) (kit.css, November 14 block). It
   needs no client code and reads no clock; keep it that way. Figures are whole numbers cut
   toward zero (Lewis: "round down to whole numbers"), so a -56.21 difference reads -56.
 - **The explanations are behind the explain icon beside the heading**, never a paragraph on the

@@ -4,7 +4,7 @@ import { formatRoom } from '../../lib/formatMoney';
 import { formatMonthDay } from '../../lib/formatDate';
 import { designationFor, CHANGE_LABELS } from '../../lib/injuryReport';
 import { daysBetween } from '../calendar/calendarModel';
-import { RECENT_DAYS, shortDay, weekdayOf, standingsBar, signed } from './leagueModel';
+import { RECENT_DAYS, shortDay, weekdayOf, standingsBar, signed, recordLine } from './leagueModel';
 
 /**
  * THE LEAGUE PAGE'S MARKUP -- November 14, 2026 (UI test batch 15).
@@ -138,12 +138,13 @@ export default function LeagueView(props) {
         <ExplainButton label="What the League page shows" title="What this page shows">
           <ul>
             <li>Six summaries, each linking to its full page.</li>
-            <li>Standings: the official table, as the Standings page ranks it. The bar sets points
-              for against points against; the figure on it is the difference. Per game or season
-              totals, whole numbers, cut toward zero.</li>
             <li>Playoff Preview: the seeds as they stand, from the league&rsquo;s own seeding
               (seeds 1 and 2 have byes; the wild card is 3 v 6 and 4 v 5). Seed 6 goes to the
               most points for among the teams left, so the race for it is in points.</li>
+            <li>Standings: the official table, as the Standings page ranks it. Record shows wins and
+              losses, win percentage and games back from first. The points views draw a bar of
+              points for against points against; the figure on it is the difference. Per game or season
+              totals, whole numbers, cut toward zero.</li>
             <li>Key Injuries: rostered players with an injury designation, most {season} points
               first.</li>
             <li>Recent Transactions, the last {RECENT_DAYS} days: signings and practice-squad
@@ -156,15 +157,71 @@ export default function LeagueView(props) {
       </div>
 
       <div className="lgx-grid">
+        {/* ---- PLAYOFF PREVIEW (Lewis, December 6, 2026: Option C; first on every width since Dec 7) ---- */}
+        <section className="lgx-box lgx-po" aria-label="Playoff preview">
+          <BoxHead label="Standings" href="/standings" title="Playoff Preview"
+            right={null} />
+          {playoffError ? (
+            <BoxError>The playoff preview could not be loaded: {playoffError.message}</BoxError>
+          ) : !playoffs ? (
+            <BoxError>The playoff preview could not be loaded: no seeds came back.</BoxError>
+          ) : playoffs.empty ? (
+            <p className="empty-note">Seeds appear once the first week is final.</p>
+          ) : (
+            <>
+              <p className="lgx-posub">{playoffs.sub}</p>
+              {playoffs.coinToss ? (
+                <p className="lgx-pochip">Seeding needs a coin toss</p>
+              ) : null}
+              <div className="lgx-pog">
+                <div className="lgx-poc">
+                  <div className="lgx-poh"><b>Byes to the semifinals</b><span>Seeds 1 and 2</span></div>
+                  <PoGame rows={playoffs.byes} />
+                </div>
+                <div className="lgx-poc">
+                  <div className="lgx-poh"><b>Wild card</b>{playoffs.wcWeek ? <span>Week {playoffs.wcWeek}</span> : null}</div>
+                  {playoffs.wc.map(function (g) { return <PoGame rows={g} key={g[0].seed} />; })}
+                </div>
+                <div className="lgx-poc">
+                  <div className="lgx-poh"><b>Seed 6 goes on points</b><span>Points for</span></div>
+                  <ul className="lgx-pob">
+                    {playoffs.race.map(function (r) {
+                      return (
+                        <li key={r.team_id}>
+                          <a className={'lgx-por' + (r.mine ? ' is-mine' : '')} href={'/team/' + r.team_id}>
+                            <Disc abbr={r.code} mine={r.mine} />
+                            <span className="lgx-pon">{r.code}</span>
+                            <span className="lgx-popf">{r.pf}</span>
+                            <span className="lgx-pogap">{r.gap}</span>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {playoffs.raceGame ? <p className="lgx-pochip">{playoffs.raceGame}</p> : null}
+                </div>
+                {playoffs.tb.length > 0 ? (
+                  <div className="lgx-poc">
+                    <div className="lgx-poh"><b>Toilet Bowl</b>{playoffs.wcWeek ? <span>Week {playoffs.wcWeek}</span> : null}</div>
+                    {playoffs.tb.map(function (g) { return <PoGame rows={g} key={g[0].seed} />; })}
+                  </div>
+                ) : null}
+              </div>
+            </>
+          )}
+        </section>
+
         {/* ---- STANDINGS ---- */}
         <section className="lgx-box lgx-st" aria-label="Standings">
-          <input className="lgx-rv lgx-r-pg" type="radio" name="lgx-st-view" id="lgx-st-pg" defaultChecked />
+          <input className="lgx-rv lgx-r-rec" type="radio" name="lgx-st-view" id="lgx-st-rec" defaultChecked />
+          <input className="lgx-rv lgx-r-pg" type="radio" name="lgx-st-view" id="lgx-st-pg" />
           <input className="lgx-rv lgx-r-tot" type="radio" name="lgx-st-view" id="lgx-st-tot" />
           <BoxHead
             label={leagueName + ' · ' + season}
             title="Standings"
             right={
-              <div className="lgx-tgl" role="group" aria-label="Show points">
+              <div className="lgx-tgl" role="group" aria-label="Show record or points">
+                <label className="lgx-l-rec" htmlFor="lgx-st-rec">Record</label>
                 <label className="lgx-l-pg" htmlFor="lgx-st-pg">Per game</label>
                 <label className="lgx-l-tot" htmlFor="lgx-st-tot">Total</label>
               </div>
@@ -176,6 +233,34 @@ export default function LeagueView(props) {
             <p className="empty-note">No teams found for {season}.</p>
           ) : (
             <div className="lgx-panes">
+              {/* Win/loss record (Lewis, December 7, 2026): the same rows in the same order. */}
+              <div className="lgx-p-rec">
+                <div className="lgx-rch" aria-hidden="true">
+                  <span>Record</span><span>Pct</span><span>GB</span>
+                </div>
+                <ul className="lgx-stl">
+                  {standings.map(function (r) {
+                    const mine = myTeamId !== null && r.team_id === myTeamId;
+                    const rec = recordLine(r, standings[0]);
+                    return (
+                      <li key={r.team_id}>
+                        <a className={'lgx-sr lgx-rcr' + (mine ? ' is-mine' : '')} href={'/team/' + r.team_id}
+                          aria-label={(r.team_name || 'Team') + ', ' + rec.record + ', ' + rec.pct +
+                            (rec.gb === '—' ? '' : ', ' + rec.gb + ' games back')}>
+                          <span className="lgx-rk">{r.league_rank}</span>
+                          <span className="lgx-rcn">
+                            <Disc abbr={abbrevById[r.team_id] || ''} mine={mine} />
+                            <span className="lgx-cd">{abbrevById[r.team_id] || ''}</span>
+                          </span>
+                          <b>{rec.record}</b>
+                          <span>{rec.pct}</span>
+                          <span>{rec.gb}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
               {[true, false].map(function (perGame) {
                 return (
                   <div className={perGame ? 'lgx-p-pg' : 'lgx-p-tot'} key={perGame ? 'pg' : 'tot'}>
@@ -230,60 +315,6 @@ export default function LeagueView(props) {
             </div>
           )}
           <a className="lgx-full" href="/standings">Full standings <Arrow /></a>
-        </section>
-
-        {/* ---- PLAYOFF PREVIEW (Lewis, December 6, 2026: Option C) ---- */}
-        <section className="lgx-box lgx-po" aria-label="Playoff preview">
-          <BoxHead label="Standings" href="/standings" title="Playoff Preview"
-            right={null} />
-          {playoffError ? (
-            <BoxError>The playoff preview could not be loaded: {playoffError.message}</BoxError>
-          ) : !playoffs ? (
-            <BoxError>The playoff preview could not be loaded: no seeds came back.</BoxError>
-          ) : playoffs.empty ? (
-            <p className="empty-note">Seeds appear once the first week is final.</p>
-          ) : (
-            <>
-              <p className="lgx-posub">{playoffs.sub}</p>
-              {playoffs.coinToss ? (
-                <p className="lgx-pochip">Seeding needs a coin toss</p>
-              ) : null}
-              <div className="lgx-pog">
-                <div className="lgx-poc">
-                  <div className="lgx-poh"><b>Byes to the semifinals</b><span>Seeds 1 and 2</span></div>
-                  <PoGame rows={playoffs.byes} />
-                </div>
-                <div className="lgx-poc">
-                  <div className="lgx-poh"><b>Wild card</b>{playoffs.wcWeek ? <span>Week {playoffs.wcWeek}</span> : null}</div>
-                  {playoffs.wc.map(function (g) { return <PoGame rows={g} key={g[0].seed} />; })}
-                </div>
-                <div className="lgx-poc">
-                  <div className="lgx-poh"><b>Seed 6 goes on points</b><span>Points for</span></div>
-                  <ul className="lgx-pob">
-                    {playoffs.race.map(function (r) {
-                      return (
-                        <li key={r.team_id}>
-                          <a className={'lgx-por' + (r.mine ? ' is-mine' : '')} href={'/team/' + r.team_id}>
-                            <Disc abbr={r.code} mine={r.mine} />
-                            <span className="lgx-pon">{r.code}</span>
-                            <span className="lgx-popf">{r.pf}</span>
-                            <span className="lgx-pogap">{r.gap}</span>
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {playoffs.raceGame ? <p className="lgx-pochip">{playoffs.raceGame}</p> : null}
-                </div>
-                {playoffs.tb.length > 0 ? (
-                  <div className="lgx-poc">
-                    <div className="lgx-poh"><b>Toilet Bowl</b>{playoffs.wcWeek ? <span>Week {playoffs.wcWeek}</span> : null}</div>
-                    {playoffs.tb.map(function (g) { return <PoGame rows={g} key={g[0].seed} />; })}
-                  </div>
-                ) : null}
-              </div>
-            </>
-          )}
         </section>
 
         {/* ---- KEY INJURIES ---- */}

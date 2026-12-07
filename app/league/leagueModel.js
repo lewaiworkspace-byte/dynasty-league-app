@@ -347,3 +347,30 @@ export function playoffPreview(data, myTeamId) {
     tb: tb,
   };
 }
+
+/**
+ * One team's line in the Standings box's Record view (Lewis, December 7,
+ * 2026: "a toggle in the standings to switch between Win/Loss record and the
+ * current points setup"). Display arithmetic over the row's own columns:
+ * the record, win percentage (a tie counts half, written .750 like a box
+ * score) and games back from the first row (the leader by league_rank).
+ * Ranking is the view's, never worked out here.
+ */
+export function recordLine(r, leader) {
+  const w = num(r.wins) || 0;
+  const l = num(r.losses) || 0;
+  const t = num(r.ties) || 0;
+  const g = w + l + t;
+  const record = g > 0 ? w + '–' + l + (t ? '–' + t : '') : '—';
+  let pct = '—';
+  if (g > 0) {
+    const p = (w + t / 2) / g;
+    pct = p >= 1 ? '1.000' : p.toFixed(3).replace(/^0/, '');
+  }
+  let gb = '—';
+  if (leader && leader.team_id !== r.team_id && g > 0) {
+    const d = ((num(leader.wins) || 0) - w + l - (num(leader.losses) || 0)) / 2;
+    gb = d <= 0 ? '—' : (Number.isInteger(d) ? String(d) : d.toFixed(1).replace(/^0/, ''));
+  }
+  return { record: record, pct: pct, gb: gb };
+}

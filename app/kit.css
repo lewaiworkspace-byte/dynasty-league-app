@@ -16110,3 +16110,36 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 .ag-ctr-chip { width: 22px; height: 22px; border-radius: 50%; background: var(--neon); flex: none; }
 .ag-ctr-n { font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .ag-last { margin-top: 4px; }
+
+/* =========================================================================
+   DECEMBER 7, 2026 -- THE STANDINGS BOX'S RECORD VIEW, AND THE PLAYOFF
+   PREVIEW FIRST. Lewis: "Move the Playoff Preview to the top of the League
+   tab. Also add a toggle in the standings to switch between Win/Loss record
+   and the current points setup." The switch is now Record | Per game | Total,
+   still three radio inputs and CSS (no client code); Record is the first and
+   default view. The Playoff Preview is first in the markup, so it leads on a
+   phone too; from 1024px it already held the top row.
+   ========================================================================= */
+.edfl-app .lgx-r-rec:checked ~ .lgx-head .lgx-l-rec {
+  background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.edfl-app .lgx-r-rec:checked ~ .lgx-panes .lgx-p-pg,
+.edfl-app .lgx-r-rec:checked ~ .lgx-panes .lgx-p-tot,
+.edfl-app .lgx-r-pg:checked ~ .lgx-panes .lgx-p-rec,
+.edfl-app .lgx-r-tot:checked ~ .lgx-panes .lgx-p-rec { display: none; }
+.edfl-app .lgx-rch,
+.edfl-app .lgx-sr.lgx-rcr {
+  grid-template-columns: 18px minmax(0, 1fr) 64px 48px 40px;
+}
+.edfl-app .lgx-rch {
+  display: grid; gap: 8px; margin: 0 2px 2px; padding: 0 2px;
+  font-size: 11px; font-weight: 600; color: var(--ink-2);
+}
+.edfl-app .lgx-rch span:first-child { grid-column: 3; }
+.edfl-app .lgx-rch span { text-align: right; }
+.edfl-app .lgx-sr.lgx-rcr { min-height: 44px; padding: 4px 2px; }
+.edfl-app .lgx-rcn { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.edfl-app .lgx-rcr .lgx-disc { width: 28px; height: 28px; }
+.edfl-app .lgx-rcr b { text-align: right; font-size: 14px; font-weight: 700; }
+.edfl-app .lgx-rcr > span:not(.lgx-rk):not(.lgx-rcn) { text-align: right; font-size: 13px; color: var(--ink-2); }
+.edfl-app .lgx-sr.lgx-rcr.is-mine .lgx-cd { color: var(--neon); }
