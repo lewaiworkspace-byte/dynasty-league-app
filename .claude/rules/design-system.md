@@ -118,7 +118,7 @@ deletions away in `app/layout.js` — drop the `tokens.css` import for the old p
 - **`grep '^\.'` against `globals.css` is not a class inventory** — it misses every
   rule inside a media query and every indented line. Search anywhere on the line. This
   produced a false "class missing" report once.
-- **The team-name colour on `/scoreboard` and `/standings` is one rule in `kit.css`**
+- **The team-name colour on `/scoreboard` (and the retired `/standings`) is one rule in `kit.css`**
   (`.edfl-app a.team-name`), not in `globals.css`. The unclassed-anchor rule is scoped
   `a:not([class])` and `.team-name` carries a class, so without it every team name rendered in
   the user agent's default link blue at 1.3:1 — it was never a palette problem. The week

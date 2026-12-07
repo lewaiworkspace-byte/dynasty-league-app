@@ -1,5 +1,6 @@
 import ExplainButton from '../../components/ExplainButton';
 import TeamDisc from '../../components/TeamDisc';
+import StandingsFull from './StandingsFull';
 import { formatRoom } from '../../lib/formatMoney';
 import { formatMonthDay } from '../../lib/formatDate';
 import { designationFor, CHANGE_LABELS } from '../../lib/injuryReport';
@@ -137,12 +138,13 @@ export default function LeagueView(props) {
         <h1>League</h1>
         <ExplainButton label="What the League page shows" title="What this page shows">
           <ul>
-            <li>Six summaries, each linking to its full page.</li>
+            <li>Six summaries; all but Standings and the Playoff Preview link to a full page.</li>
             <li>Playoff Preview: the seeds as they stand, from the league&rsquo;s own seeding
               (seeds 1 and 2 have byes; the wild card is 3 v 6 and 4 v 5). Seed 6 goes to the
               most points for among the teams left, so the race for it is in points.</li>
-            <li>Standings: the official table, as the Standings page ranks it. Record shows wins and
-              losses, win percentage and games back from first. The points views draw a bar of
+            <li>Standings: ranked on overall record, then points for. Record shows wins and
+              losses, win percentage and games back from first. Full has every column, and each
+              column sorts when you tap its heading. The points views draw a bar of
               points for against points against; the figure on it is the difference. Per game or season
               totals, whole numbers, cut toward zero.</li>
             <li>Key Injuries: rostered players with an injury designation, most {season} points
@@ -159,8 +161,7 @@ export default function LeagueView(props) {
       <div className="lgx-grid">
         {/* ---- PLAYOFF PREVIEW (Lewis, December 6, 2026: Option C; first on every width since Dec 7) ---- */}
         <section className="lgx-box lgx-po" aria-label="Playoff preview">
-          <BoxHead label="Standings" href="/standings" title="Playoff Preview"
-            right={null} />
+          <BoxHead label={leagueName + ' · ' + season} title="Playoff Preview" />
           {playoffError ? (
             <BoxError>The playoff preview could not be loaded: {playoffError.message}</BoxError>
           ) : !playoffs ? (
@@ -212,21 +213,19 @@ export default function LeagueView(props) {
         </section>
 
         {/* ---- STANDINGS ---- */}
-        <section className="lgx-box lgx-st" aria-label="Standings">
+        <section className="lgx-box lgx-st" id="standings" aria-label="Standings">
           <input className="lgx-rv lgx-r-rec" type="radio" name="lgx-st-view" id="lgx-st-rec" defaultChecked />
           <input className="lgx-rv lgx-r-pg" type="radio" name="lgx-st-view" id="lgx-st-pg" />
           <input className="lgx-rv lgx-r-tot" type="radio" name="lgx-st-view" id="lgx-st-tot" />
-          <BoxHead
-            label={leagueName + ' · ' + season}
-            title="Standings"
-            right={
-              <div className="lgx-tgl" role="group" aria-label="Show record or points">
-                <label className="lgx-l-rec" htmlFor="lgx-st-rec">Record</label>
-                <label className="lgx-l-pg" htmlFor="lgx-st-pg">Per game</label>
-                <label className="lgx-l-tot" htmlFor="lgx-st-tot">Total</label>
-              </div>
-            }
-          />
+          <input className="lgx-rv lgx-r-full" type="radio" name="lgx-st-view" id="lgx-st-full" />
+          <BoxHead label={leagueName + ' · ' + season} title="Standings" />
+          {/* Four views (Lewis, December 7, 2026), still radios and CSS. */}
+          <div className="lgx-tgl lgx-tgl4" role="group" aria-label="Standings view">
+            <label className="lgx-l-rec" htmlFor="lgx-st-rec">Record</label>
+            <label className="lgx-l-pg" htmlFor="lgx-st-pg">PPG</label>
+            <label className="lgx-l-tot" htmlFor="lgx-st-tot">Point Total</label>
+            <label className="lgx-l-full" htmlFor="lgx-st-full">Full</label>
+          </div>
           {standingsError ? (
             <BoxError>Standings could not be loaded: {standingsError.message}</BoxError>
           ) : standings.length === 0 ? (
@@ -312,9 +311,12 @@ export default function LeagueView(props) {
                   </div>
                 );
               })}
+              {/* Full (Lewis, December 7, 2026): every column of the old Standings page, sortable. */}
+              <div className="lgx-p-full">
+                <StandingsFull rows={standings} abbrevById={abbrevById} myTeamId={myTeamId} />
+              </div>
             </div>
           )}
-          <a className="lgx-full" href="/standings">Full standings <Arrow /></a>
         </section>
 
         {/* ---- KEY INJURIES ---- */}

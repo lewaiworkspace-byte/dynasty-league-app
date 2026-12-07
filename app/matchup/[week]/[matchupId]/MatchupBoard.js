@@ -499,7 +499,7 @@ export default function MatchupBoard(props) {
         <a className="btn" href={'/matchups?week=' + props.week}>
           Matchups
         </a>
-        <a className="btn" href="/standings">
+        <a className="btn" href="/league#standings">
           Standings
         </a>
         {myTeamId && (

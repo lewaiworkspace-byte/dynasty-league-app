@@ -114,10 +114,10 @@ Official scores, projections and when a week is final.
   marked withdrawn by the scheduled pull and comes back from the readers as no projection.
   **Do not describe projections as pulled on demand**, and do not show a withdrawn projection
   as a number.
-- **`/standings` never filters weeks in JavaScript.** `league_standings` counts only weeks
-  `league_week_status` calls final, so `/standings`, `/league` and the Team HQ tile cannot
-  disagree about a record; the page adds one sentence naming the week still being played,
-  read **outside** the `Promise.all` so an explanatory line can never take the table down.
+- **No page filters weeks in JavaScript.** `league_standings` counts only weeks
+  `league_week_status` calls final, so `/league` and the Team HQ tile cannot disagree about a
+  record. `/standings` is only a redirect to `/league#standings` since December 7, 2026
+  (`league-page.md`).
   **Do not change `league_scoreboard`'s column list** — three pages select from it by name.
 - **`MatchupsView` does not prefetch the weeks either side** (UI test batch 40, November 22,
   2026). Each `router.prefetch()` was a full server render of `/matchups`, top bar included, so a

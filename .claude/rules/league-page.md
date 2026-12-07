@@ -38,10 +38,21 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
 - **The cap in the Cap Space title is `league_cap_settings.fantasy_salary_cap` for the current
   season, never a literal** (Lewis: "set it up so that it automatically updates each year").
   Room is `formatRoom`, as on the Salary Cap page.
-- **The Record | Per game | Total switch is three radio inputs and CSS** (Record added and made the
-  default by Lewis's ask of December 7, 2026: record, win percentage, games back from the first row;
-  the same rows in the same order) (kit.css, November 14 block). It
-  needs no client code and reads no clock; keep it that way. Figures are whole numbers cut
+- **The Record | PPG | Point Total | Full switch is four radio inputs and CSS** (Lewis, December 7,
+  2026; kit.css blocks of November 14 and December 7). Record is the default: record, win
+  percentage, games back from the first row, the same rows in the same order. The switch sits on its
+  own row under the box head because four labels do not fit beside the title on a phone. It
+  needs no client code and reads no clock; keep it that way.
+- **Full is the old `/standings` page, folded in** (Lewis, December 7, 2026: "The Full should
+  incorporate what is in the 'Full Standings' link ... match the style of the other three ... make
+  each column sortable. Then remove the old link/page"). `StandingsFull.js` is the box's only
+  client code: every column the page had (W, L, T, PCT, PF, PA, DIFF, PPG, STRK, DIV), drawn in
+  the box's type and colours, sortable by tapping a heading. Sorting is presentation only; the
+  default order is the view's `league_rank`. Its columns come from the standings part of
+  `edfl_league_page_reads` (division, win_pct, streak, points_per_game added December 7).
+  **`/standings` is now only a redirect to `/league#standings`**, kept so old links land here;
+  do not rebuild a page there. The page's footnotes (points against derived, a week counts once
+  final) are not on screen: Lewis deletes explanatory text from screens. Figures are whole numbers cut
   toward zero (Lewis: "round down to whole numbers"), so a -56.21 difference reads -56.
 - **The explanations are behind the explain icon beside the heading**, never a paragraph on the
   page (ui-patterns.md). A team count in them comes from data, never a literal.
