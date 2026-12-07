@@ -15748,3 +15748,126 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 }
 
 .edfl-app .edfl-pr.edfl-pr-dim > .rc-rowlink { opacity: 0.45; }
+
+/* =========================================================================
+   DECEMBER 6, 2026 -- THE LEAGUE PAGE'S PLAYOFF PREVIEW (Option C).
+   Lewis's pick on the canvas "EDFL League tab: playoff preview options":
+   byes, the wild card games, the race for seed 6 (points for) and the
+   Toilet Bowl. Phone: right after Standings, four blocks stacked. From
+   1024px: across the top of the page, four blocks side by side; Standings,
+   Key Injuries and Cap Space move to the second row.
+   ========================================================================= */
+@media (min-width: 1024px) {
+  .edfl-app .lgx-grid { grid-template-areas: "po po po" "st inj cap" "tx tx dt"; }
+  .edfl-app .lgx-po { grid-area: po; }
+}
+.edfl-app .lgx-posub { margin: -6px 2px 10px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.edfl-app .lgx-pog { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 640px) { .edfl-app .lgx-pog { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .edfl-app .lgx-pog { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.edfl-app .lgx-poc { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.edfl-app .lgx-poh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 2px; }
+.edfl-app .lgx-poh b { font-size: 13px; font-weight: 700; color: var(--ink); }
+.edfl-app .lgx-poh span { font-size: 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.edfl-app .lgx-pob { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.edfl-app .lgx-pob li + li .lgx-por { border-top: 1px solid var(--line); }
+.edfl-app .lgx-por {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px;
+  color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.edfl-app .lgx-por.is-mine { background: var(--neon-soft); }
+.edfl-app .lgx-por .lgx-disc { width: 28px; height: 28px; }
+.edfl-app .lgx-pos { flex: none; width: 18px; text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .lgx-pon { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edfl-app .lgx-porec { flex: none; font-size: 13px; color: var(--ink-2); }
+.edfl-app .lgx-popf { flex: none; font-size: 14px; font-weight: 600; }
+.edfl-app .lgx-pogap { flex: none; width: 64px; text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .lgx-pochip {
+  align-self: flex-start; margin: 0; padding: 4px 10px; border-radius: 999px;
+  background: var(--st-live-bg); color: var(--st-live-fg); font-size: 12px; font-weight: 600;
+}
+
+/* =========================================================================
+   DECEMBER 7, 2026 -- THE STANDINGS BOX'S RECORD VIEW, AND THE PLAYOFF
+   PREVIEW FIRST. Lewis: "Move the Playoff Preview to the top of the League
+   tab. Also add a toggle in the standings to switch between Win/Loss record
+   and the current points setup." The switch is now Record | Per game | Total,
+   still three radio inputs and CSS (no client code); Record is the first and
+   default view. The Playoff Preview is first in the markup, so it leads on a
+   phone too; from 1024px it already held the top row.
+   ========================================================================= */
+.edfl-app .lgx-r-rec:checked ~ .lgx-head .lgx-l-rec {
+  background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.edfl-app .lgx-r-rec:checked ~ .lgx-panes .lgx-p-pg,
+.edfl-app .lgx-r-rec:checked ~ .lgx-panes .lgx-p-tot,
+.edfl-app .lgx-r-pg:checked ~ .lgx-panes .lgx-p-rec,
+.edfl-app .lgx-r-tot:checked ~ .lgx-panes .lgx-p-rec { display: none; }
+.edfl-app .lgx-rch,
+.edfl-app .lgx-sr.lgx-rcr {
+  grid-template-columns: 18px minmax(0, 1fr) 64px 48px 40px;
+}
+.edfl-app .lgx-rch {
+  display: grid; gap: 8px; margin: 0 2px 2px; padding: 0 2px;
+  font-size: 11px; font-weight: 600; color: var(--ink-2);
+}
+.edfl-app .lgx-rch span:first-child { grid-column: 3; }
+.edfl-app .lgx-rch span { text-align: right; }
+.edfl-app .lgx-sr.lgx-rcr { min-height: 44px; padding: 4px 2px; }
+.edfl-app .lgx-rcn { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.edfl-app .lgx-rcr .lgx-disc { width: 28px; height: 28px; }
+.edfl-app .lgx-rcr b { text-align: right; font-size: 14px; font-weight: 700; }
+.edfl-app .lgx-rcr > span:not(.lgx-rk):not(.lgx-rcn) { text-align: right; font-size: 13px; color: var(--ink-2); }
+.edfl-app .lgx-sr.lgx-rcr.is-mine .lgx-cd { color: var(--neon); }
+
+/* =========================================================================
+   DECEMBER 7, 2026 (later) -- FOUR STANDINGS VIEWS AND THE FULL TABLE.
+   Lewis: "For the standings have 4 toggles: record, PPG, Point Total, Full.
+   The Full should incorporate what is in the 'Full Standings' link at the
+   bottom. But match the style of the other three ... and make each column
+   sortable. Then remove the old link/page." The switch moves out of the box
+   head to its own row under it (four labels do not fit beside the title on a
+   phone), still radios and CSS. /standings now redirects here.
+   ========================================================================= */
+.edfl-app .lgx-tgl4 { display: flex; width: 100%; box-sizing: border-box; margin: -2px 0 12px; }
+.edfl-app .lgx-tgl4 label { flex: 1 1 0; justify-content: center; min-height: 36px; padding: 0 6px; }
+.edfl-app .lgx-r-rec:checked ~ .lgx-tgl .lgx-l-rec,
+.edfl-app .lgx-r-pg:checked ~ .lgx-tgl .lgx-l-pg,
+.edfl-app .lgx-r-tot:checked ~ .lgx-tgl .lgx-l-tot,
+.edfl-app .lgx-r-full:checked ~ .lgx-tgl .lgx-l-full {
+  background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.edfl-app .lgx-rv:focus-visible ~ .lgx-tgl { outline: 2px solid var(--neon); outline-offset: 2px; }
+.edfl-app .lgx-r-full:checked ~ .lgx-panes .lgx-p-rec,
+.edfl-app .lgx-r-full:checked ~ .lgx-panes .lgx-p-pg,
+.edfl-app .lgx-r-full:checked ~ .lgx-panes .lgx-p-tot,
+.edfl-app .lgx-r-rec:checked ~ .lgx-panes .lgx-p-full,
+.edfl-app .lgx-r-pg:checked ~ .lgx-panes .lgx-p-full,
+.edfl-app .lgx-r-tot:checked ~ .lgx-panes .lgx-p-full { display: none; }
+
+/* The Full table: the box's own type and colours, scrolling sideways inside
+   the box with the team column held in place. */
+.edfl-app .lgx-fullw { overflow-x: auto; margin: 0 -2px; border: 1px solid var(--line); border-radius: 10px; }
+.edfl-app .lgx-ft { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--ink); }
+.edfl-app .lgx-ft th, .edfl-app .lgx-ft td { padding: 0 8px; height: 44px; text-align: right; white-space: nowrap; border-top: 1px solid var(--line); }
+.edfl-app .lgx-ft thead th { height: 36px; border-top: 0; padding: 0 2px; }
+.edfl-app .lgx-ft td { color: var(--ink-2); }
+.edfl-app .lgx-ft td b { color: var(--ink); font-weight: 700; }
+.edfl-app .lgx-ft tbody th, .edfl-app .lgx-ft thead th:first-child {
+  position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left;
+}
+.edfl-app .lgx-ft tbody th a { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); text-decoration: none; }
+.edfl-app .lgx-ft tbody th .lgx-rk { width: 16px; flex: none; }
+.edfl-app .lgx-ft .lgx-disc { width: 26px; height: 26px; }
+.edfl-app .lgx-ft tr.is-mine th, .edfl-app .lgx-ft tr.is-mine td { background: var(--neon-soft); }
+.edfl-app .lgx-ft tr.is-mine th { background: color-mix(in srgb, var(--neon) 14%, var(--surface)); }
+.edfl-app .lgx-ft tr.is-mine .lgx-cd { color: var(--neon); }
+.edfl-app .lgx-fts {
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: 2px;
+  min-height: 36px; min-width: 36px; padding: 0 6px; border: 0; border-radius: 6px; background: none;
+  font: inherit; font-size: 11px; font-weight: 600; color: var(--ink-2); cursor: pointer;
+}
+.edfl-app .lgx-ft thead th:first-child .lgx-fts { justify-content: flex-start; }
+.edfl-app .lgx-fts.is-on { color: var(--ink); }
+.edfl-app .lgx-fts span { font-size: 8px; }
+.edfl-app .lgx-fts:focus-visible { outline: 2px solid var(--neon); outline-offset: -2px; }

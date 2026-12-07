@@ -8,9 +8,10 @@ paths:
 Five summary boxes, each linking to its full page (UI test batch 15, Lewis, November 14,
 2026, Option B of the Claude Design canvas "EDFL League tab (test site)").
 
-- **The boxes and their order are Lewis's**: Standings, Key Injuries, Recent Transactions,
-  Cap Space, Key Dates (phone order; from 1024px the grid puts Standings, Key Injuries and Cap
-  Space across the top). **Matchups and scores are not on this page** and do not come back
+- **The boxes and their order are Lewis's**: Playoff Preview, Standings, Key Injuries, Recent
+  Transactions, Cap Space, Key Dates (phone order; Lewis, December 7, 2026: "Move the Playoff
+  Preview to the top of the League tab". From 1024px the Playoff Preview runs across the top,
+  then Standings, Key Injuries and Cap Space, then Recent Transactions and Key Dates). **Matchups and scores are not on this page** and do not come back
   here: they get a section of their own. Each box is a summary; the full page it links to
   is the authority, and a figure here never disagrees with it because both read the same view.
 - **Every read is one call, `edfl_league_page_reads(since, now, tx_cap)`, through the session
@@ -37,8 +38,30 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
 - **The cap in the Cap Space title is `league_cap_settings.fantasy_salary_cap` for the current
   season, never a literal** (Lewis: "set it up so that it automatically updates each year").
   Room is `formatRoom`, as on the Salary Cap page.
-- **The Per game | Total switch is two radio inputs and CSS** (kit.css, November 14 block). It
-  needs no client code and reads no clock; keep it that way. Figures are whole numbers cut
+- **The Record | PPG | Point Total | Full switch is four radio inputs and CSS** (Lewis, December 7,
+  2026; kit.css blocks of November 14 and December 7). Record is the default: record, win
+  percentage, games back from the first row, the same rows in the same order. The switch sits on its
+  own row under the box head because four labels do not fit beside the title on a phone. It
+  needs no client code and reads no clock; keep it that way.
+- **Full is the old `/standings` page, folded in** (Lewis, December 7, 2026: "The Full should
+  incorporate what is in the 'Full Standings' link ... match the style of the other three ... make
+  each column sortable. Then remove the old link/page"). `StandingsFull.js` is the box's only
+  client code: every column the page had (W, L, T, PCT, PF, PA, DIFF, PPG, STRK) except DIV, dropped December 7 because 2026 has no divisions (Lewis); bring it back only when he asks, drawn in
+  the box's type and colours, sortable by tapping a heading. Sorting is presentation only; the
+  default order is the view's `league_rank`. Its columns come from the standings part of
+  `edfl_league_page_reads` (division, win_pct, streak, points_per_game added December 7).
+  **`/standings` is now only a redirect to `/league#standings`**, kept so old links land here;
+  do not rebuild a page there. The page's footnotes (points against derived, a week counts once
+  final) are not on screen: Lewis deletes explanatory text from screens. Figures are whole numbers cut
   toward zero (Lewis: "round down to whole numbers"), so a -56.21 difference reads -56.
 - **The explanations are behind the explain icon beside the heading**, never a paragraph on the
   page (ui-patterns.md). A team count in them comes from data, never a literal.
+- **The Playoff Preview (Lewis, December 6, 2026: Option C of the canvas "EDFL League tab:
+  playoff preview options") draws seeds it is given and decides none.** Every seed is
+  `edfl_playoff_seeds` through the `playoffs` part of `edfl_league_page_reads`; the seeding rule,
+  including a season's method (the 2026 ruling PB-4/PB-5 ranks everyone together), lives in the
+  database (`playoff_seeding_rules`). `playoffPreview` in `leagueModel.js` only lays the seeds
+  into the bracket's fixed pairings (byes 1 and 2; wild card 3 v 6, 4 v 5; Toilet Bowl 7 v 10,
+  8 v 9) and works out the points-for gaps in the race for seed 6 (seed 6 goes on points for).
+  The chip naming this week's game between two race teams was removed December 7 (Lewis). **Never compute a seed in
+  JavaScript**, even to fill a gap: a missing part is an error line in the box.

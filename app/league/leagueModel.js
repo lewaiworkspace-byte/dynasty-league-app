@@ -251,3 +251,116 @@ export function signed(n) {
   if (n < 0) return '−' + Math.abs(n).toLocaleString('en-US');
   return '0';
 }
+
+/**
+ * THE PLAYOFF PREVIEW (Lewis, December 6, 2026: Option C of the canvas
+ * "EDFL League tab: playoff preview options").
+ *
+ * Shapes the 'playoffs' part of edfl_league_page_reads. Every seed comes from
+ * edfl_playoff_seeds in the database, which holds the whole seeding rule
+ * (including the 2026 ruling PB-4/PB-5, stored per season in
+ * playoff_seeding_rules); nothing here decides who is in. What this does is
+ * display only: the bracket's fixed pairings (3 v 6 and 4 v 5, the Toilet
+ * Bowl's 7 v 10 and 8 v 9, as edfl_playoff_bracket_advance pairs them), the
+ * points-for gaps in the race for seed 6. (A chip naming this week's game
+ * between two race teams was removed December 7, 2026, Lewis; the part's
+ * next_games is no longer drawn.)
+ *
+ * Returns { empty: true } before any week is final (a 0-0 table seeds nothing
+ * worth showing), and null when the part carries no seeds at all.
+ */
+export const RACE_ROWS = 3;
+
+function pts2(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '—';
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+export function playoffPreview(data, myTeamId) {
+  if (!data || !Array.isArray(data.seeds) || data.seeds.length === 0) return null;
+  const weeksFinal = Number(data.weeks_final) || 0;
+  if (weeksFinal === 0) return { empty: true };
+
+  const bySeed = {};
+  data.seeds.forEach(function (s) {
+    const record = s.wins + '–' + s.losses + (s.ties ? '–' + s.ties : '');
+    bySeed[s.seed] = {
+      seed: s.seed,
+      team_id: s.team_id,
+      code: s.team_code || '',
+      name: s.team_name || s.team_code || 'Team',
+      record: record,
+      pfNum: Number(s.points_for),
+      pf: pts2(s.points_for),
+      mine: myTeamId !== null && s.team_id === myTeamId,
+    };
+  });
+  function pair(a, b) {
+    return bySeed[a] && bySeed[b] ? [bySeed[a], bySeed[b]] : null;
+  }
+
+  const byes = [bySeed[1], bySeed[2]].filter(Boolean);
+  const wc = [pair(3, 6), pair(4, 5)].filter(Boolean);
+  const tb = [pair(7, 10), pair(8, 9)].filter(Boolean);
+
+  // The race for seed 6: seed 6 and everyone seeded below it, most points
+  // for first (the seeding's own order for that spot).
+  const chasers = data.seeds
+    .filter(function (s) { return s.seed >= 6; })
+    .map(function (s) { return bySeed[s.seed]; })
+    .sort(function (a, b) { return b.pfNum - a.pfNum || a.seed - b.seed; })
+    .slice(0, RACE_ROWS);
+  const top = chasers.length ? chasers[0].pfNum : null;
+  const race = chasers.map(function (r, i) {
+    return Object.assign({}, r, {
+      gap: i === 0 ? 'In' : '−' + pts2(top - r.pfNum),
+    });
+  });
+
+  const final = data.seeds[0].regular_season_final === true;
+
+  const total = Number(data.weeks_total) || 0;
+  const left = Math.max(total - weeksFinal, 0);
+  const sub = final
+    ? 'Final seeds'
+    : 'If the season ended today' + (left > 0 ? ' · ' + left + (left === 1 ? ' week' : ' weeks') + ' left' : '');
+
+  return {
+    empty: false,
+    sub: sub,
+    wcWeek: data.first_playoff_week || null,
+    coinToss: data.seeds.some(function (s) { return s.coin_toss === true && s.seed <= 6; }),
+    byes: byes,
+    wc: wc,
+    race: race,
+    tb: tb,
+  };
+}
+
+/**
+ * One team's line in the Standings box's Record view (Lewis, December 7,
+ * 2026: "a toggle in the standings to switch between Win/Loss record and the
+ * current points setup"). Display arithmetic over the row's own columns:
+ * the record, win percentage (a tie counts half, written .750 like a box
+ * score) and games back from the first row (the leader by league_rank).
+ * Ranking is the view's, never worked out here.
+ */
+export function recordLine(r, leader) {
+  const w = num(r.wins) || 0;
+  const l = num(r.losses) || 0;
+  const t = num(r.ties) || 0;
+  const g = w + l + t;
+  const record = g > 0 ? w + '–' + l + (t ? '–' + t : '') : '—';
+  let pct = '—';
+  if (g > 0) {
+    const p = (w + t / 2) / g;
+    pct = p >= 1 ? '1.000' : p.toFixed(3).replace(/^0/, '');
+  }
+  let gb = '—';
+  if (leader && leader.team_id !== r.team_id && g > 0) {
+    const d = ((num(leader.wins) || 0) - w + l - (num(leader.losses) || 0)) / 2;
+    gb = d <= 0 ? '—' : (Number.isInteger(d) ? String(d) : d.toFixed(1).replace(/^0/, ''));
+  }
+  return { record: record, pct: pct, gb: gb };
+}

@@ -10,6 +10,7 @@ import {
   transactionGroups,
   keyInjuries,
   keyDates,
+  playoffPreview,
 } from './leagueModel';
 
 // Records, injuries, moves and room all move during a week -- never cache.
@@ -91,6 +92,7 @@ export default async function LeaguePage() {
   const calRes = part('calendar');
   const statsRes = part('stats');
   const projRes = part('proj');
+  const playoffRes = part('playoffs');
 
   const abbrevById = {};
   (teamsRes.data || []).forEach(function (t) {
@@ -121,6 +123,9 @@ export default async function LeaguePage() {
   const injuries = keyInjuries(injRows, pointsById, LIST_ROWS);
   const tx = transactionGroups(txRows, projById, fppgById, LIST_ROWS);
   const dates = keyDates(calRes.data || [], nowMs, LIST_ROWS);
+  // The playoff preview (Lewis, Dec 6 2026, Option C): seeds from the database's
+  // edfl_playoff_seeds via the same one call; leagueModel shapes it for display.
+  const playoffs = playoffRes.error ? null : playoffPreview(playoffRes.data, myTeamId);
 
   // The injury count bar: every rostered designation, grouped by its label,
   // most serious first (lib/injuryReport.js is the vocabulary).
@@ -178,6 +183,8 @@ export default async function LeaguePage() {
       capError={capRes.error || null}
       capTitle={capTitle}
       maxRoom={maxRoom}
+      playoffs={playoffs}
+      playoffError={playoffRes.error || null}
       dates={dates}
       calError={calRes.error || null}
     />
