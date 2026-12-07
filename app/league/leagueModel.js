@@ -262,8 +262,9 @@ export function signed(n) {
  * playoff_seeding_rules); nothing here decides who is in. What this does is
  * display only: the bracket's fixed pairings (3 v 6 and 4 v 5, the Toilet
  * Bowl's 7 v 10 and 8 v 9, as edfl_playoff_bracket_advance pairs them), the
- * points-for gaps in the race for seed 6, and whether the next unfinished
- * week pairs two teams in that race.
+ * points-for gaps in the race for seed 6. (A chip naming this week's game
+ * between two race teams was removed December 7, 2026, Lewis; the part's
+ * next_games is no longer drawn.)
  *
  * Returns { empty: true } before any week is final (a 0-0 table seeds nothing
  * worth showing), and null when the part carries no seeds at all.
@@ -282,7 +283,6 @@ export function playoffPreview(data, myTeamId) {
   if (weeksFinal === 0) return { empty: true };
 
   const bySeed = {};
-  const codeById = {};
   data.seeds.forEach(function (s) {
     const record = s.wins + '–' + s.losses + (s.ties ? '–' + s.ties : '');
     bySeed[s.seed] = {
@@ -295,7 +295,6 @@ export function playoffPreview(data, myTeamId) {
       pf: pts2(s.points_for),
       mine: myTeamId !== null && s.team_id === myTeamId,
     };
-    codeById[s.team_id] = s.team_code || '';
   });
   function pair(a, b) {
     return bySeed[a] && bySeed[b] ? [bySeed[a], bySeed[b]] : null;
@@ -319,15 +318,7 @@ export function playoffPreview(data, myTeamId) {
     });
   });
 
-  // This week's game between two teams in the race, if there is one.
-  let raceGame = null;
   const final = data.seeds[0].regular_season_final === true;
-  if (!final && Array.isArray(data.next_games)) {
-    const inRace = {};
-    race.forEach(function (r) { inRace[r.team_id] = true; });
-    const g = data.next_games.find(function (m) { return inRace[m.home] && inRace[m.away]; });
-    if (g) raceGame = 'Week ' + data.next_week + ': ' + codeById[g.home] + ' v ' + codeById[g.away];
-  }
 
   const total = Number(data.weeks_total) || 0;
   const left = Math.max(total - weeksFinal, 0);
@@ -343,7 +334,6 @@ export function playoffPreview(data, myTeamId) {
     byes: byes,
     wc: wc,
     race: race,
-    raceGame: raceGame,
     tb: tb,
   };
 }

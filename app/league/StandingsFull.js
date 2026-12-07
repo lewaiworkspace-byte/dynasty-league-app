@@ -12,7 +12,8 @@ import TeamDisc from '../../components/TeamDisc';
  * each column sortable. Then remove the old link/page."
  *
  * Every column the old /standings page carried (W, L, T, PCT, PF, PA, DIFF,
- * PPG, STRK, DIV), drawn in the League box's own type and colours. The rows
+ * PPG, STRK) except DIV (Lewis, Dec 7: "There are no divisions this
+ * season"), drawn in the League box's own type and colours. The rows
  * and their default order are the view's (league_rank, through
  * edfl_league_page_reads); sorting is presentation only and changes nothing
  * the league ranks. This is the only client code in the Standings box: the
@@ -52,7 +53,6 @@ const COLS = [
   { key: 'diff', label: 'DIFF', first: 'desc', value: function (r) { return n(r.point_differential); } },
   { key: 'ppg', label: 'PPG', first: 'desc', value: function (r) { return r.games > 0 ? n(r.points_per_game) : null; } },
   { key: 'strk', label: 'STRK', first: 'desc', value: function (r) { return streakValue(r.streak); } },
-  { key: 'div', label: 'DIV', first: 'asc', value: function (r) { return n(r.division); } },
 ];
 
 export default function StandingsFull(props) {
@@ -122,7 +122,6 @@ export default function StandingsFull(props) {
                 <td>{pts(r.point_differential)}</td>
                 <td>{r.games > 0 ? pts(r.points_per_game) : '—'}</td>
                 <td>{r.streak || '—'}</td>
-                <td>{r.division || '—'}</td>
               </tr>
             );
           })}

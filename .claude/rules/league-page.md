@@ -46,7 +46,7 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
 - **Full is the old `/standings` page, folded in** (Lewis, December 7, 2026: "The Full should
   incorporate what is in the 'Full Standings' link ... match the style of the other three ... make
   each column sortable. Then remove the old link/page"). `StandingsFull.js` is the box's only
-  client code: every column the page had (W, L, T, PCT, PF, PA, DIFF, PPG, STRK, DIV), drawn in
+  client code: every column the page had (W, L, T, PCT, PF, PA, DIFF, PPG, STRK) except DIV, dropped December 7 because 2026 has no divisions (Lewis); bring it back only when he asks, drawn in
   the box's type and colours, sortable by tapping a heading. Sorting is presentation only; the
   default order is the view's `league_rank`. Its columns come from the standings part of
   `edfl_league_page_reads` (division, win_pct, streak, points_per_game added December 7).
@@ -62,6 +62,6 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
   including a season's method (the 2026 ruling PB-4/PB-5 ranks everyone together), lives in the
   database (`playoff_seeding_rules`). `playoffPreview` in `leagueModel.js` only lays the seeds
   into the bracket's fixed pairings (byes 1 and 2; wild card 3 v 6, 4 v 5; Toilet Bowl 7 v 10,
-  8 v 9), works out the points-for gaps in the race for seed 6 (seed 6 goes on points for), and
-  names the next week's game between two teams in that race. **Never compute a seed in
+  8 v 9) and works out the points-for gaps in the race for seed 6 (seed 6 goes on points for).
+  The chip naming this week's game between two race teams was removed December 7 (Lewis). **Never compute a seed in
   JavaScript**, even to fill a gap: a missing part is an error line in the box.

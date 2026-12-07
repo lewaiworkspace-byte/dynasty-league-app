@@ -199,7 +199,6 @@ export default function LeagueView(props) {
                       );
                     })}
                   </ul>
-                  {playoffs.raceGame ? <p className="lgx-pochip">{playoffs.raceGame}</p> : null}
                 </div>
                 {playoffs.tb.length > 0 ? (
                   <div className="lgx-poc">
