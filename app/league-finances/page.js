@@ -69,7 +69,9 @@ export default async function LeagueFinancesPage({ searchParams }) {
 
   const [{ data: config }, seasonsRes, teamsRes] = await Promise.all([
     supabase.from('league_config').select('current_season_year').eq('id', true).single(),
-    sb.from('league_finance_season').select('*').order('season_year', { ascending: true }),
+    // edfl_league_finance_seasons() returns league_finance_season ordered by season_year;
+    // the function keeps its query plan, where a direct view read re-planned it every load.
+    sb.rpc('edfl_league_finance_seasons'),
     supabase.from('teams').select('id, abbrev, name').order('abbrev', { ascending: true }),
   ]);
 

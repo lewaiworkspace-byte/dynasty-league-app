@@ -33,6 +33,10 @@ The league's Owner Cash page under League Office (`/league-finances`). Loads wit
 - **The season row is the page.** If `league_finance_season` fails, an error and nothing else;
   each tab's other reads fail on their own line. A failed read never draws as an empty ledger
   or a `$0` account.
+- **The season rows are read through `edfl_league_finance_seasons()`, not the view directly**
+  (live, December 8, 2026). It returns `league_finance_season` ordered by season, unchanged; the
+  view is large enough that Postgres spent up to a second re-planning it on every page load, and
+  a function keeps its plan. Do not switch the page back to `.from('league_finance_season')`.
 - **Open rulings show as "Awaiting ruling", never as a default**: how the League Fund is paid
   out at season end. Unspent Owner Cash is ruled (OC-1, read-backs confirmed Nov 20, 2026): it
   carries into the next League Year on March 1, a deficit included; "Into" says so. The outlook
