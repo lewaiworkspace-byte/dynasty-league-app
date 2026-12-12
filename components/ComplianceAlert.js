@@ -4,8 +4,10 @@ import ComplianceCountdown from './ComplianceCountdown';
  * COMPLIANCE ALERT -- the app-wide "you are about to be fined" strip.
  * October 1, 2026; re-cut October 4, 2026 for the Week 5 fine schedule.
  *
- * Rendered by components/AppBar.js directly under the bar, on every page, for
- * a signed-in owner whose login is linked to a team. Nobody else ever sees
+ * Rendered by app/roster-audit/page.js, details open, for a signed-in owner
+ * whose login is linked to a team. Until December 12, 2026 AppBar also drew it
+ * under the pills on every page; Lew had it taken off ("so it is not taking up
+ * screen room") and the compliance pill carries the countdown instead. Nobody else ever sees
  * another team's alert: my_compliance_alert() reads auth.uid() and returns the
  * caller's own team only.
  *

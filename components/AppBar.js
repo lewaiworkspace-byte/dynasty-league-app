@@ -1,4 +1,3 @@
-import ComplianceAlert from './ComplianceAlert';
 import CompliancePill from './CompliancePill';
 import WindowsPill from './WindowsPill';
 import TopBarNav from './SectionNav';
@@ -18,8 +17,9 @@ import { getLeagueShortName } from '../lib/leagueName';
  *   row 3   the compliance pill: "In compliance" (green) or "Out of
  *           compliance" (red), which opens /roster-audit -- and, beside it
  *           since UI test batch 5, the windows pill (below)
- *   then    the in-app compliance alert strip (unchanged; always on by the
- *           October 1 ruling) and the VIEW row: Roster · Players · League ·
+ *   then    the in-app compliance alert strip (always on by the October 1
+ *           ruling; taken off the bar December 12, 2026 at Lew's ask, see
+ *           the note at the foot) and the VIEW row: Roster · Players · League ·
  *           Matchups (Media until UI test batch 20; components/SectionNav.js)
  *
  * WHAT LEFT THE BAR, AND WHERE IT WENT:
@@ -216,7 +216,10 @@ export default async function AppBar() {
           <WindowsPill rows={windows.rows} failed={windows.failed} />
         </div>
       ) : null}
-      {linked ? <ComplianceAlert alert={compliance.alert} failed={compliance.failed} /> : null}
+      {/* December 12, 2026 (Lew, test site): the red alert strip no longer sits
+          under the pills on every page. It took a third of a phone screen. The
+          pill carries the countdown instead and opens /roster-audit, which
+          still draws the full strip with its details open. */}
     </>
   );
 }
