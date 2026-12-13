@@ -9,8 +9,15 @@ import { getCurrentTeamOwner, getCurrentViewer } from '../../lib/getCurrentTeamO
 //
 // Rule 5.9. A Round 1 rookie's fourth season carries an option on a fifth,
 // priced by tier from EDFL Pro Bowl selections in his first three seasons.
-// Exercising writes a NEW one-year contract for the option season, fully
-// guaranteed, alongside the rookie deal that still covers this one.
+// Exercising adds the option season to the SAME rookie contract, one real,
+// fully guaranteed season (edfl_add_real_year); it never writes a second
+// contract (Rule Book 5.9(e)).
+//
+// CALLERS (December 13, 2026): the option sheet on the player card
+// (app/player/[playerId]/option/OptionSheet.js) for exercise and decline, the
+// officers' panel (app/admin/fifth-year-option) for reverse, and that panel's
+// page for loadFifthYearOptionBoard. The /fifth-year-option board is retired;
+// its route only redirects.
 //
 // THERE IS DELIBERATELY NO COMMISSIONER CHECK AND NO OWNERSHIP CHECK HERE.
 // The same reasoning as app/restructure/actions.js: the database is the gate,
@@ -18,7 +25,7 @@ import { getCurrentTeamOwner, getCurrentViewer } from '../../lib/getCurrentTeamO
 // "that player is not on your roster" from "a decision is already recorded"
 // from "he is not option-eligible" with different sentences. An app-layer
 // check would collapse all three into one generic refusal and tell the owner
-// nothing they could act on. The board's can_decide flag decides which buttons
+// nothing they could act on. The can_decide flag decides which buttons
 // are DRAWN; it is presentation, and it is not what stops anyone.
 //
 // THE SESSION CLIENT, NEVER adminClient(). These functions gate themselves on
@@ -88,10 +95,10 @@ export async function exerciseFifthYearOption(contractId, note) {
     return refusal(error, 'The option was refused and nothing was changed.');
   }
 
-  revalidatePath('/fifth-year-option');
   revalidatePath('/admin/fifth-year-option');
-  // The exercise writes a contract, so the surfaces that read contracts move
-  // too. /restructure because a recorded decision is what unlocks the rookie
+  revalidatePath('/player/[playerId]', 'layout');
+  // The exercise adds a season to the contract, so the surfaces that read
+  // contracts move too. /restructure because a recorded decision is what unlocks the rookie
   // deal for restructure; the team route as a PATTERN, not the acting owner's
   // team, per the 9135fc1 fix.
   revalidatePath('/restructure');
@@ -121,8 +128,8 @@ export async function declineFifthYearOption(contractId, note) {
     return refusal(error, 'The decline was refused and nothing was changed.');
   }
 
-  revalidatePath('/fifth-year-option');
   revalidatePath('/admin/fifth-year-option');
+  revalidatePath('/player/[playerId]', 'layout');
   revalidatePath('/restructure');
   revalidatePath('/cap-sheet');
   revalidatePath('/team/[teamId]', 'page');
@@ -135,9 +142,9 @@ export async function declineFifthYearOption(contractId, note) {
  * holds the window and the officer check itself.
  *
  * ITS ONE CALLER IS app/admin/fifth-year-option/AdminFifthYearOptionPanel.js,
- * and it is deliberately NOT on the option board. /fifth-year-option is a
- * League surface and treats the commissioner as an ordinary owner; the
- * elevated ability lives in the Admin section.
+ * and it is deliberately NOT on the player card or the option sheet, which
+ * treat the commissioner as an ordinary owner; the elevated ability lives in
+ * the Admin section.
  *
  * This shipped for one turn with no caller at all, which is the exact shape of
  * the August 27 trade-draft defect -- discard_trade_draft() sitting unreachable
@@ -170,8 +177,8 @@ export async function reverseFifthYearOption(eventId, reason) {
     return refusal(error, 'The reversal was refused and nothing was changed.');
   }
 
-  revalidatePath('/fifth-year-option');
   revalidatePath('/admin/fifth-year-option');
+  revalidatePath('/player/[playerId]', 'layout');
   revalidatePath('/restructure');
   revalidatePath('/cap-sheet');
   revalidatePath('/team/[teamId]', 'page');

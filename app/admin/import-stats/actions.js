@@ -161,7 +161,7 @@ export async function publishSeasonResults(season, republish) {
       return { ok: false, message: error.message }
     }
     revalidatePath('/admin/import-stats')
-    revalidatePath('/fifth-year-option')
+    revalidatePath('/admin/fifth-year-option')
     revalidatePath('/actions')
     const status = await seasonResultsStatus(s)
     return { ok: true, data: data, status: status }

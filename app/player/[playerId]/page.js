@@ -75,6 +75,8 @@ export default async function PlayerPage({ params, searchParams }) {
       holderTeamId: header.current_team_id,
       isMine: isMine,
       hasTeam: Boolean(viewer.owner && viewer.owner.team_id),
+      contractId: header.current_contract_id,
+      contractType: header.current_contract_type,
     }),
     header.current_team_id
       ? supabase.from('teams').select('abbrev').eq('id', header.current_team_id).maybeSingle()

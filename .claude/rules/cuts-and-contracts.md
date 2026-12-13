@@ -7,6 +7,7 @@ paths:
   - "app/admin/restructure/**"
   - "app/restructure/**"
   - "app/fifth-year-option/**"
+  - "app/player/**/option/**"
   - "app/admin/fifth-year-option/**"
   - "components/RestructureForm.js"
   - "lib/contractMath.js"
@@ -20,11 +21,19 @@ paths:
 
 # Cuts, contracts, restructures and options
 
-Contract writes, the cut dialog, PPV weights and the fifth-year-option board.
+Contract writes, the cut dialog, PPV weights and the Fifth Year Option.
 
-- **What is drawn and what is permitted are different tests.** The fifth-year-option
-  board's own flag decides what is *drawn*; the functions refuse a foreign roster by name
-  regardless.
+- **What is drawn and what is permitted are different tests.** `can_decide` from
+  `fifth_year_option_status()` decides whether the option's buttons are *drawn*; the functions
+  refuse a foreign roster by name regardless.
+- **The Fifth Year Option lives on the player card, not on a page of its own** (Lewis,
+  December 13, 2026). The `/fifth-year-option` board is retired and its route only redirects
+  to the owner's Team HQ; **do not bring a board back**. The card's Contract box carries the
+  status line for every viewer, the owner's Actions box a "5th Year Option" button, and the
+  button opens `/player/<id>/option` (the deal card with the option season added, Exercise and
+  Decline). `app/fifth-year-option/actions.js` keeps the Server Actions, which the sheet and
+  the officers' reversal panel import. **Exercising extends the same contract** (Rule Book
+  5.9(e), `edfl_add_real_year`); no screen may say it writes a new one.
 
 - **Contract writes happen in a fixed order** — contract, then years, then bonuses. **Do
   not invert it.** Bonuses must land after the years they belong to, because the deferred

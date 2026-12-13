@@ -52,8 +52,9 @@ Decisions about how pages read, fail and render that apply across the app.
   **Batch 10:** a plain `/player/<id>` link opens `/player/<id>/mini` (the Mini Player Card,
   player-card.md); `data-full-card`, a query or a hash keeps the full card. `/player/<id>/injury`
   is a sheet page too, and so are `/players/claim/<placement>` (batch 11, the Players screen's
-  claim sheet) and `/players/offer/<player id>` (Option C, December 3, 2026, the offer sheet);
-  closing either refreshes the page behind. An iframe named `edfl-panel` (the Roster tab's laptop panel) is marked
+  claim sheet), `/players/offer/<player id>` (Option C, December 3, 2026, the offer sheet) and
+  `/player/<id>/option` (December 13, 2026, the Fifth Year Option sheet); closing any of them
+  refreshes the page behind. An iframe named `edfl-panel` (the Roster tab's laptop panel) is marked
   in-sheet the same way (`app/layout.js`), and its links open the sheet over the page.
 - **Do not re-sort or re-key an already-sorted list** returned ordered by the view.
 - **Unrecognised statuses fall through to the raw string** rather than being guessed at.

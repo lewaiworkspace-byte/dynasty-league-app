@@ -94,6 +94,8 @@ export function sheetKindOf(url) {
   if (/^\/player\/[^/]+\/?$/.test(p)) return 'player';
   if (/^\/player\/[^/]+\/mini\/?$/.test(p)) return 'mini';
   if (/^\/player\/[^/]+\/injury\/?$/.test(p)) return 'injury';
+  // The Fifth Year Option sheet (December 13, 2026; it replaced the board).
+  if (/^\/player\/[^/]+\/option\/?$/.test(p)) return 'option';
   if (/^\/matchup\/[^/]+\/[^/]+\/?$/.test(p)) return 'matchup';
   if (/^\/team\/[^/]+\/?$/.test(p)) return 'team';
   // The Players screen's claim sheet (UI test batch 11, November 11, 2026).

@@ -138,6 +138,8 @@ export default async function MiniPlayerCardPage({ params }) {
     holderTeamId: contract ? contract.team_id : null,
     isMine: isMine,
     hasTeam: Boolean(viewer.owner && viewer.owner.team_id),
+    contractId: contract ? contract.id : null,
+    contractType: contract ? contract.contract_type : null,
   });
   // UI test batch 37 (Nov 22): the contract box's "Amount saved" table
   // (edfl_player_amount_saved, test database only; AmountSaved.js says why).

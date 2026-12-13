@@ -1,6 +1,7 @@
 import { getCurrentViewer } from '../../../lib/getCurrentTeamOwner';
 import { createSupabaseServerClient } from '../../../lib/supabaseServerClient';
 import PoachAlert from '../../../components/PoachAlert';
+import OptionAlert from '../../../components/OptionAlert';
 import TeamCapSheet from './TeamCapSheet';
 import Breadcrumbs from '../../../components/Breadcrumbs';
 import { DesignatedCuts } from '../../waivers/WaiverBoard';
@@ -1269,6 +1270,14 @@ export default async function TeamPage({ params, searchParams }) {
           owner's open poach windows only; it renders nothing when there are none.
         */}
         {isMine && <PoachAlert />}
+
+        {/*
+          FIFTH YEAR OPTION ALERT (December 13, 2026): the retired board's job of
+          telling an owner a decision is waiting. Own Team HQ only, one strip per
+          player he can decide; renders nothing when there are none. The decision
+          itself is made on the player's card (components/OptionAlert.js).
+        */}
+        {isMine && <OptionAlert />}
 
         {/*
           The "Open negotiating windows" block that sat here left on October 22,

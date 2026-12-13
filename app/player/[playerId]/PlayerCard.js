@@ -11,6 +11,7 @@ import ValueBox from './ValueBox';
 import { OwnActions, OtherActions } from './CardActions';
 import RosterSpot from './RosterSpot';
 import AmountSaved from './AmountSaved';
+import { OptionNote } from './FifthYearOption';
 import TeamDisc from '../../../components/TeamDisc';
 import Breadcrumbs from '../../../components/Breadcrumbs';
 import PracticeSquadWarning from '../../../components/PracticeSquadWarning';
@@ -254,6 +255,7 @@ export default function PlayerCard({
             </span>
           ) : null}
         </div>
+        <OptionNote option={actions ? actions.option : null} error={actions ? actions.optionError : null} />
         <ContractBox
           header={header}
           contracts={contracts}
@@ -477,6 +479,8 @@ export default function PlayerCard({
                   teamId={header.current_team_id}
                   contractId={header.current_contract_id}
                   tradeIcon={actions ? actions.tradeIcon : null}
+                  playerId={header.player_id}
+                  option={actions ? actions.option : null}
                 />
               ) : (
                 <OtherActions

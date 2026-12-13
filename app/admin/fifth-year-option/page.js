@@ -9,8 +9,9 @@ export const metadata = { title: 'Fifth Year Option decisions' };
 // THE COMMISSIONER'S SIDE OF THE FIFTH YEAR OPTION -- reversal, and nothing
 // else.
 //
-// /fifth-year-option is a League surface and treats the commissioner as an
-// ordinary owner: he decides on his own roster there like everybody else. The
+// The player card's option sheet (app/player/[playerId]/option, since December
+// 13, 2026; it replaced the /fifth-year-option board) treats the commissioner
+// as an ordinary owner: he decides on his own roster there like everybody else. The
 // elevated ability -- undoing somebody's decision inside the 96-hour window --
 // lives here, per the standing rule that a League page shows and does the same
 // thing for every owner.
@@ -49,9 +50,8 @@ export default async function AdminFifthYearOptionPage() {
       <p className="eyebrow">Commissioner</p>
       <h1>Fifth Year Option decisions</h1>
       <p className="subhead">
-        Every option decision on record, and the control to undo one. Owners make these on{' '}
-        <a href="/fifth-year-option">Fifth Year Option</a>, which shows the same board without
-        this control.
+        Every option decision on record, and the control to undo one. Owners make these on the
+        player&rsquo;s card (its 5th Year Option button), which has no undo.
       </p>
 
       {!loaded.ok ? (

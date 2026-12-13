@@ -63,7 +63,6 @@ export default async function OwnerSuitePage() {
   const money = [];
   if (teamId) {
     money.push({ href: '/cash', label: 'Owner Cash Accounting', note: 'Ledger, Team and Betting Budgets, five-season cash flow' });
-    money.push({ href: '/fifth-year-option', label: 'Fifth Year Option' });
   }
   money.push({ label: 'Revenue estimate', note: 'To be built' });
 

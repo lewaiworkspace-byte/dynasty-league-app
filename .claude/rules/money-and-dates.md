@@ -56,7 +56,9 @@ How every figure and timestamp is rendered. Loads once you open app code.
   committed, `formatRoom` carried in and left, `formatMoney` Owner Cash in). Nothing else
   adopts them.
 - **`formatExactMoney` is the no-rounding export, and its consumer list is closed** — the
-  restructure form, the **Money tab** on `/team/[teamId]`, and the fifth-year-option board.
+  restructure form, the **Money tab** on `/team/[teamId]`, and the Fifth Year Option's figures
+  (the player card's option line and sheet, and Team HQ's option strip; the board they replaced
+  was the consumer before December 13, 2026).
   A value that is whole by construction must show a fraction if one appears, and those
   figures must agree exactly with the grid beside them. **Do not spread it further and do
   not make it directional** — exact is exact.

@@ -112,6 +112,17 @@ Opened in the pop-up sheet, rounded two ways on purpose, and honest about a play
   greys the buttons and says why. On the Mini card the box sits last, and is left out for his own
   player while he is on waivers. `?tab=actions` lands on it.
   **Do not mount the cut or move dialogs here** without the roster read they need.
+- **The Fifth Year Option is on the card** (December 13, 2026; Lewis retired the board for it).
+  `loadActions.js` calls `fifth_year_option_status(contract)` for a rookie contract only and
+  passes it through `optionView()` (`FifthYearOption.js`), which keeps the board's window (the
+  option season is next season) plus any decision on record. **Contract box, every viewer:**
+  one line, open / undecided / exercised / declined with tier and price (`OptionNote`; Full card
+  above the year-by-year table, Mini card under Cap hit and Cash). **Actions box, own player,
+  only when `can_decide`:** a full-width "5th Year Option" button above the grid
+  (`OptionDecide`), drawn only then and never greyed, opening `/player/<id>/option`. The sheet
+  draws the Option C deal card (`DealBars`) from `contract_year_computed` plus one fully
+  guaranteed bar for the option season, with **no cap line on that bar**: what the added season
+  charges is the database's to work out when it is exercised. Every rule is the database's.
 - **The holding team's logo** sits at the header's right on both cards (batch 34). **Another
   owner's player** also shows "Owned by <team>" under the identity line (Mini and Full), has no
   Roster spot control. **Value sits above Contract on every Full card** (another owner's player

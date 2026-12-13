@@ -8,6 +8,7 @@ import { OwnActions, OtherActions } from '../CardActions';
 import RosterSpot from '../RosterSpot';
 import { contractTypeLabel } from '../cardHelpers';
 import AmountSaved from '../AmountSaved';
+import { OptionNote } from '../FifthYearOption';
 
 // THE MINI PLAYER CARD's body -- UI test batch 10, redrawn in batch 34
 // (November 21, 2026) to Lewis's player-card canvas. page.js reads; this draws.
@@ -203,6 +204,11 @@ export default function MiniPlayerCard(props) {
               </span>
             </div>
           )}
+          <OptionNote
+            mini
+            option={props.actions ? props.actions.option : null}
+            error={props.actions ? props.actions.optionError : null}
+          />
           <AmountSaved compact rows={props.amountSaved} error={props.amountSavedError} />
         </div>
       ) : (
@@ -226,6 +232,8 @@ export default function MiniPlayerCard(props) {
               teamId={props.teamId}
               contractId={c ? c.id : null}
               tradeIcon={props.actions ? props.actions.tradeIcon : null}
+              playerId={p.id}
+              option={props.actions ? props.actions.option : null}
             />
           ) : (
             <OtherActions
