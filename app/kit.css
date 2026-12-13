@@ -3782,7 +3782,9 @@ a.edfl-count-link.is-over:focus-visible {
 
 .edfl-app .lib-figure img {
   display: block;
-  max-width: 100%;
+  /* The figures are phone captures (December 13, 2026): shown at phone
+     width, not stretched across a desktop column. */
+  max-width: min(100%, 360px);
   height: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
