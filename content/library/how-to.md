@@ -2,10 +2,18 @@
 
 ## EDFL OWNER HOW-TO MANUAL
 
-**Version 2.0 — December 13, 2026**
+**Version 2.1 — December 13, 2026**
 
 *How to do things in the league app.*
 
+> **What changed in v2.1.** Twenty-five more phone screenshots (Fig. 43 to 67),
+> so nearly every Part now shows the screen it describes: Every page, installing,
+> search, the roster audit, restructuring, the Fifth Year Option, the value chart,
+> waivers, poaching, the watchlist, Contract Negotiations, Standings, the League
+> pages, the Library, the Data Center, Statistics and EDFL Bets. HT 4.4 notes that
+> the Fifth Year Option page's wording disagrees with the database. Nothing else
+> changed.
+>
 > **What changed in v2.0.** The app was redesigned between October and December
 > 2026 and this edition follows it. There is no menu any more: one top bar, the
 > League Office and its **Every page** list (Part 1). Team HQ has views instead of
@@ -62,7 +70,7 @@ number in the heading is what to quote back if it gave you the wrong one.
 ### Screenshots
 
 **Screenshots are phone captures** of the live app, taken on **December 13, 2026**
-in the dark theme, numbered **Fig. 27** to **Fig. 42**; the index is at the end.
+in the dark theme, numbered **Fig. 27** to **Fig. 67**; the index is at the end.
 They show the commissioner's own team, so a few details (the Commissioner Portal
 button, his numbers) differ from what you see. The 26 figures of September 20,
 2026 showed the app before its redesign and are withdrawn; their numbers are not
@@ -230,6 +238,11 @@ League; `/scoreboard` opens Matchups; `/gm` opens your team hub;
 
 A short trail under the bar on most pages (*Team › Owner Cash Accounting*, say) takes
 you back up a level.
+
+*Fig. 43. Every page, the index of the app.*
+
+![Every page, the index of the app](../League%20Images/How-To/EDFL_HowTo_43_Every_Page.jpg)
+
 ## HT 1.4 Putting EDFL on your phone
 
 > **Answers:** Is there an app? How do I get EDFL on my home screen? Is there
@@ -271,6 +284,10 @@ this because Apple only allows it from Safari.
 - **Nothing is lost if you skip it.** The app works in any browser on any device
   exactly as it does now.
 
+*Fig. 44. Putting EDFL on your phone.*
+
+![Putting EDFL on your phone](../League%20Images/How-To/EDFL_HowTo_44_Install.jpg)
+
 ## HT 1.5 Finding a player
 
 > **Answers:** How do I look a player up? Where is player search? How do I see
@@ -286,6 +303,11 @@ Two ways:
 
 A row opens the **mini player card** beside or under the list; his name on it
 opens his full card (HT 4.1).
+
+*Fig. 45. Searching every player.*
+
+![Searching every player](../League%20Images/How-To/EDFL_HowTo_45_Player_Search.jpg)
+
 ## HT 1.6 Light and dark
 
 > **Answers:** How do I switch to light mode? The app is too dark.
@@ -394,6 +416,11 @@ with a 26-hour warning. The app has not been changed and still checks at Thursda
 00:00, which is what this manual describes until it is.)*
 
 *Rule: RB 3.6. Fines: RB 6.7. What to do about it: HT 3.4.*
+
+*Fig. 46. The roster audit behind the compliance pill.*
+
+![The roster audit behind the compliance pill](../League%20Images/How-To/EDFL_HowTo_46_Roster_Audit.jpg)
+
 ## HT 2.3 The Overview
 
 > **Answers:** What is on my team's front page? Where are my roster counts?
@@ -425,6 +452,10 @@ League Office (HT 2.7).*
 *Fig. 29. Team HQ, the Overview.*
 
 ![Team HQ, the Overview](../League%20Images/How-To/EDFL_HowTo_29_TeamHQ_Overview.jpg)
+
+*Fig. 47. Team HQ, the roster limits and Coming up.*
+
+![Team HQ, the roster limits and Coming up](../League%20Images/How-To/EDFL_HowTo_47_TeamHQ_Limits.jpg)
 
 ## HT 2.4 The Roster view
 
@@ -672,6 +703,10 @@ The last section. Signing out on one device does not sign you out on another.
 *Fig. 41. Settings.*
 
 ![Settings](../League%20Images/How-To/EDFL_HowTo_41_Settings.jpg)
+
+*Fig. 48. Settings, the notices.*
+
+![Settings, the notices](../League%20Images/How-To/EDFL_HowTo_48_Settings_Notices.jpg)
 
 ---
 
@@ -952,6 +987,10 @@ within **96 hours**. After that it stands.
 
 *Rule: RB 5.19.*
 
+*Fig. 49. Restructuring, choosing a contract.*
+
+![Restructuring, choosing a contract](../League%20Images/How-To/EDFL_HowTo_49_Restructure.jpg)
+
 ## HT 4.4 The Fifth Year Option
 
 > **Answers:** How do I exercise a fifth year option? What does it cost? Which
@@ -980,11 +1019,17 @@ and never recomputed.
 
 **What exercising does:** it adds one real, **fully guaranteed** season to his
 existing rookie contract. It extends that contract rather than creating a new one
-— so if you cut him later, the option year's guarantee is dead money.
+— so if you cut him later, the option year's guarantee is dead money. *(The
+page's own text says exercising adds a new contract alongside the rookie deal;
+the database adds the season to the existing contract, as described here.)*
 
 **Reversal.** An officer can reverse a decision within **96 hours**.
 
 *Rule: RB 5.9(e)–(g).*
+
+*Fig. 50. The Fifth Year Option board.*
+
+![The Fifth Year Option board](../League%20Images/How-To/EDFL_HowTo_50_Fifth_Year_Option.jpg)
 
 ## HT 4.5 The Player Value Chart
 
@@ -1002,6 +1047,10 @@ absence from it does not stop you bidding on him. It is **not** a reference for
 in-season free agency — it exists for the auction and for contract comparison.
 
 *Rule: RB 6.5.*
+
+*Fig. 51. The Player Value Chart.*
+
+![The Player Value Chart](../League%20Images/How-To/EDFL_HowTo_51_Value_Chart.jpg)
 
 ---
 
@@ -1581,6 +1630,10 @@ decides.
 
 ![The waiver wire](../League%20Images/How-To/EDFL_HowTo_35_Waiver_Wire.jpg)
 
+*Fig. 52. Waivers in Players, with the Claim buttons.*
+
+![Waivers in Players, with the Claim buttons](../League%20Images/How-To/EDFL_HowTo_52_Waivers_in_Players.jpg)
+
 ## HT 6.3 Poaching — decision tree
 
 > **Answers:** How do I poach someone off another team's practice squad? Can I
@@ -1760,6 +1813,10 @@ clearance. A player kept by his own team's winning bid is locked onto that team'
 active roster for the season.
 
 *Rule: RB 5.17.*
+
+*Fig. 53. Poaching, closed for 2026.*
+
+![Poaching, closed for 2026](../League%20Images/How-To/EDFL_HowTo_53_Poaching.jpg)
 
 ## HT 6.4 The rookie draft
 
@@ -1989,6 +2046,10 @@ suggestion, not in aggregate.
 
 *Rules: formerly RB 7.9(b), 7.9(d); now the Technical Manual.*
 
+*Fig. 54. The watchlist, before anyone is on it.*
+
+![The watchlist, before anyone is on it](../League%20Images/How-To/EDFL_HowTo_54_Watchlist.jpg)
+
 ## HT 7.6 *(withdrawn)* Telling Dianna
 
 > **Answers:** How do I leak something? What are the three tiers? Does it have to
@@ -2007,6 +2068,10 @@ off-season market will be negotiated with players who answer for themselves.
 **It is not switched on yet.** The page says so: *you can look, but nothing can
 be sent*. Owners can browse it; no offer, extension or reply can be made until
 the commissioner switches it on, planned for January 5, 2027 *(COMMISSIONER)*. This section will be written when it is.
+
+*Fig. 55. Contract Negotiations.*
+
+![Contract Negotiations](../League%20Images/How-To/EDFL_HowTo_55_Contract_Negotiations.jpg)
 
 ---
 
@@ -2054,6 +2119,10 @@ last week's record. See HT 8.3.
 
 ![Matchups](../League%20Images/How-To/EDFL_HowTo_38_Matchups.jpg)
 
+*Fig. 56. Matchups, around the league.*
+
+![Matchups, around the league](../League%20Images/How-To/EDFL_HowTo_56_Around_the_League.jpg)
+
 ## HT 8.3 Standings
 
 > **Answers:** Why does the table not show this week? How are standings ranked?
@@ -2068,6 +2137,11 @@ the scores taken in since. That is why a Sunday afternoon does not show every te
 with a game played.
 
 *Rules: RB 9.1, RB 8.1(c).*
+
+*Fig. 57. Standings on League.*
+
+![Standings on League](../League%20Images/How-To/EDFL_HowTo_57_Standings.jpg)
+
 ## HT 8.4 The box score
 
 > **Answers:** Who is counting in my lineup? What is that projection? Why is it
@@ -2112,6 +2186,10 @@ practice squad and IR moves, restructures and option decisions.
 Filter by kind (the counts are shown on each chip), by player or team, by date
 range, and sort newest or oldest first.
 
+*Fig. 58. Transactions.*
+
+![Transactions](../League%20Images/How-To/EDFL_HowTo_58_Transactions.jpg)
+
 ## HT 8.7 Draft Board
 
 > **Answers:** Who owns which pick? Where did this pick come from?
@@ -2121,6 +2199,11 @@ will have, by season. For each: who owned it originally, who owns it now, who wa
 taken with it, and **the full chain of what has happened since**.
 
 Reference only. Nothing is traded from this page.
+
+*Fig. 59. The Draft Board.*
+
+![The Draft Board](../League%20Images/How-To/EDFL_HowTo_59_Draft_Board.jpg)
+
 ## HT 8.8 Injury Report
 
 > **Answers:** Who is hurt? Is this designation current?
@@ -2141,6 +2224,10 @@ Download as CSV, Excel or PDF.
 injured reserve only: five of them let a player be placed there, and four let him
 stay (HT 5.2).
 
+*Fig. 60. The Injury Report, team view.*
+
+![The Injury Report, team view](../League%20Images/How-To/EDFL_HowTo_60_Injury_Report.jpg)
+
 ## HT 8.9 League Finances
 
 > **Answers:** Who has been fined? Where do fines go? Can I see another
@@ -2152,6 +2239,11 @@ visible to every owner** — fines, salary, bonuses, dead cash and the book.
 
 Read-only. **Fines are posted by the system, never from a form.** A fine also
 appears in the fined team's own Owner Cash Accounting (HT 2.8).
+
+*Fig. 61. League Finances.*
+
+![League Finances](../League%20Images/How-To/EDFL_HowTo_61_League_Finances.jpg)
+
 ## HT 8.10 Draft Prospects
 
 > **Answers:** Who is in next year's rookie class?
@@ -2179,6 +2271,10 @@ Each entry has a **What was recorded** expander holding a full snapshot of
 whatever was changed or removed — so the record survives the thing it describes.
 
 *Rule: RB 1.11.*
+
+*Fig. 62. The Action Log.*
+
+![The Action Log](../League%20Images/How-To/EDFL_HowTo_62_Action_Log.jpg)
 
 ## HT 8.12 The League Calendar
 
@@ -2255,6 +2351,10 @@ signed **League office**. Nothing is deleted.
 
 *Rule: none — this is where the rules are read.*
 
+*Fig. 63. The League Library, with the Contents button.*
+
+![The League Library, with the Contents button](../League%20Images/How-To/EDFL_HowTo_63_Library_Contents.jpg)
+
 ## HT 8.15 The Data Center and Claude
 
 > **Answers:** Can I download league data? Can I get it into Excel? How do I
@@ -2297,6 +2397,10 @@ co-commissioner can see and revoke every link in the league.
 
 *Rule: none — this is app access, not a rule of play.*
 
+*Fig. 64. The Data Center.*
+
+![The Data Center](../League%20Images/How-To/EDFL_HowTo_64_Data_Center.jpg)
+
 ## HT 8.16 Statistics
 
 > **Answers:** Where are player stats? How many fantasy points did he score last
@@ -2315,6 +2419,10 @@ counts. The figures on Statistics come from a separate feed and **can
 differ slightly after an NFL stat correction**. Nothing is settled from them.
 
 *Rule: RB 8.5.*
+
+*Fig. 65. Statistics.*
+
+![Statistics](../League%20Images/How-To/EDFL_HowTo_65_Statistics.jpg)
 
 ## HT 8.17 EDFL Bets
 
@@ -2364,6 +2472,14 @@ Action Log entry of December 3, 2026.*
 *Fig. 39. EDFL Bets, the Board.*
 
 ![EDFL Bets, the Board](../League%20Images/How-To/EDFL_HowTo_39_EDFL_Bets.jpg)
+
+*Fig. 66. EDFL Bets, Account.*
+
+![EDFL Bets, Account](../League%20Images/How-To/EDFL_HowTo_66_Bets_Account.jpg)
+
+*Fig. 67. EDFL Bets, Records.*
+
+![EDFL Bets, Records](../League%20Images/How-To/EDFL_HowTo_67_Bets_Records.jpg)
 
 ## HT 8.18 The playoffs and the Toilet Bowl
 
@@ -2669,14 +2785,41 @@ dark theme, signed in as the commissioner's team. They live in
 | 40 | `EDFL_HowTo_40_Owner_Cash_Accounting.jpg` | HT 2.8 |
 | 41 | `EDFL_HowTo_41_Settings.jpg` | HT 2.10 |
 | 42 | `EDFL_HowTo_42_League_Calendar.jpg` | HT 8.12 |
+| 43 | `EDFL_HowTo_43_Every_Page.jpg` | HT 1.3 |
+| 44 | `EDFL_HowTo_44_Install.jpg` | HT 1.4 |
+| 45 | `EDFL_HowTo_45_Player_Search.jpg` | HT 1.5 |
+| 46 | `EDFL_HowTo_46_Roster_Audit.jpg` | HT 2.2 |
+| 47 | `EDFL_HowTo_47_TeamHQ_Limits.jpg` | HT 2.3 |
+| 48 | `EDFL_HowTo_48_Settings_Notices.jpg` | HT 2.10 |
+| 49 | `EDFL_HowTo_49_Restructure.jpg` | HT 4.3 |
+| 50 | `EDFL_HowTo_50_Fifth_Year_Option.jpg` | HT 4.4 |
+| 51 | `EDFL_HowTo_51_Value_Chart.jpg` | HT 4.5 |
+| 52 | `EDFL_HowTo_52_Waivers_in_Players.jpg` | HT 6.2 |
+| 53 | `EDFL_HowTo_53_Poaching.jpg` | HT 6.3 |
+| 54 | `EDFL_HowTo_54_Watchlist.jpg` | HT 7.5 |
+| 55 | `EDFL_HowTo_55_Contract_Negotiations.jpg` | HT 7.7 |
+| 56 | `EDFL_HowTo_56_Around_the_League.jpg` | HT 8.2 |
+| 57 | `EDFL_HowTo_57_Standings.jpg` | HT 8.3 |
+| 58 | `EDFL_HowTo_58_Transactions.jpg` | HT 8.6 |
+| 59 | `EDFL_HowTo_59_Draft_Board.jpg` | HT 8.7 |
+| 60 | `EDFL_HowTo_60_Injury_Report.jpg` | HT 8.8 |
+| 61 | `EDFL_HowTo_61_League_Finances.jpg` | HT 8.9 |
+| 62 | `EDFL_HowTo_62_Action_Log.jpg` | HT 8.11 |
+| 63 | `EDFL_HowTo_63_Library_Contents.jpg` | HT 8.14 |
+| 64 | `EDFL_HowTo_64_Data_Center.jpg` | HT 8.15 |
+| 65 | `EDFL_HowTo_65_Statistics.jpg` | HT 8.16 |
+| 66 | `EDFL_HowTo_66_Bets_Account.jpg` | HT 8.17 |
+| 67 | `EDFL_HowTo_67_Bets_Records.jpg` | HT 8.17 |
 
 **Withdrawn:** Fig. 1 to Fig. 26 (September 20, 2026), which show the app before
 its redesign. Their numbers are retired.
 
-**Not yet captured:** the offer sheet, the poaching board (closed for 2026), the
-watchlist with players on it, the red compliance strip, the cut dialog, the box
-score, the Library with its Contents button, and the playoff wire with an
-unsigned player (from December 15).
+Fig. 43 to 67 were added in v2.1, the same day.
+
+**Not yet captured:** the offer sheet, the poaching board while open, the
+watchlist with players on it, the red compliance strip, the cut dialog, the full
+box score, the Salary Cap page (its phone layout drops the column labels), and
+the playoff wire with an unsigned player (from December 15).
 
 ---
 
@@ -2718,7 +2861,8 @@ Marked in the text where they arise.
 | **1.1** | Sep 21, 2026 | Published alongside Rule Book v2.1 and Technical Manual v24. The practice squad poaching exemption and the 24-hour return grace (HT 6.3), the active-roster hold through the Tuesday return (HT 5.3), the redrawn roster bar (HT 2.3) and the Exempt and Hold controls on the Roster tab (HT 2.4); poaching opens Wednesday September 23 at noon. *This row was omitted from v1.1 itself and is restored here.* |
 | **1.2** | Oct 5, 2026 | Published alongside Rule Book v2.2 and Technical Manual v25. **HT 3.4 rewritten** for the fine schedule that applies from Week 5 — a weekly roster fine of \$75, or \$25 if cured before the first kickoff; \$25 per unit still open 24 hours later; \$25 for an IR place held 24 hours without a designation; the newest player over 25 active, three quarterbacks or three kickers scores zero — and no officer cures a roster any more. **New HT 2.10** Owner Settings: the two automatic IR switches and the notices by email, Discord and public callout. The red alert under the app bar (HT 2.2); poach notices and Dianna's announcement (HT 6.3, 8.13); windows settle themselves (HT 6.1, 6.3, 10.2); Dead against Saved in the cut dialog (HT 5.4) and by season on trade cards (HT 7.1); the red cross on every designation (HT 4.1, 5.2); the league scores its own stat lines from Week 3 and the refresh button is a known defect (HT 8.2, 9.2, 9.3). **New HT 8.14** League Library, **8.15** Data Center and the Claude connector, **8.16** Statistics. The menu table matches the regrouped menu (HT 1.3). The phone icon still sends no push notices (HT 1.4). The Action Log needs a login, as the whole app has since September 17 (HT 8.11). |
 | **2.0** | Dec 13, 2026 | First EDFL 2.0 cut, consolidated, after the app's redesign. Navigation rewritten for the top bar, League Office and Every page (HT 1.2, 1.3, new 1.7); Team hub and Team HQ views, the Roster view and mini card, Owner Cash Accounting, Settings with Appearance and Sign out (Part 2); the player card's sections and Actions (HT 4.1); the fines with the Sunday and Monday night \$25 checkpoints and the 24-hour cancellation (HT 3.4); IR placement needs a designation and the Questionable kickoff fine (HT 5.2); the offer sheet (HT 6.1); a claimed contract is not re-underwritten (HT 6.2); the rookie poach floor at 10% and no \$75 fine (HT 6.3); the trade desk and the 2026 deadline (HT 7.1); the watchlist board (HT 7.5); Matchups, League, Standings, Salary Cap, Draft Board, Injury Report views, League Financials tabs, the weekly value chart, the Calendar views, and the Contents button in the Library. **New:** HT 6.6 the playoff waiver wire, HT 7.7 Contract Negotiations, HT 8.17 EDFL Bets, HT 8.18 the playoffs and Toilet Bowl, and the open questions. **Withdrawn:** HT 2.6 and 7.6 (no door to the rumour desk) and Fig. 1 to 26, replaced by phone captures Fig. 27 to 42. |
+| **2.1** | Dec 13, 2026 | Twenty-five more phone captures, Fig. 43 to 67, across Parts 1, 2, 4, 6, 7 and 8. HT 4.4 notes that the Fifth Year Option page's wording (a new contract) disagrees with the database (a season added to the same contract). |
 
 ---
 
-*End of the EDFL Owner How-To Manual, Version 2.0.*
+*End of the EDFL Owner How-To Manual, Version 2.1.*
