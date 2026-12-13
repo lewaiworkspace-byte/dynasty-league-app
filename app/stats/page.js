@@ -262,7 +262,7 @@ export default function StatsPage() {
               rank={i + 1}
               picks={picks}
               headline={headline}
-              owner={owners ? owners.get(r.player_id) : undefined}
+              owner={owners ? owners.get(r.player_id) || null : undefined}
               detail={details[r.player_id]}
               multiSeason={multiSeason}
               open={open === r.player_id}

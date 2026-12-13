@@ -16443,10 +16443,9 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 }
 .edfl-app .sb-apply:disabled { opacity: 0.5; cursor: default; }
 .edfl-app .sb-warn { color: var(--c-dead, #c0392b); font-size: 13px; margin: 6px 0; }
-.edfl-app .sb-pills { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 6px; scrollbar-width: none; }
-.edfl-app .sb-pills::-webkit-scrollbar { display: none; }
+.edfl-app .sb-pills { display: flex; gap: 5px; padding: 10px 0 6px; }
 .edfl-app .sb-pill {
-  flex: none; min-width: 44px; height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid var(--line);
+  flex: 1 1 0; min-width: 0; max-width: 72px; height: 34px; padding: 0 2px; border-radius: 17px; border: 1px solid var(--line);
   background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .edfl-app .sb-pill.is-on { background: var(--neon); border-color: var(--neon); color: var(--neon-ink); }
