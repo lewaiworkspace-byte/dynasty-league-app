@@ -16505,9 +16505,6 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
   text-decoration: none;
 }
 
-.edfl-app .ntf-switch-row { display: flex; align-items: center; gap: 6px; }
-.edfl-app .ntf-switch { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 44px; }
-.edfl-app .ntf-switch input[type='checkbox'] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--neon); }
 
 .edfl-app details.ntf-recent > summary {
   cursor: pointer;
