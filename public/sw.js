@@ -205,3 +205,57 @@ self.addEventListener('fetch', function (event) {
 
   // 3. EVERYTHING ELSE. Untouched.
 });
+
+/* ================= PHONE NOTIFICATIONS (December 13, 2026) =================
+ *
+ * The compliance-notify edge function sends a Web Push message (VAPID) to each
+ * device an owner turned on in Settings > Notifications. The payload is JSON:
+ * { title, body, url, tag } -- composed in the database, never here. This
+ * worker only shows it, and opens or focuses the app at `url` when tapped.
+ * Nothing here caches anything, so RULE 1 is untouched. When KILLED, push
+ * messages still show: the browser requires every push to display something.
+ */
+self.addEventListener('push', function (event) {
+  var data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { body: event.data ? event.data.text() : '' };
+  }
+  var title = data.title || 'EDFL';
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || '',
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
+      tag: data.tag || undefined,
+      data: { url: data.url || '/' },
+    })
+  );
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var path = (event.notification.data && event.notification.data.url) || '/';
+  var target;
+  try {
+    target = new URL(path, self.location.origin);
+  } catch (e) {
+    target = new URL('/', self.location.origin);
+  }
+  // Only ever open this app's own pages.
+  if (target.origin !== self.location.origin) target = new URL('/', self.location.origin);
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (c.url && new URL(c.url).origin === self.location.origin && 'focus' in c) {
+          return c.focus().then(function (fc) {
+            return fc && 'navigate' in fc ? fc.navigate(target.href) : fc;
+          });
+        }
+      }
+      return self.clients.openWindow ? self.clients.openWindow(target.href) : null;
+    })
+  );
+});

@@ -37,8 +37,7 @@ The owner's settings page, compliance notices, automatic IR, and owner cards.
   **Do not "simplify" it back.**
 
 - **`/settings` is the owner's one settings page**: Roster automation (`components/AutoIrForm.js`
-  → `save_my_roster_prefs`), Notifications (`components/NotificationPrefsForm.js`, unchanged
-  apart from labels) and Contact info (`OwnerInfoPanel` given **only the `is_self` row** of
+  → `save_my_roster_prefs`), Notifications (`components/NotificationPrefsForm.js`) and Contact info (`OwnerInfoPanel` given **only the `is_self` row** of
   `owner_directory()`, at its default self-edit scope). **`/notifications` is now a redirect to
   `/settings#notifications`** because every email and DM written before this date links there —
   do not delete the route. `app/notifications/actions.js` stays where it is; the form imports it.
@@ -56,3 +55,16 @@ The owner's settings page, compliance notices, automatic IR, and owner cards.
   form says so; nothing in this repo moves a player automatically. The guard predates scoring at
   kickoff, which now fixes a player's spot for a week by itself (`edfl_roster_at()`); whether the
   guard is still needed is a database question for the project chat.
+- **Notifications is a grid, not prose** (UI test batch 70, December 13, 2026; Lewis: "This has
+  too much explanation ... let the owner decide which notifications are provided via each
+  notification mode"). Where to reach you (Email, Discord, Phone: one line each), then one row
+  per notice and one checkbox column per channel (App always ticked and disabled, Email,
+  Discord, Phone). **No paragraph goes back on the page**: every explanation is an
+  `ExplainButton`, each grid row is its host (the whole grid as host opened cards below it, off screen). Which notice kinds sit in which row, the defaults
+  before an owner saves (today's email / Discord choices, phone off) and all validation are the
+  database's (`notice_channel_on`, `save_my_notification_grid`); the form draws
+  `my_notification_prefs().grid`. **Phone is standard Web Push**: the browser subscribes with
+  `vapid_public_key` from `my_notification_prefs()` and `save_my_push_subscription` stores it;
+  turning a device off deletes its row with the service-role client scoped to the owner's own id
+  and the endpoint (no gated function covers that delete). iPhone only from the Home Screen icon,
+  so a Safari tab shows a link to `/install`, never a dead button.

@@ -3,6 +3,7 @@ import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { formatShortDateTime } from '../../lib/formatDate';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import NotificationPrefsForm from '../../components/NotificationPrefsForm';
+import ExplainButton from '../../components/ExplainButton';
 import AutoIrForm from '../../components/AutoIrForm';
 import OwnerInfoPanel from '../../components/OwnerInfoPanel';
 import ThemeToggle from '../../components/ThemeToggle';
@@ -124,51 +125,22 @@ export default async function SettingsPage() {
       </section>
 
       <section id="notifications" className="set-section">
-        <h2 className="section-heading">Notifications</h2>
-        <div className="ntf-when">
-          <h3 className="set-h3">When you are warned about fines</h3>
-          <ul>
-            <li>
-              The moment your roster goes out of compliance, whatever caused it, and again when
-              another player or problem is added to one already reported. Fixed within 24 hours
-              of that notice, it draws none of the Sunday or Monday night $25 charges.
-            </li>
-            <li>
-              24 hours and 2 hours before the weekly compliance deadline (usually Thursday at 12:00 AM
-              ET), if you are still out.
-            </li>
-            <li>
-              Right after the deadline if you were out: fix everything before the week&apos;s first game
-              kicks off and the roster fine is the reduced one. Again 2 hours before that kickoff.
-            </li>
-            <li>
-              2 hours before any $25 charge attaches: the week&apos;s first Sunday kickoff and its
-              Monday night kickoff (for anything still open), 24 hours after an IR player loses his
-              designation, or the kickoff of a player over a roster limit, who also scores 0 for
-              that week.
-            </li>
-            <li>Whenever the app moves a player for you, or could not.</li>
-            <li>Once more when you are back in compliance.</li>
-          </ul>
-          <p className="ntf-fine">
-            Every message says what is wrong, how to fix it, the deadline and the fine, with the
-            amounts taken from the league&apos;s rules at the moment it is sent. A warning that could not
-            be delivered within six hours is dropped rather than sent late.
-          </p>
-          <h3 className="set-h3">When a team tries to poach your player</h3>
-          <ul>
-            <li>
-              The moment another team opens a poach window on one of your practice squad players. Who
-              opened it stays hidden until the window resolves.
-            </li>
-            <li>3 hours before the window closes, if you have not bid to keep him.</li>
-            <li>Once more when the window is settled: kept, poached or voided.</li>
-          </ul>
-          <p className="ntf-fine">
-            These use your email and Discord DM choices below. The public callout switch is for
-            compliance only: Dianna announces every poach window in #insider-threat for the whole
-            league.
-          </p>
+        {/* UI test batch 70 (December 13, 2026; Lewis: "This has too much explanation"):
+            the prose that stood here moved behind info icons in NotificationPrefsForm; the
+            general lines are behind the one beside this heading. */}
+        <div className="edfl-explain-h edfl-explain-host">
+          <h2 className="section-heading">Notifications</h2>
+          <ExplainButton label="About notifications" title="About notifications">
+            <ul>
+              <li>
+                Every message says what is wrong, how to fix it, the deadline and the fine, with the amounts
+                taken from the league&apos;s rules at the moment it is sent.
+              </li>
+              <li>A warning that could not be delivered within six hours is dropped rather than sent late.</li>
+              <li>Tick a box to get that notice that way. Tap a column&apos;s name to tick or untick the whole column.</li>
+              <li>Send me a test goes to every channel you have saved.</li>
+            </ul>
+          </ExplainButton>
         </div>
         {notifyRes.error ? (
           <p className="ntf-error">Your notification settings could not be read: {notifyRes.error.message}</p>
