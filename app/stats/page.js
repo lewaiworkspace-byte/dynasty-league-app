@@ -339,7 +339,12 @@ export default function StatsPage() {
 
       {loading || recentWait ? (
         <p className="empty-note">Loading…</p>
-      ) : loadError ? null : sortedRows.length === 0 ? (
+      ) : loadError ? null : sortedRows.length === 0 && recentOn && rows.length > 0 ? (
+        <p className="empty-note">
+          None of these players scored in {recent.since}–{seasonList.current}. Switch to all
+          players since {firstSeason} to see them.
+        </p>
+      ) : sortedRows.length === 0 ? (
         <p className="empty-note">
           No stat data found for this filter. If nothing shows for any
           filter, the historical data import has not been run yet.
