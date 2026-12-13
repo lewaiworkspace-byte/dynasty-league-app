@@ -50,4 +50,7 @@ One importer, two season lists from one source, and two 2026 numbers that are no
   into unlabelled cards on a phone). "Rank by" chips carry every column the table could sort on,
   the open row shows every stat column as a box, and the Excel export still writes all columns.
   It draws 50 rows at a time and asks `withFaces()` only for the rows on screen: "All" for WR is
-  thousands of seasons. **Do not bring the wide table back for phones.**
+  thousands of seasons. `/stats/player/<id>` (Every season) is one card per season, newest
+  first, under a Career card. Both pages take box order and labels from `displayColsFor()` and
+  `niceLabel()` in `lib/statsHelpers.js`; the exports keep `statColsFor()`. **Do not bring the
+  wide table back for phones.**
