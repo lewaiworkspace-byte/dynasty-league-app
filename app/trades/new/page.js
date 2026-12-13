@@ -55,7 +55,7 @@ export default async function NewTradePage({ searchParams }) {
     teamIds.length > 0
       ? fetchAllRows(function () {
           return supabase.rpc('edfl_trade_targets', { p_team_ids: teamIds });
-        }, null)
+        }, 'contract_id')
       : Promise.resolve({ rows: [], error: null }),
     fetchAllRows(function () {
       return supabase
