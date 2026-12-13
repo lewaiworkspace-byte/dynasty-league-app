@@ -41,6 +41,10 @@ One importer, two season lists from one source, and two 2026 numbers that are no
   four times slower, the pack is not. **Do not go back to paging the view for the position read**;
   it stays only as the fallback when no pack exists. A new column on the page needs adding to
   the pack's column list in the database.
+- **`/stats` lists recent scorers by default** (Lewis, December 13, 2026): players with points in
+  the last `RECENT_SEASONS` seasons, cut from the same pack; a switch shows every player since
+  the oldest stored season. It filters players, not seasons. The season list's oldest year is
+  read from `edfl_player_season_totals`, so `FIRST_STATS_SEASON` is only a fallback.
 - **The player sync never overwrites a `gsis_id` a row already has** — Sleeper has carried
   wrong ones; the crosswalk trigger fills what is missing.
 - **The league id is read from config, never hardcoded.**
