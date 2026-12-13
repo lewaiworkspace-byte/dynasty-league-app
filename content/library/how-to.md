@@ -365,7 +365,7 @@ Across the top of the Overview, four tiles:
 | **CAP ROOM** | What you have left under this season's cap. |
 | **CASH** | Owner Cash left to spend this season. |
 | **RECORD** | Your record, your rank by it, and your points for. |
-| **WAIVER** | Your priority for the next run, out of ten. In the regular season it is **provisional** while a week is being played, because priority is points for and those are still moving. In the playoffs it is fixed (HT 6.6). |
+| **WAIVER** | Your priority for the next run, out of ten. In the regular season it is **provisional** while a week is being played, because priority is points for and those are still moving. In the playoffs it is set for each playoff week from the bracket (HT 6.6). |
 
 If you have end-of-week cuts waiting, a block lists them with **Withdraw**
 (HT 2.9).
@@ -1874,9 +1874,18 @@ joins you on a **playoff contract**:
 - It **expires on Tuesday, January 5, 2027**, after Week 17.
 - Cut him and he goes back on the wire.
 
-**3. Priority is fixed** from the final regular-season standings: seeds **6, 5,
-4, 3, 2, 1**, then **7, 8, 9, 10**. It does not move during the playoffs. Teams 7
-to 10 may claim too.
+**3. Priority is set for each playoff week:**
+
+- **Week 15:** seeds **6, 5, 4, 3, 2, 1**, then **7, 8, 9, 10**. Teams 7 to 10
+  may claim too.
+- **Week 16:** the four semifinal teams (lowest seed first), then the
+  fifth-place game (lowest seed first), then the seventh-place game (highest
+  seed first), then the Toilet Bowl (highest seed first).
+- **Week 17:** the EDFL Bowl teams, then the third-place game, lowest seed
+  first in each. **Only these four teams can claim in Week 17**; the other six
+  see no Claim button.
+
+A Week 16 or Week 17 run waits until that week's games are paired.
 
 Everything else is as in HT 6.2: sealed claims, your own ranking, the gates, and
 an existing contract carried as it is.

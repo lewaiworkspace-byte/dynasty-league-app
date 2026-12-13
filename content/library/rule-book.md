@@ -1209,8 +1209,21 @@ an owner may request.
 
 (l) **Playoffs.** The wire runs through the playoffs and is the only way to
 acquire a player once the regular season ends. The last in-season wire is the
-Tuesday of Week 17. Priority in the playoffs is fixed from the final
-regular-season standings in the order **6, 5, 4, 3, 2, 1, 7, 8, 9, 10**.
+Tuesday of Week 17. Priority in the playoffs is set for each playoff week:
+
+(i) **Week 15:** seeds **6, 5, 4, 3, 2, 1, 7, 8, 9, 10**, from the final
+regular-season standings.
+
+(ii) **Week 16:** the four semifinal teams, lowest seed first; then the two
+teams in the fifth-place game, lowest seed first; then the two teams in the
+seventh-place game, highest seed first; then the two Toilet Bowl teams, highest
+seed first.
+
+(iii) **Week 17:** the two EDFL Bowl teams, lowest seed first; then the two
+teams in the third-place game, lowest seed first. Only these four teams may
+claim a player in Week 17.
+
+A week's runs wait until that week's games are paired.
 
 (m) *Reserved.* This letter carried the 2026 wire start, now in Schedule A.4.
 
