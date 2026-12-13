@@ -44,6 +44,14 @@ export default async function ClaimPage({ params }) {
     );
   }
 
+  // PW-1 (December 2026): /players/claim/player-<playerId> is the unsigned mode,
+  // for an unsigned NFL-rostered player during the playoff wire. Same sheet, same
+  // cut choice and priority; the terms and the acknowledgement are the database's
+  // (edfl_unsigned_claim_terms), and the submit is submit_unsigned_claim.
+  if (placementId.indexOf('player-') === 0) {
+    return <UnsignedClaim playerId={placementId.slice('player-'.length)} />;
+  }
+
   const state = await loadWaiverState();
   if (!state.ok) {
     return (
@@ -169,6 +177,100 @@ export default async function ClaimPage({ params }) {
           priority={priority}
           runAt={runAt}
         />
+      )}
+    </main>
+  );
+}
+
+async function UnsignedClaim({ playerId }) {
+  const supabase = await createSupabaseServerClient();
+  const [state, termsRes, playerRes] = await Promise.all([
+    loadWaiverState(),
+    supabase.rpc('edfl_unsigned_claim_terms', { p_player_id: playerId }),
+    supabase
+      .from('players')
+      .select('id, full_name, position, nfl_team, sleeper_player_id')
+      .eq('id', playerId)
+      .maybeSingle(),
+  ]);
+  const failed = !state.ok ? state.message : termsRes.error ? termsRes.error.message : null;
+  if (failed) {
+    return (
+      <main className="page mpc-page">
+        <h1 className="mpc-name">Place a claim</h1>
+        <div className="form-error">The claim could not be read: {failed}</div>
+      </main>
+    );
+  }
+  const terms = termsRes.data || {};
+  const player = playerRes.data;
+  const name = player ? player.full_name : terms.full_name;
+  // His placement, once this owner has claimed him (RLS shows it to a claimant only).
+  const wireRow = (state.data.wire || []).find(function (w) {
+    return w.unsigned && w.player_id === playerId;
+  });
+  const existing = wireRow
+    ? (state.data.myClaims || []).find(function (c) {
+        return c.placement_id === wireRow.placement_id;
+      })
+    : null;
+
+  return (
+    <main className="page mpc-page pl-claim mk-oc-page">
+      <div className="mpc-head">
+        <RosterFace big sleeperId={player ? player.sleeper_player_id : null} name={name} />
+        <div>
+          <div className="mk-oc-namerow">
+            <h1 className="mpc-name">{name}</h1>
+            <span className="mk-oc-tag">{'Waiver claim' + (terms.run_week ? ' · Week ' + terms.run_week : '')}</span>
+          </div>
+          <div className="mpc-meta">
+            {(player ? player.position : terms.position) || ''} &bull; {(player ? player.nfl_team : terms.nfl_team) || 'FA'}
+            {' · Unsigned · playoff contract'}
+          </div>
+        </div>
+      </div>
+
+      {!terms.eligible ? (
+        <div className="mpc-box">
+          <p className="pl-sm">{terms.reason || 'He cannot be claimed now.'}</p>
+        </div>
+      ) : (
+        <>
+          <div className="mk-oc-card">
+            <div className="mk-oc-card-head">
+              <div>
+                <div className="mk-oc-ppv">{formatCost(terms.weekly_cash) + ' a week'}</div>
+                <div className="mk-oc-sub">
+                  {'Owner Cash, Week ' + terms.run_week + ' through Week 17 · no cap charge'}
+                </div>
+              </div>
+            </div>
+            <p className="mk-oc-note">
+              {'Up to ' +
+                formatCost(terms.total_if_kept) +
+                ' if he stays through Week 17: ' +
+                formatCost(terms.weekly_cash) +
+                ' at the run for the week you get him, then ' +
+                formatCost(terms.weekly_cash) +
+                ' each following Tuesday. Paid to the player, no refunds. His contract ends ' +
+                terms.expires_on +
+                '.'}
+            </p>
+          </div>
+          <ClaimSheet
+            unsigned
+            playerId={playerId}
+            placementId={wireRow ? wireRow.placement_id : null}
+            playerName={name}
+            ackText={terms.ack}
+            roster={state.data.roster || []}
+            existingCut={existing ? existing.cut_contract_id || '' : ''}
+            alreadyClaimed={Boolean(terms.my_claim_id)}
+            priority={state.data.priority}
+            runAt={terms.runs_at}
+          />
+        </>
       )}
     </main>
   );

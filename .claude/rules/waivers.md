@@ -33,3 +33,11 @@ The wire shows what the run will do.
   takes its cut options from `loadWaiverState()` and its relief wording from `reliefText()`
   (exported from `WaiverBoard.js`). One path into `submit_waiver_claim()`; do not add a second
   claim action.
+- **Unsigned players on the playoff wire (PW-1, December 2026) use the same claim sheet**, in its
+  unsigned mode at `/players/claim/player-<playerId>`: terms and the acknowledgement sentence come
+  from `edfl_unsigned_claim_terms`, the submit is `submitUnsignedClaim` → `submit_unsigned_claim`
+  (which files the claim through `submit_waiver_claim`). Their placements are sealed by RLS until
+  the run, so the wire shows one only to a team that claimed him, labelled "Unsigned · playoff
+  contract", never "waived by". Playoff runs are daily: the wire also lists pending placements of
+  later scheduled playoff runs, each with its own run; My claims stays on the next run because
+  `reorder_waiver_claims` orders one run at a time.
