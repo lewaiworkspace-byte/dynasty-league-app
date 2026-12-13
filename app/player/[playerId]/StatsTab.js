@@ -40,7 +40,18 @@ import {
 
 const RANK_COL = { key: 'pos_rank', label: 'Pos Rk', fmt: 'text' };
 
-export default function StatsTab({ playerId, position, seasonInProgress, renderHeader }) {
+// THE CURRENT SEASON ALWAYS HAS A ROW (Lewis, December 13, 2026: "2026 stats
+// need to be included on the full player card stats"). The view has no row
+// for a season he has not played a regular-season game in, so a player out
+// all year (IR, holdout) lost the current season from the table. When he has
+// any stat history and the view has no row for `currentSeason`, a 0-game row
+// is drawn for it: every count 0, Pos Rk dashed. It adds nothing to the Total
+// row and travels in the Excel export. Earlier missed seasons stay as they
+// are. The page passes `currentSeason` once a week of the league year is
+// final (the same test as the header's start rate), so a new league year
+// does not draw an empty row before it kicks off.
+
+export default function StatsTab({ playerId, position, seasonInProgress, currentSeason, renderHeader }) {
   const [rows, setRows] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const [ranks, setRanks] = useState(null);
@@ -80,14 +91,23 @@ export default function StatsTab({ playerId, position, seasonInProgress, renderH
   const rankedRows = useMemo(
     function () {
       if (!rows) return null;
-      return rows.map(function (r) {
+      const out = rows.map(function (r) {
         const rk = ranks ? ranks[r.season_year] : null;
         return Object.assign({}, r, {
           pos_rank: rk && rk.pos_rank ? (rk.position || '') + rk.pos_rank : '—',
         });
       });
+      const hasCurrent =
+        !currentSeason ||
+        out.some(function (r) {
+          return Number(r.season_year) === Number(currentSeason);
+        });
+      if (out.length > 0 && !hasCurrent) {
+        out.push({ season_year: currentSeason, games: 0, fantasy_points: 0, fppg: 0, pos_rank: '—' });
+      }
+      return out;
     },
-    [rows, ranks]
+    [rows, ranks, currentSeason]
   );
 
   const totalsRow = useMemo(
@@ -143,7 +163,8 @@ export default function StatsTab({ playerId, position, seasonInProgress, renderH
             <p>
               NFL regular seasons under EDFL scoring, 2021 through the season in progress (refreshed every
               morning). Pos Rk = his finish at his position by EDFL points that season
-              {seasonInProgress ? ' (the season in progress: so far)' : ''}.
+              {seasonInProgress ? ' (the season in progress: so far)' : ''}. A current season with
+              0 games means he has not played a regular-season game this year.
             </p>
           </ExplainButton>
         </div>

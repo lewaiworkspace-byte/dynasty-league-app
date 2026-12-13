@@ -143,6 +143,12 @@ Opened in the pop-up sheet, rounded two ways on purpose, and honest about a play
   `edfl_player_season_ranks`: **no score is summed and no trend is fitted in JavaScript.**
   **These functions exist on the TEST database only** (November 2026); the Database Reference
   must name them, and the live database must carry them, before this card is re-cut for `main`.
+- **The Stats box always has a row for the current season** (Lewis, December 13, 2026). The
+  season view has no row for a year he played no regular-season game, so `StatsTab` draws a
+  0-game row for `currentSeason` when he has other seasons (counts 0, Pos Rk dashed). The card
+  passes `currentSeason` only once `edfl_player_card_summary` reports the current league year,
+  so a new year shows no empty row before it kicks off. **Do not drop it** as "a row the view
+  doesn't have": that is the bug Lewis reported (a player on IR all year lost his 2026 line).
 - **Losing auction bids fold into one line in History** (`TransactionsTab` with `foldBids`;
   Lewis, November 10). The fold only counts the bids the feed returned to this reader; it
   changes nothing about who sees which bid.

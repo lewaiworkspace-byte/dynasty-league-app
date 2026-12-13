@@ -523,6 +523,9 @@ export default function PlayerCard({
                 playerId={header.player_id}
                 position={header.position}
                 seasonInProgress={seasonInProgress}
+                currentSeason={
+                  summary && summary.season_year === currentSeasonYear ? currentSeasonYear : null
+                }
                 renderHeader={function (onExport) {
                   return (
                     <div className="edfl-pc-sechead">
