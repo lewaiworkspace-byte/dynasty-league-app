@@ -60,7 +60,7 @@ The owner's settings page, compliance notices, automatic IR, and owner cards.
   notification mode"). Where to reach you (Email, Discord, Phone: one line each), then one row
   per notice and one checkbox column per channel (App always ticked and disabled, Email,
   Discord, Phone). **No paragraph goes back on the page**: every explanation is an
-  `ExplainButton`, the grid is their host. Which notice kinds sit in which row, the defaults
+  `ExplainButton`, each grid row is its host (the whole grid as host opened cards below it, off screen). Which notice kinds sit in which row, the defaults
   before an owner saves (today's email / Discord choices, phone off) and all validation are the
   database's (`notice_channel_on`, `save_my_notification_grid`); the form draws
   `my_notification_prefs().grid`. **Phone is standard Web Push**: the browser subscribes with

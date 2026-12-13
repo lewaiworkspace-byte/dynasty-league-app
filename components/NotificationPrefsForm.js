@@ -29,7 +29,9 @@ import {
  *                        links to the line above that sets it up. Tapping a
  *                        header ticks or unticks the whole column.
  *   Public callout       the #league-office switch, then Save / Send me a test
- * Every explanation is behind the app's one info icon (ExplainButton).
+ * Every explanation is behind the app's one info icon (ExplainButton). Each
+ * grid ROW is the card's host (the card opens under the row it explains, full
+ * row width); the whole grid as host opened cards below the grid, off screen.
  *
  * WHAT IT DECIDES: nothing. Which notice belongs to which row, the defaults an
  * owner has before touching the grid (today's email / Discord choices; phone
@@ -473,7 +475,7 @@ export default function NotificationPrefsForm({ initial, recent }) {
             )}
           </div>
 
-          <div className="ntf-reach-row" id="ntf-reach-discord">
+          <div className="ntf-reach-row edfl-explain-host" id="ntf-reach-discord">
             <span className="ntf-reach-name">Discord</span>
             {editDiscord ? (
               <span className="ntf-reach-edit">
@@ -530,8 +532,8 @@ export default function NotificationPrefsForm({ initial, recent }) {
           ) : null}
         </div>
 
-        <div className="ntf-grid edfl-explain-host" role="table" aria-label="Which notices go where">
-          <div className="ntf-grid-row ntf-grid-head" role="row">
+        <div className="ntf-grid" role="table" aria-label="Which notices go where">
+          <div className="ntf-grid-row ntf-grid-head edfl-explain-host" role="row">
             <span className="ntf-grid-label" role="columnheader">
               Notice
             </span>
@@ -593,7 +595,7 @@ export default function NotificationPrefsForm({ initial, recent }) {
               );
             }
             return (
-              <div className="ntf-grid-row" role="row" key={r.key}>
+              <div className="ntf-grid-row edfl-explain-host" role="row" key={r.key}>
                 <span className="ntf-grid-label" role="rowheader">
                   <span className="ntf-row-name">{r.label}</span>
                   <Info label={'When: ' + r.label} title={r.label}>
