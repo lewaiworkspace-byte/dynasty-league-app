@@ -16711,3 +16711,9 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 .edfl-app .fs-season-head span { display: block; font-size: 12px; color: var(--ink-2); }
 .edfl-app .fs-season-pts { text-align: right; }
 .edfl-app .fs-season-pts b { display: block; font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* The EDFL scoring boxes (components/ScoringBoxes.js), same block. */
+.edfl-app .fs-scoring { display: flex; flex-direction: column; gap: 6px; }
+.edfl-app .fs-scoring-h { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .fs-scoring-note { margin: 0; font-size: 12px; color: var(--ink-2); }
+.edfl-app .fs-box span { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.edfl-app .fs-box { justify-content: space-between; }

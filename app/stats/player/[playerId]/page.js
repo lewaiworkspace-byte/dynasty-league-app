@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Breadcrumbs from '../../../../components/Breadcrumbs'
+import ScoringBoxes from '../../../../components/ScoringBoxes'
 import { supabase } from '../../../../lib/supabaseClient'
 import {
   COMMON_COLS,
@@ -89,6 +90,7 @@ export default function PlayerStatsPage({ params }) {
             </div>
           ))}
         </div>
+        <ScoringBoxes playerId={playerId} position={position} season={isTotal ? 'career' : row.season_year} />
       </section>
     )
   }
