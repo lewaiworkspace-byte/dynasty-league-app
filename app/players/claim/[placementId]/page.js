@@ -240,9 +240,13 @@ async function UnsignedClaim({ playerId }) {
           <div className="mk-oc-card">
             <div className="mk-oc-card-head">
               <div>
-                <div className="mk-oc-ppv">{formatCost(terms.weekly_cash) + ' a week'}</div>
+                <div className="mk-oc-ppv">{formatCost(terms.weekly_cash) + ' for Week ' + terms.run_week}</div>
                 <div className="mk-oc-sub">
-                  {'Owner Cash, Week ' + terms.run_week + ' through Week 17 · no cap charge'}
+                  {'Owner Cash · ' +
+                    (terms.cash_by_week || [])
+                      .map(function (c) { return 'Week ' + c.week + ' ' + formatCost(c.cash); })
+                      .join(', ') +
+                    ' · no cap charge'}
                 </div>
               </div>
             </div>
@@ -251,9 +255,7 @@ async function UnsignedClaim({ playerId }) {
                 formatCost(terms.total_if_kept) +
                 ' if he stays through Week 17: ' +
                 formatCost(terms.weekly_cash) +
-                ' at the run for the week you get him, then ' +
-                formatCost(terms.weekly_cash) +
-                ' each following Tuesday. Paid to the player, no refunds. His contract ends ' +
+                ' at the run for the week you get him, then each later week\'s amount on its Tuesday. Paid to the player, no refunds. His contract ends ' +
                 terms.expires_on +
                 '.'}
             </p>

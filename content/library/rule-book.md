@@ -1225,6 +1225,10 @@ claim a player in Week 17.
 
 A week's runs wait until that week's games are paired.
 
+A player claimed off the playoff wire is paid in Owner Cash only, with no salary
+cap charge: **\$1 for Week 15, \$2 for Week 16 and \$3 for Week 17**, for each
+week he is on the roster, starting with the week he is awarded. No refunds.
+
 (m) *Reserved.* This letter carried the 2026 wire start, now in Schedule A.4.
 
 (n) **A team may claim back its own waived player.** A self-claim is placed,

@@ -1869,7 +1869,8 @@ Week 17. Each run's wire opens 24 hours before it.
 EDFL contract is on the wire, marked *Unsigned · playoff contract*. Win him and he
 joins you on a **playoff contract**:
 
-- **\$3 a week in Owner Cash**, charged when he is awarded and again each Tuesday.
+- **Owner Cash by week: \$1 for Week 15, \$2 for Week 16, \$3 for Week 17**,
+  charged when he is awarded and again each Tuesday.
   No cap charge, no limit on how many, **no refunds**.
 - It **expires on Tuesday, January 5, 2027**, after Week 17.
 - Cut him and he goes back on the wire.
@@ -2514,7 +2515,7 @@ game the team that **loses** the tie-break advances.
 
 **During the playoffs:** no trades; no free agency; the wire runs daily (HT 6.6);
 no weekly salary is charged for Weeks 15 to 17, though a playoff contract costs
-\$3 a week (HT 6.6). The season ends after Week 17's Monday game, and the Dead
+\$1, \$2 and \$3 of Owner Cash for Weeks 15, 16 and 17 (HT 6.6). The season ends after Week 17's Monday game, and the Dead
 Season begins Tuesday, January 5, 2027, when trades, restructures and extensions
 reopen.
 
