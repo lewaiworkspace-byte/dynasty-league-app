@@ -24,6 +24,11 @@ import { seasonWindow, importSeason } from '../../../lib/statsImport'
 //               must never be published. publish_edfl_season_results() now
 //               refuses it in the database as well (stats_live_01).
 // Both are read from league_config by seasonWindow(), never listed in code.
+//
+// HISTORY (December 13, 2026). Importable now also runs back to 1999, the
+// first nflverse weekly file: seasons before league_config.first_league_season
+// are stat history only -- importable, never publishable, never offered a
+// publish status (publish_edfl_season_results() refuses them as well).
 // They were one list until today, when "importable" meant "completed".
 
 export async function importableSeasons() {
@@ -34,8 +39,10 @@ export async function importableSeasons() {
   return {
     ok: true,
     seasons: w.importable,
+    history: w.history,
     completed: w.completed,
     currentSeason: w.current,
+    firstLeagueSeason: w.firstLeague,
   }
 }
 
@@ -114,7 +121,7 @@ export async function importSeasonAction(prevState, formData) {
     }
     const results = await importSeason(adminClient(), season)
     results.inProgress = season === allowed.currentSeason
-    results.seasonResults = await seasonResultsStatus(season)
+    results.seasonResults = results.historical ? null : await seasonResultsStatus(season)
     return { ok: true, results }
   } catch (err) {
     return { ok: false, message: err.message }

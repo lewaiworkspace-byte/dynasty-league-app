@@ -15,6 +15,26 @@ One importer, two season lists from one source, and two 2026 numbers that are no
 - **Importable and publishable seasons come from `importableSeasons()`** (read from
   `league_config` via `seasonWindow()`): importable adds the season in progress, publishable is
   completed years only -- see the `seasonWindow()` entry below. **Never hardcode a season list.**
+- **The import window is not the league window** (December 13, 2026; Lewis: stats "back to
+  1999"). Importable runs from `NFLVERSE_FIRST_SEASON` (the source's first weekly file) to the
+  current season; publishable runs from `league_config.first_league_season` (data, never a
+  constant). A season before the first league season is history: it is importable, never
+  publishable (`publish_edfl_season_results()` refuses it too), and a player the importer has
+  to create for it is `players.is_historical`. **Every reader that lists players excludes
+  `is_historical`** (Players rows, `search_players()`, the prospect and value-chart name
+  matchers, the admin contract finder, the data exports' player lists); a new list must too.
+  A pre-league name match only books onto a Sleeper row that already has stats at the same
+  position, so an old namesake never lands on a rookie.
+- **A stat the source does not carry is unknown, not zero.** A column missing from the file, or
+  one of `ALWAYS_RECORDED` that is zero on every row of a season (2005 has no targets), is
+  stored as null; a null scored stat makes that game's and season's points null, never 0.
+- **Season totals are stored** in `edfl_player_season_totals` (kept current by triggers on
+  `player_game_stats` and `edfl_scoring_settings`, refreshed per season by the importer);
+  `edfl_player_season_stats` is a view over it with its old columns first, so readers did not
+  change. Points by source (`passing_points`, `rushing_points`, `receiving_points`,
+  `other_points`, and `_ppg`) are computed in `edfl_game_fantasy_points` from the scoring
+  settings -- **never a second copy of the rates in JS** -- and add up to `fantasy_points`
+  exactly (a CHECK on the table). Fumbles sit in other: the data cannot split them by play.
 - **The player sync never overwrites a `gsis_id` a row already has** — Sleeper has carried
   wrong ones; the crosswalk trigger fills what is missing.
 - **The league id is read from config, never hardcoded.**
@@ -61,4 +81,5 @@ One importer, two season lists from one source, and two 2026 numbers that are no
 - **The EDFL scoring stats** (first downs, 2-pt, sacks, incompletions, fumbles, return TDs, field
   goals by distance, PATs) come from `edfl_game_fantasy_points`, regular season only, summed per
   season by `fetchScoringLines()` and drawn by `components/ScoringBoxes.js` on both pages. They
-  cannot be ranked by: the season view does not carry them.
+  are not ranked by yet. Since stats_hist_01 the season view carries them per season (and the
+  points by source), so a page can rank by them without summing games.
