@@ -16463,7 +16463,7 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 .edfl-app .sb-rank { flex: none; width: 24px; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink-3); }
 .edfl-app .sb-id { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .edfl-app .sb-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.edfl-app .sb-sub { font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edfl-app .sb-sub { font-size: 12px; color: var(--ink-3); }
 .edfl-app .sb-owner { margin-left: 6px; }
 .edfl-app .sb-owner.is-team { color: var(--teal); font-weight: 600; }
 .edfl-app .sb-fpts {
