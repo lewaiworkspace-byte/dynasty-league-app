@@ -2,10 +2,21 @@
 
 ## EDFL OWNER HOW-TO MANUAL
 
-**Version 2.1 — December 13, 2026**
+**Version 2.2 — December 13, 2026**
 
 *How to do things in the league app.*
 
+> **What changed in v2.2.** The Fifth Year Option has no page of its own any more.
+> You decide it on the player's card: his Contract section says where his option
+> stands, and his Actions get a **5th Year Option** button when the decision is
+> yours. A gold strip on your Team HQ tells you one is waiting (HT 4.4, 4.1, 2.3).
+> The old page's "new contract" wording is gone with it: exercising adds a season
+> to the same contract. Fig. 50 now shows the option sheet. Also consolidated: the
+> playoff waiver wire's priority for each playoff week, Week 17 claims for the four
+> teams still playing, and \$1 / \$2 / \$3 of Owner Cash for Weeks 15 to 17
+> (HT 2.1, 6.6, 8.18), and the Trades page's sections (HT 7.2), which were written
+> into v2.1 in place earlier on December 13.
+>
 > **What changed in v2.1.** Twenty-five more phone screenshots (Fig. 43 to 67),
 > so nearly every Part now shows the screen it describes: Every page, installing,
 > search, the roster audit, restructuring, the Fifth Year Option, the value chart,
@@ -32,7 +43,7 @@
 > the app disagree, the section says so and is marked **READ-BACK** for the
 > commissioner. A list of those is at the end.*
 
-*Swept through 2026-12-13 02:00 UTC · main c6e7489 · migration pwire_05_action_log*
+*Swept through 2026-12-13 20:15 UTC · main 226d0bb · migration pwire_11_nothing_left_claims*
 
 ---
 
@@ -227,7 +238,7 @@ they went: HT 1.3, 1.5 and 1.6.*
 
 | Group | Pages |
 |---|---|
-| **My team** | Team HQ · Watchlist · Owner Cash Accounting · Restructure a contract · Fifth Year Option · Propose a trade · Settings · Put EDFL on your phone |
+| **My team** | Team HQ · Watchlist · Owner Cash Accounting · Restructure a contract · Propose a trade · Settings · Put EDFL on your phone |
 | **League** | League · Salary Cap · Standings · Matchups · EDFL Bets · Calendar · League Finances · Draft Board · Injury Report · Transactions · Action Log · Owner directory · Rule Book & Manuals · Data Center |
 | **Players** | Players · Player Search · Player Value Chart · Statistics · Free Agency · Poaching · Waiver Wire · Draft Prospects |
 | **Trades** | All trades · Propose a trade |
@@ -350,8 +361,8 @@ At the foot is **Every page**, the whole index (HT 1.3). An officer also sees th
 
 **Team** in the top bar opens your **team hub**: tiles for **Team overview**,
 **Trades**, **Free agency** and **Contract Negotiations**, then the money pages —
-**Owner Cash Accounting**, **Fifth Year Option**, and a revenue estimate not built
-yet.
+**Owner Cash Accounting** and a revenue estimate not built yet. The Fifth Year
+Option is on the player card (HT 4.4).
 
 **Team overview** is **Team HQ**. It has three views, each with its own link:
 the **Overview** (HT 2.3), the **Roster** view (HT 2.4; Players in the top bar
@@ -426,6 +437,11 @@ with a 26-hour warning. The app has not been changed and still checks at Thursda
 > **Answers:** What is on my team's front page? Where are my roster counts?
 
 Top to bottom:
+
+**A gold strip for each 5th Year Option waiting for you**, when there is one,
+above every view of your own Team HQ: the player, the season, his tier and
+price, and **Decide**, which opens his option sheet (HT 4.4). No decision
+waiting, no strip; if the app could not check, a grey line says so.
 
 **The four tiles** (HT 2.1), with **this week's matchup** beside them: the score,
 live, and a link to the box score (HT 8.4).
@@ -902,7 +918,8 @@ know — most often practice squad eligibility:
 | **Stats** | His NFL production by season |
 | **History** | His transactions |
 
-**Actions — your own player:** **Restructure** (HT 4.3) · **Trade** (opens the
+**Actions — your own player:** **5th Year Option**, above the others and only
+while his option decision is yours to make (HT 4.4) · **Restructure** (HT 4.3) · **Trade** (opens the
 trade builder, HT 7.1) · **Cut/Waive** (from the Roster view, where
 the cut dialog shows dead money and savings, HT 5.4). **Extend**, **Pay cut** and
 **Trade block** are drawn greyed: they are not built yet.
@@ -996,8 +1013,23 @@ within **96 hours**. After that it stands.
 > **Answers:** How do I exercise a fifth year option? What does it cost? Which
 > players are eligible?
 
-Team → **Fifth Year Option** (`/fifth-year-option`). The page is a board every
-owner can read: each eligible player in the league, his tier, and the decision.
+**On the player's card.** There is no Fifth Year Option page any more (the old
+address opens your Team HQ).
+
+- **His Contract section**, for anyone who opens the card, has one line on the
+  option: *Your decision* or *Undecided* (with the season, price and tier),
+  *Exercised* (the season added, at its price) or *Declined*.
+- **His Actions**, on your own player while the decision is yours, start with a
+  **5th Year Option** button: *decide for* the option season, with his tier and
+  price.
+- **Your Team HQ** shows a gold strip for each decision waiting, with **Decide**
+  (HT 2.3).
+
+**Decide** and the button open the **option sheet**: his contract as bars, one
+per season from this one (cash above each bar, cap charge below), then the
+option season as one fully guaranteed bar at the option price. Under it,
+**Exercise at \$N** or **Decline**. Each asks once more, with a box for an
+optional note, before anything happens.
 
 Only a **Round 1 pick** of an EDFL rookie draft is eligible. The decision becomes
 available in the **third** season after his draft year, and the option season is
@@ -1019,17 +1051,21 @@ and never recomputed.
 
 **What exercising does:** it adds one real, **fully guaranteed** season to his
 existing rookie contract. It extends that contract rather than creating a new one
-— so if you cut him later, the option year's guarantee is dead money. *(The
-page's own text says exercising adds a new contract alongside the rookie deal;
-the database adds the season to the existing contract, as described here.)*
+— so if you cut him later, the option year's guarantee is dead money. The option
+season's cap charge is worked out when you exercise, so the sheet shows its cash
+but no cap figure until then.
 
-**Reversal.** An officer can reverse a decision within **96 hours**.
+**What declining does:** his contract ends after this season. A rookie deal
+with its option decided, either way, can be restructured (HT 4.3).
+
+**Reversal.** An officer can reverse a decision within **96 hours**; ask the
+commissioner. There is no undo on the card.
 
 *Rule: RB 5.9(e)–(g).*
 
-*Fig. 50. The Fifth Year Option board.*
+*Fig. 50. The option sheet for a player whose option is exercised.*
 
-![The Fifth Year Option board](../League%20Images/How-To/EDFL_HowTo_50_Fifth_Year_Option.jpg)
+![The option sheet](../League%20Images/How-To/EDFL_HowTo_50_Fifth_Year_Option.jpg)
 
 ## HT 4.5 The Player Value Chart
 
@@ -2827,7 +2863,7 @@ dark theme, signed in as the commissioner's team. They live in
 **Withdrawn:** Fig. 1 to Fig. 26 (September 20, 2026), which show the app before
 its redesign. Their numbers are retired.
 
-Fig. 43 to 67 were added in v2.1, the same day.
+Fig. 43 to 67 were added in v2.1, the same day. Fig. 50 was retaken in v2.2 (the option sheet in place of the retired board).
 
 **Not yet captured:** the offer sheet, the poaching board while open, the
 watchlist with players on it, the red compliance strip, the cut dialog, the full
@@ -2875,7 +2911,8 @@ Marked in the text where they arise.
 | **1.2** | Oct 5, 2026 | Published alongside Rule Book v2.2 and Technical Manual v25. **HT 3.4 rewritten** for the fine schedule that applies from Week 5 — a weekly roster fine of \$75, or \$25 if cured before the first kickoff; \$25 per unit still open 24 hours later; \$25 for an IR place held 24 hours without a designation; the newest player over 25 active, three quarterbacks or three kickers scores zero — and no officer cures a roster any more. **New HT 2.10** Owner Settings: the two automatic IR switches and the notices by email, Discord and public callout. The red alert under the app bar (HT 2.2); poach notices and Dianna's announcement (HT 6.3, 8.13); windows settle themselves (HT 6.1, 6.3, 10.2); Dead against Saved in the cut dialog (HT 5.4) and by season on trade cards (HT 7.1); the red cross on every designation (HT 4.1, 5.2); the league scores its own stat lines from Week 3 and the refresh button is a known defect (HT 8.2, 9.2, 9.3). **New HT 8.14** League Library, **8.15** Data Center and the Claude connector, **8.16** Statistics. The menu table matches the regrouped menu (HT 1.3). The phone icon still sends no push notices (HT 1.4). The Action Log needs a login, as the whole app has since September 17 (HT 8.11). |
 | **2.0** | Dec 13, 2026 | First EDFL 2.0 cut, consolidated, after the app's redesign. Navigation rewritten for the top bar, League Office and Every page (HT 1.2, 1.3, new 1.7); Team hub and Team HQ views, the Roster view and mini card, Owner Cash Accounting, Settings with Appearance and Sign out (Part 2); the player card's sections and Actions (HT 4.1); the fines with the Sunday and Monday night \$25 checkpoints and the 24-hour cancellation (HT 3.4); IR placement needs a designation and the Questionable kickoff fine (HT 5.2); the offer sheet (HT 6.1); a claimed contract is not re-underwritten (HT 6.2); the rookie poach floor at 10% and no \$75 fine (HT 6.3); the trade desk and the 2026 deadline (HT 7.1); the watchlist board (HT 7.5); Matchups, League, Standings, Salary Cap, Draft Board, Injury Report views, League Financials tabs, the weekly value chart, the Calendar views, and the Contents button in the Library. **New:** HT 6.6 the playoff waiver wire, HT 7.7 Contract Negotiations, HT 8.17 EDFL Bets, HT 8.18 the playoffs and Toilet Bowl, and the open questions. **Withdrawn:** HT 2.6 and 7.6 (no door to the rumour desk) and Fig. 1 to 26, replaced by phone captures Fig. 27 to 42. |
 | **2.1** | Dec 13, 2026 | Twenty-five more phone captures, Fig. 43 to 67, across Parts 1, 2, 4, 6, 7 and 8. HT 4.4 notes that the Fifth Year Option page's wording (a new contract) disagrees with the database (a season added to the same contract). |
+| **2.2** | Dec 13, 2026 | The Fifth Year Option moves onto the player card: the Contract line, the **5th Year Option** action and the option sheet (HT 4.4, 4.1), the gold strip on Team HQ (HT 2.3); the page, its Team hub tile and its Every page line are gone (HT 1.3, 2.1). Fig. 50 retaken. Consolidates the in-place edits of the same day: playoff wire priority per playoff week, Week 17 claims for the four teams still playing, \$1 / \$2 / \$3 Owner Cash (HT 2.1, 6.6, 8.18), and the Trades page's sections (HT 7.2). |
 
 ---
 
-*End of the EDFL Owner How-To Manual, Version 2.1.*
+*End of the EDFL Owner How-To Manual, Version 2.2.*
