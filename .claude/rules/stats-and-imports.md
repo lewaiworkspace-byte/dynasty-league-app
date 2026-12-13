@@ -62,8 +62,17 @@ One importer, two season lists from one source, and two 2026 numbers that are no
   kickoff (`edfl_roster_at()`), never by a later sync. `edfl_game_fantasy_points`
   / `edfl_player_season_stats` are nflverse stat lines scored by the view (every player). They
   can differ after a stat correction; the pages say so. **Do not merge them.**
-- **The `/stats` season buttons are read** (`fetchStatSeasons()`, `league_config`), not a
-  constant. The free agents dataset carries this season's production (`cur_*`) beside last
-  season's; `stats_games` now defaults to the season in progress.
-- **The `/stats` year table sits in a `.table-scroll` box** (UI test batch 39, November 22, 2026):
-  it scrolls sideways on its own, so the page never does (SR-60). Do not take the wrapper off.
+- **`/stats` is the stats board** (UI test batch 75, December 13, 2026; Lewis picked option D on
+  the "Stats page options" canvas): a leaders list, one row per player with a strip of up to five
+  stats the owner picks (each a total or per game), a time frame menu (this season, last season, a
+  season, all time, a custom season/week range), a "Ranked by" menu and a tap-open panel (points
+  by source, more stats, the game log, the player card). It replaces the sortable year table, by
+  his choice, so the ui-patterns line calling `/stats` a grid no longer applies to it. Reads and
+  sums are in `lib/statsBoard.js`: a season or all time from `edfl_stats_packs`; a custom range
+  from `edfl_stats_range()` (whole seasons from the stored totals, only cut end seasons game by
+  game; never sum `edfl_game_fantasy_points` over a long span in the app, it took 7.5 s); the game
+  log from `edfl_player_game_log()`; the chosen stats from `my_stats_columns()` /
+  `save_my_stats_columns()` (kept per team and per position; this browser's copy stands in for an
+  observer). Seasons come from `league_config` and the stored totals, never a constant.
+  The free agents dataset carries this season's production (`cur_*`) beside last season's;
+  `stats_games` now defaults to the season in progress.

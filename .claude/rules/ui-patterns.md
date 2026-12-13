@@ -68,6 +68,6 @@ Decisions about how pages read, fail and render that apply across the app.
   row is the Roster tab's own (badge, face, name, dim lines, figures right), wearing its `rc-*`
   classes so the two cannot drift. Buttons go in its `action`, under the link and never inside
   it; a figure on the right names its unit in an `rc-colhead` line above the list. A sortable
-  grid of figures (`/stats`, `/values`) is a grid, not a list of players, and stays a table.
+  grid of figures (`/values`) is a grid, not a list of players, and stays a table (`/stats` became a leaders list in batch 75, stats-and-imports.md).
   Faces come from `lib/playerFaces.js` (one filtered read, fails open to initials) or a Sleeper
   id the page already reads.
