@@ -300,8 +300,12 @@ export default function WaiverBoard(props) {
                     </div>
                     <div className="kit-row-meta">
                       {(w.nfl_team ? w.nfl_team + ' · ' : '') +
-                        'waived by ' + (w.waived_by || 'unknown') + ', ' +
-                        formatDate(w.waived_at)}
+                        (w.unsigned
+                          ? 'Unsigned · playoff contract'
+                          : 'waived by ' + (w.waived_by || 'unknown') + ', ' + formatDate(w.waived_at)) +
+                        (w.later_run && w.runs_at
+                          ? ' · Week ' + w.run_week + ' run, ' + formatShortDateTime(w.runs_at)
+                          : '')}
                     </div>
                   </div>
                   <div className="kit-row-right">
@@ -321,7 +325,7 @@ export default function WaiverBoard(props) {
                     // players an owner has not acted on yet, and five neon slabs
                     // down a page is five shouts and no priority.
                     className={'btn mk-cta ' + (mine ? 'btn-secondary' : 'kit-cta')}
-                    href={'/players/claim/' + w.placement_id}
+                    href={'/players/claim/' + (w.unsigned ? 'player-' + w.player_id : w.placement_id)}
                   >
                     {mine ? 'Change your claim' : 'Place a claim'}
                   </a>
@@ -484,7 +488,7 @@ export default function WaiverBoard(props) {
                           {p.awarded_to ? ' to ' + p.awarded_to : null}
                         </>
                       }
-                      lines={['Waived by ' + (p.waived_by || '—')]}
+                      lines={[p.unsigned ? 'Unsigned · playoff contract' : 'Waived by ' + (p.waived_by || '—')]}
                       notes={claimLines}
                     />
                   );

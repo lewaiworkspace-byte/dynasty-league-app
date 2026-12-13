@@ -203,12 +203,20 @@ export async function loadWaiverState() {
   // rather than failing the page: a refused claims read renders as a named notice
   // under that panel instead of taking the whole page down with it.
   const [wireRes, lastRowsRes, myClaimsRes, orderRes, lastClaimsRes] = await Promise.all([
+    // PLAYOFF DAILY RUNS (PW, December 2026): a playoff cut waits for the next day's
+    // run, or next week's if his game has kicked off, so the wire also carries the
+    // pending placements of every later scheduled playoff run, each labelled with its
+    // own run. An unsigned player's placement is sealed by RLS: an owner sees one only
+    // once he has claimed him.
     nextRun
       ? supabase
           .from('waiver_placements')
-          .select('id, contract_id, player_id, waived_by_team_id, waived_at, run_id, outcome')
-          .eq('run_id', nextRun.id)
+          .select(
+            'id, contract_id, player_id, waived_by_team_id, waived_at, run_id, outcome, source,' +
+              ' waiver_runs!inner(week_number, runs_at, status, priority_basis)'
+          )
           .eq('outcome', 'pending')
+          .eq('waiver_runs.status', 'scheduled')
           .order('waived_at', { ascending: true })
       : none,
     lastRun
@@ -216,7 +224,7 @@ export async function loadWaiverState() {
           .from('waiver_placements')
           .select(
             'id, contract_id, player_id, waived_by_team_id, waived_at, run_id, outcome,' +
-              ' awarded_to_team_id, resolved_at'
+              ' awarded_to_team_id, resolved_at, source'
           )
           .eq('run_id', lastRun.id)
           .order('waived_at', { ascending: true })
@@ -242,7 +250,11 @@ export async function loadWaiverState() {
   if (wireRes.error) return { ok: false, message: wireRes.error.message };
   if (lastRowsRes.error) return { ok: false, message: lastRowsRes.error.message };
   if (myClaimsRes.error) return { ok: false, message: myClaimsRes.error.message };
-  const wireRows = wireRes.data || [];
+  const wireRows = (wireRes.data || []).filter(function (r) {
+    return (
+      r.run_id === nextRun.id || (r.waiver_runs && r.waiver_runs.priority_basis === 'playoff_fixed')
+    );
+  });
   const lastRows = lastRowsRes.data || [];
   const myClaims = myClaimsRes.data || [];
 
@@ -308,6 +320,13 @@ export async function loadWaiverState() {
         player_id: r.player_id,
         waived_by: teamName(r.waived_by_team_id),
         waived_at: r.waived_at,
+        // PW-1: an unsigned player is on the wire because someone claimed him, not
+        // because a team waived him; he is labelled as such, never "waived by".
+        unsigned: r.source === 'unsigned',
+        run_id: r.run_id,
+        run_week: r.waiver_runs ? r.waiver_runs.week_number : null,
+        runs_at: r.waiver_runs ? r.waiver_runs.runs_at : null,
+        later_run: r.run_id !== nextRun.id,
       },
       playerFields(players.byId.get(r.player_id))
     );
@@ -357,6 +376,7 @@ export async function loadWaiverState() {
               waived_by: teamName(r.waived_by_team_id),
               waived_at: r.waived_at,
               outcome: r.outcome,
+              unsigned: r.source === 'unsigned',
               awarded_to: teamName(r.awarded_to_team_id),
               claims: claimsByPlacement.get(r.id) || [],
             },
@@ -400,6 +420,27 @@ export async function submitClaim(placementId, conditionalCutContractId) {
   if (error) return { ok: false, message: error.message };
 
   revalidateWaivers();
+  return { ok: true, data: data };
+}
+
+// PW-1 (December 2026): a claim on an unsigned NFL-rostered player during the playoff
+// wire. submit_unsigned_claim() puts him on the right run (or refuses, in its own
+// words) and files the claim through submit_waiver_claim(), so a claim on an unsigned
+// player is ordered and withdrawn like any other.
+export async function submitUnsignedClaim(playerId, conditionalCutContractId) {
+  const me = await getCurrentTeamOwner();
+  if (!me) return refusal();
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc('submit_unsigned_claim', {
+    p_player_id: playerId,
+    p_team_rank: null,
+    p_conditional_cut_contract_id: conditionalCutContractId || null,
+  });
+  if (error) return { ok: false, message: error.message };
+
+  revalidateWaivers();
+  revalidatePath('/players');
   return { ok: true, data: data };
 }
 

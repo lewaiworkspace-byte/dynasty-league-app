@@ -294,6 +294,10 @@ function holderLine(r) {
 const ACTIONS = {
   offer: { label: 'Offer', verb: 'Make an offer on ' },
   claim: { label: 'Claim', verb: 'Place a claim on ' },
+  // PW-1 (Dec 2026): an unsigned NFL-rostered player during the playoff wire.
+  // The database decides who gets it (edfl_players_rows_v3); it opens the same
+  // claim sheet in its unsigned mode.
+  claim_unsigned: { label: 'Claim', verb: 'Place a claim on ' },
   poach: { label: 'Poach', verb: 'Make a bid on ' },
 };
 
@@ -302,6 +306,7 @@ function actionHref(r) {
   // contract decides whether it is an offer or a poach bid.
   if (r.action === 'offer' || r.action === 'poach') return '/players/offer/' + r.player_id;
   if (r.action === 'claim' && r.placement_id) return '/players/claim/' + r.placement_id;
+  if (r.action === 'claim_unsigned') return '/players/claim/player-' + r.player_id;
   return null;
 }
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { submitClaim } from '../../../waivers/actions';
+import { submitClaim, submitUnsignedClaim } from '../../../waivers/actions';
 import { reliefText } from '../../../waivers/WaiverBoard';
 import { formatShortDateTime } from '../../../../lib/formatDate';
 
@@ -46,7 +46,9 @@ export default function ClaimSheet(props) {
   function onSubmit() {
     setFailure(null);
     startTransition(async function () {
-      const res = await submitClaim(props.placementId, cut || null);
+      const res = props.unsigned
+        ? await submitUnsignedClaim(props.playerId, cut || null)
+        : await submitClaim(props.placementId, cut || null);
       if (!res || !res.ok) {
         setFailure(res && res.message ? res.message : 'The claim could not be placed.');
         return;
@@ -113,10 +115,15 @@ export default function ClaimSheet(props) {
             setAck(e.target.checked);
           }}
         />
-        <span>
-          If I win this claim, I take on his salary from the waive onward, including the full week I get him. His
-          signing bonus stays with {props.waivedBy}.
-        </span>
+        {props.unsigned ? (
+          // PW-1: the database's own sentence (edfl_unsigned_claim_terms.ack).
+          <span>{props.ackText}</span>
+        ) : (
+          <span>
+            If I win this claim, I take on his salary from the waive onward, including the full week I get him. His
+            signing bonus stays with {props.waivedBy}.
+          </span>
+        )}
       </label>
 
       {failure ? <div className="form-error">{failure}</div> : null}
