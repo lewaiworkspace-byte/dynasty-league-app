@@ -16269,3 +16269,112 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
   justify-content: center;
   margin: 18px 0 8px;
 }
+
+/* =========================================================================
+   TRADES LEDGER ROWS -- December 13, 2026 (app/trades/page.js).
+   Lewis picked "A. Ledger rows" on the Trades page redesign canvas: one row
+   per trade in a grouped card (disc, who, a one-line count, the status chip
+   and the date, a chevron), and a tap opens <details> with the swap as
+   Roster-tab rows (.rc-list / PlayerRow). Replaces the .ledger table, which
+   stacked each trade into TEAMS / ASSETS / WHEN / STATUS label cards on a
+   phone. Every class here is new; nothing above is overridden except the
+   status chip's size, scoped to .edfl-tr-chip.
+   ========================================================================= */
+.edfl-app .edfl-tr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.edfl-app .edfl-tr-head h1 { margin-bottom: 0; }
+.edfl-app .edfl-tr-head .btn { min-height: 44px; display: inline-flex; align-items: center; }
+.edfl-app .edfl-tr-sec { margin-top: 24px; }
+.edfl-app .edfl-tr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.edfl-app .edfl-tr + .edfl-tr { border-top: 1px solid var(--line); }
+.edfl-app .edfl-tr-sum {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 14px;
+  min-height: 64px;
+  box-sizing: border-box;
+  cursor: pointer;
+  list-style: none;
+}
+.edfl-app .edfl-tr-sum::-webkit-details-marker { display: none; }
+.edfl-app .edfl-tr-sum::marker { content: ''; }
+.edfl-app .edfl-tr-sum:focus-visible { outline: 2px solid var(--neon); outline-offset: -2px; }
+.edfl-app .kit-disc.edfl-tr-disc { width: 40px; height: 40px; border-radius: 50%; }
+.edfl-app .edfl-tr-id { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.edfl-app .edfl-tr-who { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.edfl-app .edfl-tr-who .trade-team { white-space: nowrap; }
+.edfl-app .edfl-tr-what { font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+.edfl-app .edfl-tr-end {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.edfl-app .status.edfl-tr-chip {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.edfl-app .edfl-tr-date { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.edfl-app .edfl-tr-chev { flex: none; color: var(--ink-2); transition: transform 0.15s; }
+.edfl-app .edfl-tr details[open] .edfl-tr-chev { transform: rotate(90deg); }
+.edfl-app .edfl-tr-body { padding: 0 14px 14px; }
+.edfl-app .edfl-tr-side { margin-top: 8px; }
+.edfl-app .edfl-tr-sidehead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.edfl-app .edfl-tr-sidehead span + span { font-weight: 500; }
+.edfl-app .rc-list.edfl-tr-assets { background: var(--surface-2); border-color: var(--line); border-radius: 10px; }
+.edfl-app .edfl-tr-assets .rc-face { background: var(--surface); }
+.edfl-app .rc-pos.edfl-tr-pickpos { background: var(--surface); color: var(--ink); }
+.edfl-app .edfl-tr-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--st-bad-bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.edfl-app .edfl-tr-reason-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--st-bad-fg);
+}
+.edfl-app .edfl-tr-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+.edfl-app .edfl-tr-when { margin: 8px 0 0; font-size: 12px; color: var(--ink-2); }
+.edfl-app .edfl-tr-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.edfl-app .edfl-tr-acts .btn { min-height: 44px; display: inline-flex; align-items: center; }

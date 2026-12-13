@@ -44,7 +44,7 @@ export default async function OwnerSuitePage() {
 
   // UI test batch 48, Dec 5, 2026 (Lew: drop the tiles "covered in other
   // areas now"): Your roster left (the top bar's Players tab opens it), Find a
-  // trade folded into Trades (its page has "+ Propose a Trade"), Poaching
+  // trade folded into Trades (its page has "+ Propose a trade"), Poaching
   // left (Free agency's page, the Players tab's Poachable view and the
   // windows pill open it), Waiver wire left (the Players tab's Waivers view
   // and its "Your claims" link), and the Trade block placeholder left (the
