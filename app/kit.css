@@ -16268,8 +16268,16 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
   font-weight: 700;
   color: var(--ink-2);
 }
-.edfl-app .ntf-grid-label { display: flex; align-items: center; gap: 4px; min-width: 0; padding: 6px 0; }
-.edfl-app .ntf-row-name { font-size: 14px; line-height: 1.3; overflow-wrap: break-word; min-width: 0; }
+/* The label is a block with the name and its info icon INLINE, so the icon follows the last word
+   instead of taking a column of its own (at 320px a flex label left the name ~50px). */
+.edfl-app .ntf-grid-label { display: block; min-width: 0; padding: 6px 4px 6px 0; font-size: 14px; line-height: 1.3; overflow-wrap: break-word; }
+.edfl-app .ntf-grid-label .edfl-explain-wrap { vertical-align: -3px; margin-left: 4px; }
+.edfl-app .ntf-row-name { overflow-wrap: break-word; }
+@media (max-width: 380px) {
+  .edfl-app .ntf-grid-row { grid-template-columns: minmax(0, 1fr) repeat(4, 40px); padding-left: 10px; }
+  .edfl-app .ntf-grid-label { font-size: 13px; }
+  .edfl-app .ntf-col-name { font-size: 10px; }
+}
 .edfl-app .ntf-grid-col {
   display: flex;
   flex-direction: column;
