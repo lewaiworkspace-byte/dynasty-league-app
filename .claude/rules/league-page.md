@@ -65,3 +65,9 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
   8 v 9) and works out the points-for gaps in the race for seed 6 (seed 6 goes on points for).
   The chip naming this week's game between two race teams was removed December 7 (Lewis). **Never compute a seed in
   JavaScript**, even to fill a gap: a missing part is an error line in the box.
+- **The seed 6 race is live while a regular-season week is played** (Lewis, December 13, 2026:
+  "have the playoff picture keep updating the points for"). The `playoffs` part carries
+  `live_week` and `live_points` (that week's running `team_week_scores`); `playoffPreview` adds
+  them to each race team's finished-weeks points for, re-orders the race, and the leader reads
+  "Leads" instead of "In" because the seeds themselves still come from final weeks only.
+  `LiveRefresh.js` re-reads the page every minute while the race is live and the tab is visible.

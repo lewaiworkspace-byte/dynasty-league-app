@@ -1,6 +1,7 @@
 import ExplainButton from '../../components/ExplainButton';
 import TeamDisc from '../../components/TeamDisc';
 import StandingsFull from './StandingsFull';
+import LiveRefresh from './LiveRefresh';
 import { formatRoom } from '../../lib/formatMoney';
 import { formatMonthDay } from '../../lib/formatDate';
 import { designationFor, CHANGE_LABELS } from '../../lib/injuryReport';
@@ -170,6 +171,7 @@ export default function LeagueView(props) {
             <p className="empty-note">Seeds appear once the first week is final.</p>
           ) : (
             <>
+              {playoffs.liveWeek ? <LiveRefresh /> : null}
               <p className="lgx-posub">{playoffs.sub}</p>
               {playoffs.coinToss ? (
                 <p className="lgx-pochip">Seeding needs a coin toss</p>
@@ -184,7 +186,7 @@ export default function LeagueView(props) {
                   {playoffs.wc.map(function (g) { return <PoGame rows={g} key={g[0].seed} />; })}
                 </div>
                 <div className="lgx-poc">
-                  <div className="lgx-poh"><b>Seed 6 goes on points</b><span>Points for</span></div>
+                  <div className="lgx-poh"><b>Seed 6 goes on points</b><span>{playoffs.liveWeek ? 'Points for · live Wk ' + playoffs.liveWeek : 'Points for'}</span></div>
                   <ul className="lgx-pob">
                     {playoffs.race.map(function (r) {
                       return (

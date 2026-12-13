@@ -305,16 +305,35 @@ export function playoffPreview(data, myTeamId) {
   const tb = [pair(7, 10), pair(8, 9)].filter(Boolean);
 
   // The race for seed 6: seed 6 and everyone seeded below it, most points
-  // for first (the seeding's own order for that spot).
+  // for first (the seeding's own order for that spot). While a regular-season
+  // week is being played (Lewis, December 13, 2026: "have the playoff picture
+  // keep updating the points for"), each team's running score this week
+  // (live_points, team_week_scores) is added to its finished-weeks total, so
+  // the race moves with the games. That is display only: the seeds above come
+  // from the finished weeks, so the race's leader reads "Leads", not "In",
+  // until the week is final.
+  const liveWeek = Number.isInteger(data.live_week) ? data.live_week : null;
+  const liveById = {};
+  if (liveWeek !== null && Array.isArray(data.live_points)) {
+    data.live_points.forEach(function (p) {
+      const n = Number(p.points);
+      if (Number.isFinite(n)) liveById[p.team_id] = n;
+    });
+  }
   const chasers = data.seeds
     .filter(function (s) { return s.seed >= 6; })
-    .map(function (s) { return bySeed[s.seed]; })
+    .map(function (s) {
+      const r = bySeed[s.seed];
+      if (liveWeek === null) return r;
+      const total = r.pfNum + (liveById[r.team_id] || 0);
+      return Object.assign({}, r, { pfNum: total, pf: pts2(total) });
+    })
     .sort(function (a, b) { return b.pfNum - a.pfNum || a.seed - b.seed; })
     .slice(0, RACE_ROWS);
   const top = chasers.length ? chasers[0].pfNum : null;
   const race = chasers.map(function (r, i) {
     return Object.assign({}, r, {
-      gap: i === 0 ? 'In' : '−' + pts2(top - r.pfNum),
+      gap: i === 0 ? (liveWeek !== null ? 'Leads' : 'In') : '−' + pts2(top - r.pfNum),
     });
   });
 
@@ -334,6 +353,7 @@ export function playoffPreview(data, myTeamId) {
     byes: byes,
     wc: wc,
     race: race,
+    liveWeek: liveWeek,
     tb: tb,
   };
 }
