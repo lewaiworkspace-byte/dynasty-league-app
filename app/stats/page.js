@@ -223,6 +223,11 @@ export default function StatsPage() {
 
       {loading || (who === 'recent' && seasonList.current && !recent && !recentError) ? (
         <p className="empty-note">Loading…</p>
+      ) : sortedRows.length === 0 && recentReady && rows.length > 0 ? (
+        <p className="empty-note">
+          None of these players scored in {recent.since}–{seasonList.current}. Switch to all
+          players since {firstSeason} to see them.
+        </p>
       ) : sortedRows.length === 0 ? (
         <p className="empty-note">
           No stat data found for this filter. If nothing shows for any
