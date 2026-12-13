@@ -9,6 +9,8 @@ import {
   formatCell,
   fetchSeasonStats,
   fetchStatSeasons,
+  fetchRecentScorerIds,
+  RECENT_SEASONS,
   aggregateByPlayer,
   exportRowsToExcel,
   FIRST_STATS_SEASON,
@@ -22,7 +24,13 @@ const POSITION_FILTERS = ['QB', 'RB', 'WR', 'TE', 'FLEX', 'K']
 export default function StatsPage() {
   const [position, setPosition] = useState('QB')
   const [season, setSeason] = useState('All')
-  const [seasonList, setSeasonList] = useState({ ok: true, seasons: [], current: null })
+  const [seasonList, setSeasonList] = useState({ ok: true, seasons: [], current: null, first: null })
+  // UI test batch 73: 'recent' shows players who scored in the last
+  // RECENT_SEASONS seasons; 'all' adds everyone since the first imported
+  // season, historical players included.
+  const [who, setWho] = useState('recent')
+  const [recent, setRecent] = useState(null)
+  const [recentError, setRecentError] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -34,9 +42,25 @@ export default function StatsPage() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!seasonList.current) return
+    let cancelled = false
+    fetchRecentScorerIds(seasonList.current)
+      .then((r) => {
+        if (!cancelled) setRecent(r)
+      })
+      .catch((err) => {
+        if (!cancelled) setRecentError(err.message)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [seasonList.current])
+
+  const firstSeason = seasonList.first || FIRST_STATS_SEASON
   const SEASONS = ['All', 'Total'].concat(seasonList.seasons)
-  const lastSeason = seasonList.seasons.length ? seasonList.seasons[0] : FIRST_STATS_SEASON
-  const totalLabel = FIRST_STATS_SEASON + '-' + String(lastSeason).slice(-2)
+  const lastSeason = seasonList.seasons.length ? seasonList.seasons[0] : firstSeason
+  const totalLabel = firstSeason + '-' + String(lastSeason).slice(-2)
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(null)
@@ -63,8 +87,16 @@ export default function StatsPage() {
     }
   }, [position, season, totalLabel])
 
+  // A failed recent-scorer read shows every player and says so; it never
+  // silently drops rows.
+  const recentReady = who === 'recent' && recent && !recentError
+  const shownRows = useMemo(
+    () => (recentReady ? rows.filter((r) => recent.ids.has(r.player_id)) : rows),
+    [rows, recent, recentReady]
+  )
+
   const sortedRows = useMemo(() => {
-    const copy = [...rows]
+    const copy = [...shownRows]
     copy.sort((a, b) => {
       let result
       if (sortKey === 'player') {
@@ -79,7 +111,7 @@ export default function StatsPage() {
       return sortDir === 'asc' ? result : -result
     })
     return copy
-  }, [rows, sortKey, sortDir])
+  }, [shownRows, sortKey, sortDir])
 
   function handleSort(key) {
     if (key === sortKey) {
@@ -91,7 +123,7 @@ export default function StatsPage() {
   }
 
   function handleExport() {
-    const name = 'edfl-stats-' + position + '-' + season + '.xlsx'
+    const name = 'edfl-stats-' + position + '-' + season + (who === 'all' ? '-all' : '') + '.xlsx'
     exportRowsToExcel(name, columns, sortedRows)
   }
 
@@ -112,7 +144,7 @@ export default function StatsPage() {
 
       <h1>Fantasy Scoring</h1>
       <p className="empty-note">
-        Real NFL game data, regular seasons from {FIRST_STATS_SEASON} through{' '}
+        Real NFL game data, regular seasons from {firstSeason} through{' '}
         {seasonList.current || 'the current season'}, scored under EDFL
         scoring settings. Click any column header to sort, or a player
         name for their full history. Total combines every season.
@@ -157,9 +189,39 @@ export default function StatsPage() {
         ))}
       </div>
 
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '12px 0' }}>
+        <button
+          type="button"
+          className="btn"
+          style={who === 'recent' ? activeStyle : undefined}
+          onClick={() => setWho('recent')}
+        >
+          Scored in the last {RECENT_SEASONS} seasons
+        </button>
+        <button
+          type="button"
+          className="btn"
+          style={who === 'all' ? activeStyle : undefined}
+          onClick={() => setWho('all')}
+        >
+          All players since {firstSeason}
+        </button>
+      </div>
+      {who === 'recent' && recent ? (
+        <p className="empty-note">
+          Showing players who scored fantasy points in {recent.since}–{seasonList.current}.
+          Their older seasons still count in All and Total.
+        </p>
+      ) : null}
+      {who === 'recent' && recentError ? (
+        <p className="form-error">
+          The recent-scorer list could not be read ({recentError}); showing every player.
+        </p>
+      ) : null}
+
       {loadError && <div className="form-error">Failed to load stats: {loadError}</div>}
 
-      {loading ? (
+      {loading || (who === 'recent' && seasonList.current && !recent && !recentError) ? (
         <p className="empty-note">Loading…</p>
       ) : sortedRows.length === 0 ? (
         <p className="empty-note">
