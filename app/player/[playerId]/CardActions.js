@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import ExplainButton from '../../../components/ExplainButton';
 import { toggleWatchlist } from '../../players/actions';
+import { OptionDecide } from './FifthYearOption';
 
 // THE CARDS' ACTION BOXES -- UI test batch 32, November 21, 2026.
 //
@@ -29,6 +30,11 @@ import { toggleWatchlist } from '../../players/actions';
 //                 him added), Poach (opens the bid form at his floor), Claim
 //                 (opens the waiver claim). Poach and Claim are open only when
 //                 the Players screen would offer them.
+//
+// THE FIFTH YEAR OPTION (December 13, 2026): on the owner's own player, when
+// the database says he can decide, a full-width "5th Year Option" button sits
+// above the grid and opens the option sheet. It is drawn only then, never
+// greyed: for every other player there is no option to grey (FifthYearOption.js).
 
 const TRADE_ICON = {
   none: { src: '/icons/trade-block/trade-block-none.png', words: 'not on the trade block, no interest' },
@@ -49,50 +55,53 @@ function tradeWords(state) {
   return (TRADE_ICON[state] || TRADE_ICON.none).words;
 }
 
-export function OwnActions({ variant, teamId, contractId, tradeIcon }) {
+export function OwnActions({ variant, teamId, contractId, tradeIcon, playerId, option }) {
   const mini = variant === 'mini';
   return (
-    <div className={'ca-grid is-three' + (mini ? ' is-mini' : '')}>
-      <a className="ca-btn is-primary" href="/restructure" title="Turn salary into a signing bonus to free cap room.">
-        Restructure
-      </a>
-      <button type="button" className="ca-btn is-off" disabled title="Add years to his contract. Not built yet.">
-        Extend
-      </button>
-      <button type="button" className="ca-btn is-off" disabled title="Take less money for the rest of his contract. Not built yet.">
-        Pay cut
-      </button>
-      <button type="button" className="ca-btn is-off" disabled title="Tell the league he is available. Not built yet.">
-        Trade block
-      </button>
-      {mini ? (
-        <a
-          className="ca-btn is-icon"
-          href="/trades/new"
-          aria-label={'Trade. He is ' + tradeWords(tradeIcon) + '.'}
-          title={'Opens the Trade desk. He is ' + tradeWords(tradeIcon) + '.'}
-        >
-          <TradeImg state={tradeIcon} />
+    <>
+      <OptionDecide option={option} playerId={playerId} />
+      <div className={'ca-grid is-three' + (mini ? ' is-mini' : '')}>
+        <a className="ca-btn is-primary" href="/restructure" title="Turn salary into a signing bonus to free cap room.">
+          Restructure
         </a>
-      ) : (
-        <a className="ca-btn" href="/trades/new" title="Opens the Trade desk.">
-          Trade
-        </a>
-      )}
-      {teamId ? (
-        <a
-          className="ca-btn"
-          href={'/team/' + teamId + '?tab=roster' + (contractId ? '&cut=' + contractId : '')}
-          title="On your Roster tab: the Cut dialog shows dead money and savings before you confirm."
-        >
-          Cut/Waive
-        </a>
-      ) : (
-        <button type="button" className="ca-btn is-off" disabled>
-          Cut/Waive
+        <button type="button" className="ca-btn is-off" disabled title="Add years to his contract. Not built yet.">
+          Extend
         </button>
-      )}
-    </div>
+        <button type="button" className="ca-btn is-off" disabled title="Take less money for the rest of his contract. Not built yet.">
+          Pay cut
+        </button>
+        <button type="button" className="ca-btn is-off" disabled title="Tell the league he is available. Not built yet.">
+          Trade block
+        </button>
+        {mini ? (
+          <a
+            className="ca-btn is-icon"
+            href="/trades/new"
+            aria-label={'Trade. He is ' + tradeWords(tradeIcon) + '.'}
+            title={'Opens the Trade desk. He is ' + tradeWords(tradeIcon) + '.'}
+          >
+            <TradeImg state={tradeIcon} />
+          </a>
+        ) : (
+          <a className="ca-btn" href="/trades/new" title="Opens the Trade desk.">
+            Trade
+          </a>
+        )}
+        {teamId ? (
+          <a
+            className="ca-btn"
+            href={'/team/' + teamId + '?tab=roster' + (contractId ? '&cut=' + contractId : '')}
+            title="On your Roster tab: the Cut dialog shows dead money and savings before you confirm."
+          >
+            Cut/Waive
+          </a>
+        ) : (
+          <button type="button" className="ca-btn is-off" disabled>
+            Cut/Waive
+          </button>
+        )}
+      </div>
+    </>
   );
 }
 

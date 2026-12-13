@@ -75,7 +75,7 @@ function behind it will run happily.
   - **Team → `/owner`, the Team hub** (Owner's Suite until batch 38; its title, crumb and the
     crumbs that link to it say Team; a Team overview tile leads it). Lit on the owner's own Team
     HQ on any tab but Roster (so Home lights Team), and on `/owner`, `/gm`, `/cash`,
-    `/fifth-year-option`, `/restructure`, `/trades`, `/free-agency`, `/poaching`, `/waivers` and
+    `/restructure`, `/trades`, `/free-agency`, `/poaching`, `/waivers` and
     `/bids`. Not drawn for a login with no team. `/gm` only redirects to `/owner`; **do not bring
     back a GM's Office hub.**
   - **League → `/league`** and **Matchups → `/matchups`**, lit as before (League on its pages

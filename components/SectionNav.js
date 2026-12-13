@@ -84,7 +84,6 @@ const TEAM_PREFIXES = [
   '/owner',
   '/gm',
   '/cash',
-  '/fifth-year-option',
   '/restructure',
   '/trades',
   '/free-agency',

@@ -2,6 +2,7 @@
 paths:
   - "app/team/**"
   - "components/PoachAlert.js"
+  - "components/OptionAlert.js"
   - "components/ComplianceBanner.js"
   - "components/ComplianceCountdown.js"
   - "components/TaxiReturnNotice.js"
@@ -190,6 +191,13 @@ A team's page (no longer Home since batch 42): its three views, the Overview's b
   "have I bid" flag, the Eastern deadline label and the "how to keep him" sentence. **It never
   returns who opened the window, another team's bid, or any terms**, and the component must not
   look any of them up. A failed read renders a quiet line, never nothing.
+- **`components/OptionAlert.js` is the Fifth Year Option's only notice** (December 13, 2026,
+  when Lewis retired the `/fifth-year-option` board: "I don't think it needs its own page").
+  Own Team HQ only, beside `PoachAlert`: one gold strip per row of
+  `fifth_year_option_board()` with `is_my_team` and `can_decide`, its Decide button opening
+  `/player/<id>/option` in the sheet. It renders nothing when none is waiting and a quiet line
+  when the read fails. **No tag on the roster row**: the Roster tab's row carries no status
+  tags (batch 10), and the strip and the card are where an owner meets the option.
 
 - **The Tell Dianna form can never read the watchlist**, and must never be made to
   pre-fill, suggest or display from it (WL-10). The friendliest possible convenience —

@@ -16032,3 +16032,45 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 .ag-ctr-chip { width: 22px; height: 22px; border-radius: 50%; background: var(--neon); flex: none; }
 .ag-ctr-n { font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .ag-last { margin-top: 4px; }
+
+/* ── THE FIFTH YEAR OPTION ON THE PLAYER CARD -- December 13, 2026. ──
+   Lewis retired the /fifth-year-option board for the card. .fyo-decide is the
+   owner's full-width button above the Actions grid (FifthYearOption.js);
+   .fyo-note the Contract box's one line; .fyo-alert the Team HQ strip
+   (components/OptionAlert.js), gold because a waiting decision is attention,
+   not a fault (markup-and-css.md), on the poach alert's frame; .fyo-notefield
+   the option sheet's note box (app/player/[playerId]/option). */
+.edfl-app .ca-btn.fyo-decide {
+  flex-direction: column;
+  gap: 1px;
+  min-height: 52px;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  text-align: center;
+}
+.edfl-app .ca-btn.fyo-decide small { font-size: 11px; font-weight: 600; opacity: 0.85; }
+.edfl-app .fyo-note {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.edfl-app .fyo-note.is-mini { margin: 8px 0 0; }
+.edfl-app .fyo-note.is-open { border-color: var(--accent-gold); }
+.edfl-app .fyo-note.is-error { color: var(--accent-rust); }
+.edfl-app .fyo-note-h { font-weight: 700; margin-right: 2px; }
+.edfl-app .ntf-strip.fyo-alert {
+  border: 1px solid var(--accent-gold);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.edfl-app .ntf-strip.fyo-alert .ntf-strip-title { color: var(--ink); }
+.edfl-app .ntf-strip.fyo-alert .ntf-strip-icon { background: var(--accent-gold); color: var(--accent-contrast, #111); }
+.edfl-app .ntf-strip.fyo-alert.ntf-strip-unknown { border-color: var(--line); }
+.edfl-app .fyo-notefield { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; font-size: 13px; color: var(--ink-2); }
+.edfl-app .fyo-notefield input { min-height: 44px; font-size: 16px; }
