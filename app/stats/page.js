@@ -13,6 +13,8 @@ import {
   formatCell,
   fetchSeasonStats,
   fetchStatSeasons,
+  fetchRecentScorerIds,
+  RECENT_SEASONS,
   aggregateByPlayer,
   exportRowsToExcel,
   FIRST_STATS_SEASON,
@@ -29,7 +31,13 @@ import {
 //     the ranked figure on the right); a tap opens that season's full stat
 //     line, with links to his every-season page and his Player Card;
 //   - 50 rows at a time, so "All" (thousands of WR seasons) stays light.
-// The season buttons are still read by fetchStatSeasons() (league_config).
+// The season list is read by fetchStatSeasons() (league_config for the
+// current season, the stored totals for the oldest).
+// Who is listed (December 13, 2026; Lewis: "toggle all historical players from
+// players that have scored points in the past 5 years"): by default only
+// players who scored in the last RECENT_SEASONS seasons; a switch shows every
+// player since the oldest season, the historical ones included. It filters
+// players, not seasons: a recent scorer keeps his older seasons.
 // The figures are the view's, formatted exactly as the table formatted them.
 const POSITION_FILTERS = ['QB', 'RB', 'WR', 'TE', 'FLEX', 'K']
 const PAGE = 50
@@ -37,7 +45,10 @@ const PAGE = 50
 export default function StatsPage() {
   const [position, setPosition] = useState('QB')
   const [season, setSeason] = useState('All')
-  const [seasonList, setSeasonList] = useState({ ok: true, seasons: [], current: null })
+  const [seasonList, setSeasonList] = useState({ ok: true, seasons: [], current: null, first: null })
+  const [who, setWho] = useState('recent')
+  const [recent, setRecent] = useState(null)
+  const [recentError, setRecentError] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -49,8 +60,9 @@ export default function StatsPage() {
     }
   }, [])
 
-  const lastSeason = seasonList.seasons.length ? seasonList.seasons[0] : FIRST_STATS_SEASON
-  const totalLabel = FIRST_STATS_SEASON + '-' + String(lastSeason).slice(-2)
+  const firstSeason = seasonList.first || FIRST_STATS_SEASON
+  const lastSeason = seasonList.seasons.length ? seasonList.seasons[0] : firstSeason
+  const totalLabel = firstSeason + '-' + String(lastSeason).slice(-2)
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(null)
@@ -82,6 +94,28 @@ export default function StatsPage() {
     }
   }, [position, season, totalLabel])
 
+  // The recent-scorer ids come from the same kept read as the table. A failed
+  // read shows every player and says so; it never silently drops rows.
+  useEffect(() => {
+    if (!seasonList.current) return
+    let cancelled = false
+    setRecent(null)
+    setRecentError(null)
+    fetchRecentScorerIds(position, seasonList.current)
+      .then((r) => {
+        if (!cancelled) setRecent(r)
+      })
+      .catch((err) => {
+        if (!cancelled) setRecentError(err.message)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [position, seasonList.current])
+
+  const recentOn = who === 'recent' && recent && !recentError
+  const recentWait = who === 'recent' && seasonList.current && !recent && !recentError
+
   // Receivers read receiving first; the export keeps the table's column order.
   const statCols = displayColsFor(position)
   const columns = [...COMMON_COLS, ...statColsFor(position)]
@@ -103,13 +137,13 @@ export default function StatsPage() {
   }, [position])
 
   const sortedRows = useMemo(() => {
-    const copy = [...rows]
+    const copy = recentOn ? rows.filter((r) => recent.ids.has(r.player_id)) : [...rows]
     copy.sort((a, b) => {
       const result = Number(a[sortKey] || 0) - Number(b[sortKey] || 0)
       return sortDir === 'asc' ? result : -result
     })
     return copy
-  }, [rows, sortKey, sortDir])
+  }, [rows, sortKey, sortDir, recentOn, recent])
 
   const visible = sortedRows.slice(0, shown)
 
@@ -152,7 +186,7 @@ export default function StatsPage() {
   }
 
   function handleExport() {
-    const name = 'edfl-stats-' + position + '-' + season + '.xlsx'
+    const name = 'edfl-stats-' + position + '-' + season + (who === 'all' ? '-all' : '') + '.xlsx'
     exportRowsToExcel(name, columns, sortedRows)
   }
 
@@ -181,7 +215,7 @@ export default function StatsPage() {
       </p>
       <h1>Fantasy scoring</h1>
       <p className="subhead">
-        NFL regular seasons {FIRST_STATS_SEASON} to {seasonList.current || 'now'}, under EDFL scoring.
+        NFL regular seasons {firstSeason} to {seasonList.current || 'now'}, under EDFL scoring.
       </p>
       <details className="fs-about">
         <summary>About these numbers</summary>
@@ -220,6 +254,38 @@ export default function StatsPage() {
             )
           })}
         </div>
+
+        <div className="fs-seg" role="group" aria-label="Players">
+          <button
+            type="button"
+            className={'fs-seg-btn' + (who === 'recent' ? ' is-on' : '')}
+            aria-pressed={who === 'recent'}
+            onClick={() => {
+              setWho('recent')
+              setShown(PAGE)
+              setOpenKey(null)
+            }}
+          >
+            Last {RECENT_SEASONS} seasons
+          </button>
+          <button
+            type="button"
+            className={'fs-seg-btn' + (who === 'all' ? ' is-on' : '')}
+            aria-pressed={who === 'all'}
+            onClick={() => {
+              setWho('all')
+              setShown(PAGE)
+              setOpenKey(null)
+            }}
+          >
+            All since {firstSeason}
+          </button>
+        </div>
+        {recentError ? (
+          <p className="form-error">
+            The recent-scorer list could not be read; showing every player.
+          </p>
+        ) : null}
 
         <div className="fs-row">
           <label className="fs-select">
@@ -271,7 +337,7 @@ export default function StatsPage() {
 
       {loadError && <div className="form-error">Failed to load stats: {loadError}</div>}
 
-      {loading ? (
+      {loading || recentWait ? (
         <p className="empty-note">Loading…</p>
       ) : loadError ? null : sortedRows.length === 0 ? (
         <p className="empty-note">
@@ -282,6 +348,7 @@ export default function StatsPage() {
         <>
           <p className="fs-count">
             {sortedRows.length.toLocaleString()} {season === 'Total' ? 'players' : 'player seasons'}
+            {recentOn ? ' (players who scored in ' + recent.since + '–' + seasonList.current + ')' : ''}
             {sortDir === 'asc' ? ', lowest first' : ', highest first'}. Tap one for the full stat line.
           </p>
           <ul className="rc-list fs-list">
