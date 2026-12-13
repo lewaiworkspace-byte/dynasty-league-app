@@ -2,9 +2,29 @@
 
 ## EDFL OWNER HOW-TO MANUAL
 
-**Version 1.2 — October 5, 2026**
+**Version 2.0 — December 13, 2026**
 
 *How to do things in the league app.*
+
+> **What changed in v2.0.** The app was redesigned between October and December
+> 2026 and this edition follows it. There is no menu any more: one top bar, the
+> League Office and its **Every page** list (Part 1). Team HQ has views instead of
+> tabs, the player card has an **Actions** box, and Owner Cash has its own
+> accounting page (Parts 2 and 4). The fines read as they are charged now: the
+> Sunday and Monday night \$25 checkpoints, cancelled if fixed within 24 hours
+> (HT 3.4). Injured reserve placement needs a designation (HT 5.2). The rookie
+> poach bar is 10% above the rookie contract and the \$75 fine is gone (HT 6.3).
+> New: the playoff waiver wire (HT 6.6), Contract Negotiations (HT 7.7), EDFL Bets
+> (HT 8.17), and the playoffs and Toilet Bowl (HT 8.18). The Media tab and Telling
+> Dianna are withdrawn: the app no longer has a door to them (HT 2.6, 7.6). Every
+> screenshot is withdrawn, because none shows the current app.
+>
+> *Sources: the live app and database read December 13, 2026; commissioner rulings
+> through December 12, 2026 (Action Log and Decision Records). Where a ruling and
+> the app disagree, the section says so and is marked **READ-BACK** for the
+> commissioner. A list of those is at the end.*
+
+*Swept through 2026-12-13 02:00 UTC · main c6e7489 · migration pwire_05_action_log*
 
 ---
 
@@ -41,21 +61,21 @@ number in the heading is what to quote back if it gave you the wrong one.
 
 ### Screenshots
 
-Screenshots were captured from the live app on **September 20, 2026**, at desktop
-width in the dark theme. They live in `EDFL\League Images\How-To`. Figures are
-numbered **Fig. 1** through **Fig. 26** and the full index is at the end.
-The sections added on October 5, 2026 have no figure yet, and a few earlier
-figures pre-date the screen they show; the index says which.
+**This edition has no screenshots.** The 26 figures captured on September 20,
+2026 showed the app before its redesign, so every one of them is withdrawn; the
+appendix keeps their numbers so that nothing reuses them. New captures are owed.
 
-The app looks the same in the light theme; the toggle is in the app bar
-(HT 1.6). On a phone the same pages stack into one column — nothing is missing,
-it is just narrower.
+The app is built for a phone first. On a wide screen the same pages spread into
+columns: nothing is missing on either. Light and dark are in Settings (HT 1.6).
+
+**Getting back to the contents.** Reading this in the app, the **Contents**
+button in the bottom corner of a phone screen jumps back to this list; on a wide
+screen the list stays beside the text.
 
 ### Times and money
 
 Every time in the app is **U.S. Eastern**. Every dollar figure is EDFL money,
-not real money, except on the League Finances page, where fines are also EDFL
-money. Real money is dues and prizes, and those are the treasurer's business,
+not real money — fines and EDFL Bets included. Real money is dues and prizes, and those are the treasurer's business,
 not the app's.
 
 ---
@@ -63,14 +83,13 @@ not the app's.
 ## Contents
 
 **Part 1 — Getting in and getting around**
-1.1 Signing in · 1.2 The app bar · 1.3 The menu · 1.4 Putting EDFL on your phone ·
-1.5 Finding a player · 1.6 Light and dark
+1.1 Signing in · 1.2 The top bar · 1.3 Finding a page · 1.4 Putting EDFL on your
+phone · 1.5 Finding a player · 1.6 Light and dark · 1.7 The League Office
 
 **Part 2 — Your team**
-2.1 Team HQ and the four tiles · 2.2 The compliance banner · 2.3 The Overview
-tab · 2.4 The Roster tab · 2.5 The Money tab · 2.6 The Media tab · 2.7 Your owner
-card · 2.8 Your cash account · 2.9 Designated cuts · 2.10 Owner Settings and
-notices
+2.1 Team and Team HQ · 2.2 The compliance alert · 2.3 The Overview · 2.4 The
+Roster view · 2.5 The Money view · 2.6 *(withdrawn)* · 2.7 Your owner card ·
+2.8 Owner Cash Accounting · 2.9 Designated cuts · 2.10 Settings and notices
 
 **Part 3 — The weekly cycle**
 3.1 The four instants · 3.2 What you must do each week · 3.3 Reading Coming Up ·
@@ -86,18 +105,20 @@ notices
 
 **Part 6 — Getting players**
 6.1 In-season free agency *(decision tree)* · 6.2 The waiver wire *(decision
-tree)* · 6.3 Poaching *(decision tree)* · 6.4 The rookie draft · 6.5 The auction
+tree)* · 6.3 Poaching *(decision tree)* · 6.4 The rookie draft · 6.5 The auction ·
+6.6 The playoff waiver wire
 
 **Part 7 — Trades and the market**
 7.1 Proposing a trade · 7.2 Accepting or declining · 7.3 Overlapping offers ·
-7.4 The trade block · 7.5 The watchlist · 7.6 Telling Dianna
+7.4 The trade block · 7.5 The watchlist · 7.6 *(withdrawn)* · 7.7 Contract
+Negotiations
 
 **Part 8 — Watching the league**
-8.1 League · 8.2 Scoreboard · 8.3 Standings · 8.4 The Matchup page · 8.5 Cap
-Sheet · 8.6 Transactions · 8.7 Draft Picks · 8.8 Injury Report · 8.9 League
-Finances · 8.10 Draft Prospects · 8.11 The Action Log · 8.12 The League Calendar ·
-8.13 The three Discord wires · 8.14 The League Library · 8.15 The Data Center and
-Claude · 8.16 Statistics
+8.1 League · 8.2 Matchups · 8.3 Standings · 8.4 The box score · 8.5 Salary Cap ·
+8.6 Transactions · 8.7 Draft Board · 8.8 Injury Report · 8.9 League Finances ·
+8.10 Draft Prospects · 8.11 The Action Log · 8.12 The League Calendar · 8.13 The
+three Discord wires · 8.14 The League Library · 8.15 The Data Center and Claude ·
+8.16 Statistics · 8.17 EDFL Bets · 8.18 The playoffs and the Toilet Bowl
 
 **Part 9 — When something goes wrong**
 9.1 A move was refused · 9.2 The app and Sleeper disagree · 9.3 A score looks
@@ -108,7 +129,7 @@ wrong · 9.4 Asking for a ruling
 10.4 Acting for another team · 10.5 Cash adjustments · 10.6 The Calendar Loader ·
 10.7 The League Office memo desk · 10.8 The prospect board
 
-**Appendix — Figure index**
+**Appendix — Figure index** · **Open questions for the commissioner**
 
 ---
 
@@ -122,8 +143,8 @@ wrong · 9.4 Asking for a ruling
 There is no password. You sign in with a code emailed to you.
 
 1. Go to **dynasty-league-app-gold.vercel.app**.
-2. Type the email address the commissioner has for you and press **EMAIL ME A
-   CODE**.
+2. Type the email address the commissioner has for you and press **Email me a
+   code**.
 3. Check that inbox for a **six-digit code** and type it in.
 
 You stay signed in afterwards. You will not be asked again on that device for a
@@ -136,6 +157,8 @@ long time.
 - The code expires. If it has been sitting in your inbox a while, ask for a new
   one.
 - Signing in on your phone does not sign you out anywhere else.
+- **There is no sign-up.** Only an address the commissioner has registered can
+  get a code; anyone else is turned away.
 
 **If you sign in and the app says your login is not linked to a team**, that is
 a real state and not a bug: the login worked, but it is not attached to an owner
@@ -143,57 +166,78 @@ record. Tell the commissioner; it is a one-line fix on his side.
 
 *Rule: none — this is app access, not a rule of play.*
 
-## HT 1.2 The app bar
+## HT 1.2 The top bar
 
-> **Answers:** What is that bar at the top? Where does it say who I am? How do I
-> sign out?
+> **Answers:** What is that bar at the top? Where are the tabs? How do I sign
+> out? What is the dot on my team logo?
 
-The bar runs across the top of every page.
+One black bar runs across the top of every page. Left to right:
 
-Left to right: the **menu** button (HT 1.3); the **EDFL** mark, which is a link
-home; the **light/dark toggle** (HT 1.6); and the **player search** box (HT 1.5).
+| Item | Where it goes |
+|---|---|
+| **League logo** | The League Office (HT 1.7) |
+| **Players** | Your own roster, in the Roster view (HT 2.4) |
+| **Team** | Your team hub: Team HQ, Trades, Free agency, Contract Negotiations and the money pages (HT 2.1) |
+| **League** | Standings, the playoff picture and the league's summaries (HT 8.1) |
+| **Matchups** | This week's scores and box scores (HT 8.2) |
+| **EDFL Bets** | The league's betting book (HT 8.17) |
+| **Your team logo** | Settings (HT 2.10). The small dot on it is your compliance: **green** legal, **red** a problem, **grey** not known yet |
 
-On the right: **who you are logged in as**, with your team name as a link to your
-own Team HQ, your team's three-letter code, and **SIGN OUT**.
+Under the bar, on most pages, sit two pills:
 
-If you are the commissioner or co-commissioner there is also a **COMMISH** pill
-with a count on it. That pill is the only door to the Commissioner Portal (HT
-10.1). If you are not an officer you will never see it, and there is nothing
-behind it for you.
+- **The compliance pill** says whether your roster is legal and opens the
+  roster audit, which lists each problem and how to fix it (HT 2.2).
+- **The windows pill** reads *No open windows*, or turns red with the count —
+  *Free agency: 2 open*, *Poaching: 1 open* — and takes you there.
 
-## HT 1.3 The menu
+The bar's facts refresh at most every five minutes, so a move you just made can
+take a few minutes to change a dot or a pill. The page itself is current.
 
-> **Answers:** Where is everything? How do I get to the calendar / cap sheet /
-> waivers? I can't find a page.
+**Sign out** is at the foot of Settings. **The Commissioner Portal** pill is drawn
+only for an officer, on the League Office (HT 10.1).
 
-**Fig. 5.** Press the button at the far left of the app bar. A panel slides in
-from the left with every page in the app, grouped:
+*There is no menu button, search box or theme switch in the bar any more. Where
+they went: HT 1.3, 1.5 and 1.6.*
+## HT 1.3 Finding a page
+
+> **Answers:** Where is everything? Where did the menu go? How do I get to the
+> calendar / salary cap / waivers? I can't find a page.
+
+**There is no menu.** Every page is one of three ways in:
+
+1. **The top bar** (HT 1.2) — Players, Team, League, Matchups, EDFL Bets,
+   Settings.
+2. **The League Office** (HT 1.7) — the league logo at the far left. Its tiles
+   cover the reference pages: Calendar, Player Value Chart, Statistics, the three
+   documents, Injury Report, League Financials, Transactions, Draft Board, the
+   Action Log, Owner Contacts, League Schedule.
+3. **Every page**, at the foot of the League Office — the app's whole index in
+   one list:
 
 | Group | Pages |
 |---|---|
-| **My team** | Team HQ · Cash account · Restructure a contract · Fifth Year Option · Propose a trade · Owner Settings · Put EDFL on your phone |
-| **League** | League · Cap Sheet · Standings · Scoreboard · Calendar · League Finances · Draft Picks · Injury Report · Transactions · Action Log · Rule Book & Manuals · Data Center |
-| **Players** | Player Search · Player Value Chart · Statistics · Free Agency · Poaching · Waiver Wire · Draft Prospects |
+| **My team** | Team HQ · Watchlist · Owner Cash Accounting · Restructure a contract · Fifth Year Option · Propose a trade · Settings · Put EDFL on your phone |
+| **League** | League · Salary Cap · Standings · Matchups · EDFL Bets · Calendar · League Finances · Draft Board · Injury Report · Transactions · Action Log · Owner directory · Rule Book & Manuals · Data Center |
+| **Players** | Players · Player Search · Player Value Chart · Statistics · Free Agency · Poaching · Waiver Wire · Draft Prospects |
 | **Trades** | All trades · Propose a trade |
 
-**The menu is the app's whole index.** If a page is not in it, there is no other
-door to it. Close it with the **×** or by clicking away.
+**Old links still work.** `/` opens League; `/standings` opens the Standings on
+League; `/scoreboard` opens Matchups; `/gm` opens your team hub;
+`/notifications` opens the Notifications part of Settings.
 
-*Fig. 5 was taken before the menu was regrouped. The table above is current.*
-
-![The navigation menu](../League%20Images/How-To/EDFL_HowTo_05_Navigation_Drawer.jpg)
-
+A short trail under the bar on most pages (*Team › Owner Cash Accounting*, say) takes
+you back up a level.
 ## HT 1.4 Putting EDFL on your phone
 
 > **Answers:** Is there an app? How do I get EDFL on my home screen? Is there
 > anything in the App Store?
 
-**Fig. 25.** There is no app store download and there is nothing to install in
+There is no app store download and there is nothing to install in
 the usual sense. The website can put its own icon on your home screen and then
 open full-screen with no address bar. It takes about ten seconds.
 
-Menu → **Put EDFL on your phone**, or go to `/install` — that page is readable
-signed out, so you can send the link to anyone.
+League Office → **Add EDFL to your phone**, or go to `/install` — that page is
+readable signed out, so you can send the link to anyone.
 
 **iPhone and iPad.** It has to be **Safari**; Chrome and Firefox on iOS cannot do
 this because Apple only allows it from Safari.
@@ -216,268 +260,292 @@ this because Apple only allows it from Safari.
 - **It is the same app.** One EDFL, one address. The icon is a faster door, not a
   separate copy, so it can never be a version behind the website and there is no
   app to update.
-- **It launches full screen** and opens on your Team HQ.
+- **It launches full screen** and opens on League.
 - **It does not send phone notifications.** The icon adds no push alerts. The
   warnings the league does send — about fines, and about a poach window on one of
-  your players — go by email or Discord direct message, as you choose on Owner
+  your players — go by email or Discord direct message, as you choose on
   Settings (HT 2.10), and reach you whether you installed this or not.
 - **Nothing is lost if you skip it.** The app works in any browser on any device
   exactly as it does now.
 
-![Put EDFL on your phone](../League%20Images/How-To/EDFL_HowTo_25_Install_on_Phone.jpg)
-
 ## HT 1.5 Finding a player
 
-> **Answers:** How do I look a player up? Where is player search?
+> **Answers:** How do I look a player up? Where is player search? How do I see
+> free agents?
 
-Type at least two letters into **Search players** in the app bar. Results appear
-as you type and take you to that player's card (HT 4.1). It searches every player
-in the league's pool, not only the ones on rosters.
+Two ways:
 
+- **Players** in the top bar opens your own roster. Its **Filters** drawer has
+  **Show**: My roster, Watchlist, All players, Free agents, Waivers or Poachable,
+  and the search icon beside it finds a player by name. Every player in the
+  league's pool is there, not only the ones on rosters.
+- **Every page → Player Search** (`/search`) is a plain name search.
+
+A row opens the **mini player card** beside or under the list; his name on it
+opens his full card (HT 4.1).
 ## HT 1.6 Light and dark
 
 > **Answers:** How do I switch to light mode? The app is too dark.
 
-Two small buttons sit next to the EDFL mark in the app bar: a sun and a moon.
-Press either. The choice is remembered on that device.
+**The app follows your phone's light or dark setting.** To override it, open
+Settings (your team logo) → **Appearance** and pick one. The choice is kept on
+that device.
+## HT 1.7 The League Office
 
-The screenshots in this manual are the dark theme. Everything is in the same
-place in the light one.
+> **Answers:** What is the League Office? Where are the Rule Book and the
+> manuals? Where is the Commissioner Portal?
+
+The **league logo** at the far left of the top bar opens it. It is the league's
+front desk: one tile per reference page.
+
+**Calendar** · **Player Value Chart** · **Statistics** · **League Rule Book** ·
+**App User Guide** (this manual) · **App Technical Manual** · **Injury Report** ·
+**League Financials** · **Transactions** · **Draft Board** · **Commish Action
+Log** · **Owner Contacts** · **League Schedule** · **Add EDFL to your phone**.
+
+Tiles marked **soon** or **Coming soon** (League Dues, Rule Change Proposals, Hall
+of Fame, App Feedback, Playoff Preview) are not built yet. *The playoff picture is
+already on the League page (HT 8.1, 8.18).*
+
+At the foot is **Every page**, the whole index (HT 1.3). An officer also sees the
+**Commissioner Portal** pill here (HT 10.1).
 
 ---
 
 # PART 2 — YOUR TEAM
 
-## HT 2.1 Team HQ and the four tiles
+## HT 2.1 Team and Team HQ
 
 > **Answers:** Where is my team? What is my cap room? What is my waiver
 > priority? Where do I start?
 
-**Fig. 1.** Team HQ is your home page — the EDFL mark in the app bar goes there,
-and so does the app when you sign in.
+**Team** in the top bar opens your **team hub**: tiles for **Team overview**,
+**Trades**, **Free agency** and **Contract Negotiations**, then the money pages —
+**Owner Cash Accounting**, **Fifth Year Option**, and a revenue estimate not built
+yet.
 
-Across the top, four tiles answer the four questions you ask most:
+**Team overview** is **Team HQ**. It has three views, each with its own link:
+the **Overview** (HT 2.3), the **Roster** view (HT 2.4; Players in the top bar
+lands here) and the **Money** view (HT 2.5; the **Exact figures on Money** link
+under the Overview's salary cap bar). There are no tabs along the top any more.
+
+Across the top of the Overview, four tiles:
 
 | Tile | What it is |
 |---|---|
 | **CAP ROOM** | What you have left under this season's cap. |
 | **CASH** | Owner Cash left to spend this season. |
 | **RECORD** | Your record, your rank by it, and your points for. |
-| **WAIVER** | Your priority for the next run, out of ten. It is **provisional** while a week is being played, because priority is points for and those are still moving. |
+| **WAIVER** | Your priority for the next run, out of ten. In the regular season it is **provisional** while a week is being played, because priority is points for and those are still moving. In the playoffs it is fixed (HT 6.6). |
 
-Below the tiles: the compliance banner (HT 2.2), then four tabs — **Overview**,
-**Roster**, **Money**, **Media**. If another team has opened a poach window on one
-of your practice squad players, a **Poaching** strip appears on your own Team HQ
-as well (HT 6.3).
+If you have end-of-week cuts waiting, a block lists them with **Withdraw**
+(HT 2.9).
 
-You can open any other team's HQ from the Cap Sheet or the Standings. Another
-owner's HQ has three tabs; the Media tab is yours alone.
+You can open any other team's Team HQ from the Salary Cap page, the Standings or
+a player card. Another team's HQ shows the same views, read-only.
+## HT 2.2 The compliance alert
 
-![Team HQ, Overview tab](../League%20Images/How-To/EDFL_HowTo_01_TeamHQ_Overview.jpg)
-
-## HT 2.2 The compliance banner
-
-> **Answers:** Am I legal? What does the banner mean? Why does it say I am not
+> **Answers:** Am I legal? What does the red strip mean? Why does it say I am not
 > compliant?
 
-The banner sits above the tabs on every team page and answers one question: **is
-this roster legal right now?**
+Three places answer one question — **is this roster legal right now?** — and all
+three read the same rules the fines are charged by, so they cannot disagree:
 
-- **IN COMPLIANCE** — green. The roster meets the in-season cap and roster rules.
-- **NOT COMPLIANT** — it names each failing test in words, with the players
-  involved where that helps.
+- **The dot on your team logo** in the top bar: green, red, or grey if not known.
+- **The compliance pill** under the bar. It opens the **roster audit**
+  (`/roster-audit`), which lists each problem with its fix.
+- **The red strip** directly under the bar, on every page, while your roster is
+  at risk.
 
-The second line tells you which regime is in force and since when — *"In-Season
-rules have applied since 8:00 PM ET, Tuesday, September 8, 2026 — rules 3.6(a)
-and 5.5(f)"*.
-
-**The banner is the answer, not the counters below it.** A count sitting at its
-limit is marked, but being *at* a limit is not a failure. Read the banner.
-
-Compliance is measured at **Thursday 00:00** each week (HT 3.1), not
-continuously. Being out of compliance on a Tuesday costs nothing if you fix it
-by Thursday.
-
-### The red alert under the app bar
-
-While your roster is at risk, a **red strip sits directly under the app bar on
-every page**, not only on Team HQ. It reads the same rules the fines are charged
-by, so the warning and the fine cannot disagree. It shows:
+The red strip shows:
 
 - **what is wrong**, problem by problem, with **To fix** beside each;
 - **the deadline**, with a countdown;
 - **the weekly roster fine** at stake — the full figure, and the reduced one if
   you cure in time (HT 3.4);
-- **the next \$25 deadline** on each problem still open, and any player
-  **scoring 0 this week** because he is over a limit;
+- **the next \$25 checkpoint** on each problem still open — the first Sunday
+  kickoff or the Monday night kickoff — and when the 24 hours run out in which a
+  fix cancels it;
+- any player **scoring 0 this week** because he is over a limit;
 - once a fine has been charged, that it is **already assessed**.
 
-It goes away when you are compliant, and it cannot be switched off. The link at
-its foot, **Choose how else you are warned**, opens Owner Settings (HT 2.10).
+It goes away when you are compliant, and it cannot be switched off. Its link,
+**Choose how else you are warned**, opens Settings (HT 2.10).
+
+**Being at a limit is not a failure.** A count sitting at its limit is marked in
+amber as a warning that you have no room. Red means out of compliance.
+
+**The weekly check** is at **Thursday 00:00** (HT 3.1), not continuous. Being out
+on a Tuesday costs nothing if you fix it by then. *(READ-BACK: the ruling of
+October 9, 2026 moved this check to one hour before each week's first kickoff,
+with a 26-hour warning. The app has not been changed and still checks at Thursday
+00:00, which is what this manual describes until it is.)*
 
 *Rule: RB 3.6. Fines: RB 6.7. What to do about it: HT 3.4.*
-
-## HT 2.3 The Overview tab
+## HT 2.3 The Overview
 
 > **Answers:** What is on my team's front page? Where are my roster counts?
 
-**Fig. 1.** Four blocks, top to bottom:
+Top to bottom:
 
-**ROSTER.** Nine boxes. Four squads against their limits — Active (of 25),
-Practice Sq (of 7), PS Non-Rookie (of 3), IR (of 10) — then your five positions
-as **Active / IR / Practice Squad**, so *QB 2/0/3* means two quarterbacks on the
-active roster, none on IR, three on the practice squad. A box at its limit is
-marked in amber: a warning that you have no room, not a statement that you are
-illegal. **A red figure is out of compliance** — the banner above says why.
-**Click any box** to open the Roster tab listing just those players (HT 2.4).
+**The four tiles** (HT 2.1), with **this week's matchup** beside them: the score,
+live, and a link to the box score (HT 8.4).
 
-**SALARY CAP.** Your committed cap against your ceiling, the room left, and
-whether you have cleared the minimum spend. Exact figures are on the Money tab.
+**Salary cap.** A bar: committed cap against your ceiling, the room left, and
+whether you have cleared the minimum spend. **Exact figures on Money**, under it,
+opens the Money view.
 
-**THIS WEEK.** Your matchup, live, with a link to the full Matchup page (HT 8.4)
-and to the Scoreboard.
+**Position rankings.** Where your roster ranks in the league at each position.
 
-**COMING UP.** The next few calendar entries that affect you (HT 3.3).
+**Roster.** Boxes for the four squads against their limits — Active (of 25),
+Practice Sq (of 7), PS Non-Rookie (of 3), IR (of 10) — then each position as
+**Active / IR / Practice Squad**, so *QB 2/0/3* means two quarterbacks active,
+none on IR, three on the practice squad. **Amber** is at a limit, which is a
+warning that you have no room; **red** is out of compliance. **Tap a box** to
+open the Roster view with just those players.
 
-Further down: **Your recent moves**, **Draft Picks**, and the **owner directory**
-(HT 2.7).
+**Coming up.** The next calendar entries that affect you (HT 3.3), with links to
+the League Calendar and the Waiver Wire.
 
-## HT 2.4 The Roster tab
+*The owner directory that used to sit at the foot of this page is now on the
+League Office (HT 2.7).*
+## HT 2.4 The Roster view
 
-> **Answers:** Where is my roster? What does each player cost me? What is dead
-> money on this contract?
+> **Answers:** Where is my roster? What does each player cost me? What would he
+> save if I cut him? How do I move a player?
 
-**Fig. 2.** Every contract you hold, one row each.
+**Players** in the top bar opens it on your own roster: *My roster · Active 24 of
+25*, say.
 
-Above the table: a **season** picker, a **show** filter (all players, a squad, or
-one position — the roster bar's boxes land here), and a **sort by** control (cap
-hit, cash, PPV, name, position). Two colour keys tell you the contract type at a glance —
-one dot for a **rookie deal**, another for a **practice squad deal**; everything
-else is veteran free agency.
+**Across the top**, chips narrow the list — your roster, free agents, your
+watchlist, then QB, RB, WR, TE, Flex and K. The **info** icon explains the row;
+the **search** icon finds a player; **Filters** chooses what to **Show** (My
+roster, Watchlist, All players, Free agents, Waivers, Poachable), the **Squad**
+(Active, Practice squad, IR) and the **season** (2026 to 2030).
 
-The columns:
+**Each row** is one player: position and rank band, start percentage, this
+week's game and the opponent's rank, and his points or projection. Colours and
+edge lines say his contract type and when it ends; the (i) explains each mark.
+The same row is used for players everywhere in the app.
 
-| Column | What it means |
-|---|---|
-| **TYPE** | Veteran Free Agent, Rookie, Practice Squad, Fifth Year Option, and so on |
-| **CONTRACT** | The span, with which year of it this season is — *2026–2028 (Yr 1/3)* |
-| **PPV** | What the whole contract is worth to the player |
-| **CAP HIT** | What he charges your cap this season |
-| **CASH** | What he actually costs you this season |
-| **DEAD IF CUT** | What cutting him would cost, with the part that lands next season shown separately |
+**Tap a row** and the **mini player card** opens beside the list on a wide
+screen, or over it on a phone. It holds:
 
-**DEAD IF CUT is the column that surprises people.** A front-loaded contract can
-cost you *more* against the cap cut than kept. The figure here is live from the
-settlement engine, not an estimate.
+- **Roster spot** — **Active**, **IR** and **Practice Squad** buttons. This is
+  how you move him (HT 5.1). A greyed button says why in its (i). On a practice
+  squad player you also get **Exempt from poaching** (HT 6.3) and, once he is
+  elevated, **Hold on active** (HT 5.3).
+- His **projected points**, his **season**, and his **contract**.
+- **Amount saved** if he were cut, and if he were traded — this season and in
+  total. A negative saving, in red, means the move costs you more than keeping
+  him (HT 5.4).
+- **Actions** — the same box as on his full card (HT 4.1).
 
-Click any player to open his card (HT 4.1). The **Move** control on a row is how
-you change his roster group (HT 5.1). On your own roster two more controls appear
-where they apply: **Exempt** on a practice squad player (HT 6.3, *Keeping him
-off the market*) and **Hold on active** on a player you have elevated (HT 5.3,
-*Keeping him up*). Tags beside a name — `HELD ON ACTIVE`, `POACH EXEMPT` — say
-which designation he carries.
-
-![Team HQ, Roster tab](../League%20Images/How-To/EDFL_HowTo_02_TeamHQ_Roster.jpg)
-
-## HT 2.5 The Money tab
+His name opens the full player card (HT 4.1).
+## HT 2.5 The Money view
 
 > **Answers:** What is my cap in 2028? How much dead money do I have? What is my
-> minimum spend?
+> minimum spend? What happens at the end of the season?
 
-**Fig. 3.** Five seasons across, the money questions down.
+Team HQ Overview → **Exact figures on Money**. Five seasons across, the money questions down.
 
-The **ASSUMED ANNUAL CAP GROWTH** control at the top lets you model future cap
-inflation. **It applies to projected seasons only** — cap hit and cash committed
-are contract facts and do not move whatever you set it to. A season is labelled
-**SET** where the commissioner has set the base cap and **PROV** or **PROJ**
-where the app is projecting it.
+The **ASSUMED ANNUAL CAP GROWTH** control lets you model future cap inflation. **It
+applies to projected seasons only** — cap hit and cash committed are contract
+facts and do not move whatever you set it to. A season is labelled **SET** where
+the commissioner has set the base cap and **PROV** or **PROJ** where the app is
+projecting it.
 
 The rows: Salary Cap · Cap Ceiling · Cap Hit (with *of which dead money* beneath
 it) · Cap Space · Min Spend (89%) · Cash Committed · and the cash rows beneath.
 
-**Minimum spend** is the Season Cap Floor. Below it at the December 15 close and
-the shortfall comes out of your Owner Cash.
+**When the 2026 books close.** At the later of Week 14's last game going final
+and the 11:59 PM end-of-week cuts on Monday, December 14:
+
+- **The floor is tested.** A team whose 2026 Cap Charge, dead money included, is
+  below the minimum spend (89% of the base cap, \$1,335) is **fined the
+  shortfall** from its 2026 Owner Cash, paid into the House. The fines post once
+  every cut made before the close has cleared the wire.
+- **Unused cap rolls over.** A team that met the floor carries its unused 2026 cap
+  into its 2027 Salary Ceiling.
+- **Dead money from a cut, claim or trade after the close counts on the 2027
+  cap.**
 
 *Rules: RB 5.3, 5.4, 5.5.*
+## HT 2.6 *(withdrawn)* The Media tab
 
-![Team HQ, Money tab](../League%20Images/How-To/EDFL_HowTo_03_TeamHQ_Money.jpg)
+> **Answers:** Where is the Media tab? Where is Dianna? How do I leak something?
 
-## HT 2.6 The Media tab
-
-> **Answers:** Where do I leak something? Where is Dianna? What is Insider
-> Threat?
-
-**Fig. 4.** This tab is drawn on **your own** Team HQ only. Nobody else sees it,
-and you do not see theirs.
-
-Four things live here:
-
-1. **Dianna's card** — who she is and what she does.
-2. **TELL DIANNA** — the submission form (HT 7.6).
-3. **WHAT YOU'VE TOLD HER** — your own live submissions, each with the tier, how
-   long it has left, and a **PULL IT** button. Pulling it before she prints means
-   she never prints it. After that, the channel keeps it.
-4. **WHAT SHE'S SAID** — her published copy, and **Mort's Thoughts** beneath it:
-   one row per subject and direction, rated Maybe, Likely or Confirmed, with a
-   trade proposal one step away.
-
-*Rule: RB 7.9.*
-
-![Team HQ, Media tab](../League%20Images/How-To/EDFL_HowTo_04_TeamHQ_Media.jpg)
-
+**Withdrawn in v2.0.** Team HQ no longer has a Media view, and nothing in the app
+opens the rumour desk (Tell Dianna, what you have told her, Mort's Thoughts).
+Dianna still announces poach windows in `#insider-threat` (HT 8.13). This number
+is kept so that it is never reused. *(COMMISSIONER: whether the rumour desk comes
+back, and where.)*
 ## HT 2.7 Your owner card
 
 > **Answers:** How do I change my contact details? Where is the owner directory?
 > Who do I message about a trade?
 
-At the foot of the **Overview** tab, below everything else, is the league
-directory: one card per team with the owner's name, time zone, last-active band,
-and whichever contact handles he has chosen to share.
+**League Office → Owner Contacts** (`/office/owners`) is the league directory:
+one card per team with the owner's name, time zone, last-active band, and
+whichever contact handles he has chosen to share.
 
-**You edit your own card and nobody else's.** Press **EDIT** on your own, or use
-**Contact info** on Owner Settings (HT 2.10). You choose, per field, what the
-league can see. Your login email is shown to you
-alone and is never shown to the league.
+**You edit your own card and nobody else's**, in **Settings → Contact info**
+(HT 2.10). You choose, per field, what the league can see. Your login email is
+shown to you alone and is never shown to the league.
 
 Last-active is shown as a rough band — *active today*, *active this week*, *not
 seen in a week* — never as a time.
 
 The commissioner and co-commissioner can see every owner's details and can edit
-another owner's card, but they do it from a different page (HT 10.4), not from
-here.
+another owner's card, but they do it from a different page (HT 10.4).
+## HT 2.8 Owner Cash Accounting
 
-## HT 2.8 Your cash account
+> **Answers:** Where did my cash go? How do I audit my Owner Cash? How much can I
+> spend? Does my cash carry over?
 
-> **Answers:** Where did my cash go? How do I audit my Owner Cash?
+Team → **Owner Cash Accounting** (`/cash`).
 
-Menu → **Cash account**. It shows the season's starting amount, every transaction
-with the note explaining it, total spent on contracts, and the balance that
-results.
+- **Owner Cash left to spend** — your **Team Budget** (after this season's salary
+  still to come, counted now) plus your **Betting Budget** (your EDFL Bets
+  account, free and riding). It is what you can commit without going below zero.
+  *(READ-BACK: the app counts the betting account here, but in 2026 the \$100
+  stake is the House's money and only taxed profit above it reaches Owner Cash.)*
+- **Team Budget** — revenue and expenses for the season.
+- **Ledger** — every transaction with the note explaining it. Filter by All,
+  Salary, Bonuses, Dead cash or Book.
+- **5-Year Cash Flow**, with a what-if, and the **Cash Windows** (2026–28,
+  2029–31) for the multi-season cash floor.
 
 **Available cash is always computed, never typed in.** If a number looks wrong,
-the transaction that caused it is on this page, and if it was an officer
-adjustment it is also in the Action Log (HT 8.11).
+the transaction that caused it is in the ledger, and an officer adjustment is
+also in the Action Log (HT 8.11).
+
+**Everything carries over.** On March 1 each team's Owner Cash balance carries
+into the new league year, a negative balance included. *(The carry-over is ruled
+but not yet built in the app.)*
+
+**Every team's ledger is open to every owner**, on League Finances (HT 8.9).
 
 *Rule: RB 10.1.*
-
 ## HT 2.9 Designated cuts
 
 > **Answers:** I set an end-of-week cut — where is it? How do I take it back?
 
 If you have end-of-week cut designations that have not fired yet, a block appears
-under the tabs on your own Team HQ listing them, each with **Withdraw**.
+on your own Team HQ listing them, each with **Withdraw**.
 
 It is shown only to you and only when you have one. A designation can be
 withdrawn, or turned into an immediate cut, at any time until it fires (HT 5.4).
 
-## HT 2.10 Owner Settings and notices
+## HT 2.10 Settings and notices
 
 > **Answers:** How do I get warned about fines? Can I get an email or a Discord
 > message? How do I turn on automatic IR moves? Will I be told if someone tries
-> to poach my player? Where did Notifications go?
+> to poach my player? Where did Notifications go? How do I sign out?
 
-Menu → **Owner Settings** (`/settings`). Three sections, all your own: **Roster
-automation**, **Notifications** and **Contact info**. An old link to
+**Your team logo** at the right of the top bar → **Settings** (`/settings`). Five
+sections, all your own: **Appearance** (HT 1.6), **Roster automation**,
+**Notifications**, **Contact info** and **Sign out**. An old link to
 `/notifications` lands here.
 
 ### Roster automation — the two IR switches
@@ -502,8 +570,8 @@ Three things to know:
 
 ### Notifications — how you are warned
 
-**In the app** is always on: the red strip under the app bar (HT 2.2) and, for
-poaching, the strip on your Team HQ (HT 6.3). You may add any of three outside
+**In the app** is always on: the red strip under the top bar (HT 2.2) and, for
+poaching, the red windows pill (HT 1.2, 6.3). You may add any of three outside
 channels:
 
 | Channel | What it is |
@@ -520,15 +588,18 @@ was sent and what is still waiting to send.
 
 **When you are warned about fines:**
 
-- The moment your roster goes out of compliance, whatever caused it.
-- 24 hours and 2 hours before the weekly compliance deadline, if you are still
-  out.
+- The moment your roster goes out of compliance, whatever caused it, and again
+  when another player or problem is added to one already reported. **Fixed within
+  24 hours of that notice, it draws none of the Sunday or Monday night \$25
+  charges** (HT 3.4).
+- 24 hours and 2 hours before the weekly compliance deadline (usually Thursday at
+  12:00 AM), if you are still out.
 - Right after the deadline if you were out — fix everything before the week's
   first game kicks off and the roster fine is the reduced one — and again 2 hours
   before that kickoff.
-- 2 hours before any \$25 attaches: 24 hours after the first game kicks off, 24
-  hours after an IR player loses his designation, or the kickoff of a player over
-  a roster limit.
+- 2 hours before any \$25 attaches: the week's first Sunday kickoff and its
+  Monday night kickoff (for anything still open), 24 hours after an IR player
+  loses his designation, or the kickoff of a player over a roster limit.
 - Whenever the app moves a player for you, or could not.
 - Once more when you are back in compliance.
 
@@ -554,8 +625,11 @@ is a question the Rule Book has not yet settled (Schedule B.17).
 
 ### Contact info
 
-Your owner card (HT 2.7) — the same card, editable here as well as from the
-directory.
+Your owner card (HT 2.7). This is the only place you edit it.
+
+### Sign out
+
+The last section. Signing out on one device does not sign you out on another.
 
 *Rules: RB 1.10(c), RB 3.4(d), RB 6.7.*
 
@@ -592,9 +666,14 @@ day of the week**, because the NFL moves games.
 to **16:00 Wednesday**, before kickoff. In 2026 that is Week 12 only — Wednesday,
 November 25.
 
-**One more moment matters for fines: the week's first kickoff**, usually Thursday
-night. A roster that is out at the compliance moment and fully fixed before that
-kickoff pays the reduced roster fine (HT 3.4).
+**Three more moments matter for fines.** The week's **first kickoff**, usually
+Thursday night: a roster that is out at the compliance moment and fully fixed
+before it pays the reduced roster fine. The week's **first Sunday kickoff** and
+its **Monday night kickoff**: each problem still open at either costs \$25 (HT
+3.4).
+
+**The playoffs run differently** (Weeks 15 to 17): no weekly salary, a waiver
+run every day instead of every Wednesday, and nobody can trade (HT 6.6, 8.18).
 
 *Rule: RB 1.4(f).*
 
@@ -608,9 +687,9 @@ bench included. Setting a lineup in Sleeper is cosmetic and changes nothing here
 
 What actually needs your attention each week:
 
-1. **Before Thursday 00:00** — look for the red strip under the app bar, or at
-   your compliance banner (HT 2.2). No strip and a green banner, and you are done.
-   Owner Settings can warn you by email or Discord instead (HT 2.10).
+1. **Before Thursday 00:00** — look for the red strip under the top bar, or the
+   dot on your team logo (HT 2.2). No strip and a green dot, and you are done.
+   Settings can warn you by email or Discord instead (HT 2.10).
 2. **If you elevated someone from the practice squad**, he went back down at
    Tuesday 00:00 on his own. If you want him up for the coming week, **elevate him
    again before Thursday**.
@@ -628,7 +707,7 @@ That is all. Everything else is optional.
 
 > **Answers:** What is coming up? When is the next deadline?
 
-The **COMING UP** block on your Team HQ lists the next calendar entries, each
+The **Coming up** block on your Team HQ Overview lists the next calendar entries, each
 with its rule number and a sentence explaining it. Entries that involve you say
 so — your waiver priority appears on the waiver run entry, for instance.
 
@@ -636,10 +715,11 @@ The full list is the League Calendar (HT 8.12). Coming Up is the short version.
 
 ## HT 3.4 Fixing a compliance failure
 
-> **Answers:** My banner says I am not compliant — what do I do? How do I avoid
+> **Answers:** The red strip says I am not compliant — what do I do? How do I avoid
 > the fine? How much is the fine? Why did my player score zero?
 
-The banner — and the red strip under the app bar — names each failing test.
+The red strip under the top bar, and the roster audit behind the compliance
+pill, name each failing test.
 **Nobody fixes your roster for you.** Since October 4, 2026 the commissioner no
 longer brings an in-season roster into compliance: you cure it yourself, and the
 fines below run until you do.
@@ -654,22 +734,26 @@ THURSDAY 00:00 — THE COMPLIANCE MOMENT
 └─ Not legal ──► ONE ROSTER FINE for the week,
     │            however many things are wrong
     │
-    ├─ Fully legal before the week's FIRST KICKOFF?
-    │   ├─ YES ─► $25
-    │   └─ NO ──► $75
-    │
-    └─ Anything still wrong 24 HOURS AFTER THE FIRST
-        KICKOFF?
-        └─ YES ─► a further $25 PER UNIT still open
-                  (one player over a limit is one unit)
+    └─ Fully legal before the week's FIRST KICKOFF?
+        ├─ YES ─► $25
+        └─ NO ──► $75
+
+AND, SEPARATELY, EVERY PROBLEM THAT IS OPEN
+│  (one player over a limit is one problem)
+│
+├─ Still open at the week's FIRST SUNDAY KICKOFF? ─► $25
+├─ Still open at the MONDAY NIGHT KICKOFF? ────────► $25
+│
+└─ Fixed within 24 HOURS of the first notice
+   about it? ─► BOTH CANCELLED, whenever it began
 ```
 
 | Fine | Amount | When |
 |---|---|---|
 | **Roster fine** | \$75, or \$25 if fully cured before the week's first kickoff | Once a week, if out at the compliance moment |
 | **Escalation** | Both figures rise \$25 from your **fourth** roster fine of the season — \$100 / \$50, then \$125 / \$75 | |
-| **Still open** | \$25 per unit | 24 hours after the first kickoff, for each problem there at the moment and still there |
-| **IR without a designation** | \$25 | Once, when a player has held an IR place for 24 hours without IR, Out, Doubtful or PUP (HT 5.2) |
+| **Sunday and Monday checkpoints** | \$25 per problem, each time | At the week's first Sunday kickoff and at its Monday night kickoff, for every problem open then — **including one that began after the compliance moment**. Cancelled if the problem is fixed within 24 hours of the first notice about it |
+| **IR without a designation** | \$25 | Once, when a player has held an IR place for 24 hours without IR, Out, Doubtful or PUP; for a player placed while Questionable, at his kickoff instead (HT 5.2) |
 | **Over a limit after the moment** | The player **scores 0**, and \$25 where the overage is new | At his kickoff — see below |
 
 **Over 25 active, three quarterbacks or three kickers after the compliance
@@ -681,8 +765,8 @@ at once is fined once. **This is the one that catches a mid-week signing**: win 
 free agent on a Friday with 25 already active, and he — the newest — scores zero
 unless you make room before his game.
 
-**Fines are charged the following Tuesday at 16:00** and can take your Owner Cash
-below zero. **A team with negative cash can make no transaction that costs
+**Fines are charged the following Tuesday at 16:00**, from Owner Cash into the
+House, and can take your Owner Cash below zero. **A team with negative cash can make no transaction that costs
 money**, which is the part that really hurts. The League Office posts each fine
 with when and why it was incurred.
 
@@ -715,16 +799,15 @@ over-a-limit rule.
 ## HT 4.1 The player card
 
 > **Answers:** Where do I see a player's contract? What would he cost to cut?
-> Why does his card have a warning on it?
+> How do I restructure, trade, poach or claim him?
 
-**Fig. 12.** Every player name in the app is a link to his card. It is the single
-place that answers everything about one player.
+Every player name in the app opens his card. It is the single place that answers
+everything about one player.
 
-**The header** carries his position, NFL team, EDFL team, roster group (a **TAXI
-SQUAD** chip, say), and whether he is on a rookie deal. A **red cross** appears
-beside his name if he carries **any** injury designation, Questionable included.
-The cross does not mean he may hold an IR place — only IR, Out, Doubtful and PUP
-do (HT 5.2).
+**The header** carries his position, NFL team, EDFL team, roster group and
+contract type. A **red cross** appears beside his name if he carries **any**
+injury designation, Questionable included. The cross does not mean he may hold an
+IR place (HT 5.2).
 
 **A warning band** appears under the header when there is something you need to
 know — most often practice squad eligibility:
@@ -733,29 +816,35 @@ know — most often practice squad eligibility:
 > weeks on the active roster and his next promotion locks him there for the rest
 > of the season.*
 
-**Three value tiles** — TOTAL PPV, PER YEAR, and his tier on the Player Value
-Chart, with the chart edition named and a link to the whole chart.
+**The sections**, in order, each with a link at the top:
 
-**Three tabs:**
-
-| Tab | What is on it |
+| Section | What is on it |
 |---|---|
-| **Overview** | This season's CAP HIT, CASH and **IF CUT NOW**; his week-by-week EDFL scoring this season; and his transaction history |
-| **Contract** | The full contract, season by season, to the exact dollar |
+| **Actions** | What you can do with him (below) |
+| **Season** | This season's EDFL scoring week by week, his points-per-game trend, and the weekly value line |
+| **Value** | His value on the Player Value Chart and what it is based on |
+| **Contract** | The full contract, season by season, to the exact dollar, and **Amount saved** if cut or traded |
 | **Stats** | His NFL production by season |
+| **History** | His transactions |
 
-**IF CUT NOW is a live settlement, not an estimate** — it includes any June 1st
-split and names what would land next season. The figures on the Overview tab
-round, so a charge never reads low; **the Contract tab has them exactly**.
+**Actions — your own player:** **Restructure** (HT 4.3) · **Trade** (opens the
+trade builder, HT 7.1) · **Cut/Waive** (from the Roster view, where
+the cut dialog shows dead money and savings, HT 5.4). **Extend**, **Pay cut** and
+**Trade block** are drawn greyed: they are not built yet.
 
-![A player card](../League%20Images/How-To/EDFL_HowTo_12_Player_Card.jpg)
+**Actions — another team's player, or nobody's:** **Watch** (adds him to your
+watchlist, HT 7.5) · **Trade** · **Poach** (opens the bid at his floor, HT 6.3) ·
+**Claim** (opens the waiver claim, HT 6.2). Poach and Claim are live only when he
+can be poached or claimed now; a greyed button says why.
 
+**Amount saved is a live settlement, not an estimate** — it includes any June 1st
+split and names what would land next season.
 ## HT 4.2 Reading a contract
 
 > **Answers:** What do all these contract fields mean? What is a void year? Why
 > is my cap hit different from his salary?
 
-The Contract tab lays a contract out season by season. The fields:
+The **Contract** section of the player card lays a contract out season by season. The fields:
 
 | Field | What it is |
 |---|---|
@@ -784,7 +873,8 @@ The Contract tab lays a contract out season by season. The fields:
 > **Answers:** How do I get cap room now? What is a restructure? Why is this
 > player greyed out?
 
-**Fig. 18.** Menu → **Restructure a contract**.
+The player card → **Actions → Restructure**, or Every page → **Restructure a
+contract** (`/restructure`).
 
 A restructure converts salary you still owe **this season** into a signing bonus
 paid now and spread over two to five seasons. You get cap room this season; the
@@ -792,17 +882,15 @@ player gets his money sooner and guaranteed. His total compensation never falls.
 
 **Step by step:**
 
-1. Open **Restructure a Contract**. Every contract on your roster is listed with
-   its 2026 cap hit and an eligibility column.
-2. **A greyed row cannot be restructured, and the reason is printed beside it** —
-   *"A rookie contract cannot be restructured until after the completion of the
+1. Pick the player. **A player who cannot be restructured says why** — *"A
+   rookie contract cannot be restructured until after the completion of the
    player's third season. This player was drafted in 2025, so the contract is
    first eligible in 2028."* Read the reason; it is the rule, not a glitch.
-3. Press **RESTRUCTURE** on a row that is eligible.
-4. Choose how much to convert and over how many seasons (two to five).
-5. **Read the preview.** It shows cap saved this season, the five-season cap
-   picture, and dead money by season. Nothing has happened yet.
-6. Confirm.
+2. On the one-screen calculator, choose how much to convert and over how many
+   seasons (two to five).
+3. **Read the result as it changes.** It shows cap saved this season, the
+   five-season cap picture, and dead money by season. Nothing has happened yet.
+4. Confirm.
 
 **What will refuse you, and why:**
 
@@ -810,7 +898,7 @@ player gets his money sooner and guaranteed. His total compensation never falls.
 |---|---|
 | Practice squad contracts cannot be restructured | RB 5.16 |
 | A rookie contract before his third season is complete | RB 5.19(h) |
-| Outside the window | Allowed March 1st to the trade deadline, and in the Dead Season — RB 5.19(a) |
+| Outside the window | Allowed March 1st to the trade deadline, and in the Dead Season — RB 5.19(a). In 2026 the window closed after the trade deadline (November 30) and reopens Tuesday, January 5, 2027 |
 | Only unpaid money converts | Weeks already earned at 1/14 are gone — RB 5.19(c) |
 | The original signing bonus, a converted roster bonus, or a triggered option bonus | None of these can be converted — RB 5.19(c) |
 
@@ -819,14 +907,13 @@ within **96 hours**. After that it stands.
 
 *Rule: RB 5.19.*
 
-![Restructure a contract](../League%20Images/How-To/EDFL_HowTo_18_Restructure.jpg)
-
 ## HT 4.4 The Fifth Year Option
 
 > **Answers:** How do I exercise a fifth year option? What does it cost? Which
 > players are eligible?
 
-Menu → **Fifth Year Option**, or the control on the player's card.
+Team → **Fifth Year Option** (`/fifth-year-option`). The page is a board every
+owner can read: each eligible player in the league, his tier, and the decision.
 
 Only a **Round 1 pick** of an EDFL rookie draft is eligible. The decision becomes
 available in the **third** season after his draft year, and the option season is
@@ -858,9 +945,12 @@ existing rookie contract. It extends that contract rather than creating a new on
 
 > **Answers:** What is a player worth? Where is the value chart?
 
-Menu → **Player Value Chart**. The commissioner publishes it; every previously
-published edition stays available, and the edition a player card quotes is named
-on the card.
+League Office → **Player Value Chart** (`/values`). Two views:
+
+- **Weekly** — every player's value, recalculated once a week in the regular season. *(READ-BACK:
+  the page says Thursday at 6:00 AM; the database builds it Wednesday at 6:00 AM.)*
+- **Published editions** — the charts the commissioner publishes. Every edition
+  stays available, and the edition a player card quotes is named on the card.
 
 **It is reference information only.** No bid has to match it, and a player's
 absence from it does not stop you bidding on him. It is **not** a reference for
@@ -874,17 +964,18 @@ in-season free agency — it exists for the auction and for contract comparison.
 
 ## HT 5.1 Moving a player between groups
 
-> **Answers:** How do I elevate someone? How do I send a player down? Where is
-> the Move button?
+> **Answers:** How do I elevate someone? How do I send a player down? Where did
+> the Move button go?
 
-On the **Roster** tab of your Team HQ, each row has a **Move** control. It offers
-the groups that player may legally go to, and the ones he may not are absent or
-explained.
+Open the player's **mini card** from the Roster view (HT 2.4). Its **Roster
+spot** has three buttons — **Active**, **IR** and **Practice Squad**. A button he
+may not use is greyed, and its (i) says why. *(The old **Move** button on the roster
+table is gone.)*
 
 The three groups are **Active Roster**, **Practice Squad** and **Injured
 Reserve**.
 
-**Before you pick a destination**, the dialog shows any warning that applies —
+**Before the move is made**, the dialog shows any warning that applies —
 most importantly the practice squad three-week counter (HT 5.3). Read it: the
 move may be the one that locks him.
 
@@ -900,11 +991,14 @@ someone immediately opens his place right away even though nothing has settled.
 > **Answers:** How do I put someone on IR? Why is my IR player flagged? What
 > counts as injured?
 
-Move him to **Injured Reserve** from the Roster tab, exactly like any other move.
+Press **IR** on his mini card (HT 5.1), exactly like any other move.
 
-**Only four designations qualify:** **Injured Reserve, Out, Doubtful** and
-**PUP**. Those four, and no others, mark a player injured in the app and are the
-only ones that let him hold an IR place. Questionable does not. NA does not.
+**Who can be placed.** Only a player carrying **Questionable, Doubtful, Out,
+Injured Reserve or PUP**. A player with no designation, or with NA or DNR, **cannot
+be placed**: the IR button is greyed, and the move is refused from every screen.
+
+**Who qualifies to stay.** Only four designations: **Injured Reserve, Out,
+Doubtful** and **PUP**. Questionable lets you place him but does not qualify.
 
 The **red cross** beside a name shows any designation at all, Questionable
 included. It tells you he is listed, not that he is IR-eligible; a roster row
@@ -913,18 +1007,16 @@ that cannot hold an IR place says `NOT IR ELIGIBLE`.
 Designations come from Sleeper through a daily pull at 17:00 ET. The Injury
 Report (HT 8.8) shows the last pull and when it ran.
 
-**A placement of a player with no qualifying designation is flagged, not
-refused.** The move goes through and your compliance banner raises it with the
-player named. That is deliberate — a player legitimately on IR whose designation
-clears the following week would otherwise be a mess to unwind.
+**Placed while Questionable.** The IR button warns you. If he still has no
+qualifying designation **at his kickoff**, that is **\$25**.
 
-**But a clock starts.** From the moment a player on your IR is without a
-qualifying designation — placed that way, or his designation cleared — you have
-**24 hours**. Still there after that and it is **\$25**, once for each lapse. The
-red strip shows the moment it attaches. Move him to active, or let him regain a
-designation, and the clock stops.
+**A designation that clears.** From the moment a player on your IR loses his
+qualifying designation you have **24 hours**. Still there after that and it is
+**\$25**, once for each lapse. The IR button turns red with the warning under
+it, and the red strip shows the moment it attaches. Move him to active, or let him
+regain a designation, and the clock stops.
 
-**Or let the app do it.** Owner Settings has two switches (HT 2.10): one moves a
+**Or let the app do it.** Settings has two switches (HT 2.10): one moves a
 player who loses his designation back to active, the other moves an injured
 active player onto IR when you have a place. Both are off until you turn them on.
 
@@ -992,8 +1084,7 @@ YOU ELEVATE HIM TO THE ACTIVE ROSTER
 │     On the active roster at this instant = ONE WEEK on
 │     his counter, whether or not you send him down
 │     afterwards.
-│     His player card and your cap sheet show the count
-│     and a warning.
+│     His player card shows the count and a warning.
 │
 ├─ TUESDAY 00:00 — he goes back down by himself
 │     Automatic. It is not an acquisition, so it ALWAYS
@@ -1023,19 +1114,16 @@ YOU ELEVATE HIM TO THE ACTIVE ROSTER
 > **Answers:** Can I stop the Tuesday return sending my rookie back down? How do I
 > keep an elevated practice squad player on my active roster?
 
-Yes. Two ways to set it:
+Yes:
 
-- **When you elevate him.** In the Move dialog, pick *Active roster* and tick
-  **Keep him on the active roster until I move him down**. The move is made first;
-  the hold is set right after it.
-- **Any time he is up.** On the Roster tab his row shows **Hold on active** while
-  he is a player the Tuesday return would move. Press it. The row then carries
-  `HELD ON ACTIVE` and the button reads **Release hold**.
+- **Once he is up.** His mini card's Roster spot shows **Hold on active** while
+  he is a player the Tuesday return would move. Press it. The button then reads
+  **Release hold**.
 
 What a hold does and does not do:
 
 - The Tuesday 00:00 return **skips him**. He stays on your active roster until you
-  move him down yourself (Move → Practice squad), cut him, or trade him.
+  move him down yourself (Roster spot → Practice Squad), cut him, or trade him.
 - **It does not stop the three-week counter.** Every Thursday he is up counts, and
   the fourth counted week locks him on the active roster for the season exactly as
   if you had re-elevated him each week. The hold is a convenience, not a loophole.
@@ -1203,7 +1291,9 @@ split automatically and use no designation.
 > **Answers:** How do I sign a free agent? What is a window? Why can't I offer on
 > this player? Can I withdraw an offer?
 
-**Fig. 13.** Menu → **Free Agency**.
+Players → **Filters → Free agents**, and the **Offer** button on his row; or Team
+→ **Free agency** (`/free-agency`), which lists the windows open now, a free-agent
+finder and what has recently resolved.
 
 ### Can you offer on him at all
 
@@ -1233,7 +1323,10 @@ YOU WANT A PLAYER NOBODY HOLDS UNDER CONTRACT
 
 **Who can be offered on:** anyone holding no active EDFL contract. A player
 released in season must clear waivers first. Free agency runs from the start of
-the In-Season to the end of the regular season — **Monday December 14, 2026**.
+the In-Season to the end of the regular season: in 2026 the last offer is
+accepted before **12:00 AM Monday, December 14**.
+After that there is no free agency until the off-season; in the playoffs the wire
+is the only way to add a player (HT 6.6).
 
 ### Writing the offer
 
@@ -1257,9 +1350,16 @@ Two shapes:
 - A revision **keeps its original timestamp**, so improving your own offer never
   costs you the tie-break.
 
-The **Contract Assistant** will draft a legal offer for you if you would rather
-not write one from scratch. On the offer form, **Seasons** (1 to 5) and **Void
-years** are drop-downs, so a phone can enter any legal length.
+**The offer sheet.** **Offer** opens it: a deal card at the top that always shows
+the contract as it stands, then three tabs —
+
+- **Length** — seasons (one to five) and void years;
+- **Style** — a starting shape: **Pay As You Go**, **Max Control** or
+  **Aggressive**;
+- **Money** — each season's salary, guarantee and bonus.
+
+It checks the contract-writing rules as you type and will not send an illegal
+offer. *(The Contract Assistant is no longer on the free agency offer.)*
 
 ### The clock and the seal
 
@@ -1332,17 +1432,17 @@ however late it was settled.
 
 *Rule: RB 5.14.*
 
-![Free Agency](../League%20Images/How-To/EDFL_HowTo_13_Free_Agency.jpg)
-
 ## HT 6.2 The waiver wire — decision tree
 
 > **Answers:** How do I claim a player? What is my priority? Can I claim back
 > someone I cut? When does the wire run?
 
-**Fig. 14.** Menu → **Waiver Wire**.
+Every page → **Waiver Wire** (`/waivers`), or Players → **Filters → Waivers** and
+the **Claim** button on his row.
 
 The page shows a countdown to the next run, your priority out of ten, everyone on
-the wire, and your own claims in the order they will be tried.
+the wire with **Place a claim**, your own claims in the order they will be tried,
+and the last run.
 
 ### Claiming — until the run
 
@@ -1394,7 +1494,8 @@ used; your next-ranked claim tries on the next pass.
 ### If you win him
 
 - **On his existing contract** — same dollars, same years. You are not writing a
-  new deal.
+  new deal, so the contract-writing rules (the 30% Rule, the minimum, the Deion
+  Rule) are not tested again.
 - Salary from the waive forward is yours, and **you pay the full week you take
   him in**.
 - His bonus proration **stays with the team that cut him**.
@@ -1425,17 +1526,20 @@ His roster place is **already open** — you can sign a replacement into it. You
 cap and cash show the **worst case**, the clear-waivers settlement, until the run
 decides.
 
-*Rule: RB 5.15.*
-
-![The waiver wire](../League%20Images/How-To/EDFL_HowTo_14_Waiver_Wire.jpg)
+*Rule: RB 5.15. In the playoffs: HT 6.6.*
 
 ## HT 6.3 Poaching — decision tree
 
 > **Answers:** How do I poach someone off another team's practice squad? Can I
-> keep my own guy? What is the rookie bar? What is the \$75 fine? Will I be told
-> if someone tries to poach my player?
+> keep my own guy? What is the rookie floor? Will I be told if someone tries to
+> poach my player?
 
-**Fig. 15.** Menu → **Poaching**.
+Every page → **Poaching** (`/poaching`), or Players → **Filters → Poachable** and
+the **Poach** button on his row.
+
+**Poaching is closed for 2026.** It ran from Wednesday September 23, 12:00 PM to
+Saturday December 12, 12:00 PM. The rest of this section is how it works when it
+is open.
 
 The page shows whether poaching is open, then **your own exposure first** — every
 player on your practice squad and the bar on each — then every other squad.
@@ -1448,11 +1552,11 @@ YOU WANT TO POACH A PLAYER
 ├─ Is poaching open right now?
 │   │
 │   └─ NO ──► NOT NOW
-│              Poaching runs Wednesday September 23, 12:00 PM
-│              to Saturday December 12, noon. Outside those
-│              times no new window can be opened. A window
-│              opened before the cutoff runs its full 24
-│              hours.
+│              In 2026 poaching ran Wednesday September 23,
+│              12:00 PM to Saturday December 12, noon. Outside
+│              those times no new window can be opened. A
+│              window opened before the cutoff runs its full
+│              24 hours.
 │
 └─ YES
     │
@@ -1487,8 +1591,8 @@ You may mark **up to two** of your practice squad players **exempt from poaching
 at a time. Nobody can open a window on an exempt player.
 
 - **Where:** on `/poaching` under **Your exposure**, each of your players carries
-  **Exempt from poaching** (or **Release exemption**); or on your Roster tab, the
-  **Exempt** control on any practice squad row. Either place, one press.
+  **Exempt from poaching** (or **Release exemption**); or on his mini card's
+  Roster spot (**Exempt from poaching** / **Release poach exemption**). Either place, one press.
 - **The limit is two at a time.** A third is refused with the rule's sentence;
   release one first. Swap whenever you like.
 - **It stands until you release it or he leaves the practice squad** — promoted,
@@ -1517,6 +1621,11 @@ must be:
   **and at least what he already earns this season**.
 - **Every later season:** at least that season's minimum **in salary alone**.
 
+- **On a player on a rookie contract, a bid from another team must be worth at
+  least 10% more total PPV than his rookie contract** (the rookie floor). The
+  **Poach** button opens the bid at that floor. The holding team's own bid is not
+  held to it.
+
 > **THE TWO RULES THAT FAIL MOST.** A second or third year below that season's
 > minimum — the signing bonus counts only in year one. And a first year that pays
 > him less than he already earns.
@@ -1530,13 +1639,12 @@ must be:
 - **He is frozen:** no move, cut, trade or restructure until it resolves, and his
   owner cannot elevate him.
 - **His owner is told.** The moment a window opens on one of your practice squad
-  players, a **Poaching** strip appears on your Team HQ with **Bid to keep him**,
-  and a notice goes to the channels you chose on Owner Settings (HT 2.10) — with
-  a last call 3 hours before it closes if you have not bid. Who opened it stays
-  hidden.
+  players, the windows pill under the top bar turns red, the poaching board
+  offers **Bid to keep him**, and a notice goes to the channels you chose in
+  Settings (HT 2.10) — with a last call 3 hours before it closes if you have not
+  bid. Who opened it stays hidden.
 - **The league is told too.** Dianna announces every poach window in
-  `#insider-threat`, naming the player, his team and the rookie bar — never who
-  opened it.
+  `#insider-threat`, naming the player and his team — never who opened it.
 
 ### Resolution
 
@@ -1547,21 +1655,9 @@ within a minute of closing
 Bids ranked by total PPV. A tie goes to THE TEAM THAT
 HOLDS HIM, then to the earliest bid.
 │
-├─ Is he on a rookie contract?
-│   │
-│   ├─ YES ─► Is any bid worth MORE than his rookie bar?
-│   │          (the bar is his rookie contract's total PPV,
-│   │           measured when the window opened)
-│   │          │
-│   │          ├─ NO ──► HE STAYS, ON HIS ROOKIE CONTRACT
-│   │          │          Nothing changes for the holding
-│   │          │          team — it need not even bid. The
-│   │          │          team that OPENED the window pays a
-│   │          │          $75 fine to the League Fund.
-│   │          │
-│   │          └─ YES ─► carry on to the gates
-│   │
-│   └─ NO — practice squad contract, no bar ─► gates
+├─ On a rookie contract, a rival's bid below the rookie
+│   floor (10% over his rookie contract's PPV) is not a
+│   legal bid — the app refuses it when it is made.
 │
 ├─ Is the bid legal, and is he still on that squad on that
 │   contract?           └─ NO ──► PASSED OVER
@@ -1578,9 +1674,8 @@ HOLDS HIM, then to the earliest bid.
 ```
 NO BID LEFT ──► NOBODY WINS — HE STAYS
    The window is VOID. He stays on his contract with his
-   team, and there is NO FINE: someone beat the bar, or
-   there was no bar, but no bid passed the tests. Another
-   team may open a new window.
+   team, and there is NO FINE. Another team may open a new
+   window.
 
 THE TEAM THAT HOLDS HIM ──► KEPT, ON A NEW CONTRACT
    • The winning bid replaces his old contract at exactly
@@ -1613,8 +1708,6 @@ active roster for the season.
 
 *Rule: RB 5.17.*
 
-![Poaching](../League%20Images/How-To/EDFL_HowTo_15_Poaching.jpg)
-
 ## HT 6.4 The rookie draft
 
 > **Answers:** When is the draft? Where is it held? How is the order set?
@@ -1624,7 +1717,7 @@ The rookie draft is held in **Sleeper**, not in this app, starting **July 1st at
 through 10 again. It is not a snake. You have 24 hours per pick and trading a
 pick does not reset the clock.
 
-The app records the results. **Draft Picks** (HT 8.7) shows every pick the league
+The app records the results. **Draft Board** (HT 8.7) shows every pick the league
 has or will have, who owned it originally, who owns it now, who was taken with
 it, and what has happened since.
 
@@ -1638,12 +1731,49 @@ draft slot. There is no negotiation and nothing to type in.
 > **Answers:** What happened to the auction? Can I still bid?
 
 The Blind Bid Auction built the league's first rosters and is **dormant** — it is
-kept, not deleted. There is deliberately no menu link to it while it is dormant.
+kept, not deleted. There is deliberately no link to it while it is dormant.
 
 If the commissioner ever opens a tier again, in-season free agency pauses: no new
 window opens and a running window freezes until the tier is verified.
 
 *Rule: RB 6.1.*
+
+## HT 6.6 The playoff waiver wire
+
+> **Answers:** Can I add a player in the playoffs? How do I claim an unsigned
+> player? What does a playoff contract cost? When does the wire run in the
+> playoffs?
+
+In Weeks 15 to 17 there is no free agency, no poaching and no trading. **The wire
+is the only way to add a player**, and it changes in three ways.
+
+**1. It runs every day.** A run at **12:00 AM every day from Wednesday, December
+16 through Sunday, January 3** — six runs in Week 15, seven in Week 16, six in
+Week 17. Each run's wire opens 24 hours before it.
+
+- **A player you cut** waits for the next day's wire.
+- **A player whose NFL game has kicked off** waits for the next Tuesday's run.
+- The **Claim** button appears from Tuesday, December 15, 12:00 AM.
+
+**2. Unsigned players can be claimed.** Any player on an NFL roster who holds no
+EDFL contract is on the wire, marked *Unsigned · playoff contract*. Win him and he
+joins you on a **playoff contract**:
+
+- **\$3 a week in Owner Cash**, charged when he is awarded and again each Tuesday.
+  No cap charge, no limit on how many, **no refunds**.
+- It **expires on Tuesday, January 5, 2027**, after Week 17.
+- Cut him and he goes back on the wire.
+
+**3. Priority is fixed** from the final regular-season standings: seeds **6, 5,
+4, 3, 2, 1**, then **7, 8, 9, 10**. It does not move during the playoffs. Teams 7
+to 10 may claim too.
+
+Everything else is as in HT 6.2: sealed claims, your own ranking, the gates, and
+an existing contract carried as it is.
+
+*Rules: RB 5.15(l), 5.24(a), 9.2(l). READ-BACK: several detailed readings of the
+playoff wire were still before the commissioner on December 13, 2026 — listed at
+the end. The League Calendar still shows one playoff run a week (HT 8.12).*
 
 ---
 
@@ -1653,8 +1783,17 @@ window opens and a running window freezes until the tier is verified.
 
 > **Answers:** How do I propose a trade? Can I trade picks? Who sees my proposal?
 
-**Fig. 16, Fig. 17.** Menu → **Propose a trade**, or the button on the Trades
-page.
+Team → **Trades** (`/trades`) → **Propose a Trade**; or **Trade** on another team's
+player's card, which starts the builder with him in it.
+
+**Trading is closed until Tuesday, January 5, 2027.** The 2026 deadline was
+Monday, November 30 at 11:59 PM; nothing trades again until the EDFL Bowl is
+over.
+
+**The trade desk** (`/trades/new`, *Find a Trade*) helps before you build: your
+**needs** against a starting lineup of QB 1, RB 2, WR 4, TE 2, K 1 and two FLEX,
+the **teams with spares** at those positions, and a search with filters. **Start
+a trade** from any of them.
 
 1. **Who is involved.** Your team is always in it. Pick at least one more. More
    than two teams is allowed.
@@ -1682,13 +1821,11 @@ hand.
 
 *Rules: RB 7.1, 7.2, 7.3, 7.6.*
 
-![Trades](../League%20Images/How-To/EDFL_HowTo_16_Trades.jpg)
-
 ## HT 7.2 Accepting or declining
 
 > **Answers:** Someone sent me a trade — what do I do? When does it become real?
 
-**Fig. 16.** The **Trades** page puts **AWAITING YOUR ACCEPTANCE** at the top:
+The **Trades** page puts **AWAITING YOUR ACCEPTANCE** at the top:
 what you send, what you get, when it was proposed, and how many parties still
 have to accept.
 
@@ -1741,7 +1878,12 @@ make another.
 > **Answers:** How do I advertise a player? How long does a block last? Why is my
 > player still on the block?
 
-Mark any player you hold as available. **It binds you to nothing.**
+**There is no control for it yet.** The **Trade block** button on a player card is
+drawn greyed (*not built yet*), so no owner can put a player on the block from the
+app today. The rule below is how it will work. *(COMMISSIONER: the trade block
+rule moved from the Rule Book to the Technical Manual, ruling DOC-1.)*
+
+Marking a player as available **binds you to nothing.**
 
 - **A block lasts 14 days.** You can take it down at any time and your removal is
   absolute.
@@ -1756,17 +1898,20 @@ Mark any player you hold as available. **It binds you to nothing.**
 the league somebody wants him; and a rival can keep your player on the block by
 leaving his interest there.
 
-**Shopping a player you hold on the rumour desk puts him on the block too**,
-whatever tier you pick, and resets the clock if one is standing.
-
-*Rule: RB 7.9(a).*
+*Rule: formerly RB 7.9(a); now the Technical Manual.*
 
 ## HT 7.5 The watchlist
 
 > **Answers:** How do I mark interest in someone else's player? Who can see it?
 > What does private mean?
 
-Mark interest in any player you do not hold, at a tier you choose **per player**:
+**Watch** on a player card, or the watch icon on his row, adds him. **Watchlist**
+(Every page, or the Show filter on Players) opens the board: **Act now** first —
+your watched players who are **Poachable**, **Free agents** or **On waivers** —
+then **Trade targets**, with search, status and position pills, and the Players
+sort.
+
+Each watched player carries a tier you choose **per player** (the tier chip):
 
 | Tier | Who sees it |
 |---|---|
@@ -1783,51 +1928,28 @@ forward only: what was public cannot be made retroactively unseen.** When a
 player changes teams, a shared-with-owner marker reverts to private.
 
 **Your watchlist never reaches the rumour desk.** Not automatically, not by
-suggestion, not in aggregate. If you want Dianna to know, you type it.
+suggestion, not in aggregate.
 
-*Rules: RB 7.9(b), 7.9(d).*
+*Rules: formerly RB 7.9(b), 7.9(d); now the Technical Manual.*
 
-## HT 7.6 Telling Dianna
+## HT 7.6 *(withdrawn)* Telling Dianna
 
 > **Answers:** How do I leak something? What are the three tiers? Does it have to
 > be true?
 
-**Fig. 4.** Media tab on your own Team HQ → **TELL DIANNA**.
+**Withdrawn in v2.0.** The app no longer has a door to the rumour desk (HT 2.6).
+This number is kept so that it is never reused.
+## HT 7.7 Contract Negotiations
 
-One claim at a time:
+> **Answers:** What is Contract Negotiations? Can I extend a player? Why can't I
+> send anything?
 
-1. **A subject** — one player, one draft pick, or one rookie prospect.
-2. **A direction** — acquire, shop, sign a free agent, release, or draft.
-3. **Optionally** what you would give and what you want.
-4. **A tier.**
-5. **A delay** — now, tonight, or this week.
+Team → **Contract Negotiations** (`/agency`). It is where extensions and the
+off-season market will be negotiated with players who answer for themselves.
 
-**The three tiers:**
-
-| Tier | How it prints | Rated |
-|---|---|---|
-| **Leak** | As a rumour, nobody named or implied | Maybe |
-| **Off the record** | As confirmed, with Dianna declining to say who told her | Likely |
-| **On the record** | As confirmed, with your team named | Confirmed |
-
-**You may only talk about another owner's plans at the leak tier.** Off the
-record and on the record are for your own players, picks and intentions. Dianna
-never names a third party as a source.
-
-**A submission does not have to be true.** You may file a leak you know to be
-false. Everyone is told that here, in advance, so nobody who acts on a rumour has
-a grievance for having believed it.
-
-**Shopping a player you hold puts him on the trade block** (HT 7.4), whatever
-tier you pick. An owner who shops on the record has advertised him twice — in
-Dianna's copy with his own name on it, and on the league block. An owner who
-wants neither does not submit.
-
-**Lifespan.** A submission stays live for **14 days** and may be pulled before it
-publishes. Two live submissions saying the same thing about the same asset make
-her louder, but never change the rating.
-
-*Rule: RB 7.9(c).*
+**It is not switched on yet.** The page says so: *you can look, but nothing can
+be sent*. Owners can browse it; no offer, extension or reply can be made until
+the commissioner switches it on, planned for January 5, 2027 *(COMMISSIONER)*. This section will be written when it is.
 
 ---
 
@@ -1835,24 +1957,26 @@ her louder, but never change the rating.
 
 ## HT 8.1 League
 
-> **Answers:** What is the score? Who is winning?
+> **Answers:** What is the score? Who is winning? Where are the standings? Who is
+> in the playoffs?
 
-**Fig. 6.** Menu → **League**. This week's scores and the standings table, at a
-glance. The week tabs and the full table live on the Scoreboard and Standings
-pages, which are linked from here.
+**League** in the top bar (`/league`). It is also where the app opens. Six
+summaries, each with an (i) that explains it:
 
-Scores move until the week is final, and **the brighter side of each row is only
-whoever was ahead at the last sync** — not a result.
+- **Standings** — one overall table (HT 8.3).
+- **Playoff Preview** — the seeds as they stand and the bracket (HT 8.18).
+- the league's other summaries of the week and the season.
 
-![League](../League%20Images/How-To/EDFL_HowTo_06_League.jpg)
-
-## HT 8.2 Scoreboard
+Scores move until the week is final. Who is ahead in a game in progress is only
+who was ahead at the last sync — not a result.
+## HT 8.2 Matchups
 
 > **Answers:** Where are the full scores? How do I refresh the scores? Who
 > scores the games?
 
-**Fig. 8.** Every matchup, week by week, with the margin and a link to each
-Matchup page. A week picker at the foot.
+**Matchups** in the top bar (`/matchups`; an old `/scoreboard` link lands here).
+A **week strip** along the top; then **your matchup**, with projected finals and
+who is yet to play; then **around the league**; then the **box score** (HT 8.4).
 
 **The scores keep themselves current.** The league syncs every few minutes while
 games are being played, with nobody pressing anything. **From Week 3 of 2026 the
@@ -1860,111 +1984,84 @@ league scores every stat line itself**, under the Rule Book's scoring table:
 Sleeper supplies the statistics, not the points. Weeks 1 and 2 were scored from
 Sleeper's own points and stand as played (HT 9.3).
 
-**The REFRESH FROM SLEEPER button does nothing for the current week at present.**
-It still calls the scoring used for Weeks 1 and 2, which skips every later week.
-That is a known defect, and the scheduled sync keeps the scores current
-regardless.
-
 **Records on Standings do not move until a week's last game is four hours past.**
-That is why the Scoreboard can show a game in progress while the Standings still
-show last week's record. See HT 8.3.
-
-![Scoreboard](../League%20Images/How-To/EDFL_HowTo_08_Scoreboard.jpg)
-
+That is why Matchups can show a game in progress while the Standings still show
+last week's record. See HT 8.3.
 ## HT 8.3 Standings
 
 > **Answers:** Why does the table not show this week? How are standings ranked?
 
-**Fig. 7.** Ranked on overall record, then points for. **Divisions are shown as a
-label and carry no seeding weight here.**
+League → **Standings** (`/league#standings`; an old `/standings` link lands
+here). Ranked on overall record, then points for. **For 2026 there are no
+divisions in the table**, because the 2026 playoffs are seeded overall (HT 8.18).
+The full standings offer four views, chosen at the top.
 
 **A week counts only once it is final** — four hours after its last kickoff, with
-the scores taken in since. A banner says which week is still being played and
-when it will post. That is why a Sunday afternoon does not show every team with a
-game played.
-
-**This table is a ranking, not a seeding.** The full tie-breakers and the playoff
-seeding rules are applied when the playoffs are seeded, not by this page.
+the scores taken in since. That is why a Sunday afternoon does not show every team
+with a game played.
 
 *Rules: RB 9.1, RB 8.1(c).*
-
-![Standings](../League%20Images/How-To/EDFL_HowTo_07_Standings.jpg)
-
-## HT 8.4 The Matchup page
+## HT 8.4 The box score
 
 > **Answers:** Who is counting in my lineup? What is that projection? Why is it
 > lower than Sleeper's?
 
-**Fig. 9.** Both sides of a pairing: the twelve best-ball slots, the bench, the
-live score, and a projection.
+At the foot of Matchups: both sides of a pairing, each lineup slot in order and
+then the bench, the live score, and a projection.
 
-**The large number is the official best-ball score.** The smaller *proj* figure
-is an estimate for players who have not kicked off yet. **Nothing in the league is
-ever settled from it.**
+**The large number is the official best-ball score.** The smaller projection is an
+estimate for players who have not kicked off yet. **Nothing in the league is ever
+settled from it.**
 
-**Best ball picks your twelve slots for you, and picks them again every time
-somebody scores.** What you see is the lineup as it stands right now — a player
-who has not kicked off is holding his slot on his projection and will lose it if
-the man behind him outscores it.
+**Best ball picks your slots for you** — QB 1, RB 2, WR 4, TE 2, K 1 and two FLEX —
+**and picks them again every time somebody scores.** What you see is the lineup as
+it stands right now: a player who has not kicked off is holding his slot on his
+projection and will lose it if the man behind him outscores it.
 
 **Why the projection is not Sleeper's, and this is deliberate.** Rotowire does not
 project first downs, and EDFL pays a point for each one. Sleeper fills that gap
-with a yards-derived figure, which overstates — most of all at quarterback, by
-roughly 16 points. This app estimates first downs from projected volume instead,
-at rates measured across every game in the league's own stats table. Week 1's
-real results decided between the two approaches and estimation won at every
-position.
+with a yards-derived figure, which overstates — most of all at quarterback. This
+app estimates first downs from projected volume instead, at rates measured across
+every game in the league's own stats table.
 
-The page says all of this in two paragraphs above the starters. **A missing
-projection is shown as missing, never as 0.00.**
-
-![The Matchup page](../League%20Images/How-To/EDFL_HowTo_09_Matchup.jpg)
-
-## HT 8.5 Cap Sheet
+**A missing projection is shown as missing, never as 0.00.**
+## HT 8.5 Salary Cap
 
 > **Answers:** Where can I see every team's cap? Who has room?
 
-**Fig. 11.** Every team's cap standing in one table: status, cap used, cap space,
-minimum spend, cash spent, cash remaining, and a bar for cap room.
+Every page → **Salary Cap** (`/cap-sheet`). Every team's cap standing in one
+table: status, cap used, cap space, minimum spend, cash spent, cash remaining, and
+a bar for cap room.
 
-The **STATUS** column is the same compliance test as the banner on a team page
-(HT 2.2), composed by the same view — the two cannot disagree.
-
-Click any team name to open its Team HQ.
-
-![Cap Sheet](../League%20Images/How-To/EDFL_HowTo_11_Cap_Sheet.jpg)
-
+The **status** is the same compliance test as the dot and the strip (HT 2.2) —
+they cannot disagree. Tap a team name to open its Team HQ.
 ## HT 8.6 Transactions
 
 > **Answers:** What has happened in the league? How do I find a move?
 
-**Fig. 19.** Every roster move in the league — signings, releases, trades,
-practice squad and IR moves, restructures and option decisions. Auction bidding
-lives on the tier results pages instead.
+League Office → **Transactions**. Every roster move in the league — signings, releases, trades,
+practice squad and IR moves, restructures and option decisions.
 
 Filter by kind (the counts are shown on each chip), by player or team, by date
 range, and sort newest or oldest first.
 
-![Transactions](../League%20Images/How-To/EDFL_HowTo_19_Transactions.jpg)
-
-## HT 8.7 Draft Picks
+## HT 8.7 Draft Board
 
 > **Answers:** Who owns which pick? Where did this pick come from?
 
-**Fig. 20.** Every pick the league has or will have, by season — 2023 through
-2029. For each: who owned it originally, who owns it now, who was taken with it,
-and **the full chain of what has happened since**.
+League Office → **Draft Board** (`/draft-picks`). Every pick the league has or
+will have, by season. For each: who owned it originally, who owns it now, who was
+taken with it, and **the full chain of what has happened since**.
 
 Reference only. Nothing is traded from this page.
-
-![Draft Picks](../League%20Images/How-To/EDFL_HowTo_20_Draft_Picks.jpg)
-
 ## HT 8.8 Injury Report
 
 > **Answers:** Who is hurt? Is this designation current?
 
-**Fig. 21.** Every EDFL player carrying an NFL injury designation, plus anyone who
-cleared one in the last seven days.
+League Office → **Injury Report**. Three views: **League** (every EDFL player
+with a designation), **Team** (yours, the default) and **Return** (when players
+are expected back). Players who cleared a designation in the last seven days are
+included.
 
 The banner names **when the last pull ran** — it is a daily automatic pull at
 17:00 ET, so this is the last pull and not live data.
@@ -1973,43 +2070,37 @@ The banner names **when the last pull ran** — it is a daily automatic pull at
 alphabetically. Filter by rostered or all, by position, by EDFL team, or by name.
 Download as CSV, Excel or PDF.
 
-**A designation here has no effect on the cap, on roster counts, or on whether a
-move is legal** — except that four of them (IR, Out, Doubtful, PUP) are what let
-a player hold an injured reserve place (HT 5.2).
-
-![Injury Report](../League%20Images/How-To/EDFL_HowTo_21_Injury_Report.jpg)
+**A designation here has no effect on the cap or on roster counts.** It decides
+injured reserve only: five of them let a player be placed there, and four let him
+stay (HT 5.2).
 
 ## HT 8.9 League Finances
 
-> **Answers:** Who has been fined? What is in the League Fund?
+> **Answers:** Who has been fined? Where do fines go? Can I see another
+> team's ledger?
 
-**Fig. 22.** Every team's fines, itemised, visible to **every** signed-in owner —
-not own-team-only. The League Fund total for the season sits at the top.
+League Office → **League Financials** (`/league-finances`). Four tabs:
+**Overview**, **Ledger**, **Outlook** and **Seasons**. **Every team's ledger is
+visible to every owner** — fines, salary, bonuses, dead cash and the book.
 
 Read-only. **Fines are posted by the system, never from a form.** A fine also
-appears on the fined team's own cash account.
-
-![League Finances](../League%20Images/How-To/EDFL_HowTo_22_League_Finances.jpg)
-
+appears in the fined team's own Owner Cash Accounting (HT 2.8).
 ## HT 8.10 Draft Prospects
 
 > **Answers:** Who is in next year's rookie class?
 
-**Fig. 23.** ESPN's board as published — grade and rank are theirs, not the
+Every page → **Draft Prospects**. ESPN's board as published — grade and rank are theirs, not the
 league's — filtered to QB, RB, WR, TE and K, the positions the league plays.
 Nothing is derived from it.
 
-It exists so that a draft rumour has a subject (HT 7.6). It fills when ESPN
-publishes the next class and the commissioner loads it, and rolls forward when he
-closes the league's rookie draft.
-
-![Draft Prospects](../League%20Images/How-To/EDFL_HowTo_23_Draft_Prospects.jpg)
+It fills when ESPN publishes the next class and the commissioner loads it, and
+rolls forward when he closes the league's rookie draft.
 
 ## HT 8.11 The Action Log
 
 > **Answers:** What has the commissioner done? Can I audit an officer action?
 
-**Fig. 24.** Every administrative action an officer takes, newest first, **with
+League Office → **Commish Action Log** (`/actions`). Every administrative action an officer takes, newest first, **with
 the reason given at the time**. Deletions, cash adjustments, auction decisions,
 syncs, proxy access, appointments.
 
@@ -2022,13 +2113,12 @@ whatever was changed or removed — so the record survives the thing it describe
 
 *Rule: RB 1.11.*
 
-![The Action Log](../League%20Images/How-To/EDFL_HowTo_24_Action_Log.jpg)
-
 ## HT 8.12 The League Calendar
 
 > **Answers:** When is the deadline? What dates matter?
 
-**Fig. 10.** Every dated deadline in the Rule Book, March 1 2026 through the end
+League Office → **Calendar**. A **season strip** across the top, and a switch
+between **Calendar** and **Timeline**. Every dated deadline in the Rule Book, March 1 2026 through the end
 of February 2027, **each entry citing the rule it comes from**. Game weeks are
 read from the same rows the dead-money engine charges against, so the calendar
 and the salary clock cannot disagree.
@@ -2040,7 +2130,9 @@ Roster, Season, Trades — or hide past entries.
 disagree.** If you spot a mismatch, say so — the calendar entry is the thing to
 fix.
 
-![The League Calendar](../League%20Images/How-To/EDFL_HowTo_10_League_Calendar.jpg)
+*Known mismatches on December 13, 2026 (READ-BACK): the playoff wire entries show
+one run a week, where it runs daily (HT 6.6); and the Wild Card entry gives only
+the 1 seed a bye, where in 2026 seeds 1 and 2 both have one (HT 8.18).*
 
 ## HT 8.13 The three Discord wires
 
@@ -2053,13 +2145,13 @@ and the Action Log are.
 |---|---|---|
 | **Mort_Report** | `#mort-report` | Every transaction, roster moves included, and the losing bidders once a contested free agency window resolves |
 | **The League Office** (Robo Goodell) | `#league-office` | Every calendar date at seven days, one day and the hour; every fine with the team, the amount, the reason and when and why it was incurred; the commissioner's memos; and a public compliance callout for a team whose owner chose one (HT 2.10) |
-| **Dianna** | `#insider-threat` | What owners tell her (HT 7.6), and every poach window as it opens — never naming who opened it |
+| **Dianna** | `#insider-threat` | Every poach window as it opens — never naming who opened it |
 
 **No wire mentions anyone.** Only two things you do can make a wire speak:
 opening a poach window, which Dianna announces without naming you; and switching
 on the public callout, which lets the League Office name your team while it is
 out of compliance. **Private warnings are not on any wire** — they go by email or
-Discord direct message, as you choose on Owner Settings (HT 2.10).
+Discord direct message, as you choose in Settings (HT 2.10).
 
 A League Office memo always goes **to the channel**, never privately to one
 owner.
@@ -2071,10 +2163,15 @@ owner.
 > **Answers:** Where is the Rule Book? Can I read the manuals in the app? How do I
 > leave feedback on a rule?
 
-Menu → **Rule Book & Manuals** (`/library`). The three governing documents — the
-**Rule Book**, the **Technical Manual** and **this manual** — each readable in the
-app, with a contents list, a link to every section, and the version and date
-taken from the document itself. Every signed-in owner may read all three. The
+League Office → **League Rule Book**, **App User Guide** or **App Technical
+Manual**, or Every page → **Rule Book & Manuals** (`/library`). The three governing
+documents — the **Rule Book**, the **Technical Manual** and **this manual** — each
+readable in the app, with a contents list, a link to every section, and the
+version and date taken from the document itself.
+
+**Back to the contents.** On a phone the contents list sits at the top of a long
+document, so a **Contents** button stays in the bottom corner and jumps back to
+it. On a wide screen the list stays beside the text as you scroll. Every signed-in owner may read all three. The
 Rule Book downloads as Word or Markdown; the manuals as Markdown.
 
 Each Technical Manual section links to the Rule Book clause it enforces.
@@ -2092,7 +2189,7 @@ signed **League office**. Nothing is deleted.
 > **Answers:** Can I download league data? Can I get it into Excel? How do I
 > connect Claude to the league? Is my connector link private?
 
-Menu → **Data Center** (`/data`). Three sections.
+Every page → **Data Center** (`/data`). Three sections.
 
 **Briefing pack.** One Markdown file with the standings, every team's cap and
 cash, every roster, draft picks, the Player Value Chart, the top free agents and
@@ -2134,7 +2231,7 @@ co-commissioner can see and revoke every link in the league.
 > **Answers:** Where are player stats? How many fantasy points did he score last
 > season? Why does a stat line differ from the matchup score?
 
-Menu → **Statistics** (`/stats`). Real NFL game data, regular seasons from 2021 to
+League Office → **Statistics** (`/stats`). Real NFL game data, regular seasons from 2021 to
 the current one, scored under the league's scoring table. Click a column header to
 sort, or a player for his full history. Total combines every season.
 
@@ -2142,11 +2239,86 @@ sort, or a player for his full history. Total combines every season.
 rostered or not.
 
 **Two 2026 numbers exist, and they are not the same number.** The **official
-weekly score** — on the Scoreboard, the Matchup page and the Standings — is the
-one that counts. The figures on Statistics come from a separate feed and **can
+weekly score** — on Matchups, the box score and the Standings — is the one that
+counts. The figures on Statistics come from a separate feed and **can
 differ slightly after an NFL stat correction**. Nothing is settled from them.
 
 *Rule: RB 8.5.*
+
+## HT 8.17 EDFL Bets
+
+> **Answers:** How do I bet? How much can I bet? What is the max win? How do
+> parlays work? When do I get paid? Can I bet on my own game?
+
+**EDFL Bets** in the top bar (`/book`). The league's own book, live since
+December 3, 2026. Four views: **Board**, **My bets**, **Account** and **Records**.
+
+**Your account.** In 2026 every team starts with **\$100** from the House. There
+are no deposits and no cashing out during the season. At the Dead Season, only
+profit above the \$100, after a progressive tax, is paid into your Owner Cash.
+The account shows what is **free to bet** and what is **riding** on open bets.
+
+**Placing a bet.** On the Board, pick **Games** (EDFL matchups: side, spread and
+total) or **Players** (overs and unders). **Futures** is marked *later*. Each pick
+goes on the **bet slip**; choose a stake and place it. The slip shows what it
+would win before you send it.
+
+**The limits:**
+
+| Limit | Amount |
+|---|---|
+| **Weekly stake** | Up to **half** of your account as it stood when the week opened, **Tuesday 12:00 AM**, open bets included. Money won after Tuesday counts from the next Tuesday |
+| **Max win, single bet** | \$75. A bigger stake is trimmed to the one that wins the most |
+| **Max win, parlay** | \$150 for two legs, \$300 for three, \$600 for four, \$1,000 for five |
+| **In the playoffs** | No weekly limit and no max win |
+
+The House never takes a bet that could drop it below its floor, so a bet can be
+refused for room even within your limits. The **Longshot Reserve** pays four- and
+five-leg parlays; the House pays the rest.
+
+**Your own team.** On your own matchup you may bet only on your team to win, to
+cover, or the over; on your own players, overs only.
+
+**Locks, marks and settling.** A bet locks at its game's kickoff; a parlay locks
+when the first game among its legs kicks off. After an **early game day**
+(Thursday, and Saturday or Christmas games in the playoffs) the book prices new
+lines for matchups touched by those games, about four and a half hours after the
+last early kickoff; bets already placed keep their odds. Each leg shows a **green
+check** or **red X** as its game ends. **A player who is IR, Out or PUP at his
+kickoff pushes.** Money moves when the week settles.
+
+*Rules: the EDFL Bets rulings of November and December 2026; the commissioner's
+Action Log entry of December 3, 2026.*
+
+## HT 8.18 The playoffs and the Toilet Bowl
+
+> **Answers:** Who makes the playoffs? Who gets a bye? When is the EDFL Bowl?
+> What is the Toilet Bowl?
+
+**2026 seeding is overall, with no divisions** (a 2026-only ruling). **Seeds 1 to
+5** are the five best records; **seed 6** is the team with the most points for
+among the other five. League → **Playoff Preview** shows it as it stands.
+
+| NFL week | Playoffs | Toilet Bowl |
+|---|---|---|
+| **15** | Wild Card: **3 v 6** and **4 v 5**. Seeds **1 and 2 have byes** | Round 1: **10 v 7** and **9 v 8**. **The loser advances** |
+| **16** | Semifinals: **1 v** the lowest remaining seed, **2 v** the other. The two Wild Card losers play for **fifth place** | The two round-1 losers play the **Toilet Bowl final**; the two winners play for **seventh place** |
+| **17** | **EDFL Bowl** (1st and 2nd) and the **consolation game** (3rd and 4th) | — |
+
+A tied Toilet Bowl or seventh-place game is decided by the Rule Book 9.2(k) order
+(QB, WR without flex, RB without flex, TE, Flex, K, coin toss); in a Toilet Bowl
+game the team that **loses** the tie-break advances.
+
+**During the playoffs:** no trades; no free agency; the wire runs daily (HT 6.6);
+no weekly salary is charged for Weeks 15 to 17, though a playoff contract costs
+\$3 a week (HT 6.6). The season ends after Week 17's Monday game, and the Dead
+Season begins Tuesday, January 5, 2027, when trades, restructures and extensions
+reopen.
+
+*Rules: RB 9.2, 9.3. READ-BACK: the calendar says non-playoff teams cannot drop
+players after Week 14, citing RB 9.2(k) (the clause this section uses for the
+tie-break order), while the playoff wire lets teams 7 to 10 claim; how the two fit,
+and the clause, are for the commissioner.*
 
 ---
 
@@ -2169,6 +2341,7 @@ The commonest refusals and what they mean:
 | *This player is locked onto the active roster* | He hit three weeks and was promoted again. The only route back is cut → clear waivers → new practice squad contract (HT 5.3). |
 | *This player is under an open poach window* | He is frozen until it resolves. Nothing can move him, including you. |
 | *A bid must carry strictly higher total PPV than the offer it replaces* | You may only revise upward (HT 6.1). |
+| *The player has no designation that allows IR* | Only Questionable, Doubtful, Out, IR or PUP may be placed (HT 5.2). |
 | *Offer cannot be withdrawn* | Correct, and deliberate. There is no Withdraw button. |
 | *Over the salary cap* | The cap is a hard limit in season. No transaction may cross it. |
 | *Team has negative Owner Cash* | A team with negative cash can make no transaction that costs money. Clear the fine first. |
@@ -2210,13 +2383,11 @@ Work through it in this order:
 2. **Is the week final?** Scores move until four hours after a week's last
    kickoff. The Standings do not count a week until then.
 3. **Wait for the next sync.** The scores update themselves every few minutes
-   during games. The refresh button on the Scoreboard does not currently help
-   (HT 8.2).
-4. **Check the Matchup page** (HT 8.4). It shows which twelve players are
-   actually counting, one row per slot — best ball may be picking someone you did
-   not expect.
-5. **Remember the projection is not the score.** The small *proj* figure settles
-   nothing.
+   during games.
+4. **Check the box score** (HT 8.4). It shows which players are actually
+   counting, one row per slot — best ball may be picking someone you did not
+   expect.
+5. **Remember the projection is not the score.** It settles nothing.
 6. **Was he over a roster limit?** A player added after the compliance moment who
    takes you over 25 active, three quarterbacks or three kickers scores zero (HT
    3.4). The red strip names him.
@@ -2253,9 +2424,10 @@ carries, with a run-off between the top two if nothing takes a majority.
 appeal against a rule that does cover it.
 
 **One thing you cannot grieve:** acting on something published on the rumour
-wire. A submission does not have to be true, and everyone is told so in advance.
+wire while it ran. A submission never had to be true, and everyone was told so in
+advance.
 
-*Rules: RB 1.3, RB 7.9(c)(iii).*
+*Rule: RB 1.3.*
 
 ---
 
@@ -2268,8 +2440,8 @@ are visible and auditable rather than folklore.*
 
 > **Answers:** Where are the admin tools? What needs my attention?
 
-**Fig. 26.** The **COMMISH** pill in the app bar is the only door to `/admin`. It
-carries a count.
+The **Commissioner Portal** pill on the League Office is the door to `/admin`.
+It is drawn only for an officer.
 
 At the top of the portal, the **officer action banner** lists what needs a
 commissioner or co-commissioner — a Sleeper roster mismatch still on the
@@ -2285,8 +2457,6 @@ the rest.
 action re-checks independently. Most are open to both officers; a few are the
 commissioner's alone (HT 10.6, the Player Value Chart tools, granting officer
 status, and the competitive-balance veto).
-
-![The Commissioner Portal](../League%20Images/How-To/EDFL_HowTo_26_Commissioner_Portal.jpg)
 
 ## HT 10.2 Resolving a free agency or poach window
 
@@ -2402,50 +2572,45 @@ There is no scheduled job behind this; it runs when you run it.
 
 # APPENDIX — FIGURE INDEX
 
-All figures captured from the live app on **September 20, 2026**, at 1,440px
-width in the dark theme. They live in `EDFL\League Images\How-To`.
+**All 26 figures are withdrawn in v2.0.** They were captured on September 20,
+2026 and show the app before its redesign: the menu, the tabs on Team HQ, the
+Scoreboard, the Media tab. Their numbers, **Fig. 1 to Fig. 26**, are retired and
+will not be reused. New figures will start at **Fig. 27**.
 
-| Fig. | File | Section |
-|---|---|---|
-| 1 | `EDFL_HowTo_01_TeamHQ_Overview.jpg` | HT 2.1, 2.3 |
-| 2 | `EDFL_HowTo_02_TeamHQ_Roster.jpg` | HT 2.4 |
-| 3 | `EDFL_HowTo_03_TeamHQ_Money.jpg` | HT 2.5 |
-| 4 | `EDFL_HowTo_04_TeamHQ_Media.jpg` | HT 2.6, 7.6 |
-| 5 | `EDFL_HowTo_05_Navigation_Drawer.jpg` | HT 1.3 |
-| 6 | `EDFL_HowTo_06_League.jpg` | HT 8.1 |
-| 7 | `EDFL_HowTo_07_Standings.jpg` | HT 8.3 |
-| 8 | `EDFL_HowTo_08_Scoreboard.jpg` | HT 8.2 |
-| 9 | `EDFL_HowTo_09_Matchup.jpg` | HT 8.4 |
-| 10 | `EDFL_HowTo_10_League_Calendar.jpg` | HT 8.12 |
-| 11 | `EDFL_HowTo_11_Cap_Sheet.jpg` | HT 8.5 |
-| 12 | `EDFL_HowTo_12_Player_Card.jpg` | HT 4.1 |
-| 13 | `EDFL_HowTo_13_Free_Agency.jpg` | HT 6.1 |
-| 14 | `EDFL_HowTo_14_Waiver_Wire.jpg` | HT 6.2 |
-| 15 | `EDFL_HowTo_15_Poaching.jpg` | HT 6.3 |
-| 16 | `EDFL_HowTo_16_Trades.jpg` | HT 7.1, 7.2 |
-| 17 | `EDFL_HowTo_17_Propose_a_Trade.jpg` | HT 7.1 |
-| 18 | `EDFL_HowTo_18_Restructure.jpg` | HT 4.3 |
-| 19 | `EDFL_HowTo_19_Transactions.jpg` | HT 8.6 |
-| 20 | `EDFL_HowTo_20_Draft_Picks.jpg` | HT 8.7 |
-| 21 | `EDFL_HowTo_21_Injury_Report.jpg` | HT 8.8 |
-| 22 | `EDFL_HowTo_22_League_Finances.jpg` | HT 8.9 |
-| 23 | `EDFL_HowTo_23_Draft_Prospects.jpg` | HT 8.10 |
-| 24 | `EDFL_HowTo_24_Action_Log.jpg` | HT 8.11 |
-| 25 | `EDFL_HowTo_25_Install_on_Phone.jpg` | HT 1.4 |
-| 26 | `EDFL_HowTo_26_Commissioner_Portal.jpg` | HT 10.1 |
+**Owed:** fresh phone-width captures of the top bar, the League Office, Team HQ
+(Overview, Roster view with the mini card, Money view), the player card, the offer
+sheet, the waiver wire with an unsigned player, the poaching board, the trade
+desk, Matchups, League, EDFL Bets, Owner Cash Accounting and Settings.
 
-**Not yet captured**, and worth adding on the next pass: the Fifth Year Option
-page (HT 4.4), the cut dialog with its Dead and Saved tables (HT 5.4), the
-roster-move dialog with a practice squad warning (HT 5.1), the offer form (HT
-6.1), the claim form (HT 6.2), the cash account (HT 2.8), a phone-width capture of
-Team HQ, and everything added on October 5, 2026: the red compliance strip (HT
-2.2), Owner Settings (HT 2.10), the poach strip (HT 6.3), the trade cards by
-season (HT 7.1), the League Library (HT 8.14), the Data Center (HT 8.15) and
-Statistics (HT 8.16).
+---
 
-**Out of date:** Fig. 5 shows the menu before it was regrouped (HT 1.3 has the
-current table); Fig. 8 shows the Scoreboard's refresh button, which no longer
-helps (HT 8.2); and Fig. 1 pre-dates the red strip under the app bar.
+# OPEN QUESTIONS FOR THE COMMISSIONER
+
+Marked in the text where they arise.
+
+1. **READ-BACK — the weekly compliance deadline (HT 2.2, 3.1).** The ruling of
+   October 9, 2026 (F2-13 to F2-17) moved the check to one hour before each week's
+   first kickoff, with a 26-hour warning, from Week 6. The live app still checks at
+   Thursday 00:00 and warns 24 and 2 hours before. This manual describes the app.
+2. **READ-BACK — the playoff wire (HT 6.6).** Readings still awaiting an answer:
+   whether a kickoff is judged at the moment of the cut or claim; whether a later
+   claim joins a run already under way; whether the Tuesday \$3 is charged when
+   Owner Cash is under \$3; whether a regular cut made after the last wire opens
+   (Saturday January 2, 12:00 AM) is refused or allowed; that My Claims lists the
+   next run only.
+3. **READ-BACK — non-playoff teams dropping players (HT 8.18).** The calendar
+   freezes drops for teams 7 to 10 after Week 14; the playoff wire lets them claim.
+4. **READ-BACK — the League Calendar (HT 8.12).** The playoff wire entries show
+   weekly runs and the Wild Card entry gives only seed 1 a bye.
+5. **COMMISSIONER — the rumour desk and the trade block (HT 2.6, 7.4, 7.6).**
+   Neither has a door in the app.
+6. **READ-BACK — fines go to the House (HT 3.4).** The rulings send every fine
+   to the House since EDFL Bets opened; the League Office's fine posts still say
+   *League Fund*.
+7. **READ-BACK — the weekly value chart (HT 4.5)** and **the Betting Budget in
+   Owner Cash (HT 2.8)**, as marked there.
+8. **COMMISSIONER — the Playoff Preview tile** on the League Office says *Coming
+   soon* while League already shows a Playoff Preview (HT 1.7).
 
 ---
 
@@ -2456,7 +2621,8 @@ helps (HT 8.2); and Fig. 1 pre-dates the red strip under the app bar.
 | **1.0** | Sep 20, 2026 | First edition, published alongside Rule Book v2.0 and Technical Manual v23. Absorbs the five standalone decision trees — Cuts, Free Agency, Poaching, Practice Squad and Waivers — which are superseded as separate documents and archived. Every section carries a stable **HT** identifier and an *Answers:* line, so that all three documents can be loaded into one clause table and served by the League Office wire. |
 | **1.1** | Sep 21, 2026 | Published alongside Rule Book v2.1 and Technical Manual v24. The practice squad poaching exemption and the 24-hour return grace (HT 6.3), the active-roster hold through the Tuesday return (HT 5.3), the redrawn roster bar (HT 2.3) and the Exempt and Hold controls on the Roster tab (HT 2.4); poaching opens Wednesday September 23 at noon. *This row was omitted from v1.1 itself and is restored here.* |
 | **1.2** | Oct 5, 2026 | Published alongside Rule Book v2.2 and Technical Manual v25. **HT 3.4 rewritten** for the fine schedule that applies from Week 5 — a weekly roster fine of \$75, or \$25 if cured before the first kickoff; \$25 per unit still open 24 hours later; \$25 for an IR place held 24 hours without a designation; the newest player over 25 active, three quarterbacks or three kickers scores zero — and no officer cures a roster any more. **New HT 2.10** Owner Settings: the two automatic IR switches and the notices by email, Discord and public callout. The red alert under the app bar (HT 2.2); poach notices and Dianna's announcement (HT 6.3, 8.13); windows settle themselves (HT 6.1, 6.3, 10.2); Dead against Saved in the cut dialog (HT 5.4) and by season on trade cards (HT 7.1); the red cross on every designation (HT 4.1, 5.2); the league scores its own stat lines from Week 3 and the refresh button is a known defect (HT 8.2, 9.2, 9.3). **New HT 8.14** League Library, **8.15** Data Center and the Claude connector, **8.16** Statistics. The menu table matches the regrouped menu (HT 1.3). The phone icon still sends no push notices (HT 1.4). The Action Log needs a login, as the whole app has since September 17 (HT 8.11). |
+| **2.0** | Dec 13, 2026 | First EDFL 2.0 cut, consolidated, after the app's redesign. Navigation rewritten for the top bar, League Office and Every page (HT 1.2, 1.3, new 1.7); Team hub and Team HQ views, the Roster view and mini card, Owner Cash Accounting, Settings with Appearance and Sign out (Part 2); the player card's sections and Actions (HT 4.1); the fines with the Sunday and Monday night \$25 checkpoints and the 24-hour cancellation (HT 3.4); IR placement needs a designation and the Questionable kickoff fine (HT 5.2); the offer sheet (HT 6.1); a claimed contract is not re-underwritten (HT 6.2); the rookie poach floor at 10% and no \$75 fine (HT 6.3); the trade desk and the 2026 deadline (HT 7.1); the watchlist board (HT 7.5); Matchups, League, Standings, Salary Cap, Draft Board, Injury Report views, League Financials tabs, the weekly value chart, the Calendar views, and the Contents button in the Library. **New:** HT 6.6 the playoff waiver wire, HT 7.7 Contract Negotiations, HT 8.17 EDFL Bets, HT 8.18 the playoffs and Toilet Bowl, and the open questions. **Withdrawn:** HT 2.6 and 7.6 (no door to the rumour desk) and all 26 figures. |
 
 ---
 
-*End of the EDFL Owner How-To Manual, Version 1.2.*
+*End of the EDFL Owner How-To Manual, Version 2.0.*

@@ -89,7 +89,7 @@ export default async function LibraryDocPage({ params, searchParams }) {
       </div>
 
       <div className="lib-layout">
-        <aside className="lib-toc" aria-label="Contents">
+        <aside className="lib-toc" id="lib-contents" aria-label="Contents">
           <details className="lib-toc-box" open>
             <summary>Contents</summary>
             <nav>
@@ -135,6 +135,16 @@ export default async function LibraryDocPage({ params, searchParams }) {
           />
         </div>
       </div>
+
+      {/* BACK TO CONTENTS (Lewis, December 13, 2026: "there needs to be a way
+          to get back to the table of contents"). On a phone the Contents box
+          sits only at the top of a 2,500-line document, so a small button
+          stays in the bottom-right corner and jumps back to it. On a wide
+          screen the Contents column is already sticky beside the text, and
+          the button is hidden (.lib-tocjump in kit.css). */}
+      <a className="lib-tocjump" href="#lib-contents" aria-label="Back to contents">
+        <span aria-hidden="true">&#8593;</span> Contents
+      </a>
     </main>
   );
 }

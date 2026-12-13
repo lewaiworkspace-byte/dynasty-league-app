@@ -3520,6 +3520,43 @@ a.edfl-count-link.is-over:focus-visible {
   min-width: 0;
 }
 
+/* Back to contents (December 13, 2026). A phone-width reader of a long
+   document gets a fixed button back to the Contents box; a wide screen has
+   the sticky Contents column instead, so the button is hidden there. */
+.edfl-app .lib-toc {
+  scroll-margin-top: 76px;
+}
+
+.edfl-app .lib-tocjump {
+  position: fixed;
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.edfl-app .lib-tocjump:hover {
+  color: var(--neon);
+}
+
+@media (min-width: 960px) {
+  .edfl-app .lib-tocjump {
+    display: none;
+  }
+}
+
 /* ---- Contents ------------------------------------------------------------ */
 
 .edfl-app .lib-toc-box {
