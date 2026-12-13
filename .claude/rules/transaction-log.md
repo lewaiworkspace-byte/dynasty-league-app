@@ -22,6 +22,15 @@ One rendering for everyone, and a kind vocabulary written twice.
   A dead entry makes the map look more complete than it is, which is the defect that hid
   a whole acquisition route once. If a retired kind ever returns, the unmapped-kinds
   alarm reports it — that is what the alarm is for.
+- **The log's eight tiles (`GROUPS` in `TransactionLog.js`) are a second map of the same
+  kinds**, each kind in exactly one tile (December 13, 2026 redesign, Lewis approved the canvas).
+  A kind in no tile still shows under All with its raw spelling, never hidden; add a new kind to
+  a tile in the same commit that labels it. The tiles become `p_kinds`, so filtering stays in
+  the database: **do not filter the loaded page in JavaScript.**
+- **The page reads newest first only, by design.** The sort control was removed with the
+  redesign; the cursor (occurred_at, log_id) is the paging contract. "Season" starts at the
+  current season's first League Calendar entry, read, never written as a date; if that read
+  fails the page opens on All.
 - **`signed_poach` is emitted by the player feed and deliberately excluded from the
   league log's whitelist** — the `poached` event row already carries the move. It is
   mapped on the player page's tone map and absent from the league log's label map, and

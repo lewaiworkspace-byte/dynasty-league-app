@@ -1,6 +1,11 @@
 import { redirect } from 'next/navigation';
 import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
-import { loadTransactionKinds, loadTeamsForFilter, loadTransactionPage } from './actions';
+import {
+  loadTransactionKinds,
+  loadTeamsForFilter,
+  loadTransactionPage,
+  loadSeasonStart,
+} from './actions';
 import TransactionLog from './TransactionLog';
 
 export const revalidate = 0;
@@ -13,14 +18,16 @@ export const metadata = { title: 'League transactions' };
 // owners get. The only gate is being a league member.
 //
 // WHAT IS DELIBERATELY NOT HERE. Auction bidding -- winning and losing bids --
-// is public on verified tiers since the September 3 ruling, but it is 319 rows
-// against 340 roster moves and would drown the thing this page is for. Losing
-// bids belong on tier results and the player card. Commissioner corrections are
-// out for the same reason and because rule 1.11 already presents
-// commissioner_actions as their record.
+// is public on verified tiers since the September 3 ruling, but it would drown
+// the thing this page is for. Losing bids belong on tier results and the player
+// card. Commissioner corrections are out for the same reason and because rule
+// 1.11 already presents commissioner_actions as their record.
 //
-// The filter list is read from the database rather than hardcoded, so a kind
-// added to the log later appears in the control without an app change.
+// DECEMBER 13, 2026 REDESIGN (Lewis: "sloppy and unhelpful"; approved canvas
+// "Transactions page redesign"): moves first, grouped by day; eight kind tiles,
+// a team select and a time-frame bar, each applying on tap. TransactionLog.js
+// carries the detail. The page opens on This season when the season's start is
+// known, and on All when it is not.
 export default async function TransactionsPage() {
   // READ-ONLY OBSERVER (October 6, 2026): a registered observer login may read this
   // page as well as an owner. getCurrentViewer() in lib/getCurrentTeamOwner.js says why
@@ -28,9 +35,15 @@ export default async function TransactionsPage() {
   const viewer = await getCurrentViewer();
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/transactions');
 
-  const kinds = await loadTransactionKinds();
-  const teams = await loadTeamsForFilter();
-  const first = await loadTransactionPage({ sort: 'newest' });
+  // Three independent reads at once, then the first page, which needs the
+  // season's start for its window (data-fetching.md: a handful, not a crowd).
+  const [kinds, teams, season] = await Promise.all([
+    loadTransactionKinds(),
+    loadTeamsForFilter(),
+    loadSeasonStart(),
+  ]);
+  const seasonFrom = season.ok ? season.data : null;
+  const first = await loadTransactionPage({ sort: 'newest', from: seasonFrom });
 
   const failure =
     (!kinds.ok && kinds.message) ||
@@ -44,14 +57,11 @@ export default async function TransactionsPage() {
         <a href="/">&larr; Home</a>
       </p>
       <p className="eyebrow">League</p>
-      <h1>Transactions</h1>
-      <p className="subhead">
-        Every roster move in the league — signings, releases, trades, taxi and IR moves,
-        restructures and option decisions. Auction bidding lives on the tier results pages.
-      </p>
-
       {failure ? (
-        <div className="form-error">{failure}</div>
+        <>
+          <h1>Transactions</h1>
+          <div className="form-error">{failure}</div>
+        </>
       ) : (
         <TransactionLog
           initialRows={first.data.rows}
@@ -60,6 +70,8 @@ export default async function TransactionsPage() {
           pageSize={first.data.pageSize}
           kinds={kinds.data}
           teams={teams.data}
+          seasonFrom={seasonFrom}
+          initialRange={seasonFrom ? 'season' : 'all'}
         />
       )}
     </main>

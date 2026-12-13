@@ -2,6 +2,7 @@
 
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
+import { withFaces } from '../../lib/playerFaces';
 
 // Every function here is a READ, so a read-only observer (October 6, 2026) may call
 // each of them as an owner may. See getCurrentViewer().
@@ -51,6 +52,34 @@ export async function loadTeamsForFilter() {
   return { ok: true, data: data || [] };
 }
 
+// WHERE "SEASON" STARTS (December 13, 2026 redesign: the time-frame bar's
+// Season button). The first entry of the current season on the League
+// Calendar -- "League Year begins" -- as a bare Eastern date, read from the
+// calendar rather than written here, because a dated rule is a calendar row.
+// A SETTINGS read, so it fails open: null, and the page starts on All instead
+// (ui-patterns.md).
+export async function loadSeasonStart() {
+  if (!(await signedInViewer())) return { ok: true, data: null };
+  const supabase = await createSupabaseServerClient();
+  const cfg = await supabase
+    .from('league_config')
+    .select('current_season_year')
+    .eq('id', true)
+    .maybeSingle();
+  const year = cfg.data && cfg.data.current_season_year;
+  if (cfg.error || !year) return { ok: true, data: null };
+  const cal = await supabase
+    .from('league_calendar')
+    .select('local_date')
+    .eq('season_year', year)
+    .order('starts_at')
+    .order('sort_hint')
+    .order('title')
+    .limit(1);
+  const first = !cal.error && cal.data && cal.data[0] ? cal.data[0].local_date : null;
+  return { ok: true, data: first || null };
+}
+
 // One reader for the whole page. Paging is by cursor rather than offset, so a
 // row arriving while somebody is reading cannot shift the next page and cause a
 // repeat or a skip -- which matters here because 130 rookie signings share a
@@ -75,7 +104,9 @@ export async function loadTransactionPage(filters) {
 
   if (error) return { ok: false, message: error.message };
 
-  const rows = data || [];
+  // Faces for the Roster tab's row (December 13, 2026 redesign): one filtered
+  // read of the players on this page; fails open to initials (playerFaces.js).
+  const rows = await withFaces(supabase, data || [], 'player_id');
   const last = rows.length > 0 ? rows[rows.length - 1] : null;
 
   return {

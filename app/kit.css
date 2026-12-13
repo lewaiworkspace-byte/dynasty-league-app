@@ -16074,3 +16074,198 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 .edfl-app .ntf-strip.fyo-alert.ntf-strip-unknown { border-color: var(--line); }
 .edfl-app .fyo-notefield { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; font-size: 13px; color: var(--ink-2); }
 .edfl-app .fyo-notefield input { min-height: 44px; font-size: 16px; }
+
+/* ===========================================================================
+   LEAGUE TRANSACTION LOG -- December 13, 2026 redesign (Lewis: "sloppy and
+   unhelpful"; approved canvas "Transactions page redesign"). Moves first under
+   day headers; eight kind tiles in an even 4 x 2 grid; a team select and a
+   segmented time-frame bar; the magnifier beside the title. Rows are PlayerRow
+   (rc-*); only the tag word and the trade card are new here. txn-* has one
+   consumer: app/transactions/TransactionLog.js.
+   ========================================================================= */
+.edfl-app .txn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.edfl-app .txn-head h1 { margin: 0; min-width: 0; }
+.edfl-app .txn-search-toggle {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.edfl-app .txn-search-toggle:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.edfl-app .txn-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+.edfl-app .txn-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.edfl-app .txn-group {
+  min-height: 48px;
+  padding: 4px 2px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: inherit;
+}
+.edfl-app .txn-group.is-on {
+  background: var(--neon);
+  border-color: var(--neon);
+  color: var(--neon-ink);
+}
+.edfl-app .txn-group-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.edfl-app .txn-group-count {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.edfl-app .txn-group.is-on .txn-group-count { color: var(--neon-ink); }
+.edfl-app .txn-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.edfl-app .txn-field-label {
+  flex: none;
+  width: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.edfl-app .txn-field select {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+}
+.edfl-app .txn-ranges {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.edfl-app .txn-range {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.edfl-app .txn-range:first-child { border-left: 0; }
+.edfl-app .txn-range.is-on { background: var(--neon); color: var(--neon-ink); }
+.edfl-app .txn-dates {
+  display: flex;
+  gap: 8px;
+  margin-left: 52px;
+}
+.edfl-app .txn-dates label {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.edfl-app .txn-dates input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 2px;
+  min-height: 44px;
+}
+.edfl-app .txn-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.edfl-app .txn-search input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 16px; }
+.edfl-app .txn.is-working .rc-list { opacity: 0.6; }
+.edfl-app .txn-day-h {
+  margin: 18px 2px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+/* The tag word on the right of a row: small, never the 18px figure the rc-pts
+   bold usually carries. Arrivals teal, departures red, trades gold (gold is
+   attention), the rest quiet. Text on each fill is its theme's own ink. */
+.edfl-app .rc-pts b.txn-tag,
+.edfl-app .txn-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.edfl-app .txn-tag.is-in { background: var(--neon); color: var(--neon-ink); }
+.edfl-app .txn-tag.is-trade { background: var(--brass); color: var(--brass-ink); }
+.edfl-app .txn-tag.is-out { background: var(--st-bad-bg, var(--surface-2)); color: var(--accent-rust); }
+.edfl-app .rc-pts .txn-time { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-2); }
+.edfl-app .txn-trade { padding: 12px 14px; }
+.edfl-app .txn-trade-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.edfl-app .txn-trade-head b { min-width: 0; }
+.edfl-app .txn-trade-side { margin-top: 10px; }
+.edfl-app .txn-trade-gets { font-size: 12px; color: var(--ink-2); }
+.edfl-app .txn-trade-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.edfl-app .txn-trade-player .rc-name { min-width: 0; }
+.edfl-app .txn-trade-time { margin-top: 6px; text-align: right; font-size: 12px; color: var(--ink-2); }
+.edfl-app .txn-foot {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 8px;
+}
