@@ -6,6 +6,8 @@ import { supabase } from '../../../../lib/supabaseClient'
 import {
   COMMON_COLS,
   statColsFor,
+  displayColsFor,
+  niceLabel,
   formatCell,
   fetchPlayerStats,
   aggregateSeasons,
@@ -50,6 +52,9 @@ export default function PlayerStatsPage({ params }) {
   )
 
   const position = player ? player.position : 'QB'
+  const statCols = displayColsFor(position)
+  // Newest season first on the page; the export keeps oldest first.
+  const seasons = [...rows].reverse()
   const columns = [
     ...COMMON_COLS.filter((c) => c.key !== 'player' && c.key !== 'position'),
     ...statColsFor(position),
@@ -61,30 +66,46 @@ export default function PlayerStatsPage({ params }) {
     exportRowsToExcel('edfl-stats-' + slug + '.xlsx', columns, exportRows)
   }
 
+  function seasonCard(row, label, isTotal) {
+    return (
+      <section key={label} className={'fs-season' + (isTotal ? ' is-total' : '')}>
+        <div className="fs-season-head">
+          <div>
+            <h2>{label}</h2>
+            <span>
+              {formatCell(row.games, 'int')} {Number(row.games) === 1 ? 'game' : 'games'}
+            </span>
+          </div>
+          <div className="fs-season-pts">
+            <b>{formatCell(row.fantasy_points, 'dec2')}</b>
+            <span>{formatCell(row.fppg, 'dec2')} a game</span>
+          </div>
+        </div>
+        <div className="fs-boxes">
+          {statCols.map((c) => (
+            <div key={c.key} className="fs-box">
+              <span>{niceLabel(c.label)}</span>
+              <b>{formatCell(row[c.key], c.fmt)}</b>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  // EVERY SEASON, PHONE-FIRST (December 13, 2026, with /stats Option C). It
+  // was a .ledger year table, which on a phone stacked each season into a
+  // card of unlabelled figures (Lewis's screenshot from the preview). Now one
+  // card per season, newest first, each with its points and its stat line as
+  // labelled boxes, and a Career card on top. Same figures, same formatting.
   return (
-    <main className="page">
-      {/* BREADCRUMBS (Sept 11, 2026) replace the "Back to Stats" and "Return
-          to Home" buttons. "Open Player Card" is not navigation up the tree,
-          so it stays as a button in its own row. The player name comes from
-          the read this page already makes; 'Player' covers the moment
-          before it lands, matching the <h1> fallback below. next/link is no
-          longer imported: nothing else on this page used it. */}
+    <main className="page fs-page">
       <Breadcrumbs
         trail={[
           { label: 'Stats', href: '/stats' },
           { label: player ? player.full_name : 'Player' },
         ]}
       />
-      <div style={{ display: 'flex', gap: '8px', margin: '12px 0' }}>
-        <a
-          href={'/player/' + playerId}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn"
-        >
-          Open Player Card
-        </a>
-      </div>
 
       {loadError && <div className="form-error">Failed to load: {loadError}</div>}
 
@@ -93,57 +114,33 @@ export default function PlayerStatsPage({ params }) {
       ) : (
         <>
           <h1>{player ? player.full_name : 'Player'}</h1>
-          <p className="empty-note">
-            {position} — regular season stats under EDFL scoring, 2021 through the season in progress
+          <p className="subhead">
+            {position} · every regular season under EDFL scoring
           </p>
+
+          <div className="fs-row fs-player-acts">
+            {/* A plain anchor with no target, so the Player Card opens in the
+                pop-up sheet over this page (ui-patterns.md). */}
+            <a href={'/player/' + playerId} className="fs-export">
+              Player card
+            </a>
+            {rows.length > 0 ? (
+              <button type="button" className="fs-export" onClick={handleExport}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                </svg>
+                Excel
+              </button>
+            ) : null}
+          </div>
 
           {rows.length === 0 ? (
             <p className="empty-note">No stat data recorded for this player.</p>
           ) : (
-            <>
-              <div style={{ margin: '12px 0' }}>
-                <button type="button" className="btn" onClick={handleExport}>
-                  Export to Excel
-                </button>
-              </div>
-              <table className="ledger year-table">
-                <thead>
-                  <tr>
-                    {columns.map((col) => (
-                      <th key={col.key} style={{ whiteSpace: 'nowrap' }}>
-                        {col.label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((row) => (
-                    <tr key={String(row.season_year)}>
-                      {columns.map((col) => (
-                        <td
-                          key={col.key}
-                          className={col.fmt === 'text' ? undefined : 'num'}
-                        >
-                          {formatCell(row[col.key], col.fmt)}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                  {totalsRow && (
-                    <tr key="totals" style={{ fontWeight: 'bold' }}>
-                      {columns.map((col) => (
-                        <td
-                          key={col.key}
-                          className={col.fmt === 'text' ? undefined : 'num'}
-                        >
-                          {formatCell(totalsRow[col.key], col.fmt)}
-                        </td>
-                      ))}
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </>
+            <div className="fs-seasons">
+              {totalsRow && rows.length > 1 ? seasonCard(totalsRow, 'Career', true) : null}
+              {seasons.map((row) => seasonCard(row, String(row.season_year), false))}
+            </div>
           )}
         </>
       )}

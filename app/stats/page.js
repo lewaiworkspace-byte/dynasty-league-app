@@ -7,6 +7,8 @@ import { withFaces } from '../../lib/playerFaces'
 import {
   COMMON_COLS,
   statColsFor,
+  displayColsFor,
+  niceLabel,
   formatCell,
   fetchSeasonStats,
   fetchStatSeasons,
@@ -30,14 +32,6 @@ import {
 // The figures are the view's, formatted exactly as the table formatted them.
 const POSITION_FILTERS = ['QB', 'RB', 'WR', 'TE', 'FLEX', 'K']
 const PAGE = 50
-const RECEIVING_FIRST = ['WR', 'TE']
-const RECEIVING_KEYS = ['targets', 'receptions', 'receiving_yards', 'receiving_tds']
-
-// Sentence case for the chip and box labels ("Pass Yds" -> "Pass yds"); the
-// Excel export keeps the column labels as they were.
-function nice(label) {
-  return label.replace(/ (Att|Yds)\b/g, (m) => m.toLowerCase())
-}
 
 export default function StatsPage() {
   const [position, setPosition] = useState('QB')
@@ -88,18 +82,13 @@ export default function StatsPage() {
   }, [position, season, totalLabel])
 
   // Receivers read receiving first; the export keeps the table's column order.
-  const statCols = RECEIVING_FIRST.includes(position)
-    ? [
-        ...statColsFor(position).filter((c) => RECEIVING_KEYS.includes(c.key)),
-        ...statColsFor(position).filter((c) => !RECEIVING_KEYS.includes(c.key)),
-      ]
-    : statColsFor(position)
+  const statCols = displayColsFor(position)
   const columns = [...COMMON_COLS, ...statColsFor(position)]
   const rankBy = [
     { key: 'fantasy_points', label: 'Points', fmt: 'dec2' },
     { key: 'fppg', label: 'Per game', fmt: 'dec2' },
     { key: 'games', label: 'Games', fmt: 'int' },
-    ...statCols.map((c) => ({ key: c.key, label: nice(c.label), fmt: c.fmt })),
+    ...statCols.map((c) => ({ key: c.key, label: niceLabel(c.label), fmt: c.fmt })),
   ]
   const sortCol = rankBy.find((c) => c.key === sortKey) || rankBy[0]
 
@@ -315,7 +304,7 @@ export default function StatsPage() {
                         <div className="fs-boxes">
                           {statCols.map((c) => (
                             <div key={c.key} className="fs-box">
-                              <span>{nice(c.label)}</span>
+                              <span>{niceLabel(c.label)}</span>
                               <b>{formatCell(row[c.key], c.fmt)}</b>
                             </div>
                           ))}
