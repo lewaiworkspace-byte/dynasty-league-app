@@ -76,14 +76,18 @@ export default async function ClaimPage({ params }) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const [{ data: player }, previewRes] = await Promise.all([
+  const [{ data: player }, previewRes, leftRes] = await Promise.all([
     supabase
       .from('players')
       .select('id, full_name, position, nfl_team, sleeper_player_id')
       .eq('id', wireRow.player_id)
       .maybeSingle(),
     supabase.rpc('edfl_waiver_claim_preview', { p_placement_id: placementId }),
+    // Lew, Dec 13 2026: a playoff-wire player with nothing left on his contract signs a
+    // playoff contract if claimed. The database says whether, what it costs and the sentence.
+    supabase.rpc('edfl_nothing_left_claim_terms', { p_placement_id: placementId }),
   ]);
+  const leftTerms = leftRes && !leftRes.error && leftRes.data && leftRes.data.nothing_left ? leftRes.data : null;
 
   const years = previewRes.error ? [] : previewRes.data || [];
   const first = years[0] || null;
@@ -143,6 +147,25 @@ export default async function ClaimPage({ params }) {
         <div className="mpc-box">
           <div className="form-error">His contract could not be read: {previewRes.error.message}</div>
         </div>
+      ) : years.length === 0 && leftTerms ? (
+        <div className="mk-oc-card">
+          <div className="mk-oc-card-head">
+            <div>
+              <div className="mk-oc-ppv">{formatCost(leftTerms.weekly_cash) + ' for Week ' + leftTerms.run_week}</div>
+              <div className="mk-oc-sub">
+                {'Owner Cash · ' +
+                  (leftTerms.cash_by_week || [])
+                    .map(function (c) { return 'Week ' + c.week + ' ' + formatCost(c.cash); })
+                    .join(', ') +
+                  ' · no cap charge'}
+              </div>
+            </div>
+          </div>
+          <p className="mk-oc-note">
+            Nothing is left on his contract, so if you win him he signs a playoff contract with you, like an
+            unsigned player. It ends after Week 17.
+          </p>
+        </div>
       ) : years.length === 0 ? (
         <div className="mpc-box">
           <p className="pl-sm">No salary remains on his contract.</p>
@@ -171,6 +194,7 @@ export default async function ClaimPage({ params }) {
           placementId={placementId}
           playerName={name}
           waivedBy={waivedBy}
+          ackText={leftTerms ? leftTerms.ack : null}
           roster={state.data.roster || []}
           existingCut={existing ? existing.cut_contract_id || '' : ''}
           alreadyClaimed={Boolean(existing)}

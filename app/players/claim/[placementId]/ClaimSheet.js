@@ -115,8 +115,9 @@ export default function ClaimSheet(props) {
             setAck(e.target.checked);
           }}
         />
-        {props.unsigned ? (
-          // PW-1: the database's own sentence (edfl_unsigned_claim_terms.ack).
+        {props.unsigned || props.ackText ? (
+          // PW-1: the database's own sentence (edfl_unsigned_claim_terms.ack, or
+          // edfl_nothing_left_claim_terms.ack for a cut player with nothing left).
           <span>{props.ackText}</span>
         ) : (
           <span>
