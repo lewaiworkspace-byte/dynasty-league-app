@@ -183,7 +183,7 @@ export default async function DataCenterPage() {
       {/* UI test batch 74 (December 13, 2026; Lewis: "Move it from Data Center"):
           Connect Claude is now Settings > Connect an AI, and only there. */}
       <p className="empty-note">
-        To let Claude or ChatGPT read the league, go to <a href="/settings/ai">Settings › Connect an AI</a>.
+        To let an AI such as Claude or ChatGPT read the league, go to <a href="/settings/ai">Settings › Connect an AI</a>.
       </p>
     </main>
   );

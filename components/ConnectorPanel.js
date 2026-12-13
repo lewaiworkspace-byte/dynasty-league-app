@@ -261,7 +261,50 @@ export default function ConnectorPanel({ keys, baseUrl, loadError, officerKeys, 
               </li>
               <li>In a chat, add EDFL from the + menu under Developer mode, and ask away.</li>
             </ol>
-            <p>Gemini and Grok&apos;s own apps do not take a link like this yet.</p>
+          </ExplainButton>
+        </div>
+        <div className="set-item edfl-explain-host">
+          <span className="set-item-main">
+            <span className="set-item-label">Gemini</span>
+            <span className="set-item-sub">Custom apps, on the web (not yet tried with EDFL)</span>
+          </span>
+          <ExplainButton label="How to add it to Gemini" title="Add it to Gemini">
+            <ol>
+              <li>
+                On gemini.google.com, signed in with a personal Google account, open{' '}
+                <strong>Settings → Connected Apps</strong> (or go to gemini.google.com/customize/connectors)
+                and choose <strong>+ Custom</strong>.
+              </li>
+              <li>
+                Paste your connector link as the MCP server URL, leave Advanced closed, and choose{' '}
+                <strong>Next</strong>. Tick the risk box and choose <strong>Connect</strong>.
+              </li>
+              <li>In a regular chat (not a Temporary Chat), type <strong>@</strong>, pick EDFL, and ask away.</li>
+            </ol>
+            <p>
+              Google is still rolling this out: not every account shows + Custom yet, and Gemini History has
+              to be on. If Gemini asks EDFL for a sign-in, it will not connect yet.
+            </p>
+          </ExplainButton>
+        </div>
+        <div className="set-item edfl-explain-host">
+          <span className="set-item-main">
+            <span className="set-item-label">Grok</span>
+            <span className="set-item-sub">Connectors, on grok.com (not yet tried with EDFL)</span>
+          </span>
+          <ExplainButton label="How to add it to Grok" title="Add it to Grok">
+            <ol>
+              <li>
+                On grok.com, go to <strong>Connectors</strong> (grok.com/connectors) and choose{' '}
+                <strong>New Connector → Custom</strong>.
+              </li>
+              <li>Name it <strong>EDFL</strong>, paste your connector link as the address, and add it.</li>
+              <li>Start a new chat and ask away.</li>
+            </ol>
+            <p>
+              Some plans do not show Custom; on a Grok Business plan an admin adds it first. If Grok asks
+              EDFL for a sign-in, it will not connect yet.
+            </p>
           </ExplainButton>
         </div>
       </div>

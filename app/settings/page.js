@@ -101,7 +101,7 @@ export default async function SettingsPage() {
 
       <h2 className="set-group">More</h2>
       <div className="set-list">
-        {owner ? <Row href="/settings/ai" label="Connect an AI" sub="Claude or ChatGPT reads the league" /> : null}
+        {owner ? <Row href="/settings/ai" label="Connect an AI" sub="Claude, ChatGPT, Gemini or Grok" /> : null}
         <Row href="/settings/help" label="Help and feedback" sub="Guides, the Rule Book, tell us what to fix" />
       </div>
 
