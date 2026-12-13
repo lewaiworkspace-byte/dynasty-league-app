@@ -59,3 +59,8 @@ the icon set and `app/install/page.js` are metadata and a how-to page, not a sec
   is appended to `kit.css`". This phase touches no existing page's styling and had no reason to
   put a 45KB stylesheet through another zip round-trip. **The next component block still goes
   in `kit.css`.**
+- **`sw.js` also shows phone notifications** (UI test batch 70, December 13, 2026): a `push`
+  handler shows the payload the database composed (`title`, `body`, `url`, `tag`) and
+  `notificationclick` focuses or opens the app at `url`, same origin only. It caches nothing,
+  so rule 1 is untouched. A push must always display something (the browser revokes a
+  subscription whose pushes show nothing), which is why the handler ignores `KILLED`.

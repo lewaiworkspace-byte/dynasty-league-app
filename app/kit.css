@@ -16195,3 +16195,132 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 .edfl-app .lgx-fts.is-on { color: var(--ink); }
 .edfl-app .lgx-fts span { font-size: 8px; }
 .edfl-app .lgx-fts:focus-visible { outline: 2px solid var(--neon); outline-offset: -2px; }
+
+/* ===== Settings > Notifications: the per-notice grid (UI test batch 70, December 13, 2026) =====
+   Lewis: "This has too much explanation ... a list of notifications available and let the owner
+   decide which notifications are provided via each notification mode". Where to reach you (one
+   line per channel), then one row per notice with one checkbox column per channel. Every
+   explanation is behind ExplainButton; the grid is the cards' host, so nothing inside it may be
+   positioned (ui-patterns.md). Four 52px columns + the label fit 320px without sideways scroll. */
+.edfl-app .ntf-reach {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.edfl-app .ntf-reach-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.edfl-app .ntf-reach-row:first-child { border-top: 0; }
+.edfl-app .ntf-reach-name { width: 64px; flex: none; font-weight: 600; font-size: 14px; }
+.edfl-app .ntf-reach-val { flex: 1 1 0; min-width: 0; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.edfl-app .ntf-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+.edfl-app .ntf-muted { color: var(--ink-2); }
+.edfl-app .ntf-reach-edit { flex: 1 1 200px; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.edfl-app .ntf-reach-edit .ntf-input { flex: 1 1 160px; min-width: 0; }
+.edfl-app .ntf-reach-btn { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.edfl-app .ntf-reach-note { margin: 0; padding: 0 12px 10px 86px; font-size: 13px; color: var(--ink-2); }
+.edfl-app .ntf-link {
+  min-height: 36px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--neon);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.edfl-app .ntf-link:disabled { opacity: 0.5; cursor: default; }
+.edfl-app .ntf-link:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+
+.edfl-app .ntf-grid {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  margin-top: 4px;
+}
+.edfl-app .ntf-grid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(4, 52px);
+  align-items: center;
+  min-height: 48px;
+  padding: 0 4px 0 12px;
+  border-top: 1px solid var(--line);
+}
+.edfl-app .ntf-grid-head { border-top: 0; min-height: 56px; }
+.edfl-app .ntf-grid-head .ntf-grid-label { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.edfl-app .ntf-grid-section {
+  padding: 10px 12px 4px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.edfl-app .ntf-grid-label { display: flex; align-items: center; gap: 4px; min-width: 0; padding: 6px 0; }
+.edfl-app .ntf-row-name { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; min-width: 0; }
+.edfl-app .ntf-grid-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+.edfl-app .ntf-grid-col input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--neon);
+  cursor: pointer;
+}
+.edfl-app .ntf-grid-col input[type='checkbox']:disabled { cursor: default; opacity: 0.45; }
+.edfl-app .ntf-col-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.edfl-app .ntf-col-btn {
+  min-height: 28px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.edfl-app .ntf-col-btn:focus-visible { outline: 2px solid var(--neon); outline-offset: 1px; }
+.edfl-app .ntf-col-setup {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--neon);
+  text-decoration: none;
+}
+
+.edfl-app .ntf-switch-row { display: flex; align-items: center; gap: 6px; }
+.edfl-app .ntf-switch { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 44px; }
+.edfl-app .ntf-switch input[type='checkbox'] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--neon); }
+
+.edfl-app details.ntf-recent > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
