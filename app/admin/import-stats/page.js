@@ -43,7 +43,12 @@ export default async function ImportStatsPage() {
 
   return (
     <>
-      <ImportForm seasons={allowed.seasons} currentSeason={allowed.currentSeason} />
+      <ImportForm
+        seasons={allowed.seasons}
+        history={allowed.history}
+        currentSeason={allowed.currentSeason}
+        firstLeagueSeason={allowed.firstLeagueSeason}
+      />
       <PublishResultsPanel rows={statuses} />
     </>
   )
