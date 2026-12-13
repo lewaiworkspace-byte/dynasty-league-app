@@ -9,11 +9,20 @@ paths:
 
 The shared impact cards and what each trade table answers.
 
-- **`/trades`' list rows break between teams, never inside a name** (UI test batch 3, October
-  19): each name in the Teams cell is its own `.trade-team` nowrap span, because `.team-name`
-  is nowrap and one long pairing held the table 91px wider than a 641px screen. On a phone the
-  Status cell (`.trade-status`) may wrap, so a draft's Discard drops below "Draft — not sent"
-  instead of running off its card. Keep both if the row is rebuilt.
+- **`/trades` is a list of ledger rows, not a `.ledger` table** (Lewis, December 13, 2026,
+  "A. Ledger rows" on the Trades page redesign canvas; the table stacked into TEAMS / ASSETS /
+  WHEN / STATUS label cards on a phone). Each trade is a `<details>` row: the other team's
+  disc, who, a one-line count, the short status chip (`tradeStatusShortLabel()`) and the date;
+  open, it shows You send / You get (or one group per receiving team when the trade has three
+  teams or the viewer is not in it) as `PlayerRow`s, and links to `/trades/<id>` for every
+  action. **The list does not act**: accept, decline and the rest stay on the trade's page, so
+  the list never grows a second write path. `<details>` keeps the page a server component.
+  Each team name in the row is still its own nowrap `.trade-team` span (UI test batch 3), so a
+  long pairing breaks between teams, never inside a name.
+- **A decline reason is shown only because RLS already limits who sees a declined trade**
+  (`can_view_trade()`: declined and cancelled offers stay between their parties). The row
+  says so beside the reason. Do not add a filter of its own, and do not show a decline reason
+  anywhere a non-party can read it.
 - **A shared impact component stays shared.** An owner reads those figures before
   accepting; the officer reads them before executing. Two renderers would drift and an
   owner would accept one set of numbers while another was acted on.

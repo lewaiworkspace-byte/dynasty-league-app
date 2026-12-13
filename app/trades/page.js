@@ -1,11 +1,14 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
-import { formatDateTime } from '../../lib/formatDate';
+import { formatDateTime, formatMonthDay } from '../../lib/formatDate';
+import PlayerRow from '../../components/PlayerRow';
+import TeamDisc from '../../components/TeamDisc';
 import { fetchAllRows } from '../../lib/fetchAllRows';
 import DiscardDraftButton from './DiscardDraftButton';
 import {
   tradeStatusLabel,
+  tradeStatusShortLabel,
   tradeStatusClass,
   tradeSection,
   SECTION_AWAITING_YOU,
@@ -39,135 +42,242 @@ function describePick(pick) {
   return String(pick.season_year) + ' round ' + String(pick.round);
 }
 
-function TradeRow({ trade, teamNames, parties, assets, players, picks, myTeamId, showDiscard }) {
-  const teamsInvolved = (parties || [])
-    .map(function (p) {
-      return teamNames[p.team_id] || 'Unknown team';
-    })
-    .sort();
-
-  const playerCount = (assets || []).filter(function (a) {
+function countWords(list) {
+  const players = list.filter(function (a) {
     return a.asset_type === 'player';
   }).length;
-  const pickCount = (assets || []).filter(function (a) {
-    return a.asset_type === 'pick';
-  }).length;
+  const picks = list.length - players;
+  const out = [];
+  if (players > 0) out.push(players + (players === 1 ? ' player' : ' players'));
+  if (picks > 0) out.push(picks + (picks === 1 ? ' pick' : ' picks'));
+  return out.length > 0 ? out.join(', ') : 'nothing';
+}
+
+// One asset in the open row: a player is the Roster tab's row (PlayerRow, the
+// December 5 ruling), a pick wears the same rc-* classes with a "Pick" badge,
+// because a pick has no face and no NFL team to put on PlayerRow's lines.
+function AssetRow({ asset, players, picks, teams }) {
+  if (asset.asset_type === 'player') {
+    const p = players[asset.player_id] || {};
+    return (
+      <PlayerRow
+        playerId={asset.player_id}
+        name={p.full_name || 'A player'}
+        position={p.position || ''}
+        nflTeam={p.nfl_team || null}
+        sleeperId={p.sleeper_player_id || null}
+      />
+    );
+  }
+  const pick = picks[asset.draft_pick_id] || null;
+  const original = pick ? teams[pick.original_team_id] : null;
+  return (
+    <li className="rc-row edfl-pr">
+      <div className="rc-rowlink">
+        <span className="rc-pos edfl-tr-pickpos" aria-hidden="true">Pick</span>
+        <span className="rc-face" aria-hidden="true">
+          {pick ? 'R' + String(pick.round) : '–'}
+        </span>
+        <span className="rc-id">
+          <span className="rc-name" style={{ display: 'block' }}>
+            {describePick(pick)}
+          </span>
+          <span className="rc-line" style={{ display: 'block' }}>
+            {original ? original.name + '’s pick' : 'Draft pick'}
+          </span>
+        </span>
+      </div>
+    </li>
+  );
+}
+
+// THE LEDGER ROW -- December 13, 2026. Lewis, on the old table-card layout
+// ("This looks sloppy, we can do much better"), picked "A. Ledger rows" on
+// the Trades page redesign canvas: one row per trade (the other team's disc,
+// who, a one-line count of what moves, the status chip and the date), and a
+// tap opens the whole swap as Roster-style rows. <details> does the opening,
+// so the page stays a server component with no client state. Actions stay on
+// /trades/<id> (the sheet): the open row links there, it does not act.
+function TradeRow({ trade, teams, parties, assets, players, picks, myTeamId, showDiscard }) {
+  const partyIds = (parties || []).map(function (p) {
+    return p.team_id;
+  });
+  const mineToo = myTeamId && partyIds.indexOf(myTeamId) >= 0;
+  const others = partyIds
+    .filter(function (id) {
+      return id !== myTeamId || !mineToo;
+    })
+    .map(function (id) {
+      return { id: id, team: teams[id] || { name: 'Unknown team', abbrev: null } };
+    })
+    .sort(function (a, b) {
+      return a.team.name.localeCompare(b.team.name);
+    });
+  const disc = others[0] ? others[0].team : { name: '', abbrev: null };
+
+  const list = assets || [];
+  const twoWay = mineToo && partyIds.length === 2;
+
+  // Two teams with me in it: "You send" and "You get". Anything else (a
+  // three-team trade, or a trade I am not in): one group per receiving team.
+  let sides;
+  let summary;
+  if (twoWay) {
+    const out = list.filter(function (a) {
+      return a.from_team_id === myTeamId;
+    });
+    const inn = list.filter(function (a) {
+      return a.to_team_id === myTeamId;
+    });
+    sides = [
+      { key: 'send', label: 'You send', items: out },
+      { key: 'get', label: 'You get', items: inn },
+    ];
+    summary = 'Send ' + countWords(out) + ' · Get ' + countWords(inn);
+  } else {
+    const order = partyIds.slice().sort(function (a, b) {
+      if (a === myTeamId) return -1;
+      if (b === myTeamId) return 1;
+      return (teams[a] ? teams[a].name : '').localeCompare(teams[b] ? teams[b].name : '');
+    });
+    sides = order.map(function (id) {
+      return {
+        key: id,
+        label: id === myTeamId ? 'You get' : (teams[id] ? teams[id].name : 'Unknown team') + ' gets',
+        items: list.filter(function (a) {
+          return a.to_team_id === id;
+        }),
+      };
+    });
+    summary = countWords(list);
+  }
 
   const awaiting = (parties || []).filter(function (p) {
     return !p.accepted_at && !p.declined_at;
   }).length;
 
-  // What this owner would give up and get back, named rather than counted.
-  // A count tells them a trade is big; the names tell them whether they care.
-  const mine = { out: [], in: [] };
-  (assets || []).forEach(function (a) {
-    const label =
-      a.asset_type === 'player'
-        ? players[a.player_id] || 'A player'
-        : describePick(picks[a.draft_pick_id]);
-    if (a.from_team_id === myTeamId) mine.out.push(label);
-    if (a.to_team_id === myTeamId) mine.in.push(label);
-  });
+  const when = trade.executed_at || trade.effective_at || trade.proposed_at || trade.created_at;
+  const fullLabel = tradeStatusLabel(trade.status);
+  const shortLabel = tradeStatusShortLabel(trade.status);
+  const needsMe =
+    trade.status === 'proposed' &&
+    mineToo &&
+    (parties || []).some(function (p) {
+      return p.team_id === myTeamId && !p.accepted_at && !p.declined_at;
+    });
 
-  // UI TEST BATCH 3 (October 19, 2026). Each team name is its own unbreakable
-  // span, so a long pairing wraps BETWEEN teams instead of widening the table:
-  // .team-name is nowrap, and "Cash Over Cap ↔ The Algorithm Abides" alone
-  // held the page 91px wider than a 641px screen (measured). The classes the
-  // cells gain are styled in app/kit.css's batch-3 block.
   return (
-    <tr>
-      <td className="team-name trade-teams" data-label="Teams">
-        <a href={'/trades/' + trade.id}>
-          {teamsInvolved.map(function (name, i) {
+    <li className="edfl-tr">
+      <details>
+        <summary className="edfl-tr-sum">
+          <TeamDisc className="kit-disc edfl-tr-disc" abbrev={disc.abbrev} fallback={(disc.name || '?').slice(0, 1)} />
+          <span className="edfl-tr-id">
+            {/* UI test batch 3: each name is its own nowrap span, so a long
+                pairing breaks BETWEEN teams, never inside a name. */}
+            <span className="edfl-tr-who">
+              {others.map(function (o, i) {
+                return (
+                  <span key={o.id}>
+                    {i > 0 ? ' ↔ ' : null}
+                    <span className="trade-team">{o.team.name}</span>
+                  </span>
+                );
+              })}
+            </span>
+            <span className="edfl-tr-what">{summary}</span>
+          </span>
+          <span className="edfl-tr-end">
+            <span className={tradeStatusClass(trade.status) + ' edfl-tr-chip'}>{shortLabel}</span>
+            <span className="edfl-tr-date">{formatMonthDay(when)}</span>
+          </span>
+          <svg className="edfl-tr-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </summary>
+        <div className="edfl-tr-body">
+          {sides.map(function (s) {
             return (
-              <span key={i}>
-                {i > 0 ? ' ↔ ' : null}
-                <span className="trade-team">{name}</span>
-              </span>
+              <div key={s.key} className="edfl-tr-side">
+                <div className="edfl-tr-sidehead">
+                  <span>{s.label}</span>
+                  <span>{s.items.length > 0 ? countWords(s.items) : 'Nothing'}</span>
+                </div>
+                {s.items.length > 0 ? (
+                  <ul className="rc-list edfl-tr-assets">
+                    {s.items.map(function (a) {
+                      return <AssetRow key={a.id} asset={a} players={players} picks={picks} teams={teams} />;
+                    })}
+                  </ul>
+                ) : null}
+              </div>
             );
           })}
-        </a>
-      </td>
-      <td data-label="Assets">
-        {playerCount} player{playerCount === 1 ? '' : 's'}
-        {pickCount > 0 ? ' · ' + pickCount + ' pick' + (pickCount === 1 ? '' : 's') : ''}
-        {(mine.out.length > 0 || mine.in.length > 0) && (
-          <div className="row-note">
-            {mine.out.length > 0 && <span>You send: {mine.out.join(', ')}. </span>}
-            {mine.in.length > 0 && <span>You get: {mine.in.join(', ')}.</span>}
+
+          {/* Declined and cancelled offers are visible only to the teams that
+              exchanged them (RLS, can_view_trade()), so a decline reason on
+              this page has only ever reached a party to the trade. */}
+          {trade.status === 'declined' && trade.resolution_reason && (
+            <div className="edfl-tr-reason">
+              <span className="edfl-tr-reason-h">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+                Why it was declined · only the teams in this trade see this
+              </span>
+              <span>{trade.resolution_reason}</span>
+            </div>
+          )}
+          {trade.status === 'vetoed' && trade.resolution_reason && (
+            <p className="edfl-tr-note">Vetoed: {trade.resolution_reason}</p>
+          )}
+          {/*
+            'cancelled' is set by accept_trade() when a DIFFERENT trade naming one
+            of the same players or picks was accepted by every party (ruling of
+            September 3, 2026). The reason names the asset and the moment.
+          */}
+          {trade.status === 'cancelled' && trade.resolution_reason && (
+            <p className="edfl-tr-note">{trade.resolution_reason}</p>
+          )}
+          {trade.status === 'proposed' && awaiting > 0 && (
+            <p className="edfl-tr-note">{awaiting} still to accept</p>
+          )}
+
+          <p className="edfl-tr-when">
+            {fullLabel !== shortLabel ? fullLabel + ' · ' : ''}
+            {formatDateTime(when)}
+          </p>
+
+          <div className="edfl-tr-acts">
+            <a href={'/trades/' + trade.id} className="btn">
+              {needsMe ? 'Answer this offer' : trade.status === 'draft' ? 'Open draft' : 'Open trade'}
+            </a>
+            {/*
+              Only on rows under "Your drafts". RLS already guarantees a draft is
+              visible to nobody but its proposer, but discard_trade_draft()
+              re-checks ownership anyway and is the real gate.
+            */}
+            {showDiscard && <DiscardDraftButton tradeId={trade.id} />}
           </div>
-        )}
-      </td>
-      <td data-label="When">
-        {trade.executed_at
-          ? formatDateTime(trade.executed_at)
-          : trade.effective_at
-            ? formatDateTime(trade.effective_at)
-            : trade.proposed_at
-              ? formatDateTime(trade.proposed_at)
-              : formatDateTime(trade.created_at)}
-      </td>
-      <td className="col-status trade-status" data-label="Status">
-        <span className={tradeStatusClass(trade.status)}>{tradeStatusLabel(trade.status)}</span>
-        {trade.status === 'proposed' && awaiting > 0 && (
-          <div className="row-note">
-            {awaiting} still to accept
-          </div>
-        )}
-        {trade.status === 'vetoed' && trade.resolution_reason && (
-          <div className="row-note">Vetoed: {trade.resolution_reason}</div>
-        )}
-        {trade.status === 'declined' && trade.resolution_reason && (
-          <div className="row-note">Declined: {trade.resolution_reason}</div>
-        )}
-        {/*
-          'cancelled' is set by accept_trade() when a DIFFERENT trade naming one
-          of the same players or picks was accepted by every party (ruling of
-          September 3, 2026). The reason names the asset and the moment, so the
-          row explains itself without a click.
-        */}
-        {trade.status === 'cancelled' && trade.resolution_reason && (
-          <div className="row-note">{trade.resolution_reason}</div>
-        )}
-        {/*
-          Only on rows under "Your drafts". RLS already guarantees a draft is
-          visible to nobody but its proposer, so anything reaching this branch
-          is the viewer's own -- but discard_trade_draft() re-checks ownership
-          anyway and is the real gate.
-        */}
-        {showDiscard && (
-          <div className="row-note">
-            <DiscardDraftButton tradeId={trade.id} />
-          </div>
-        )}
-      </td>
-    </tr>
+        </div>
+      </details>
+    </li>
   );
 }
 
 function Section({ title, note, trades, ...rest }) {
   if (trades.length === 0) return null;
   return (
-    <section style={{ marginTop: 28 }}>
+    <section className="edfl-tr-sec">
       <h2 className="section-heading">
         {title} ({trades.length})
       </h2>
       {note && <p className="empty-note">{note}</p>}
-      <table className="ledger">
-        <thead>
-          <tr>
-            <th>Teams</th>
-            <th>Assets</th>
-            <th>When</th>
-            <th className="col-status">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {trades.map(function (t) {
-            return <TradeRow key={t.trade.id} trade={t.trade} {...t.extra} {...rest} />;
-          })}
-        </tbody>
-      </table>
+      <ul className="edfl-tr-list">
+        {trades.map(function (t) {
+          return <TradeRow key={t.trade.id} trade={t.trade} {...t.extra} {...rest} />;
+        })}
+      </ul>
     </section>
   );
 }
@@ -247,22 +357,22 @@ export default async function TradesPage() {
   );
 
   const [{ data: teams }, { data: playerRows }, { data: pickRows }] = await Promise.all([
-    supabase.from('teams').select('id, name'),
+    supabase.from('teams').select('id, name, abbrev'),
     playerIds.length > 0
-      ? supabase.from('players').select('id, full_name').in('id', playerIds)
+      ? supabase.from('players').select('id, full_name, position, nfl_team, sleeper_player_id').in('id', playerIds)
       : Promise.resolve({ data: [] }),
     pickIds.length > 0
-      ? supabase.from('draft_picks').select('id, season_year, round').in('id', pickIds)
+      ? supabase.from('draft_picks').select('id, season_year, round, original_team_id').in('id', pickIds)
       : Promise.resolve({ data: [] }),
   ]);
 
-  const teamNames = {};
+  const teamsById = {};
   (teams || []).forEach(function (t) {
-    teamNames[t.id] = t.name;
+    teamsById[t.id] = t;
   });
   const players = {};
   (playerRows || []).forEach(function (p) {
-    players[p.id] = p.full_name;
+    players[p.id] = p;
   });
   const picks = {};
   (pickRows || []).forEach(function (p) {
@@ -301,7 +411,7 @@ export default async function TradesPage() {
     });
   });
 
-  const shared = { teamNames: teamNames, players: players, picks: picks, myTeamId: myTeamId };
+  const shared = { teams: teamsById, players: players, picks: picks, myTeamId: myTeamId };
   const nothing =
     buckets[SECTION_AWAITING_YOU].length === 0 &&
     buckets[SECTION_YOUR_DRAFTS].length === 0 &&
@@ -312,16 +422,15 @@ export default async function TradesPage() {
     <main className="page">
       <p className="page-actions"><a href="/">&larr; Home</a></p>
       <p className="eyebrow">EDFL</p>
-      <h1>Trades</h1>
-
-      {/* An observer has no team to trade from (October 6, 2026). */}
-      {me && (
-        <p className="page-actions">
+      <div className="edfl-tr-head">
+        <h1>Trades</h1>
+        {/* An observer has no team to trade from (October 6, 2026). */}
+        {me && (
           <a href="/trades/new" className="btn">
-            + Propose a Trade
+            + Propose a trade
           </a>
-        </p>
-      )}
+        )}
+      </div>
 
       {nothing && (
         <p className="empty-note">
@@ -330,7 +439,7 @@ export default async function TradesPage() {
       )}
 
       <Section
-        title="Awaiting your acceptance"
+        title="Needs you"
         note="These need an answer from you before they can go anywhere."
         trades={buckets[SECTION_AWAITING_YOU]}
         {...shared}
@@ -343,13 +452,13 @@ export default async function TradesPage() {
         {...shared}
       />
       <Section
-        title="In flight"
+        title="In progress"
         note="Sent or accepted, and not yet finished."
         trades={buckets[SECTION_IN_FLIGHT]}
         {...shared}
       />
       <Section
-        title="Completed"
+        title="History"
         trades={buckets[SECTION_COMPLETED]}
         {...shared}
       />

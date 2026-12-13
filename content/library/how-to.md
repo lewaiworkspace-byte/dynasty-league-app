@@ -1893,7 +1893,7 @@ the end. The League Calendar still shows one playoff run a week (HT 8.12).*
 
 > **Answers:** How do I propose a trade? Can I trade picks? Who sees my proposal?
 
-Team → **Trades** (`/trades`) → **Propose a Trade**; or **Trade** on another team's
+Team → **Trades** (`/trades`) → **Propose a trade**; or **Trade** on another team's
 player's card, which starts the builder with him in it.
 
 **Trading is closed until Tuesday, January 5, 2027.** The 2026 deadline was
@@ -1939,11 +1939,14 @@ hand.
 
 > **Answers:** Someone sent me a trade — what do I do? When does it become real?
 
-The **Trades** page puts **AWAITING YOUR ACCEPTANCE** at the top:
-what you send, what you get, when it was proposed, and how many parties still
-have to accept.
+The **Trades** page puts **Needs you** at the top, then **Your drafts**, **In
+progress** and **History**. Each trade is one row: the other team, how many
+players and picks each side moves, its status and the date. Tap the row to see
+**You send** and **You get** player by player, how many parties still have to
+accept, and the decline reason if there is one (only the teams in the trade see
+it).
 
-Open it and accept or decline.
+Tap **Answer this offer** to accept or decline.
 
 **Three moments, and they are different:**
 
