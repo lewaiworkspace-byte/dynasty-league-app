@@ -54,3 +54,11 @@ One importer, two season lists from one source, and two 2026 numbers that are no
   first, under a Career card. Both pages take box order and labels from `displayColsFor()` and
   `niceLabel()` in `lib/statsHelpers.js`; the exports keep `statColsFor()`. **Do not bring the
   wide table back for phones.**
+- **The stats pages read once per visit** (December 13, 2026; Lewis: no lag). `fetchSeasonStats()`
+  reads each position's seasons once and cuts every season filter, FLEX and career totals from
+  that copy; `fetchPlayerStats()` and `fetchScoringLines()` keep each player's reads. All live in
+  `lib/statsHelpers.js`'s in-memory `remember()` until a reload; a failed read is not kept.
+- **The EDFL scoring stats** (first downs, 2-pt, sacks, incompletions, fumbles, return TDs, field
+  goals by distance, PATs) come from `edfl_game_fantasy_points`, regular season only, summed per
+  season by `fetchScoringLines()` and drawn by `components/ScoringBoxes.js` on both pages. They
+  cannot be ranked by: the season view does not carry them.

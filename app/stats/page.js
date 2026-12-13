@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import PlayerRow from '../../components/PlayerRow'
+import ScoringBoxes from '../../components/ScoringBoxes'
 import { supabase } from '../../lib/supabaseClient'
 import { withFaces } from '../../lib/playerFaces'
 import {
@@ -309,6 +310,11 @@ export default function StatsPage() {
                             </div>
                           ))}
                         </div>
+                        <ScoringBoxes
+                          playerId={row.player_id}
+                          position={row.position}
+                          season={season === 'Total' ? 'career' : row.season_year}
+                        />
                         {row.player_id ? (
                           <div className="fs-links">
                             <a href={'/stats/player/' + row.player_id}>Every season</a>
