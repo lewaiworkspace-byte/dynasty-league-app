@@ -45,3 +45,72 @@ export async function saveRosterPrefs(input) {
     return { ok: false, message: 'Your choices could not be saved. Check your connection and try again.' };
   }
 }
+
+/**
+ * SETTINGS v2 -- UI test batch 74, December 13, 2026 (Lewis picked option B v2
+ * of the Settings revamp). Four more thin calls, each to one database function
+ * that reads auth.uid() and composes its own refusal:
+ *   save_my_start_page(p_page)   where '/' sends this owner (league default)
+ *   set_my_team_logo(p_path)     after the browser uploads to the team-logos
+ *                                bucket, inside the team's own folder
+ *   reset_my_team_logo()         back to the league's logo file
+ *   submit_app_feedback(p_body)  Help and feedback; officers read it
+ * Same two layers and the same return-don't-throw rule as saveRosterPrefs.
+ */
+async function ownerSession() {
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { refusal: 'Your session has ended. Sign in again.' };
+  if (!(await getCurrentTeamOwner())) return { refusal: NOT_A_TEAM_OWNER_REFUSAL };
+  return { supabase };
+}
+
+export async function saveStartPage(page) {
+  try {
+    const s = await ownerSession();
+    if (s.refusal) return { ok: false, message: s.refusal };
+    const { data, error } = await s.supabase.rpc('save_my_start_page', { p_page: String(page || '') });
+    if (error) return { ok: false, message: error.message || 'Your start page could not be saved.' };
+    return { ok: true, page: data };
+  } catch (e) {
+    return { ok: false, message: 'Your start page could not be saved. Check your connection and try again.' };
+  }
+}
+
+export async function setTeamLogo(path) {
+  try {
+    const s = await ownerSession();
+    if (s.refusal) return { ok: false, message: s.refusal };
+    const { error } = await s.supabase.rpc('set_my_team_logo', { p_path: String(path || '') });
+    if (error) return { ok: false, message: error.message || 'The logo could not be saved.' };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, message: 'The logo could not be saved. Check your connection and try again.' };
+  }
+}
+
+export async function resetTeamLogo() {
+  try {
+    const s = await ownerSession();
+    if (s.refusal) return { ok: false, message: s.refusal };
+    const { error } = await s.supabase.rpc('reset_my_team_logo');
+    if (error) return { ok: false, message: error.message || 'The logo could not be reset.' };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, message: 'The logo could not be reset. Check your connection and try again.' };
+  }
+}
+
+export async function submitFeedback(body) {
+  try {
+    const s = await ownerSession();
+    if (s.refusal) return { ok: false, message: s.refusal };
+    const { error } = await s.supabase.rpc('submit_app_feedback', { p_body: String(body || '') });
+    if (error) return { ok: false, message: error.message || 'Your feedback could not be sent.' };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, message: 'Your feedback could not be sent. Check your connection and try again.' };
+  }
+}

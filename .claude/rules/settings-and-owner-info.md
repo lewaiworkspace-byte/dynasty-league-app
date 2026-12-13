@@ -10,6 +10,13 @@ paths:
   - "components/OwnerInfoPanel.js"
   - "components/ownerInfoActions.js"
   - "app/office/owners/**"
+  - "app/team-logo/**"
+  - "components/ThemeToggle.js"
+  - "components/StartPageForm.js"
+  - "components/TeamLogoForm.js"
+  - "components/FeedbackForm.js"
+  - "components/ConnectorPanel.js"
+  - "components/SignOutEverywhereButton.js"
 ---
 
 # Settings, notices and owner information
@@ -36,11 +43,26 @@ The owner's settings page, compliance notices, automatic IR, and owner cards.
   that mounts the panel (then Team HQ, `/settings`, `/admin/owner-activity`), and the theme was lost.
   **Do not "simplify" it back.**
 
-- **`/settings` is the owner's one settings page**: Roster automation (`components/AutoIrForm.js`
-  → `save_my_roster_prefs`), Notifications (`components/NotificationPrefsForm.js`) and Contact info (`OwnerInfoPanel` given **only the `is_self` row** of
-  `owner_directory()`, at its default self-edit scope). **`/notifications` is now a redirect to
-  `/settings#notifications`** because every email and DM written before this date links there —
-  do not delete the route. `app/notifications/actions.js` stays where it is; the form imports it.
+- **Settings is a menu plus one page per setting** (UI test batch 74, December 13, 2026; Lewis picked
+  option B v2: "Hide all the explanations behind info icons"). `/settings` = team card (→ `/settings/logo`),
+  then Your team (`notifications`, `roster`, `contact`), The app (`start`, `appearance`, `devices`, `/install`),
+  More (`ai`, `help`), then Sign out. Notifications first (Lewis). **No paragraph under a title**: every
+  explanation is an `ExplainButton` with its row as host (`SettingsHead.js` for the title's one).
+  **`/notifications` redirects to `/settings/notifications`** because every email and DM since October
+  links there — do not delete the route. `app/notifications/actions.js` stays where it is.
+- **Start page is saved on the account** (`my_start_page()` / `save_my_start_page`, default `league`).
+  `middleware.js` and `app/page.js` both map league|team|matchups|players → `/league`, `/owner`,
+  `/matchups`, `/players`; change the two together.
+- **Appearance Auto = no `edfl-theme` in localStorage**; layout.js's pre-paint script then follows the
+  device live. Never store `'auto'`.
+- **Team logos**: `TeamDisc` asks `/team-logo/<ABBREV>`, which redirects to the team-logos Storage object
+  named by `teams.logo_path` (`team_logo_paths()`) or to `public/team-logos/<ABBREV>.webp`. The upload
+  goes from the browser into the team's own folder (bucket policy), then `set_my_team_logo(path)`.
+- **Connector keys live only on `/settings/ai`** (Lewis: moved from Data Center, no duplicate). **Help and
+  feedback** (the manuals + `submit_app_feedback`, officers read `officer_app_feedback()`) moved off League
+  Office's tiles; they stay in its "Every page" index.
+- **"Open to trade talks" is gone from the card and the Edit form** (Lewis, December 13); the column and
+  the save parameter remain and the saved value rides along unchanged.
 - **`components/ComplianceAlert.js` reads a NEW shape from `my_compliance_alert()`**:
   `roster_fine` (the weekly $75/$25 fine, `upcoming` or `curable`), `items[]` each with its own
   `deadline_label`/`fine_text` and a `players[]` list (over-limit players with `kickoff_label`

@@ -16,9 +16,12 @@
 
 const SAFE = /^[A-Z0-9]{2,5}$/;
 
+// UI test batch 74 (December 13, 2026): owners can upload their own logo in
+// Settings, so the disc asks /team-logo/<ABBREV> (app/team-logo/[abbrev]/route.js),
+// which redirects to the upload or, failing that, to the league's file above.
 export function teamLogoSrc(abbrev) {
   const a = String(abbrev || '').trim().toUpperCase();
-  return SAFE.test(a) ? '/team-logos/' + a + '.webp' : null;
+  return SAFE.test(a) ? '/team-logo/' + a : null;
 }
 
 export default function TeamDisc(props) {

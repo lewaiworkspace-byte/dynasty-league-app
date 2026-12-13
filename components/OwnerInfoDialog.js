@@ -428,23 +428,8 @@ export default function OwnerInfoDialog(props) {
                 />
               </div>
 
-              <label className="modal-check">
-                <input
-                  type="checkbox"
-                  checked={form.open_to_trade_talks}
-                  disabled={working}
-                  onChange={function (e) {
-                    set('open_to_trade_talks', e.target.checked);
-                  }}
-                />
-                <span>
-                  <strong>Open to trade talks</strong>
-                  <span className="empty-note" style={{ display: 'block' }}>
-                    A label on your card, nothing more. It does not stop anyone
-                    proposing a trade to you.
-                  </span>
-                </span>
-              </label>
+              {/* UI test batch 74 (Dec 13, 2026; Lewis: "Get rid of 'Open to trade talks'"):
+                  the checkbox is gone; the saved value rides along unchanged. */}
             </div>
 
             <div className="page-actions">

@@ -16513,3 +16513,64 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
   align-items: center;
   font-weight: 600;
 }
+
+/* ============================================================================
+   SETTINGS v2 -- UI test batch 74, December 13, 2026 (Lewis picked option B v2:
+   a short menu, one page per setting, explanations behind info icons). The
+   menu is grouped lists of 52px rows; every sub-page uses the same rows.
+   ========================================================================= */
+.edfl-app .set-page { max-width: 640px; }
+.edfl-app .set-head { margin-bottom: 16px; }
+.edfl-app .set-head > h1 { margin: 0; }
+.edfl-app .set-group {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-2); margin: 24px 4px 8px;
+}
+.edfl-app .set-list {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: visible;
+}
+.edfl-app .set-item {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px;
+  border-top: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  width: 100%; box-sizing: border-box; background: none; font: inherit; text-align: left;
+}
+.edfl-app .set-list > .set-item:first-child { border-top: none; }
+.edfl-app a.set-item:hover, .edfl-app button.set-item:hover { background: var(--surface-2); }
+.edfl-app .set-list > .set-item:first-child { border-radius: 14px 14px 0 0; }
+.edfl-app .set-list > .set-item:last-child { border-radius: 0 0 14px 14px; }
+.edfl-app .set-list > .set-item:only-child { border-radius: 14px; }
+.edfl-app .set-item-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.edfl-app .set-item-label { font-size: 15px; font-weight: 500; color: var(--ink); }
+.edfl-app .set-item-sub { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.edfl-app .set-item-chev { flex: 0 0 auto; color: var(--ink-2); }
+.edfl-app .set-item-block { flex-direction: column; align-items: flex-start; }
+.edfl-app .set-feedback-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.edfl-app .set-team {
+  display: flex; align-items: center; gap: 14px; padding: 14px; margin: 8px 0 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  color: var(--ink); text-decoration: none;
+}
+.edfl-app .set-team:hover { background: var(--surface-2); }
+.edfl-app .set-team-disc { width: 52px; height: 52px; flex: 0 0 52px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); font-weight: 600; }
+.edfl-app .set-team-name { font-size: 17px; font-weight: 600; }
+.edfl-app .set-signout { margin: 28px 0 8px; }
+.edfl-app .set-radio { cursor: pointer; justify-content: space-between; }
+.edfl-app .set-radio-dot {
+  width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-strong); box-sizing: border-box; flex: 0 0 20px;
+}
+.edfl-app .set-radio.is-on .set-radio-dot { border: 6px solid var(--neon); }
+.edfl-app .set-row-check { display: flex; align-items: center; gap: 8px; }
+.edfl-app .set-row-check .ntf-channel-head { flex: 1 1 auto; min-width: 0; }
+.edfl-app .set-row-head { display: flex; align-items: center; gap: 8px; }
+.edfl-app .set-row-head .set-h3 { margin: 12px 0 6px; }
+.edfl-app .set-seg.edfl-themeswitch { background: var(--surface-2); border-color: var(--line); border-radius: 22px; padding: 3px; }
+.edfl-app .set-seg .edfl-themebtn { width: auto; min-width: 72px; height: 38px; padding: 0 14px; border-radius: 19px; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.edfl-app .set-seg .edfl-themebtn.is-on { background: var(--neon); color: var(--neon-ink); }
+.edfl-app .set-textarea { width: 100%; box-sizing: border-box; min-height: 96px; resize: vertical; }
+.edfl-app .set-logo { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.edfl-app .set-logo-big {
+  width: 128px; height: 128px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-strong); font-size: 28px; font-weight: 600;
+}
+.edfl-app .set-logo-actions .btn { cursor: pointer; }
+.edfl-app .set-list .dc-steps, .edfl-app .edfl-explain-body ol { padding-left: 18px; }

@@ -2,10 +2,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import ExplainButton from './ExplainButton';
 import { createConnectorKey, revokeConnectorKey } from '../app/data/actions';
 
 /**
- * CONNECT CLAUDE -- the connector-key section of /data. October 5, 2026.
+ * CONNECT AN AI -- /settings/ai since UI test batch 74 (December 13, 2026;
+ * Lewis: move it from Data Center, not duplicated there). It was the Connect
+ * Claude section of /data from October 5, 2026. Explanations sit behind info
+ * icons like the rest of Settings.
  *
  * WHAT IT DECIDES: nothing. The three-key limit, who may revoke what, and
  * every refusal sentence are the database's (create_my_api_key,
@@ -137,12 +141,15 @@ export default function ConnectorPanel({ keys, baseUrl, loadError, officerKeys, 
 
   return (
     <div className="dc-connector">
+      <div className="set-row-head edfl-explain-host">
+        <h3 className="set-h3">Your connector links</h3>
+        <ExplainButton label="What a connector does" title="What a connector does">
       <p>
         A connector lets Claude read the league directly, so you can ask things like{' '}
         <em>&quot;Which teams have the most cap room in 2027?&quot;</em>,{' '}
         <em>&quot;Compare every WR I could sign against what&apos;s on my roster&quot;</em> or{' '}
         <em>&quot;Who won the last auction tier and what did they pay?&quot;</em>. It reads the same
-        league-wide data as the downloads above, and it is read-only: Claude cannot sign, cut,
+        league-wide data as the Data Center downloads, and it is read-only: Claude cannot sign, cut,
         trade or bid for you.
       </p>
       <p className="ntf-fine">
@@ -151,7 +158,8 @@ export default function ConnectorPanel({ keys, baseUrl, loadError, officerKeys, 
         draft trade proposals, cash ledgers and owner contact details.
       </p>
 
-      <h3 className="set-h3">Your connector links</h3>
+        </ExplainButton>
+      </div>
       {loadError ? (
         <p className="ntf-error">Your connector keys could not be read: {loadError}</p>
       ) : mine.length ? (
@@ -205,8 +213,15 @@ export default function ConnectorPanel({ keys, baseUrl, loadError, officerKeys, 
 
       {msg ? <p className={msgOk ? 'ntf-msg ntf-msg-ok' : 'ntf-msg ntf-msg-bad'}>{msg}</p> : null}
 
-      <h3 className="set-h3">Add it to Claude</h3>
-      <ol className="dc-steps">
+      <h3 className="set-h3">Add it to your AI</h3>
+      <div className="set-list">
+        <div className="set-item edfl-explain-host">
+          <span className="set-item-main">
+            <span className="set-item-label">Claude</span>
+            <span className="set-item-sub">Web, desktop and phone apps, and Claude Code</span>
+          </span>
+          <ExplainButton label="How to add it to Claude" title="Add it to Claude">
+      <ol>
         <li>
           In Claude on the web or the desktop app, open <strong>Customize → Connectors</strong>,
           then <strong>+ Add → Add custom connector</strong>. (Free Claude accounts can add one
@@ -226,6 +241,30 @@ export default function ConnectorPanel({ keys, baseUrl, loadError, officerKeys, 
           <code className="ntf-mono">claude mcp add --transport http edfl &lt;your link&gt;</code>
         </li>
       </ol>
+          </ExplainButton>
+        </div>
+        <div className="set-item edfl-explain-host">
+          <span className="set-item-main">
+            <span className="set-item-label">ChatGPT</span>
+            <span className="set-item-sub">Developer mode, on the web (not yet tried with EDFL)</span>
+          </span>
+          <ExplainButton label="How to add it to ChatGPT" title="Add it to ChatGPT">
+            <ol>
+              <li>
+                On chatgpt.com, open <strong>Settings → Apps → Advanced settings</strong> and turn on{' '}
+                <strong>Developer mode</strong>. It needs a paid plan, and the menu names move often.
+              </li>
+              <li>
+                Back in <strong>Apps</strong>, choose <strong>Create app</strong>, name it{' '}
+                <strong>EDFL</strong>, paste your connector link as the MCP server URL and pick{' '}
+                <strong>No authentication</strong>.
+              </li>
+              <li>In a chat, add EDFL from the + menu under Developer mode, and ask away.</li>
+            </ol>
+            <p>Gemini and Grok&apos;s own apps do not take a link like this yet.</p>
+          </ExplainButton>
+        </div>
+      </div>
 
       {officerKeys || officerError ? (
         <>
