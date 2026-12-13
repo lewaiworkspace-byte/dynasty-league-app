@@ -45,5 +45,9 @@ One importer, two season lists from one source, and two 2026 numbers that are no
 - **The `/stats` season buttons are read** (`fetchStatSeasons()`, `league_config`), not a
   constant. The free agents dataset carries this season's production (`cur_*`) beside last
   season's; `stats_games` now defaults to the season in progress.
-- **The `/stats` year table sits in a `.table-scroll` box** (UI test batch 39, November 22, 2026):
-  it scrolls sideways on its own, so the page never does (SR-60). Do not take the wrapper off.
+- **`/stats` is PlayerRows that open to the stat line, not a table** (December 13, 2026, Lewis's
+  pick, Option C on the canvas "Fantasy Scoring page options"; the `.ledger` year table stacked
+  into unlabelled cards on a phone). "Rank by" chips carry every column the table could sort on,
+  the open row shows every stat column as a box, and the Excel export still writes all columns.
+  It draws 50 rows at a time and asks `withFaces()` only for the rows on screen: "All" for WR is
+  thousands of seasons. **Do not bring the wide table back for phones.**

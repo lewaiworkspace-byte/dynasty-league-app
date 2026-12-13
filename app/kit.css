@@ -16378,3 +16378,121 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 .edfl-app .edfl-tr-when { margin: 8px 0 0; font-size: 12px; color: var(--ink-2); }
 .edfl-app .edfl-tr-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .edfl-app .edfl-tr-acts .btn { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* =========================================================================
+   DECEMBER 13, 2026 -- FANTASY SCORING (/stats), OPTION C.
+   Lewis's pick on the canvas "Fantasy Scoring page options" ("rows that open
+   to the stat line"). The .ledger year table stacked into unlabelled cards on
+   a phone. Now a position bar, a season select, "Rank by" chips and one
+   PlayerRow per player-season that opens to its stat boxes. fs-* has one
+   consumer: app/stats/page.js. .edfl-pr-press is PlayerRow's onPress row.
+   ========================================================================= */
+.edfl-app .edfl-pr-press {
+  width: 100%;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.edfl-app .fs-page .subhead { margin-bottom: 4px; }
+.edfl-app .fs-about { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.edfl-app .fs-about summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neon);
+  cursor: pointer;
+}
+.edfl-app .fs-about p { margin: 0 0 8px; max-width: 640px; }
+.edfl-app .fs-controls { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; max-width: 640px; }
+.edfl-app .fs-seg {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.edfl-app .fs-seg-btn {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.edfl-app .fs-seg-btn:first-child { border-left: 0; }
+.edfl-app .fs-seg-btn.is-on { background: var(--neon); color: var(--neon-ink); font-weight: 700; }
+.edfl-app .fs-row { display: flex; gap: 8px; align-items: center; }
+.edfl-app .fs-select { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; margin: 0; }
+.edfl-app .fs-select select { flex: 1 1 auto; min-width: 0; min-height: 44px; }
+.edfl-app .fs-label { flex: none; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .fs-export {
+  flex: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.edfl-app .fs-export:disabled { opacity: 0.5; cursor: default; }
+.edfl-app .fs-rank { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.edfl-app .fs-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.edfl-app .fs-chips::-webkit-scrollbar { display: none; }
+.edfl-app .fs-chip {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+}
+.edfl-app .fs-chip::after { content: ''; position: absolute; inset: -4px 0; }
+.edfl-app .fs-chip.is-on { background: var(--surface-2); border-color: var(--ink-2); color: var(--ink); font-weight: 700; }
+.edfl-app .fs-count { margin: 0 2px 6px; font-size: 12px; color: var(--ink-2); }
+.edfl-app .fs-list { max-width: 640px; }
+.edfl-app .fs-list .rc-pts b { font-size: 16px; }
+.edfl-app .fs-open { flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; }
+.edfl-app .fs-boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.edfl-app .fs-box {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.edfl-app .fs-box span { font-size: 11px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edfl-app .fs-box b { font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.edfl-app .fs-links { display: flex; gap: 16px; }
+.edfl-app .fs-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--neon); }
+.edfl-app .fs-more { display: flex; justify-content: center; margin: 12px 0; }

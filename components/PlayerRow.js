@@ -27,6 +27,9 @@ import { RosterFace } from '../app/team/[teamId]/RosterList';
 //   action     buttons or a form for the row. Drawn UNDER the link, never in
 //              it: a button inside a link swallows its own click.
 //   rowClass   extra classes on the <li> (rc-ct-rookie, rc-ct-practice ...)
+//   onPress    (December 13, 2026, /stats) the row is a <button> that calls
+//              this instead of a link; `expanded` sets its aria-expanded. The
+//              page draws what opens in `action`. Wins over playerId.
 
 const POSITIONS = ['QB', 'RB', 'WR', 'TE', 'K'];
 const CT = { 'ct-rookie': 'rc-ct-rookie', 'ct-practice': 'rc-ct-practice' };
@@ -100,7 +103,16 @@ export default function PlayerRow(props) {
 
   return (
     <li className={cls}>
-      {props.playerId ? (
+      {props.onPress ? (
+        <button
+          type="button"
+          className="rc-rowlink edfl-pr-press"
+          aria-expanded={props.expanded ? true : false}
+          onClick={props.onPress}
+        >
+          {inner}
+        </button>
+      ) : props.playerId ? (
         <a className="rc-rowlink" href={'/player/' + props.playerId} aria-label={props.name}>
           {inner}
         </a>
