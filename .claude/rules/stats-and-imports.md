@@ -35,6 +35,12 @@ One importer, two season lists from one source, and two 2026 numbers that are no
   `other_points`, and `_ppg`) are computed in `edfl_game_fantasy_points` from the scoring
   settings -- **never a second copy of the rates in JS** -- and add up to `fantasy_points`
   exactly (a CHECK on the table). Fumbles sit in other: the data cannot split them by play.
+- **`/stats` reads one pre-built pack per position** (`edfl_stats_packs`, unpacked by
+  `lib/statsPack.js`), rebuilt by `edfl_build_stats_packs()` after every import and every full
+  totals refresh. History made "All" for WR four times the rows; paging them as row objects was
+  four times slower, the pack is not. **Do not go back to paging the view for the position read**;
+  it stays only as the fallback when no pack exists. A new column on the page needs adding to
+  the pack's column list in the database.
 - **The player sync never overwrites a `gsis_id` a row already has** — Sleeper has carried
   wrong ones; the crosswalk trigger fills what is missing.
 - **The league id is read from config, never hardcoded.**
