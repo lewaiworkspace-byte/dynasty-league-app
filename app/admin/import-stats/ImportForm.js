@@ -43,7 +43,11 @@ function SeasonButtons({ seasons, currentSeason }) {
 }
 
 export default function ImportForm(props) {
-  const seasons = Array.isArray(props.seasons) ? props.seasons : []
+  const all = Array.isArray(props.seasons) ? props.seasons : []
+  const history = Array.isArray(props.history) ? props.history : []
+  // Newest first, league seasons before history (December 13, 2026).
+  const seasons = all.filter((s) => history.indexOf(s) === -1).slice().reverse()
+  const historySeasons = history.slice().reverse()
   const currentSeason = props.currentSeason
   const [state, formAction] = useFormState(importSeasonAction, initialState)
 
@@ -73,6 +77,16 @@ export default function ImportForm(props) {
         ) : (
           <p className="empty-note">No completed season is available to import.</p>
         )}
+        {historySeasons.length > 0 && (
+          <>
+            <p className="empty-note" style={{ marginTop: '16px' }}>
+              History before the league&apos;s first season ({props.firstLeagueSeason}): stat lines
+              only. They show on the Fantasy Scoring pages and are never published. A player
+              who appears only here is kept out of the Players list, search and every league list.
+            </p>
+            <SeasonButtons seasons={historySeasons} currentSeason={currentSeason} />
+          </>
+        )}
       </form>
 
       {state.ok === false && (
@@ -83,7 +97,9 @@ export default function ImportForm(props) {
         <div className="assistant-box">
           <p>
             Season {state.results.season} imported
-            {state.results.inProgress ? ' (in progress, through week ' + state.results.throughWeek + ')' : ''}.
+            {state.results.inProgress ? ' (in progress, through week ' + state.results.throughWeek + ')' : ''}
+            {state.results.historical ? ' (history: never published)' : ''}
+            {typeof state.results.seconds === 'number' ? ' in ' + state.results.seconds + ' s' : ''}.
           </p>
           <p>Rows in source file: {state.results.csvRows.toLocaleString()}</p>
           <p>QB/RB/WR/TE/K rows: {state.results.trackedRows.toLocaleString()}</p>
@@ -91,7 +107,8 @@ export default function ImportForm(props) {
           <p>New players created: {state.results.playersCreated.toLocaleString()}</p>
           {state.results.createdPlayers && state.results.createdPlayers.length > 0 && (
             <p className="empty-note">
-              Created (no Sleeper player matched): {state.results.createdPlayers.join(', ')}
+              Created (no Sleeper player matched{state.results.historical ? '; kept out of league lists' : ''}):{' '}
+              {state.results.createdPlayers.join(', ')}
             </p>
           )}
           {state.results.matchedByName && state.results.matchedByName.length > 0 && (
@@ -129,11 +146,18 @@ export default function ImportForm(props) {
             </p>
           )}
 
+          {state.results.notRecorded && state.results.notRecorded.length > 0 && (
+            <p className="empty-note">
+              Not recorded in this season&apos;s file, stored as unknown (never as 0):{' '}
+              {state.results.notRecorded.join(', ')}
+            </p>
+          )}
+
           {Object.values(state.results.columnReport).includes('MISSING') && (
             <>
               <p className="form-error">
                 Some stat categories were not found in the source file and
-                imported as zero — report these so the mapping can be fixed:
+                were stored as unknown, not zero — report these so the mapping can be fixed:
               </p>
               <ul>
                 {Object.entries(state.results.columnReport)

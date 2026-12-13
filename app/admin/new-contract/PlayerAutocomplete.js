@@ -48,6 +48,8 @@ export default function PlayerAutocomplete({ onSelect, initialPlayer = null, dis
     const { data, error } = await supabase
       .from('players')
       .select('id, full_name, position, nfl_team, sleeper_player_id, status')
+      // A pre-league stats-only row (players.is_historical) is never signable.
+      .eq('is_historical', false)
       .ilike('full_name', `%${text.trim()}%`)
       .order('full_name', { ascending: true })
       .limit(10);
