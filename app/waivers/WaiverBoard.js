@@ -236,9 +236,15 @@ export default function WaiverBoard(props) {
               formatShortDateTime(nextRun.runs_at)}
           </p>
           <p className="mk-lead-foot">
-            Claims lock at the run. Priority is lowest points for &mdash; snapshotted when
-            the run fires, not now.
+            {nextRun.playoff
+              ? 'Claims lock at the run. Playoff priority is set for each playoff week from the bracket (RB 5.15(l)).'
+              : 'Claims lock at the run. Priority is lowest points for \u2014 snapshotted when the run fires, not now.'}
           </p>
+          {signedIn && nextRun.can_claim === false && (
+            <p className="mk-lead-foot">
+              {'Only the four teams playing in Week ' + nextRun.week_number + ' can claim players this week.'}
+            </p>
+          )}
         </div>
       )}
 
@@ -318,7 +324,7 @@ export default function WaiverBoard(props) {
                   </div>
                 </div>
 
-                {signedIn && (
+                {signedIn && w.can_claim !== false && (
                   <a
                     // NEON IS FOR THE NEW ACTION. A player already claimed gets
                     // the quiet bordered variant: the loud one belongs to the

@@ -313,6 +313,34 @@ export async function loadWaiverState() {
     return p ? p.full_name : 'Unknown Player';
   }
 
+  // WHO MAY CLAIM ON EACH RUN WEEK (Lew, Dec 13 2026: a team not playing in Week 17 may not
+  // claim). edfl_playoff_team_may_claim is the rule submit_waiver_claim itself applies; this
+  // only hides the button. One call per distinct run week on the wire (at most three).
+  const mayClaimByWeek = new Map();
+  if (me && nextRun) {
+    const weeks = unique(
+      wireRows.map(function (r) { return r.waiver_runs ? r.waiver_runs.week_number : nextRun.week_number; })
+        .concat([nextRun.week_number])
+    );
+    const answers = await Promise.all(
+      weeks.map(function (wk) {
+        return supabase.rpc('edfl_playoff_team_may_claim', {
+          p_team: me.team_id,
+          p_season: nextRun.season_year,
+          p_week: wk,
+        });
+      })
+    );
+    weeks.forEach(function (wk, i) {
+      // A failed read leaves the button showing; the database still refuses on submit.
+      mayClaimByWeek.set(wk, answers[i].error ? true : answers[i].data !== false);
+    });
+  }
+  function mayClaim(week) {
+    return mayClaimByWeek.has(week) ? mayClaimByWeek.get(week) : true;
+  }
+  if (priority && nextRun && !mayClaim(nextRun.week_number)) priority = null;
+
   const wire = wireRows.map(function (r) {
     return Object.assign(
       {
@@ -327,6 +355,7 @@ export async function loadWaiverState() {
         run_week: r.waiver_runs ? r.waiver_runs.week_number : null,
         runs_at: r.waiver_runs ? r.waiver_runs.runs_at : null,
         later_run: r.run_id !== nextRun.id,
+        can_claim: mayClaim(r.waiver_runs ? r.waiver_runs.week_number : nextRun.week_number),
       },
       playerFields(players.byId.get(r.player_id))
     );
@@ -393,7 +422,13 @@ export async function loadWaiverState() {
       signedIn: Boolean(me),
       teamId: me ? me.team_id : null,
       nextRun: nextRun
-        ? { id: nextRun.id, week_number: nextRun.week_number, runs_at: nextRun.runs_at }
+        ? {
+            id: nextRun.id,
+            week_number: nextRun.week_number,
+            runs_at: nextRun.runs_at,
+            playoff: nextRun.priority_basis === 'playoff_fixed',
+            can_claim: mayClaim(nextRun.week_number),
+          }
         : null,
       priority: priority,
       wire: wire,

@@ -41,3 +41,9 @@ The wire shows what the run will do.
   contract", never "waived by". Playoff runs are daily: the wire also lists pending placements of
   later scheduled playoff runs, each with its own run; My claims stays on the next run because
   `reorder_waiver_claims` orders one run at a time.
+- **Week 17 claims are for the four teams still playing (Lew, Dec 13 2026).** The rule is
+  `edfl_playoff_team_may_claim(team, season, week)`, applied by `submit_waiver_claim` and by
+  `edfl_players_rows_v3`'s `action`. The wire page asks the same function per run week only to
+  hide "Place a claim" and the priority chip; never re-derive it from the bracket in JS. Playoff
+  contract cash is per week from `edfl_unsigned_claim_terms` (`weekly_cash`, `cash_by_week`),
+  never a constant.
