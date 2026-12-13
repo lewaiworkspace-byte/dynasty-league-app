@@ -265,6 +265,7 @@ export default function StatsPage() {
               owner={owners ? owners.get(r.player_id) || null : undefined}
               detail={details[r.player_id]}
               multiSeason={multiSeason}
+              current={cal ? cal.current : null}
               open={open === r.player_id}
               onToggle={() => setOpen(open === r.player_id ? null : r.player_id)}
               pos={pos}
@@ -368,7 +369,10 @@ function BoardRow(props) {
   const r = props.row
   const d = props.detail
   const owner = props.owner
-  const team = owner ? owner : r.is_historical ? 'Retired' : owner === undefined ? '' : 'Free agent'
+  // No active contract: Free agent if he is on an NFL roster, Retired if he
+  // is a historical player or has no stats in the last two seasons.
+  const retired = r.is_historical || (props.multiSeason && props.current && r.last_season < props.current - 1)
+  const team = owner ? owner : owner === undefined ? '' : d && d.nfl ? 'Free agent' : retired ? 'Retired' : ''
   const years = props.multiSeason && r.first_season
     ? (r.first_season === r.last_season ? String(r.first_season) : r.first_season + '–' + r.last_season)
     : null
