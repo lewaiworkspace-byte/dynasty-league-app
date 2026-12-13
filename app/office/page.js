@@ -50,13 +50,13 @@ export default async function LeagueOfficePage() {
 
   const teamId = viewer.owner && viewer.owner.team_id ? viewer.owner.team_id : null;
 
+  // UI test batch 74 (December 13, 2026; Lewis): the three manuals, App Feedback
+  // and "Add EDFL to your phone" moved to Settings (Help and feedback; Add EDFL
+  // to your home screen). They stay in the "Every page" index below.
   const tiles = [
     { href: '/calendar', label: 'Calendar' },
     { href: '/values', label: 'Player Value Chart' },
     { href: '/stats', label: 'Statistics', note: 'Fantasy scoring, every player' },
-    { href: '/library/rule-book', label: 'League Rule Book' },
-    { href: '/library/how-to', label: 'App User Guide' },
-    { href: '/library/technical-manual', label: 'App Technical Manual' },
     { href: '/injury-report', label: 'Injury Report' },
     { href: '/league-finances', label: 'League Financials' },
     { label: 'League Dues', note: 'Coming soon' },
@@ -68,8 +68,6 @@ export default async function LeagueOfficePage() {
     { label: 'Playoff Preview', note: 'Coming soon' },
     { label: 'Rule Change Proposals', note: 'Coming soon' },
     { label: 'EDFL Hall of Fame', note: 'Coming soon' },
-    { label: 'App Feedback', note: 'Coming soon · feedback on a manual is on its Library page' },
-    { href: '/install', label: 'Add EDFL to your phone' },
   ];
 
   const groups = siteIndex(teamId);

@@ -1,166 +1,115 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
-import { formatShortDateTime } from '../../lib/formatDate';
+import { getAuthUser } from '../../lib/authUser';
+import { getCurrentTeamOwner } from '../../lib/getCurrentTeamOwner';
 import Breadcrumbs from '../../components/Breadcrumbs';
-import NotificationPrefsForm from '../../components/NotificationPrefsForm';
-import ExplainButton from '../../components/ExplainButton';
-import AutoIrForm from '../../components/AutoIrForm';
-import OwnerInfoPanel from '../../components/OwnerInfoPanel';
-import ThemeToggle from '../../components/ThemeToggle';
+import TeamDisc from '../../components/TeamDisc';
 import SignOutButton from '../../components/SignOutButton';
 
 export const revalidate = 0;
 export const metadata = { title: 'Settings' };
 
-// OCTOBER 17, 2026 (UI test batch 1): "SETTINGS", OPENED FROM THE GEAR IN THE
-// TOP BAR. Lewis, October 12: the gear "will link to a settings page that
-// owners can set notifications, update their contact information, and chose
-// automated options like auto moving players on and off IR" -- which is this
-// page's three sections, under the new name. The APPEARANCE switch (light /
-// dark) joined it, having left the app bar: the theme follows the phone
-// (October 10) and the switch is the override. The Commissioner Portal pill
-// sat here too until October 19 (UI test batch 3), when Lewis put it in the
-// top bar and only there (components/AppBar.js).
-
 /**
- * OWNER SETTINGS -- /settings. October 4, 2026.
+ * SETTINGS -- the menu. UI test batch 74, December 13, 2026.
  *
- * One page for the three things an owner sets for himself (commissioner
- * request, October 4 2026): automatic IR moves, how he is notified, and his
- * contact card. Menu: MY TEAM -> Owner Settings. /notifications forwards here.
+ * Lewis: "The entire Settings page needs a revamp ... Hide all the explanations
+ * behind info icons." He picked option B and iterated it to "B v2" on the
+ * options canvas (December 13): a team card, then three short groups, each row
+ * opening its own page under /settings, then Sign out.
  *
- * EVERYTHING ON THE PAGE IS THE SIGNED-IN OWNER'S OWN, and each read says so
- * in the database, not here:
- *   my_roster_prefs()        reads auth.uid(); his automation switches and
- *                            his team's last ten automatic moves
- *   my_notification_prefs()  reads auth.uid(); his channels and last notices
- *   owner_directory()        the league directory -- this page keeps only the
- *                            row flagged is_self, and OwnerInfoPanel's default
- *                            editScope ('self') is what lets him edit it
+ *   team card            -> /settings/logo        (his logo, preloaded)
+ *   Your team            Notifications, Roster automation, Contact card
+ *   The app              Start page, Appearance, Devices and sign-in,
+ *                        Add EDFL to your home screen (/install)
+ *   More                 Connect an AI (moved from Data Center),
+ *                        Help and feedback (moved from League Office)
  *
- * The three sections fail separately: a failed read draws its own message in
- * its own section and leaves the other two working. None of them falls back
- * to a default that would look like a real setting.
- *
- * Timestamps are formatted HERE, in Eastern (lib/formatDate.js), and handed to
- * the client forms as labels; neither form formats a date.
+ * Notifications is first (Lewis). This page reads only what its rows print:
+ * the owner's team (name, abbrev) and his start page. Each sub-page reads its
+ * own data and fails on its own. Before batch 74 this was one long page of
+ * five sections (October 4 - December 13, 2026).
  */
+const START_LABELS = { league: 'League', team: 'Team', matchups: 'Matchups', players: 'Players' };
+
+function Row({ href, label, sub, external }) {
+  return (
+    <a className="set-item set-item-link" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+      <span className="set-item-main">
+        <span className="set-item-label">{label}</span>
+        {sub ? <span className="set-item-sub">{sub}</span> : null}
+      </span>
+      <svg className="set-item-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 3.5L10.5 8 6 12.5" />
+      </svg>
+    </a>
+  );
+}
+
 export default async function SettingsPage() {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) redirect('/login?next=' + encodeURIComponent('/settings'));
 
-  const [rosterRes, notifyRes, dirRes] = await Promise.all([
-    supabase.rpc('my_roster_prefs'),
-    supabase.rpc('my_notification_prefs'),
-    supabase.rpc('owner_directory'),
+  const owner = await getCurrentTeamOwner();
+  const supabase = await createSupabaseServerClient();
+  const [teamRes, startRes] = await Promise.all([
+    owner && owner.team_id
+      ? supabase.from('teams').select('name, abbrev').eq('id', owner.team_id).maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
+    owner ? supabase.rpc('my_start_page') : Promise.resolve({ data: null, error: null }),
   ]);
-
-  const rosterPrefs = rosterRes.data;
-  const notifyPrefs = notifyRes.data;
-
-  if (!rosterRes.error && !notifyRes.error && !rosterPrefs && !notifyPrefs) {
-    return (
-      <main className="page">
-        <Breadcrumbs trail={[{ label: 'Settings' }]} />
-        <h1>Settings</h1>
-        <p>Your login is not linked to a team, so there is nothing to set.</p>
-        <section id="signout" className="set-section">
-          <h2 className="section-heading">Sign out</h2>
-          <SignOutButton />
-        </section>
-      </main>
-    );
-  }
-
-  const autoRecent = ((rosterPrefs && rosterPrefs.recent) || []).map(function (r) {
-    return Object.assign({}, r, { createdLabel: formatShortDateTime(r.created_at) });
-  });
-  const notifyRecent = ((notifyPrefs && notifyPrefs.recent) || []).map(function (r) {
-    return Object.assign({}, r, {
-      createdLabel: formatShortDateTime(r.created_at),
-      sentLabel: r.sent_at ? formatShortDateTime(r.sent_at) : null,
-    });
-  });
-  const selfRows = (dirRes.data || []).filter(function (r) {
-    return r.is_self;
-  });
+  const team = teamRes.data;
+  const start = typeof startRes.data === 'string' ? START_LABELS[startRes.data] : null;
 
   return (
-    <main className="page ntf-page set-page">
+    <main className="page set-page set-menu">
       <Breadcrumbs trail={[{ label: 'Settings' }]} />
-      <div className="eyebrow">My team</div>
       <h1>Settings</h1>
-      <p className="subhead">
-        How the app looks, automatic IR moves, how you are warned about fines and poaching, and the
-        contact card the league sees.
-      </p>
 
-      <nav className="set-nav" aria-label="Settings sections">
-        <a href="#appearance">Appearance</a>
-        <a href="#roster">Roster automation</a>
-        <a href="#notifications">Notifications</a>
-        <a href="#contact">Contact info</a>
-        <a href="#signout">Sign out</a>
-      </nav>
+      {team ? (
+        <a className="set-team" href="/settings/logo">
+          <TeamDisc abbrev={team.abbrev} className="set-team-disc" />
+          <span className="set-item-main">
+            <span className="set-team-name">{team.name}</span>
+            <span className="set-item-sub">Change team logo</span>
+          </span>
+          <svg className="set-item-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M6 3.5L10.5 8 6 12.5" />
+          </svg>
+        </a>
+      ) : (
+        <p className="empty-note">Your login is not linked to a team, so only the app settings are here.</p>
+      )}
 
-      <section id="appearance" className="set-section">
-        <h2 className="section-heading">Appearance</h2>
-        <p className="empty-note">
-          The app follows your phone&rsquo;s light or dark setting. Pick one here to override it; your
-          choice is kept on this device.
-        </p>
-        <ThemeToggle />
-      </section>
+      {owner ? (
+        <>
+          <h2 className="set-group">Your team</h2>
+          <div className="set-list">
+            <Row href="/settings/notifications" label="Notifications" sub="Email, Discord and phone" />
+            <Row href="/settings/roster" label="Roster automation" sub="Automatic IR moves" />
+            <Row href="/settings/contact" label="Contact card" sub="What the league sees, and your time zone" />
+          </div>
+        </>
+      ) : null}
 
-      <section id="roster" className="set-section">
-        <h2 className="section-heading">Roster automation</h2>
-        {rosterRes.error ? (
-          <p className="ntf-error">Your roster automation settings could not be read: {rosterRes.error.message}</p>
-        ) : (
-          <AutoIrForm initial={rosterPrefs} recent={autoRecent} />
-        )}
-      </section>
+      <h2 className="set-group">The app</h2>
+      <div className="set-list">
+        {owner ? <Row href="/settings/start" label="Start page" sub={start || 'League'} /> : null}
+        <Row href="/settings/appearance" label="Appearance" sub="Auto, Light or Dark" />
+        <Row href="/settings/devices" label="Devices and sign-in" sub="Phone alerts and signing out" />
+        <Row href="/install" label="Add EDFL to your home screen" sub="Open it like an app" />
+      </div>
 
-      <section id="notifications" className="set-section">
-        {/* UI test batch 70 (December 13, 2026; Lewis: "This has too much explanation"):
-            the prose that stood here moved behind info icons in NotificationPrefsForm; the
-            general lines are behind the one beside this heading. */}
-        <div className="edfl-explain-h edfl-explain-host">
-          <h2 className="section-heading">Notifications</h2>
-          <ExplainButton label="About notifications" title="About notifications">
-            <ul>
-              <li>
-                Every message says what is wrong, how to fix it, the deadline and the fine, with the amounts
-                taken from the league&apos;s rules at the moment it is sent.
-              </li>
-              <li>A warning that could not be delivered within six hours is dropped rather than sent late.</li>
-              <li>Tick a box to get that notice that way. Tap a column&apos;s name to tick or untick the whole column.</li>
-              <li>Send me a test goes to every channel you have saved.</li>
-            </ul>
-          </ExplainButton>
-        </div>
-        {notifyRes.error ? (
-          <p className="ntf-error">Your notification settings could not be read: {notifyRes.error.message}</p>
-        ) : (
-          <NotificationPrefsForm initial={notifyPrefs} recent={notifyRecent} />
-        )}
-      </section>
-
-      <section id="contact" className="set-section">
-        <h2 className="section-heading">Contact info</h2>
-        <OwnerInfoPanel rows={selfRows} loadError={dirRes.error ? dirRes.error.message : null} />
-      </section>
+      <h2 className="set-group">More</h2>
+      <div className="set-list">
+        {owner ? <Row href="/settings/ai" label="Connect an AI" sub="Claude or ChatGPT reads the league" /> : null}
+        <Row href="/settings/help" label="Help and feedback" sub="Guides, the Rule Book, tell us what to fix" />
+      </div>
 
       {/* UI test batch 38 (November 22, 2026): the team logo in the top bar
-          opens this page, so Sign out lives here now (it was the logo's
-          pop-up from batch 17). SignOutButton's path is unchanged. */}
-      <section id="signout" className="set-section">
-        <h2 className="section-heading">Sign out</h2>
+          opens this page, so Sign out lives here. SignOutButton is unchanged. */}
+      <div className="set-signout">
         <SignOutButton />
-      </section>
+      </div>
     </main>
   );
 }

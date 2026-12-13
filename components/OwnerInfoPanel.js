@@ -284,7 +284,7 @@ export default function OwnerInfoPanel(props) {
 
       {editScope === 'none' && self && (
         <p className="empty-note oi-intro">
-          To change your own card, go to <a href="/settings#contact">Settings</a>.
+          To change your own card, go to <a href="/settings/contact">Settings</a>.
         </p>
       )}
 
@@ -387,9 +387,7 @@ export default function OwnerInfoPanel(props) {
               {r.bio && <p className="oi-bio">{r.bio}</p>}
 
               <div className="oi-card-foot">
-                <span className={r.open_to_trade_talks ? 'oi-trade-open' : 'oi-trade-shut'}>
-                  {r.open_to_trade_talks ? 'Open to trade talks' : 'Not taking trade offers'}
-                </span>
+                <span />
                 {r.viewer_can_edit && (editScope === 'all' || (editScope === 'self' && r.is_self)) && (
                   <button
                     type="button"

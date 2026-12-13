@@ -1,11 +1,7 @@
 import { redirect } from 'next/navigation';
-import { headers } from 'next/headers';
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
-import { getCurrentTeamOwner, isCommissionerOrCo } from '../../lib/getCurrentTeamOwner';
 import { DATASETS, POSITIONS, loadContext, UNITS_NOTE } from '../../lib/dataExports';
-import { formatShortDateTime } from '../../lib/formatDate';
 import Breadcrumbs from '../../components/Breadcrumbs';
-import ConnectorPanel from '../../components/ConnectorPanel';
 
 export const revalidate = 0;
 export const metadata = { title: 'Data Center' };
@@ -23,9 +19,8 @@ export const metadata = { title: 'Data Center' };
  * The datasets, their filters and their wording are lib/dataExports.js's.
  *
  * Gate: the middleware, plus this page's own redirect (belt and braces).
- * Any logged-in owner. The officers' list of every key in the league is
- * drawn for an officer only, and officer_api_keys() refuses anyone else
- * itself -- the check here decides what is DRAWN, not what is permitted.
+ * Any logged-in owner. Connector keys moved to /settings/ai in UI test
+ * batch 74 (December 13, 2026).
  */
 
 function seasonOptions(ctx) {
@@ -108,7 +103,6 @@ function DatasetCard({ ds, ctx }) {
 }
 
 export default async function DataCenterPage() {
-  const me = await getCurrentTeamOwner();
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -123,25 +117,6 @@ export default async function DataCenterPage() {
     ctxError = e && e.message ? e.message : String(e);
   }
 
-  const officer = isCommissionerOrCo(me);
-  const [keysRes, officerRes] = await Promise.all([
-    me ? supabase.rpc('my_api_keys') : Promise.resolve({ data: [], error: null }),
-    officer ? supabase.rpc('officer_api_keys') : Promise.resolve(null),
-  ]);
-
-  function labelled(rows) {
-    return (rows || []).map(function (k) {
-      return Object.assign({}, k, {
-        createdLabel: formatShortDateTime(k.created_at),
-        lastUsedLabel: k.last_used_at ? formatShortDateTime(k.last_used_at) : null,
-      });
-    });
-  }
-
-  const h = headers();
-  const host = h.get('x-forwarded-host') || h.get('host') || 'dynasty-league-app-gold.vercel.app';
-  const proto = h.get('x-forwarded-proto') || (host.indexOf('localhost') === 0 ? 'http' : 'https');
-  const baseUrl = proto + '://' + host;
 
   const groups = [];
   DATASETS.forEach(function (d) {
@@ -161,14 +136,12 @@ export default async function DataCenterPage() {
       <div className="eyebrow">League</div>
       <h1>Data Center</h1>
       <p className="subhead">
-        Download league data as CSV, Excel or a Markdown file written for Claude -- or connect Claude to
-        the league directly.
+        Download league data as CSV, Excel or a Markdown file written for Claude.
       </p>
 
       <nav className="set-nav" aria-label="Data Center sections">
         <a href="#briefing">Briefing pack</a>
         <a href="#downloads">Downloads</a>
-        <a href="#claude">Connect Claude</a>
       </nav>
 
       <section id="briefing" className="set-section">
@@ -207,20 +180,11 @@ export default async function DataCenterPage() {
         )}
       </section>
 
-      <section id="claude" className="set-section">
-        <h2 className="section-heading">Connect Claude</h2>
-        {me ? (
-          <ConnectorPanel
-            keys={labelled(keysRes.data)}
-            baseUrl={baseUrl}
-            loadError={keysRes.error ? keysRes.error.message : null}
-            officerKeys={officerRes && !officerRes.error ? labelled(officerRes.data) : null}
-            officerError={officerRes && officerRes.error ? officerRes.error.message : null}
-          />
-        ) : (
-          <p>Your login is not linked to a team, so it cannot hold a connector link.</p>
-        )}
-      </section>
+      {/* UI test batch 74 (December 13, 2026; Lewis: "Move it from Data Center"):
+          Connect Claude is now Settings > Connect an AI, and only there. */}
+      <p className="empty-note">
+        To let Claude or ChatGPT read the league, go to <a href="/settings/ai">Settings › Connect an AI</a>.
+      </p>
     </main>
   );
 }

@@ -1,17 +1,19 @@
 import { redirect } from 'next/navigation';
+import { createSupabaseServerClient } from '../lib/supabaseServerClient';
 
 // Nothing is rendered here. Kept dynamic so the redirect is never cached.
 export const revalidate = 0;
 
 /**
  * THE FRONT DOOR -- commissioner ruling R-8, phase 2C; changed by Lewis on
- * November 22, 2026 (UI test batch 42).
+ * November 22, 2026 (UI test batch 42) and again on December 13, 2026 (UI test
+ * batch 74).
  *
- * `/` REDIRECTS EVERY SIGNED-IN LOGIN TO /matchups. There is no index page.
- * Until batch 42 it sent a linked owner to his own Team HQ and anyone else to
- * /league; Lewis: the design put "too much emphasis on the Team Page, it isn't
- * that important", and he chose Matchups as Home. An owner, an owner with no
- * team_owners row and the read-only observer all land there.
+ * `/` SENDS EACH SIGNED-IN LOGIN TO HIS OWN START PAGE. Lewis, December 13:
+ * each owner sets his own opening page, saved on his account, and League is the
+ * default. my_start_page() reads auth.uid() and answers league | team |
+ * matchups | players ('league' for anyone who has not chosen, the observer
+ * included). It was /matchups for everyone from batch 42 to batch 74.
  *
  * middleware.js makes this same redirect before the page is reached (so the app
  * shell is never built for `/`). This file is the fallback and must say the
@@ -20,9 +22,19 @@ export const revalidate = 0;
  * SIGNED OUT NEVER REACHES HERE: the middleware sends every gated path to
  * /login first.
  *
- * redirect() THROWS. It must not be wrapped in a try/catch, and nothing may
- * follow it in this function.
+ * redirect() THROWS. It must not be wrapped in a try/catch, so the read is
+ * finished first and the redirect is the last statement.
  */
+const START_PAGES = { league: '/league', team: '/owner', matchups: '/matchups', players: '/players' };
+
 export default async function HomePage() {
-  redirect('/matchups');
+  let start = 'league';
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data } = await supabase.rpc('my_start_page');
+    if (typeof data === 'string' && START_PAGES[data]) start = data;
+  } catch (e) {
+    start = 'league';
+  }
+  redirect(START_PAGES[start]);
 }

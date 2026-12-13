@@ -195,7 +195,7 @@ export default function ComplianceAlert({ alert, failed, open }) {
         ) : null}
         <p className="ntf-strip-note">
           Fines are collected the following Tuesday at 4:00 PM ET from Owner Cash (Rule Book 6.7).{' '}
-          <a href="/settings#notifications">Choose how else you are warned</a>.
+          <a href="/settings/notifications">Choose how else you are warned</a>.
         </p>
       </details>
     </div>

@@ -13,5 +13,5 @@ export const revalidate = 0;
  * Server Actions from there, and moving them would touch a file for nothing.
  */
 export default function NotificationsMoved() {
-  redirect('/settings#notifications');
+  redirect('/settings/notifications');
 }

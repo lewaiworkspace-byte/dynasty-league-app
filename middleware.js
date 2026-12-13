@@ -100,9 +100,15 @@ import { AUTH_UID_HEADER, NO_USER } from './lib/authHeader'
  *    redirects, but reaching it built the whole app shell first. Home is the
  *    Matchups tab for every signed-in login since UI test batch 42 (Lewis,
  *    November 22, 2026: the Team page "isn't that important"); it was the
- *    owner's own Team page before. app/page.js holds the same rule as the
- *    fallback. Change the two together.
+ *    owner's own Team page before. Since UI test batch 74 (December 13, 2026)
+ *    each owner picks his own start page in Settings, saved on his account
+ *    (my_start_page(); League when he has not chosen). app/page.js holds the
+ *    same rule as the fallback. Change the two together.
  */
+
+// Where '/' sends a signed-in visitor, by my_start_page() (batch 74). app/page.js
+// and app/settings/start keep the same four.
+const START_PAGES = { league: '/league', team: '/owner', matchups: '/matchups', players: '/players' }
 
 const PUBLIC_PREFIXES = ['/login', '/auth/callback', '/api/cron', '/install', '/api/mcp']
 
@@ -192,8 +198,19 @@ export async function middleware(request) {
 
   // "/" renders nothing; send the visitor on from here (see the header, item 3).
   if (user && pathname === '/') {
+    // UI test batch 74 (December 13, 2026; Lewis: each owner picks his own
+    // start page, saved on his account, League by default). my_start_page()
+    // reads auth.uid() and answers league | team | matchups | players; any
+    // failure falls back to the default rather than blocking the front door.
+    let start = 'league'
+    try {
+      const { data } = await supabase.rpc('my_start_page')
+      if (typeof data === 'string' && START_PAGES[data]) start = data
+    } catch (e) {
+      start = 'league'
+    }
     const dest = request.nextUrl.clone()
-    dest.pathname = '/matchups'
+    dest.pathname = START_PAGES[start]
     dest.search = ''
     return withCookies(NextResponse.redirect(dest), response)
   }
