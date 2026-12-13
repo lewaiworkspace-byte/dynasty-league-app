@@ -28,7 +28,9 @@ import {
  *                        is not set up shows its boxes disabled and its header
  *                        links to the line above that sets it up. Tapping a
  *                        header ticks or unticks the whole column.
- *   Public callout       the #league-office switch, then Save / Send me a test
+ *   Then Save / Send me a test. The #league-office callout switch is gone
+ *                        (Lew, Dec 13 2026: the feature is removed); the save
+ *                        always sends it off.
  * Every explanation is behind the app's one info icon (ExplainButton). Each
  * grid ROW is the card's host (the card opens under the row it explains, full
  * row width); the whole grid as host opened cards below the grid, off screen.
@@ -203,7 +205,6 @@ export default function NotificationPrefsForm({ initial, recent }) {
   const [editEmail, setEditEmail] = useState(false);
   const [discordUserId, setDiscordUserId] = useState(p.discord_user_id || '');
   const [editDiscord, setEditDiscord] = useState(false);
-  const [publicEnabled, setPublicEnabled] = useState(Boolean(p.discord_public_enabled));
   const [devices, setDevices] = useState(Array.isArray(p.push_devices) ? p.push_devices : []);
   const [device, setDevice] = useState({ state: 'unknown' });
 
@@ -272,7 +273,7 @@ export default function NotificationPrefsForm({ initial, recent }) {
       grid: grid,
       emailOverride: emailOverride,
       discordUserId: discordUserId,
-      discordPublicEnabled: publicEnabled,
+      discordPublicEnabled: false,
     });
     setBusy(false);
     if (!res || !res.ok) {
@@ -623,25 +624,6 @@ export default function NotificationPrefsForm({ initial, recent }) {
               </div>
             );
           })}
-        </div>
-
-        <div className="ntf-switch-row edfl-explain-host">
-          <label className="ntf-switch">
-            <input
-              type="checkbox"
-              role="switch"
-              checked={publicEnabled}
-              onChange={function (e) {
-                setPublicEnabled(e.target.checked);
-              }}
-            />
-            <span>Name my team in #league-office when I&rsquo;m out of compliance</span>
-          </label>
-          <Info label="About the #league-office callout" title="#league-office callout">
-            Robo Goodell names your team in front of the league: 24 hours before the weekly check, and right after a
-            failed one. No dollar figures, but everybody will know. Compliance only: Dianna announces every poach
-            window in #insider-threat for the whole league anyway.
-          </Info>
         </div>
 
         <div className="ntf-actions">
