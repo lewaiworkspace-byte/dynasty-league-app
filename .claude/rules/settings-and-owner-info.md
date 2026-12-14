@@ -15,6 +15,9 @@ paths:
   - "components/StartPageForm.js"
   - "components/TeamLogoForm.js"
   - "components/FeedbackForm.js"
+  - "components/AskEdflBox.js"
+  - "lib/askEdfl.js"
+  - "lib/askCitations.js"
   - "components/ConnectorPanel.js"
   - "components/SignOutEverywhereButton.js"
 ---
@@ -64,6 +67,16 @@ The owner's settings page, compliance notices, automatic IR, and owner cards.
   lights the team logo, not the League logo. **Help and
   feedback** (the manuals + `submit_app_feedback`, officers read `officer_app_feedback()`) moved off League
   Office's tiles; they stay in its "Every page" index.
+- **Ask EDFL heads Help and feedback** (Lewis, December 14, 2026: "Add the AI powered search function to
+  the help and feedback page"; "Use Haiku for the model"). `lib/askEdfl.js` sends the question to
+  `claude-haiku-5-5` with the Rule Book and the How-To (verbatim `content/library/` files) as a cached system
+  prompt; `lib/askCitations.js` turns "[RB 5.17]"/"[HT 3.2]" into Library anchors. **It reads no league data
+  and writes nothing**; giving it league data is a new design, not a tweak. **The Technical Manual stays out**:
+  adding it pushes the prompt past Haiku's 100K-token price step. **The box is drawn only when
+  `ANTHROPIC_API_KEY` is set in Vercel** — removing the key is the off switch; the spending cap lives on the key's
+  Console workspace, not here (the per-login hourly limit is per server instance and is not a budget).
+  `next.config.js` traces `content/library/*.md` for `/settings/help`; remove it and the box answers "the
+  manuals could not be read" after a green deploy.
 - **"Open to trade talks" is gone from the card and the Edit form** (Lewis, December 13); the column and
   the save parameter remain and the saved value rides along unchanged.
 - **`components/ComplianceAlert.js` reads a NEW shape from `my_compliance_alert()`**:

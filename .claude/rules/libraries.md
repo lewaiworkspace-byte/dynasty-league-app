@@ -37,7 +37,7 @@ them rather than each picking a number) · `statsImport.js` (the one nflverse im
 `/api/mcp`) · `dataFormats.js` (CSV/XLSX/Markdown and the briefing pack) · `dataMcp.js` (the
 connector's tools) · `sleeperProjections.js` (the projections
 pull and its filter — a player with only an ADP is not a projection) · `playerHeadshot.js`
-(the Sleeper CDN URL and the initials fallback) · `library.js` (the only markdown renderer; reads `content/library/`) ·
+(the Sleeper CDN URL and the initials fallback) · `library.js` (the only markdown renderer; reads `content/library/`) · `askEdfl.js` (the only Claude API call: Ask EDFL, Haiku over the Rule Book and the How-To) · `askCitations.js` (its citation links) ·
 `waiverPriority.js` (which run's order a page shows, and that run's arguments; the wire and
 Team HQ both call it) · `playerFaces.js` (`withFaces()`: Sleeper ids for a list's player rows, one filtered read, fails open)
 

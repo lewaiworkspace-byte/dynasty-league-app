@@ -4,6 +4,7 @@ import { getAuthUser } from '../../../lib/authUser';
 import { getCurrentTeamOwner, isCommissionerOrCo } from '../../../lib/getCurrentTeamOwner';
 import { formatShortDateTime } from '../../../lib/formatDate';
 import FeedbackForm from '../../../components/FeedbackForm';
+import AskEdflBox from '../../../components/AskEdflBox';
 import SettingsHead from '../SettingsHead';
 
 export const revalidate = 0;
@@ -14,6 +15,11 @@ export const metadata = { title: 'Help and feedback · Settings' };
  * feedback here from League Office: the three manuals (still listed in League
  * Office's "Every page" index) and App Feedback, which was a "Coming soon" tile
  * there. Officers see the last 50 notes (officer_app_feedback()).
+ *
+ * December 14, 2026 (Lewis: "Add the AI powered search function to the help
+ * and feedback page"): Ask EDFL heads the page, components/AskEdflBox.js and
+ * lib/askEdfl.js (Claude Haiku over the Rule Book and the How-To). The box is
+ * drawn only when ANTHROPIC_API_KEY is set in Vercel, so the switch is the key.
  */
 export default async function HelpSettingsPage() {
   const user = await getAuthUser();
@@ -36,6 +42,7 @@ export default async function HelpSettingsPage() {
   return (
     <main className="page set-page">
       <SettingsHead title="Help and feedback" />
+      {process.env.ANTHROPIC_API_KEY ? <AskEdflBox /> : null}
       <div className="set-list">
         {docs.map(function (d) {
           return (

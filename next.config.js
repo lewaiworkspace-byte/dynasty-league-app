@@ -44,6 +44,9 @@ const nextConfig = {
       '/library/[doc]': ['./content/library/**/*'],
       '/library/[doc]/download/[format]': ['./content/library/**/*'],
       '/library/figures/[name]': ['./content/library/**/*'],
+      // Ask EDFL (December 14, 2026): the Help page's Server Action reads the
+      // Rule Book and the How-To through lib/askEdfl.js.
+      '/settings/help': ['./content/library/*.md'],
     },
   },
   async headers() {
