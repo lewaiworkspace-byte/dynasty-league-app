@@ -20,6 +20,8 @@ import {
   fantasyRankKeys,
   statRankKeys,
   pickValue,
+  isRate,
+  rateVolume,
   pickLabel,
   formatPick,
   samePick,
@@ -128,6 +130,11 @@ export default function StatsPage() {
       const floor = Math.max(1, Math.ceil(most / 4))
       rows = rows.filter((r) => Number(r.games) >= floor)
     }
+    if (isRate(rank.key)) {
+      const most = rows.reduce((m, r) => Math.max(m, rateVolume(r, rank.key) || 0), 0)
+      const floor = Math.max(1, Math.ceil(most / 4))
+      rows = rows.filter((r) => (rateVolume(r, rank.key) || 0) >= floor)
+    }
     const sign = desc ? -1 : 1
     return rows
       .map((r) => ({ row: r, v: pickValue(r, rank) }))
@@ -185,7 +192,12 @@ export default function StatsPage() {
           .map((k) => ({ key: k, label: STATS[k].label }))
       )
     const name = 'EDFL_stats_' + pos + '_' + frameLabel(frame, cal).replace(/[^A-Za-z0-9]+/g, '_') + '.xlsx'
-    exportRowsToExcel(name, cols, ranked)
+    const out = ranked.map((r) => {
+      const o = Object.assign({}, r)
+      for (const c of cols) if (o[c.key] === undefined && STATS[c.key]) o[c.key] = pickValue(r, { key: c.key, per: 'total' })
+      return o
+    })
+    exportRowsToExcel(name, cols, out)
   }
 
   if (calError) {
@@ -255,7 +267,7 @@ export default function StatsPage() {
           scoring settings from nflverse stat lines, which refresh every morning. The official
           weekly matchup scores can differ slightly after stat corrections. A stat the source did
           not record for a season shows as a dash. Per game ranks need at least a quarter of the
-          games the leader played.
+          games the leader played, and completion % at least a quarter of the leader's attempts.
         </ExplainButton>
       </div>
 
@@ -598,7 +610,7 @@ function PickSheet(props) {
                 <button type="button" aria-label="Move down" disabled={i === list.length - 1} onClick={() => move(i, 1)}>▼</button>
               </span>
               <span className="sb-picked-name">{STATS[p.key].label}</span>
-              {p.key === 'games' ? null : (
+              {p.key === 'games' || isRate(p.key) ? null : (
                 <span className="sb-seg" role="group" aria-label={STATS[p.key].label + ': total or per game'}>
                   <button type="button" className={p.per === 'total' ? 'is-on' : ''} onClick={() => per(p.key, 'total')}>Total</button>
                   <button type="button" className={p.per === 'game' ? 'is-on' : ''} onClick={() => per(p.key, 'game')}>Per game</button>
