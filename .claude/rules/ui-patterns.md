@@ -70,7 +70,7 @@ Decisions about how pages read, fail and render that apply across the app.
   classes so the two cannot drift. Buttons go in its `action`, under the link and never inside
   it; a figure on the right names its unit in an `rc-colhead` line above the list. A sortable
   grid of figures (`/values`) is a grid, not a list of players, and stays a table. `/stats` was
-  one until December 13, 2026, when Lewis picked rows that open to the stat line
-  (stats-and-imports.md); a row that opens in place rather than linking uses PlayerRow's `onPress`.
+  one until December 13, 2026; it is now a leaders list with a stat strip (stats-and-imports.md).
+  A PlayerRow that opens in place rather than linking uses its `onPress`.
   Faces come from `lib/playerFaces.js` (one filtered read, fails open to initials) or a Sleeper
   id the page already reads.

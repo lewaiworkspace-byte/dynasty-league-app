@@ -41,10 +41,6 @@ One importer, two season lists from one source, and two 2026 numbers that are no
   four times slower, the pack is not. **Do not go back to paging the view for the position read**;
   it stays only as the fallback when no pack exists. A new column on the page needs adding to
   the pack's column list in the database.
-- **`/stats` lists recent scorers by default** (Lewis, December 13, 2026): players with points in
-  the last `RECENT_SEASONS` seasons, cut from the same pack; a switch shows every player since
-  the oldest stored season. It filters players, not seasons. The season list's oldest year is
-  read from `edfl_player_season_totals`, so `FIRST_STATS_SEASON` is only a fallback.
 - **The player sync never overwrites a `gsis_id` a row already has** — Sleeper has carried
   wrong ones; the crosswalk trigger fills what is missing.
 - **The league id is read from config, never hardcoded.**
@@ -75,15 +71,23 @@ One importer, two season lists from one source, and two 2026 numbers that are no
 - **The `/stats` season buttons are read** (`fetchStatSeasons()`, `league_config`), not a
   constant. The free agents dataset carries this season's production (`cur_*`) beside last
   season's; `stats_games` now defaults to the season in progress.
-- **`/stats` is PlayerRows that open to the stat line, not a table** (December 13, 2026, Lewis's
-  pick, Option C on the canvas "Fantasy Scoring page options"; the `.ledger` year table stacked
-  into unlabelled cards on a phone). "Rank by" chips carry every column the table could sort on,
-  the open row shows every stat column as a box, and the Excel export still writes all columns.
-  It draws 50 rows at a time and asks `withFaces()` only for the rows on screen: "All" for WR is
-  thousands of seasons. `/stats/player/<id>` (Every season) is one card per season, newest
-  first, under a Career card. Both pages take box order and labels from `displayColsFor()` and
-  `niceLabel()` in `lib/statsHelpers.js`; the exports keep `statColsFor()`. **Do not bring the
-  wide table back for phones.**
+- **`/stats` is the stats board** (December 13, 2026; Lewis picked option D on the canvas "Stats
+  page options", replacing the Option C rows he had picked that morning, and asked to ship it the
+  same evening): a leaders list, one row per player with a strip of up to five stats the owner
+  picks (each a total or per game), a time frame menu (this season, last season, a season, all
+  time, a custom season/week range), a "Ranked by" menu, and a tap-open panel (points by source,
+  more stats, the game log, the player card). Tapping a strip stat ranks by it; again flips the
+  order. Reads and sums are in `lib/statsBoard.js`: a season or all time from the packs; a custom
+  range from `edfl_stats_range()` (whole seasons from the stored totals, only cut end seasons game
+  by game; never sum `edfl_game_fantasy_points` over a long span in the app, it took 7.5 s); the
+  game log from `edfl_player_game_log()`; the chosen stats from `my_stats_columns()` /
+  `save_my_stats_columns()` (per team and position; this browser's copy stands in for an
+  observer). Total TDs and completion % are worked out there from summed columns; completion %
+  has no per game figure and ranks only players with a quarter of the leader's attempts. It
+  draws 50 rows at a time and reads faces and NFL teams only for the rows on screen. Seasons come
+  from `league_config` and the stored totals, never a constant. `/stats/player/<id>` (Every
+  season) is one card per season under a Career card, using `displayColsFor()` and `niceLabel()`
+  in `lib/statsHelpers.js`. **Do not bring the wide table back for phones.**
 - **The stats pages read once per visit** (December 13, 2026; Lewis: no lag). `fetchSeasonStats()`
   reads each position's seasons once and cuts every season filter, FLEX and career totals from
   that copy; `fetchPlayerStats()` and `fetchScoringLines()` keep each player's reads. All live in
