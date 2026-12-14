@@ -2,10 +2,21 @@
 
 ## EDFL OWNER HOW-TO MANUAL
 
-**Version 2.2 — December 13, 2026**
+**Version 2.3 — December 14, 2026**
 
 *How to do things in the league app.*
 
+> **What changed in v2.3.** Every screenshot retaken on December 14 (Fig. 27 to
+> 67, except Fig. 50 of December 13), and nine new ones, Fig. 68 to 76: the cut
+> dialog, the player card's Contract and Stats, a free agent's card, the box
+> score, the Players filters, My bets, Roster automation and the calendar month.
+> The text follows the screens: Settings is a menu of pages with phone alerts on
+> a notice-by-notice grid, and the public callout is gone (HT 2.10, 1.4, 8.13);
+> the League Office no longer has document tiles (HT 1.7, 8.14); connector links
+> moved to Settings (HT 8.15); the Transactions page (HT 8.6) and the Statistics
+> board (HT 8.16) were redesigned; the player card's History shows contract
+> actions only (HT 4.1).
+>
 > **What changed in v2.2.** The Fifth Year Option has no page of its own any more.
 > You decide it on the player's card: his Contract section says where his option
 > stands, and his Actions get a **5th Year Option** button when the decision is
@@ -80,8 +91,8 @@ number in the heading is what to quote back if it gave you the wrong one.
 
 ### Screenshots
 
-**Screenshots are phone captures** of the live app, taken on **December 13, 2026**
-in the dark theme, numbered **Fig. 27** to **Fig. 67**; the index is at the end.
+**Screenshots are phone captures** of the live app, taken on **December 14, 2026**
+(Fig. 50 on December 13) in the dark theme, numbered **Fig. 27** to **Fig. 76**; the index is at the end.
 They show the commissioner's own team, so a few details (the Commissioner Portal
 button, his numbers) differ from what you see. The 26 figures of September 20,
 2026 showed the app before its redesign and are withdrawn; their numbers are not
@@ -139,7 +150,7 @@ Negotiations
 8.1 League · 8.2 Matchups · 8.3 Standings · 8.4 The box score · 8.5 Salary Cap ·
 8.6 Transactions · 8.7 Draft Board · 8.8 Injury Report · 8.9 League Finances ·
 8.10 Draft Prospects · 8.11 The Action Log · 8.12 The League Calendar · 8.13 The
-three Discord wires · 8.14 The League Library · 8.15 The Data Center and Claude ·
+three Discord wires · 8.14 The League Library · 8.15 The Data Center and Connect an AI ·
 8.16 Statistics · 8.17 EDFL Bets · 8.18 The playoffs and the Toilet Bowl
 
 **Part 9 — When something goes wrong**
@@ -243,7 +254,7 @@ they went: HT 1.3, 1.5 and 1.6.*
 | **Players** | Players · Player Search · Player Value Chart · Statistics · Free Agency · Poaching · Waiver Wire · Draft Prospects |
 | **Trades** | All trades · Propose a trade |
 
-**Old links still work.** `/` opens League; `/standings` opens the Standings on
+**Old links still work.** `/` opens your Start page (League unless you change it, HT 2.10); `/standings` opens the Standings on
 League; `/scoreboard` opens Matchups; `/gm` opens your team hub;
 `/notifications` opens the Notifications part of Settings.
 
@@ -263,8 +274,9 @@ There is no app store download and there is nothing to install in
 the usual sense. The website can put its own icon on your home screen and then
 open full-screen with no address bar. It takes about ten seconds.
 
-League Office → **Add EDFL to your phone**, or go to `/install` — that page is
-readable signed out, so you can send the link to anyone.
+Every page → **Put EDFL on your phone**, Settings → **Add EDFL to your home
+screen**, or go to `/install` — that page is readable signed out, so you can send
+the link to anyone.
 
 **iPhone and iPad.** It has to be **Safari**; Chrome and Firefox on iOS cannot do
 this because Apple only allows it from Safari.
@@ -287,11 +299,12 @@ this because Apple only allows it from Safari.
 - **It is the same app.** One EDFL, one address. The icon is a faster door, not a
   separate copy, so it can never be a version behind the website and there is no
   app to update.
-- **It launches full screen** and opens on League.
-- **It does not send phone notifications.** The icon adds no push alerts. The
-  warnings the league does send — about fines, and about a poach window on one of
-  your players — go by email or Discord direct message, as you choose on
-  Settings (HT 2.10), and reach you whether you installed this or not.
+- **It launches full screen** and opens on your Start page (League unless you
+  change it, HT 2.10).
+- **It can send phone alerts.** Settings → **Notifications** → Phone: **Turn on
+  for this device**, then tick the **Phone** box on each notice you want
+  (HT 2.10). On an iPhone this works only from the home-screen icon, never from a
+  Safari tab. Email and Discord reach you whether you installed this or not.
 - **Nothing is lost if you skip it.** The app works in any browser on any device
   exactly as it does now.
 
@@ -319,6 +332,10 @@ opens his full card (HT 4.1).
 
 ![Searching every player](../League%20Images/How-To/EDFL_HowTo_45_Player_Search.jpg)
 
+*Fig. 73. The Filters sheet on Players.*
+
+![The Filters sheet on Players](../League%20Images/How-To/EDFL_HowTo_73_Players_Filters.jpg)
+
 ## HT 1.6 Light and dark
 
 > **Answers:** How do I switch to light mode? The app is too dark.
@@ -334,14 +351,14 @@ that device.
 The **league logo** at the far left of the top bar opens it. It is the league's
 front desk: one tile per reference page.
 
-**Calendar** · **Player Value Chart** · **Statistics** · **League Rule Book** ·
-**App User Guide** (this manual) · **App Technical Manual** · **Injury Report** ·
+**Calendar** · **Player Value Chart** · **Statistics** · **Injury Report** ·
 **League Financials** · **Transactions** · **Draft Board** · **Commish Action
-Log** · **Owner Contacts** · **League Schedule** · **Add EDFL to your phone**.
+Log** · **Owner Contacts** · **League Schedule**.
 
-Tiles marked **soon** or **Coming soon** (League Dues, Rule Change Proposals, Hall
-of Fame, App Feedback, Playoff Preview) are not built yet. *The playoff picture is
-already on the League page (HT 8.1, 8.18).*
+Tiles marked **Coming soon** (League Dues, Playoff Preview, Rule Change Proposals,
+EDFL Hall of Fame) are not built yet. *The playoff picture is already on the
+League page (HT 8.1, 8.18).* The three documents are under Every page →
+**Rule Book & Manuals** and Settings → **Help and feedback** (HT 8.14).
 
 At the foot is **Every page**, the whole index (HT 1.3). An officer also sees the
 **Commissioner Portal** pill here (HT 10.1).
@@ -567,7 +584,7 @@ back, and where.)*
 one card per team with the owner's name, time zone, last-active band, and
 whichever contact handles he has chosen to share.
 
-**You edit your own card and nobody else's**, in **Settings → Contact info**
+**You edit your own card and nobody else's**, in **Settings → Contact card**
 (HT 2.10). You choose, per field, what the league can see. Your login email is
 shown to you alone and is never shown to the league.
 
@@ -626,10 +643,23 @@ withdrawn, or turned into an immediate cut, at any time until it fires (HT 5.4).
 > message? How do I turn on automatic IR moves? Will I be told if someone tries
 > to poach my player? Where did Notifications go? How do I sign out?
 
-**Your team logo** at the right of the top bar → **Settings** (`/settings`). Five
-sections, all your own: **Appearance** (HT 1.6), **Roster automation**,
-**Notifications**, **Contact info** and **Sign out**. An old link to
-`/notifications` lands here.
+**Your team logo** at the right of the top bar → **Settings** (`/settings`). It
+is a menu; each line opens a page of its own, and the explanations sit behind the
+ⓘ icons.
+
+| Line | What it opens |
+|---|---|
+| **Your team** (logo row) | Change your team logo |
+| **Notifications** | Email, Discord and phone, notice by notice (below) |
+| **Roster automation** | The two automatic IR switches (below) |
+| **Contact card** | What the league sees, and your time zone (HT 2.7) |
+| **Start page** | Where the app opens: League, Team, Matchups or Players |
+| **Appearance** | Auto, Light or Dark (HT 1.6) |
+| **Devices and sign-in** | The devices getting phone alerts; sign out here or everywhere |
+| **Add EDFL to your home screen** | HT 1.4 |
+| **Connect an AI** | Connector links for Claude and other AIs (HT 8.15) |
+| **Help and feedback** | This guide, the Rule Book, the Technical Manual, and a feedback box |
+| **Sign Out** | Signs out this device |
 
 ### Roster automation — the two IR switches
 
@@ -638,8 +668,8 @@ under the Rule Book, and you may turn either off at any time.
 
 | Switch | What the app does |
 |---|---|
-| **Move players who lose their IR designation to the Active Roster** | A player on your IR whose designation stops qualifying is moved up — **even if that takes you over a limit**. That stops the 24-hour IR clock (HT 5.2); an overage it creates is a problem of its own (HT 3.4). |
-| **Move injured Active Roster players to IR** | An active player who carries IR, Out, Doubtful or PUP is moved to IR — **only if you have an IR place open**. If you do not, nothing moves and you are told. A practice squad player is never touched. |
+| **Move players off IR when they are healthy** | A player on your IR whose designation stops qualifying is moved up — **even if that takes you over a limit**. That stops the 24-hour IR clock (HT 5.2); an overage it creates is a problem of its own (HT 3.4). |
+| **Move injured players to IR** | An active player who carries IR, Out, Doubtful or PUP is moved to IR — **only if you have an IR place open**. If you do not, nothing moves and you are told. A practice squad player is never touched. |
 
 Three things to know:
 
@@ -653,19 +683,22 @@ Three things to know:
 
 ### Notifications — how you are warned
 
-**In the app** is always on: the red strip under the top bar (HT 2.2) and, for
-poaching, the red windows pill (HT 1.2, 6.3). You may add any of three outside
-channels:
+**Where to reach you** comes first: your **Email** (the address you sign in
+with, or another you type), **Discord** (a private message from the league's bot;
+nobody else sees it) and **Phone** (**Turn on for this device**; on an iPhone,
+from the home-screen icon only, HT 1.4). Devices and sign-in lists every device
+that gets phone alerts.
 
-| Channel | What it is |
-|---|---|
-| **Email** | To the address you sign in with, or to a different one you type in |
-| **Discord direct message** | A private message from the league's bot. Nobody else sees it |
-| **Public callout in #league-office** | The League Office names your team and the problem in the channel. Compliance only, and never a dollar figure |
+Then **one row per notice, one box per channel**: **App**, **Email**, **Discord**
+and **Phone**. **App** is always on: the red strip under the top bar (HT 2.2)
+and, for poaching, the red windows pill (HT 1.2, 6.3). Tick the outside channels
+you want for each notice. The rows are **Fines** (out of compliance, deadline in
+24 hours, deadline in 2 hours, missed the deadline, last call before a charge,
+the app moved a player for you, back in compliance) and **Poaching** (window
+opened, window closing, result).
 
 **If you have never saved anything here, you get the in-app alert and email to
-your login address.** Every outside channel can be switched off; the in-app alert
-cannot. Press **Save**, then **Send me a test** — the test goes to the channels you
+your login address; Phone starts off.** The App box cannot be unticked. Press **Save**, then **Send me a test** — the test goes to the channels you
 have saved, not the ones ticked on screen. **Your recent notifications** lists what
 was sent and what is still waiting to send.
 
@@ -693,8 +726,7 @@ was sent and what is still waiting to send.
 - 3 hours before the window closes, if you have not bid to keep him.
 - Once more when it is settled: kept, poached or voided.
 
-Poach notices use your email and Discord choices; the public callout is for
-compliance only. Separately, Dianna announces every poach window to the whole
+Separately, Dianna announces every poach window to the whole
 league in `#insider-threat`, without naming who opened it (HT 8.13).
 
 **Every message says what is wrong, how to fix it, the deadline and the fine**,
@@ -706,13 +738,14 @@ figures.
 message reaches you. Whether a notice that never arrived could ever excuse a fine
 is a question the Rule Book has not yet settled (Schedule B.17).
 
-### Contact info
+### Contact card
 
 Your owner card (HT 2.7). This is the only place you edit it.
 
-### Sign out
+### Signing out
 
-The last section. Signing out on one device does not sign you out on another.
+**Sign Out** at the foot of Settings signs out this device only. Devices and
+sign-in → **Sign out everywhere** signs out every device.
 
 *Rules: RB 1.10(c), RB 3.4(d), RB 6.7.*
 
@@ -723,6 +756,10 @@ The last section. Signing out on one device does not sign you out on another.
 *Fig. 48. Settings, the notices.*
 
 ![Settings, the notices](../League%20Images/How-To/EDFL_HowTo_48_Settings_Notices.jpg)
+
+*Fig. 75. Settings, Roster automation.*
+
+![Settings, Roster automation](../League%20Images/How-To/EDFL_HowTo_75_Roster_Automation.jpg)
 
 ---
 
@@ -780,7 +817,7 @@ What actually needs your attention each week:
 
 1. **Before Thursday 00:00** — look for the red strip under the top bar, or the
    dot on your team logo (HT 2.2). No strip and a green dot, and you are done.
-   Settings can warn you by email or Discord instead (HT 2.10).
+   Settings can warn you by email, Discord or phone alert instead (HT 2.10).
 2. **If you elevated someone from the practice squad**, he went back down at
    Tuesday 00:00 on his own. If you want him up for the coming week, **elevate him
    again before Thursday**.
@@ -916,12 +953,12 @@ know — most often practice squad eligibility:
 | **Value** | His value on the Player Value Chart and what it is based on |
 | **Contract** | The full contract, season by season, to the exact dollar, and **Amount saved** if cut or traded |
 | **Stats** | His NFL production by season |
-| **History** | His transactions |
+| **History** | His contract actions: signings, restructures, option decisions, trades and cuts, plus losing bids (folded) and commissioner corrections (behind a toggle). Roster moves (Active, IR, practice squad) are on Transactions (HT 8.6) |
 
 **Actions — your own player:** **5th Year Option**, above the others and only
 while his option decision is yours to make (HT 4.4) · **Restructure** (HT 4.3) · **Trade** (opens the
-trade builder, HT 7.1) · **Cut/Waive** (from the Roster view, where
-the cut dialog shows dead money and savings, HT 5.4). **Extend**, **Pay cut** and
+trade builder, HT 7.1) · **Cut/Waive** (opens your Roster view with the cut dialog
+open, showing dead money and savings, HT 5.4). **Extend**, **Pay cut** and
 **Trade block** are drawn greyed: they are not built yet.
 
 **Actions — another team's player, or nobody's:** **Watch** (adds him to your
@@ -935,6 +972,14 @@ split and names what would land next season.
 *Fig. 33. A player card.*
 
 ![A player card](../League%20Images/How-To/EDFL_HowTo_33_Player_Card.jpg)
+
+*Fig. 70. The player card, Stats and History.*
+
+![The player card, Stats and History](../League%20Images/How-To/EDFL_HowTo_70_Stats_Tab.jpg)
+
+*Fig. 71. A free agent's card, with Watch, Trade, Poach and Claim.*
+
+![A free agent's card, with Watch, Trade, Poach and Claim](../League%20Images/How-To/EDFL_HowTo_71_Free_Agent_Card.jpg)
 
 ## HT 4.2 Reading a contract
 
@@ -964,6 +1009,10 @@ The **Contract** section of the player card lays a contract out season by season
    are a week apart in cost.
 
 *Rules: RB 5.2, 5.7, 5.10, 5.18, 5.20.*
+
+*Fig. 69. The player card, Contract year by year.*
+
+![The player card, Contract year by year](../League%20Images/How-To/EDFL_HowTo_69_Contract_Tab.jpg)
 
 ## HT 4.3 Restructuring a contract
 
@@ -1411,6 +1460,10 @@ split automatically and use no designation.
 *Rules: RB 5.23, RB 5.18, RB 5.15.*
 
 *Next: the wire — HT 6.2.*
+
+*Fig. 68. The cut dialog (opened, not confirmed).*
+
+![The cut dialog (opened, not confirmed)](../League%20Images/How-To/EDFL_HowTo_68_Cut_Dialog.jpg)
 
 ---
 
@@ -2215,6 +2268,11 @@ app estimates first downs from projected volume instead, at rates measured acros
 every game in the league's own stats table.
 
 **A missing projection is shown as missing, never as 0.00.**
+
+*Fig. 72. The box score.*
+
+![The box score](../League%20Images/How-To/EDFL_HowTo_72_Box_Score.jpg)
+
 ## HT 8.5 Salary Cap
 
 > **Answers:** Where can I see every team's cap? Who has room?
@@ -2229,11 +2287,18 @@ they cannot disagree. Tap a team name to open its Team HQ.
 
 > **Answers:** What has happened in the league? How do I find a move?
 
-League Office → **Transactions**. Every roster move in the league — signings, releases, trades,
-practice squad and IR moves, restructures and option decisions.
+League Office → **Transactions**. Every roster move in the league, newest first,
+grouped by day — signings, cuts, trades, waiver claims, IR and practice squad
+moves, contract actions and offers that lost.
 
-Filter by kind (the counts are shown on each chip), by player or team, by date
-range, and sort newest or oldest first.
+- **Eight tiles** pick the kind, each with its count: All, Signings, Trades,
+  Cuts, Waivers, IR & taxi, Contracts and Lost offers.
+- **Team** narrows it to one team.
+- **When**: Week, 30 days, Season (the default), All, or Dates for a range of
+  your own.
+- **The magnifier** searches by player or team (press **Go**).
+
+Every other control applies as you tap it. A trade's moves fold into one card.
 
 *Fig. 58. Transactions.*
 
@@ -2350,6 +2415,10 @@ the 1 seed a bye, where in 2026 seeds 1 and 2 both have one (HT 8.18).*
 
 ![The League Calendar](../League%20Images/How-To/EDFL_HowTo_42_League_Calendar.jpg)
 
+*Fig. 76. The League Calendar, month view.*
+
+![The League Calendar, month view](../League%20Images/How-To/EDFL_HowTo_76_Calendar_Month.jpg)
+
 ## HT 8.13 The three Discord wires
 
 > **Answers:** What are those bots? Will they ping me?
@@ -2360,14 +2429,12 @@ and the Action Log are.
 | Wire | Channel | Posts |
 |---|---|---|
 | **Mort_Report** | `#mort-report` | Every transaction, roster moves included, and the losing bidders once a contested free agency window resolves |
-| **The League Office** (Robo Goodell) | `#league-office` | Every calendar date at seven days, one day and the hour; every fine with the team, the amount, the reason and when and why it was incurred; the commissioner's memos; and a public compliance callout for a team whose owner chose one (HT 2.10) |
+| **The League Office** (Robo Goodell) | `#league-office` | Every calendar date at seven days, one day and the hour; every fine with the team, the amount, the reason and when and why it was incurred; and the commissioner's memos |
 | **Dianna** | `#insider-threat` | Every poach window as it opens — never naming who opened it |
 
-**No wire mentions anyone.** Only two things you do can make a wire speak:
-opening a poach window, which Dianna announces without naming you; and switching
-on the public callout, which lets the League Office name your team while it is
-out of compliance. **Private warnings are not on any wire** — they go by email or
-Discord direct message, as you choose in Settings (HT 2.10).
+**No wire mentions anyone.** Opening a poach window makes Dianna speak, without
+naming you. **Private warnings are not on any wire** — they go by email, Discord
+direct message or phone alert, as you choose in Settings (HT 2.10).
 
 A League Office memo always goes **to the channel**, never privately to one
 owner.
@@ -2379,8 +2446,8 @@ owner.
 > **Answers:** Where is the Rule Book? Can I read the manuals in the app? How do I
 > leave feedback on a rule?
 
-League Office → **League Rule Book**, **App User Guide** or **App Technical
-Manual**, or Every page → **Rule Book & Manuals** (`/library`). The three governing
+Every page → **Rule Book & Manuals** (`/library`), or Settings → **Help and
+feedback**, which also has a box for feedback on the app itself. The three governing
 documents — the **Rule Book**, the **Technical Manual** and **this manual** — each
 readable in the app, with a contents list, a link to every section, and the
 version and date taken from the document itself.
@@ -2404,12 +2471,13 @@ signed **League office**. Nothing is deleted.
 
 ![The League Library, with the Contents button](../League%20Images/How-To/EDFL_HowTo_63_Library_Contents.jpg)
 
-## HT 8.15 The Data Center and Claude
+## HT 8.15 The Data Center and Connect an AI
 
 > **Answers:** Can I download league data? Can I get it into Excel? How do I
 > connect Claude to the league? Is my connector link private?
 
-Every page → **Data Center** (`/data`). Three sections.
+Every page → **Data Center** (`/data`). Two sections, **Briefing pack** and
+**Downloads**. Connector links moved to Settings → **Connect an AI**.
 
 **Briefing pack.** One Markdown file with the standings, every team's cap and
 cash, every roster, draft picks, the Player Value Chart, the top free agents and
@@ -2427,8 +2495,11 @@ sealed is included.** A dataset is the same for every owner — your own team ge
 no extra rows. An offer appears only once its window has resolved, a trade only
 once it is public.
 
-**Connect Claude.** **Create connector link** makes a personal link that lets
-Claude read the league directly. It is **read-only**: it can change nothing.
+**Connect an AI** (Settings → **Connect an AI**). **Create connector link**
+makes a personal link that lets an AI read the league directly. It is
+**read-only**: it can change nothing. The page has steps for **Claude** (web,
+desktop and phone apps, and Claude Code), **ChatGPT**, **Gemini** and **Grok**;
+the last three are marked *not yet tried with EDFL*. For Claude:
 
 1. **Copy the link straight away.** It is shown once and never again.
 2. In Claude on the web or the desktop app, open **Customize → Connectors**, then
@@ -2455,9 +2526,20 @@ co-commissioner can see and revoke every link in the league.
 > **Answers:** Where are player stats? How many fantasy points did he score last
 > season? Why does a stat line differ from the matchup score?
 
-League Office → **Statistics** (`/stats`). Real NFL game data, regular seasons from 2021 to
-the current one, scored under the league's scoring table. Click a column header to
-sort, or a player for his full history. Total combines every season.
+League Office → **Statistics** (`/stats`). Real NFL game data scored under the
+league's scoring table, as a leaders board: one row per player — rank, face,
+position, NFL team, EDFL team and fantasy points — with up to five stats of your
+choosing under it.
+
+- **Time frame** (top right): this season, last season, any one season, all
+  time, or a custom range of seasons and weeks.
+- **Positions**: ALL, QB, RB, WR, TE, FLEX, K.
+- **Ranked by**: any stat; tap a stat in a row to rank by it, again to flip the
+  order.
+- **Stats shown**: pick up to five for each position, each as a total or per
+  game. Your choice is saved.
+- **Tap a row** for his points by source, more stats, the game log and his player
+  card.
 
 **The season in progress refreshes every morning** and covers every player,
 rostered or not.
@@ -2529,6 +2611,10 @@ Action Log entry of December 3, 2026.*
 *Fig. 67. EDFL Bets, Records.*
 
 ![EDFL Bets, Records](../League%20Images/How-To/EDFL_HowTo_67_Bets_Records.jpg)
+
+*Fig. 74. EDFL Bets, My bets.*
+
+![EDFL Bets, My bets](../League%20Images/How-To/EDFL_HowTo_74_Bets_My_Bets.jpg)
 
 ## HT 8.18 The playoffs and the Toilet Bowl
 
@@ -2812,7 +2898,7 @@ There is no scheduled job behind this; it runs when you run it.
 
 # APPENDIX — FIGURE INDEX
 
-Captured from the live app on **December 13, 2026** at phone width (390 points),
+Captured from the live app at phone width (390 points),
 dark theme, signed in as the commissioner's team. They live in
 `EDFL\League Images\How-To`.
 
@@ -2859,16 +2945,27 @@ dark theme, signed in as the commissioner's team. They live in
 | 65 | `EDFL_HowTo_65_Statistics.jpg` | HT 8.16 |
 | 66 | `EDFL_HowTo_66_Bets_Account.jpg` | HT 8.17 |
 | 67 | `EDFL_HowTo_67_Bets_Records.jpg` | HT 8.17 |
+| 68 | `EDFL_HowTo_68_Cut_Dialog.jpg` | HT 5.4 |
+| 69 | `EDFL_HowTo_69_Contract_Tab.jpg` | HT 4.2 |
+| 70 | `EDFL_HowTo_70_Stats_Tab.jpg` | HT 4.1 |
+| 71 | `EDFL_HowTo_71_Free_Agent_Card.jpg` | HT 4.1 |
+| 72 | `EDFL_HowTo_72_Box_Score.jpg` | HT 8.4 |
+| 73 | `EDFL_HowTo_73_Players_Filters.jpg` | HT 1.5 |
+| 74 | `EDFL_HowTo_74_Bets_My_Bets.jpg` | HT 8.17 |
+| 75 | `EDFL_HowTo_75_Roster_Automation.jpg` | HT 2.10 |
+| 76 | `EDFL_HowTo_76_Calendar_Month.jpg` | HT 8.12 |
 
 **Withdrawn:** Fig. 1 to Fig. 26 (September 20, 2026), which show the app before
 its redesign. Their numbers are retired.
 
-Fig. 43 to 67 were added in v2.1, the same day. Fig. 50 was retaken in v2.2 (the option sheet in place of the retired board).
+Fig. 43 to 67 were added in v2.1, the same day. All but Fig. 50 were retaken on
+**December 14, 2026** for v2.3, which added Fig. 68 to 76. Fig. 50 was retaken in v2.2 (the option sheet in place of the retired board).
 
 **Not yet captured:** the offer sheet, the poaching board while open, the
-watchlist with players on it, the red compliance strip, the cut dialog, the full
-box score, the Salary Cap page (its phone layout drops the column labels), and
-the playoff wire with an unsigned player (from December 15).
+watchlist with players on it, the red compliance strip, the Salary Cap page (its
+phone layout drops the column labels), the Trades page (it lists proposals
+private to their teams), and the playoff wire with an unsigned player (from
+December 15).
 
 ---
 
@@ -2912,7 +3009,8 @@ Marked in the text where they arise.
 | **2.0** | Dec 13, 2026 | First EDFL 2.0 cut, consolidated, after the app's redesign. Navigation rewritten for the top bar, League Office and Every page (HT 1.2, 1.3, new 1.7); Team hub and Team HQ views, the Roster view and mini card, Owner Cash Accounting, Settings with Appearance and Sign out (Part 2); the player card's sections and Actions (HT 4.1); the fines with the Sunday and Monday night \$25 checkpoints and the 24-hour cancellation (HT 3.4); IR placement needs a designation and the Questionable kickoff fine (HT 5.2); the offer sheet (HT 6.1); a claimed contract is not re-underwritten (HT 6.2); the rookie poach floor at 10% and no \$75 fine (HT 6.3); the trade desk and the 2026 deadline (HT 7.1); the watchlist board (HT 7.5); Matchups, League, Standings, Salary Cap, Draft Board, Injury Report views, League Financials tabs, the weekly value chart, the Calendar views, and the Contents button in the Library. **New:** HT 6.6 the playoff waiver wire, HT 7.7 Contract Negotiations, HT 8.17 EDFL Bets, HT 8.18 the playoffs and Toilet Bowl, and the open questions. **Withdrawn:** HT 2.6 and 7.6 (no door to the rumour desk) and Fig. 1 to 26, replaced by phone captures Fig. 27 to 42. |
 | **2.1** | Dec 13, 2026 | Twenty-five more phone captures, Fig. 43 to 67, across Parts 1, 2, 4, 6, 7 and 8. HT 4.4 notes that the Fifth Year Option page's wording (a new contract) disagrees with the database (a season added to the same contract). |
 | **2.2** | Dec 13, 2026 | The Fifth Year Option moves onto the player card: the Contract line, the **5th Year Option** action and the option sheet (HT 4.4, 4.1), the gold strip on Team HQ (HT 2.3); the page, its Team hub tile and its Every page line are gone (HT 1.3, 2.1). Fig. 50 retaken. Consolidates the in-place edits of the same day: playoff wire priority per playoff week, Week 17 claims for the four teams still playing, \$1 / \$2 / \$3 Owner Cash (HT 2.1, 6.6, 8.18), and the Trades page's sections (HT 7.2). |
+| **2.3** | Dec 14, 2026 | Every screenshot retaken (Fig. 27 to 67 except 50) and Fig. 68 to 76 added: cut dialog, Contract and Stats on the player card, a free agent's card, box score, Players filters, My bets, Roster automation, calendar month. Settings as a menu of pages, the notice-by-notice grid with phone alerts, no public callout (HT 1.4, 2.10, 8.13); League Office tiles without the documents (HT 1.7, 8.14); Connect an AI in Settings (HT 8.15); Transactions and Statistics redesigned (HT 8.6, 8.16); player card History is contract actions only (HT 4.1). |
 
 ---
 
-*End of the EDFL Owner How-To Manual, Version 2.2.*
+*End of the EDFL Owner How-To Manual, Version 2.3.*
