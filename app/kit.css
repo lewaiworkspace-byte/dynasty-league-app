@@ -16889,3 +16889,28 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
   .edfl-app .sb-log li { grid-template-columns: 74px 50px minmax(0, 1fr) 40px; font-size: 12px; }
   .edfl-app .sb-seg button { padding: 0 7px; }
 }
+
+/* ── Ask EDFL, December 14, 2026 ─────────────────────────────────────────────
+   The AI search box at the top of Settings > Help and feedback
+   (components/AskEdflBox.js). Inputs reuse .ntf-input; the answer card
+   matches the .set-list surface. Citations are mono chips like .lib-xref. */
+.edfl-app .ask-edfl { margin: 12px 0 4px; }
+.edfl-app .ask-form { display: flex; flex-direction: column; gap: 6px; }
+.edfl-app .ask-row { display: flex; gap: 8px; align-items: stretch; }
+.edfl-app .ask-row .ask-input { flex: 1 1 auto; min-width: 0; max-width: none; }
+.edfl-app .ask-row .btn { flex: 0 0 auto; }
+.edfl-app .ask-wait { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+.edfl-app .ask-msg { display: block; margin: 10px 0 0; }
+.edfl-app .ask-answer {
+  margin: 10px 0 0; padding: 12px 14px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+}
+.edfl-app .ask-q { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 6px; overflow-wrap: anywhere; }
+.edfl-app .ask-body { font-size: 15px; line-height: 1.5; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.edfl-app .ask-cite {
+  display: inline-block; font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 500;
+  padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink);
+  text-decoration: none; white-space: nowrap; line-height: 1.5;
+}
+.edfl-app .ask-cite:hover { color: var(--neon); border-color: var(--neon); }
+.edfl-app .ask-foot { margin: 10px 0 0; font-size: 12px; color: var(--ink-2); }
