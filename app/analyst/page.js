@@ -23,7 +23,7 @@ export default async function AnalystOfficePage() {
     { href: '/values', label: 'Player Value Chart' },
     { href: '/prospects', label: 'Draft Prospects' },
     { href: '/draft-picks', label: 'Draft Board' },
-    { href: '/data', label: 'Data Center', note: 'Downloads and the Claude connector' },
+    { href: '/data', label: 'Data Center', note: 'Briefing pack and downloads' },
   ];
 
   return (

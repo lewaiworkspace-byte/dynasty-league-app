@@ -132,8 +132,8 @@ export default async function DataCenterPage() {
 
   return (
     <main className="page set-page dc-page">
-      <Breadcrumbs trail={[{ label: 'Data Center' }]} />
-      <div className="eyebrow">League</div>
+      <Breadcrumbs trail={[{ label: 'Settings', href: '/settings' }, { label: 'Data Center' }]} />
+      <div className="eyebrow">Settings</div>
       <h1>Data Center</h1>
       <p className="subhead">
         Download league data as CSV, Excel or a Markdown file written for Claude.

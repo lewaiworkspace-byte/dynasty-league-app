@@ -102,6 +102,9 @@ export default async function SettingsPage() {
       <h2 className="set-group">More</h2>
       <div className="set-list">
         {owner ? <Row href="/settings/ai" label="Connect an AI" sub="Claude, ChatGPT, Gemini or Grok" /> : null}
+        {/* Lewis, December 14, 2026: "Move the data center link to the Settings
+            page, under Connect an AI." Any login may open /data, so no owner gate. */}
+        <Row href="/data" label="Data Center" sub="Briefing pack and downloads" />
         <Row href="/settings/help" label="Help and feedback" sub="Guides, the Rule Book, tell us what to fix" />
       </div>
 

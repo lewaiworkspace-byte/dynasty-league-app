@@ -104,8 +104,8 @@ const LEAGUE_PREFIXES = [
 ];
 const MATCHUPS_PREFIXES = ['/matchups', '/matchup', '/scoreboard'];
 const BETS_PREFIXES = ['/book'];
-const OFFICE_PREFIXES = ['/office', '/library', '/data', '/install', '/admin', '/roster-audit', '/analyst', '/stats', '/values'];
-const SETTINGS_PREFIXES = ['/settings', '/notifications'];
+const OFFICE_PREFIXES = ['/office', '/library', '/install', '/admin', '/roster-audit', '/analyst', '/stats', '/values'];
+const SETTINGS_PREFIXES = ['/settings', '/notifications', '/data'];
 
 function startsWithAny(path, prefixes) {
   for (let i = 0; i < prefixes.length; i++) {

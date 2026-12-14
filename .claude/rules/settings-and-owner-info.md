@@ -46,7 +46,7 @@ The owner's settings page, compliance notices, automatic IR, and owner cards.
 - **Settings is a menu plus one page per setting** (UI test batch 74, December 13, 2026; Lewis picked
   option B v2: "Hide all the explanations behind info icons"). `/settings` = team card (→ `/settings/logo`),
   then Your team (`notifications`, `roster`, `contact`), The app (`start`, `appearance`, `devices`, `/install`),
-  More (`ai`, `help`), then Sign out. Notifications first (Lewis). **No paragraph under a title**: every
+  More (`ai`, `/data`, `help`), then Sign out. Notifications first (Lewis). **No paragraph under a title**: every
   explanation is an `ExplainButton` with its row as host (`SettingsHead.js` for the title's one).
   **`/notifications` redirects to `/settings/notifications`** because every email and DM since October
   links there — do not delete the route. `app/notifications/actions.js` stays where it is.
@@ -58,7 +58,10 @@ The owner's settings page, compliance notices, automatic IR, and owner cards.
 - **Team logos**: `TeamDisc` asks `/team-logo/<ABBREV>`, which redirects to the team-logos Storage object
   named by `teams.logo_path` (`team_logo_paths()`) or to `public/team-logos/<ABBREV>.webp`. The upload
   goes from the browser into the team's own folder (bucket policy), then `set_my_team_logo(path)`.
-- **Connector keys live only on `/settings/ai`** (Lewis: moved from Data Center, no duplicate). **Help and
+- **Connector keys live only on `/settings/ai`** (Lewis: moved from Data Center, no duplicate).
+  **The Data Center's only door is the Settings row under Connect an AI** (Lewis, December 14, 2026:
+  "Move the data center link to the Settings page, under Connect an AI"); it left "Every page", and `/data`
+  lights the team logo, not the League logo. **Help and
   feedback** (the manuals + `submit_app_feedback`, officers read `officer_app_feedback()`) moved off League
   Office's tiles; they stay in its "Every page" index.
 - **"Open to trade talks" is gone from the card and the Edit form** (Lewis, December 13); the column and

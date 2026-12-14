@@ -66,7 +66,7 @@ function behind it will run happily.
     `next/link` with prefetch off and the five-minute guard. **Never put a bare `next/link` in a
     page**; use AppLink so the sheet's links stay plain. The breadcrumbs and `PlayerLink.js`
     stay plain `<a>` on purpose. Areas not yet converted are still plain `<a>`.
-  - **League logo → `/office`**, lit (teal ring) on `/office`, `/library`, `/data`, `/install`,
+  - **League logo → `/office`**, lit (teal ring) on `/office`, `/library`, `/install`,
     `/admin`, `/roster-audit`, `/analyst`, `/stats` and `/values` (Statistics and the Value Chart
     are League Office's by the page-map ruling; `/analyst` has no door and stays for old links).
   - **Players → My roster** (`/team/<own>?tab=roster`; `/players` for a login with no team), lit
@@ -82,7 +82,7 @@ function behind it will run happily.
     and `/draft-picks`; Matchups on every `/matchup/<week>/<id>` and the old `/scoreboard`).
   - **EDFL Bets → `/book`**, wearing the betting logo; owners see "EDFL Bets"
     everywhere (book.md).
-  - **Team logo → `/settings`**, a teal ring there and on `/notifications`, and a compliance dot
+  - **Team logo → `/settings`**, a teal ring there and on `/notifications` and `/data`, and a compliance dot
     from the same `my_compliance_alert()` read as the pill (green in, red out, grey when the read
     failed). **Sign out is on the Settings page** (its last section), for a login with or without
     a team; the logo's "Sign out of EDFL?" pop-up (`components/AccountMenu.js`, batch 17) is
