@@ -312,9 +312,16 @@ export function playoffPreview(data, myTeamId) {
   // the race moves with the games. That is display only: the seeds above come
   // from the finished weeks, so the race's leader reads "Leads", not "In",
   // until the week is final.
+  //
+  // Since December 14, 2026 (Lewis: "Update the playoff preview"), while a
+  // regular-season week is being played the database seeds the whole preview
+  // as if this week's games ended now (edfl_playoff_seeds_live, flagged
+  // seeds_live): byes, wild card and the race all move with the scores. Those
+  // seeds already hold this week's points, so they are not added again here.
   const liveWeek = Number.isInteger(data.live_week) ? data.live_week : null;
+  const seedsLive = data.seeds_live === true && liveWeek !== null;
   const liveById = {};
-  if (liveWeek !== null && Array.isArray(data.live_points)) {
+  if (liveWeek !== null && !seedsLive && Array.isArray(data.live_points)) {
     data.live_points.forEach(function (p) {
       const n = Number(p.points);
       if (Number.isFinite(n)) liveById[p.team_id] = n;
@@ -341,9 +348,13 @@ export function playoffPreview(data, myTeamId) {
 
   const total = Number(data.weeks_total) || 0;
   const left = Math.max(total - weeksFinal, 0);
-  const sub = final
-    ? 'Final seeds'
-    : 'If the season ended today' + (left > 0 ? ' · ' + left + (left === 1 ? ' week' : ' weeks') + ' left' : '');
+  let sub;
+  if (final) sub = 'Final seeds';
+  else if (seedsLive) {
+    const after = Math.max(left - 1, 0);
+    sub = 'If Week ' + liveWeek + ' ended now' +
+      (after > 0 ? ' · ' + after + (after === 1 ? ' week' : ' weeks') + ' after this' : ' · last week of the season');
+  } else sub = 'If the season ended today' + (left > 0 ? ' · ' + left + (left === 1 ? ' week' : ' weeks') + ' left' : '');
 
   return {
     empty: false,
@@ -354,6 +365,7 @@ export function playoffPreview(data, myTeamId) {
     wc: wc,
     race: race,
     liveWeek: liveWeek,
+    seedsLive: seedsLive,
     tb: tb,
   };
 }
