@@ -5,10 +5,10 @@ import { formatCost, formatMoney } from '../../../lib/formatMoney';
 import { formatDate } from '../../../lib/formatDate';
 import { n, feedTone } from './cardHelpers';
 
-// The player's full EDFL transaction history, from
-// player_transaction_feed -- one vocabulary over eight sources (signings,
-// trades, releases and reversals, roster moves, losing bids, pass-overs,
-// commissioner deletions). Newest first, exactly as the view orders it.
+// The player's EDFL contract history, from player_transaction_feed -- one
+// vocabulary over eight sources (signings, trades, releases and reversals,
+// roster moves, losing bids, pass-overs, commissioner deletions), less the
+// roster moves (see isContractAction). Newest first, as the view orders it.
 //
 // WHAT DIFFERENT OWNERS SEE CAN STILL DIFFER, ON PURPOSE. The feed is
 // security_invoker, so bid rows follow the bids RLS policy. Since the
@@ -101,14 +101,26 @@ function fallbackDescription(row) {
 // (security_invoker, above): the fold only counts what arrived.
 const FOLDED_KINDS = { bid_lost: true, bid_withdrawn: true };
 
-export default function TransactionsTab({ header, feed, foldBids }) {
+// CONTRACT ACTIONS ONLY (Lewis, December 14, 2026: "History on the player card
+// should only show contract actions, not roster actions"). Rows from the
+// roster_moves source (Active / IR / taxi moves: roster_active, roster_ir,
+// roster_taxi) are dropped here. Filtering on the SOURCE, not a kind list, so
+// a future roster_<status> kind is dropped too. Signings, trades, releases,
+// waivers, poaches, restructures, options and bids all stay. The /transactions
+// page still lists roster moves; this is only the card's History.
+function isContractAction(row) {
+  return row.source !== 'roster_moves';
+}
+
+export default function TransactionsTab({ header, feed: rawFeed, foldBids }) {
   const [showAdmin, setShowAdmin] = useState(false);
   const [showBids, setShowBids] = useState(false);
 
-  const rows = (feed || []).filter(function (r) {
+  const feed = (rawFeed || []).filter(isContractAction);
+  const rows = feed.filter(function (r) {
     return showAdmin || !r.is_admin_action;
   });
-  const adminCount = (feed || []).filter(function (r) {
+  const adminCount = feed.filter(function (r) {
     return r.is_admin_action;
   }).length;
 
@@ -128,10 +140,10 @@ export default function TransactionsTab({ header, feed, foldBids }) {
   const bidLast = bidTimes.length ? formatDate(bidTimes[bidTimes.length - 1]) : null;
   const bidSpan = !bidFirst ? null : bidFirst === bidLast ? bidFirst : bidFirst + ' – ' + bidLast;
 
-  if (!feed || feed.length === 0) {
+  if (feed.length === 0) {
     return (
       <p className="empty-note">
-        No EDFL transactions on record for {header.full_name}.
+        No EDFL contract actions on record for {header.full_name}.
         {header.has_edfl_history
           ? ''
           : ' He has never held an EDFL contract.'}

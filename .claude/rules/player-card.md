@@ -152,6 +152,10 @@ Opened in the pop-up sheet, rounded two ways on purpose, and honest about a play
 - **Losing auction bids fold into one line in History** (`TransactionsTab` with `foldBids`;
   Lewis, November 10). The fold only counts the bids the feed returned to this reader; it
   changes nothing about who sees which bid.
+- **History shows contract actions only** (Lewis, December 14, 2026: "History on the player card
+  should only show contract actions, not roster actions"). `TransactionsTab` drops every row
+  whose `source` is `roster_moves` (Active / IR / taxi moves), by source so a new roster kind is
+  dropped too. Roster moves still appear on `/transactions`. **Do not put them back on the card.**
 - **Headshots are Sleeper's CDN thumbnails by URL** (`lib/playerHeadshot.js`), initials when
   there is none, **never a broken-image icon, never stored, never `next/image`** — that would
   need `sleepercdn.com` in `next.config.js`'s `remotePatterns`, and that file belongs to the
