@@ -150,6 +150,20 @@ export default function StatsPage() {
   const headline = rank.key === 'fantasy_points' && rank.per === 'game' ? FPPG : FPTS
   const multiSeason = frame && frame.kind !== 'season'
 
+  // Lewis, Dec 13: tapping one of the strip's stats ranks the list by it;
+  // tapping the stat it is already ranked by flips highest/lowest first.
+  function sortBy(p) {
+    if (samePick(p, rank)) setDesc(!desc)
+    else {
+      setRank(p)
+      setDesc(true)
+    }
+    setMenu(null)
+    setShown(PAGE)
+    const top = document.querySelector('.sb-tools')
+    if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   function choosePicks(next) {
     setAllPicks((old) => Object.assign({}, old, { [pos]: next }))
     return savePicks(pos, next).then((r) => {
@@ -259,9 +273,12 @@ export default function StatsPage() {
             <BoardRow
               key={r.player_id}
               row={r}
-              rank={i + 1}
+              place={i + 1}
               picks={picks}
               headline={headline}
+              rank={rank}
+              desc={desc}
+              onSort={sortBy}
               owner={owners ? owners.get(r.player_id) || null : undefined}
               detail={details[r.player_id]}
               multiSeason={multiSeason}
@@ -381,7 +398,7 @@ function BoardRow(props) {
   return (
     <li className={'sb-row' + (props.open ? ' is-open' : '')}>
       <button type="button" className="sb-main" aria-expanded={props.open} onClick={props.onToggle}>
-        <span className="sb-rank">{props.rank}</span>
+        <span className="sb-rank">{props.place}</span>
         <RosterFace name={r.full_name} sleeperId={d ? d.sleeper : null} />
         <span className="sb-id">
           <span className="sb-name">{r.full_name}</span>
@@ -396,12 +413,25 @@ function BoardRow(props) {
         </span>
       </button>
       <div className="sb-strip">
-        {props.picks.map((p) => (
-          <span key={p.key} className="sb-cell">
-            <span className="sb-cell-n">{formatPick(pickValue(r, p), p)}</span>
-            <span className="sb-cell-l">{pickLabel(p, false)}</span>
-          </span>
-        ))}
+        {props.picks.map((p) => {
+          const on = samePick(p, props.rank)
+          return (
+            <button
+              key={p.key}
+              type="button"
+              className={'sb-cell' + (on ? ' is-on' : '')}
+              aria-pressed={on}
+              aria-label={'Rank by ' + pickLabel(p, true)}
+              onClick={() => props.onSort(p)}
+            >
+              <span className="sb-cell-n">{formatPick(pickValue(r, p), p)}</span>
+              <span className="sb-cell-l">
+                {pickLabel(p, false)}
+                {on ? <span aria-hidden="true">{props.desc ? ' ▼' : ' ▲'}</span> : null}
+              </span>
+            </button>
+          )
+        })}
       </div>
       {props.open ? <RowPanel row={r} picks={props.picks} pos={props.pos} range={props.range} /> : null}
     </li>

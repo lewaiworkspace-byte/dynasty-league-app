@@ -16475,7 +16475,12 @@ html:not([data-theme="light"]) .edfl-app .edfl-pr-right .negative {
 .edfl-app .sb-strip {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 0 12px 10px 46px;
 }
-.edfl-app .sb-cell { display: flex; flex-direction: column; min-width: 0; }
+.edfl-app .sb-cell {
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 3px 4px; margin: -3px -4px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.edfl-app .sb-cell:hover { background: var(--surface-2); }
+.edfl-app .sb-cell.is-on .sb-cell-n, .edfl-app .sb-cell.is-on .sb-cell-l { color: var(--teal); }
 .edfl-app .sb-cell-n { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .edfl-app .sb-cell-l { font-size: 10px; color: var(--ink-3); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .edfl-app .sb-panel { border-top: 1px solid var(--line); padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
