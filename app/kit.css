@@ -13780,6 +13780,9 @@ html[data-theme="light"] .edfl-app .bk-page { --bk-neon-text: #0B6E62; }
 .edfl-app .bk-lr b em { font-style: normal; font-weight: 500; color: var(--ink-2); font-size: 11px; }
 .edfl-app .bk-lr b.x { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-2); }
 .edfl-app .bk-lr-s { display: block; font-size: 11px; color: var(--ink-2); line-height: 1.35; }
+/* live status line on an open bet (Lew, December 15, 2026): ink from .pos / .neg / .bk-mut */
+.edfl-app .bk-live { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.edfl-app .bk-live-p { margin: 2px 0 6px; }
 .edfl-app .bk-lr-rt { font-size: 11.5px; font-weight: 600; text-align: right; white-space: nowrap; color: var(--ink-2); }
 /* the laptop player table */
 .edfl-app .bk-ptable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; table-layout: fixed; }

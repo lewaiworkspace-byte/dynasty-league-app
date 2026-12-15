@@ -13,7 +13,9 @@ import {
   legGame,
   legName,
   lineText,
+  liveLine,
   parlayDecimal,
+  parlayLive,
   parlayMaxStake,
   parlayToWin,
   priceText,
@@ -537,6 +539,7 @@ export function ParlayCard(props) {
       (now ? ', max win ' + formatCents(now) + (was ? ' (was ' + formatCents(was) + ')' : '') : '') +
       '.';
   }
+  const pLive = t.status === 'open' ? parlayLive(legs) : null;
   let amt;
   let sub;
   if (t.status === 'won') {
@@ -569,10 +572,12 @@ export function ParlayCard(props) {
           {t.status !== 'open' && t.settle_note ? ' · ' + t.settle_note : ''}
         </span>
       </div>
+      {pLive ? <p className={'bk-live bk-live-p ' + pLive.tone}>{pLive.text}</p> : null}
       {note ? <p className="bk-redu">{note}</p> : null}
       {legs.map(function (l) {
         const ic = legIcon(l, nowMs);
         const nm = legName(l, props.teamsById);
+        const live = t.status === 'open' ? liveLine(l, props.teamsById) : null;
         return (
           <div className="bk-lr" key={l.leg_no}>
             <span className={'bk-lr-ic ' + ic.cls} aria-hidden="true">
@@ -583,6 +588,7 @@ export function ParlayCard(props) {
                 {nm.what} <em>{nm.kind}</em>
               </b>
               <span className="bk-lr-s">{legDetail(l, props.teamsById)}</span>
+              {live ? <span className={'bk-live ' + live.tone}>{live.text}</span> : null}
             </span>
             <span className="bk-lr-rt">{ic.rt}</span>
           </div>

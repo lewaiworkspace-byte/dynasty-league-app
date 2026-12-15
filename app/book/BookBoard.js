@@ -18,6 +18,7 @@ import {
   legGame,
   legName,
   lineText,
+  liveLine,
   marketLockAt,
   marketLocked,
   marketName,
@@ -847,6 +848,7 @@ export function OpenBets(props) {
         if (t.kind === 'parlay') return <ParlayCard key={t.ticket_id} t={t} rules={props.rules} teamsById={props.teamsById} />;
         const leg = (t.legs && t.legs[0]) || {};
         const nm = legName(leg, props.teamsById);
+        const live = liveLine(leg, props.teamsById);
         const took =
           leg.kind === 'prop' || leg.market !== 'moneyline'
             ? lineText(leg.line_value, leg.market === 'spread') + ' at ' + priceText(leg.odds)
@@ -861,6 +863,7 @@ export function OpenBets(props) {
                 {legGame(leg, props.teamsById)} · took {took}
                 {t.lock_at ? ' · locks ' + formatKickoff(t.lock_at) : ''}
               </span>
+              {live ? <span className={'bk-live ' + live.tone}>{live.text}</span> : null}
             </span>
             <span className="bk-bt-r">
               <b>{formatCents(t.stake)}</b>

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import ExplainButton from '../../components/ExplainButton';
 import { formatCents } from '../../lib/formatMoney';
 import { formatMonthDay, formatShortDateTime } from '../../lib/formatDate';
+import LiveRefresh from '../league/LiveRefresh';
 import BookBoard from './BookBoard';
 import { BookBets, BookAccount, BookRecords, BookHouse, BookClosed } from './BookPanels';
 import { IconLeft, IconRight } from './bookIcons';
@@ -253,7 +254,19 @@ export default function BookView(props) {
   if (props.extraError) {
     body = <p className="empty-note">Couldn&apos;t load this part of the Book: {props.extraError}</p>;
   } else if (view === 'bets') {
-    body = <BookBets board={board} bets={props.extra.bets || []} teamsById={teamsById} filter={props.filter} />;
+    // While a bet is live, re-read My bets each minute so its status line keeps up (Lew,
+    // December 15, 2026). LiveRefresh is the League tab's: hidden tabs do nothing.
+    const liveNow = (props.extra.bets || []).some(function (t) {
+      return t.status === 'open' && (t.legs || []).some(function (l) {
+        return l.live && !l.live.final;
+      });
+    });
+    body = (
+      <>
+        {liveNow ? <LiveRefresh /> : null}
+        <BookBets board={board} bets={props.extra.bets || []} teamsById={teamsById} filter={props.filter} />
+      </>
+    );
   } else if (view === 'account') {
     body = <BookAccount board={board} endNow={props.extra.endNow || null} observer={props.observer} />;
   } else if (view === 'records') {

@@ -72,6 +72,13 @@ handoff EDFL_Book_Design_Phase2_Handoff_2026-11-15.zip; the boards marked BUILD 
 - **My bets lists every leg of a parlay** (MB-list-390): ✓ won, ✗ lost, – pushed (struck through,
   with the reason), ● live, ○ not started; a pushed leg adds "Now a N-leg parlay: old → new price,
   max win".
+- **Live status line** (Lew, December 15, 2026): each leg of an open bet, once locked, carries
+  `live` from `book_tickets_json` (`book_game_leg_live` / `book_prop_leg_live`): score or stat so
+  far, the projected final and `tracking` (won/lost/push), judged on the projection, not the
+  score so far, because an over or a spread reads as losing early every Sunday. `liveLine()`
+  only words it; the ink is `.pos`/`.neg`. A parlay adds "N of M legs on track". No disclaimer,
+  by Lew's word: owners know nothing counts until it settles. **Never compute tracking in
+  JavaScript.** My bets re-reads each minute while a leg is live (`LiveRefresh`).
 - **Not built yet:** Futures (Phase 3, placeholder "Later"); season-long player bets and long-range
   parlays come with the pre-season board in Phase 3 (they are pre-season only, BT-43); the trade
   screen's "an open bet on that team becomes a push" warning. **Explanations are `ExplainButton`

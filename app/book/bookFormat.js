@@ -423,3 +423,72 @@ export function blockWhy(code) {
       return '';
   }
 }
+
+// ---------------------------------------------------------------- live status (Lew, December 15, 2026)
+//
+// The status line under an open bet: the score or stat so far and where it is projected to
+// finish, inked green when the owner is tracking to win and red when tracking to lose. Every
+// figure, and the call itself (leg.live.tracking), is the database's: book_tickets_json adds
+// `live` to each leg of an open ticket from book_game_leg_live / book_prop_leg_live (live
+// migration book_11_live_status). Display only; settlement still decides the bet. A leg with no
+// `live` (not locked yet, or no scores yet) draws no line.
+function pts(v) {
+  const n = Number(v);
+  return isFinite(n) ? n.toFixed(2) : '—';
+}
+
+function signedPts(v) {
+  const n = Number(v);
+  if (!isFinite(n)) return '—';
+  return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2);
+}
+
+export function liveTone(tracking) {
+  if (tracking === 'won') return 'pos';
+  if (tracking === 'lost') return 'neg';
+  return 'bk-mut';
+}
+
+export function liveLine(leg, teamsById) {
+  const lv = leg && leg.live;
+  if (!lv || !lv.tracking) return null;
+  const done = Boolean(lv.final);
+  const tone = liveTone(lv.tracking);
+  if (leg.kind === 'prop') {
+    if (lv.value === null || lv.value === undefined) return { tone: tone, text: 'Push · player out' };
+    const unit = propShort(leg.market);
+    if (done) return { tone: tone, text: 'Final ' + lineText(lv.value, false) + ' ' + unit + ' vs ' + lineText(leg.line_value, false) };
+    return { tone: tone, text: lineText(lv.value, false) + ' ' + unit + ' so far · proj ' + lineText(lv.proj, false) + ' vs ' + lineText(leg.line_value, false) };
+  }
+  const h = teamsById[leg.home_team_id];
+  const a = teamsById[leg.away_team_id];
+  const ha = h ? h.abbrev : 'Home';
+  const aa = a ? a.abbrev : 'Away';
+  const lead = done ? 'Final ' : '';
+  if (leg.market === 'spread' || leg.market === 'moneyline') {
+    const homePick = leg.pick_team_id === leg.home_team_id;
+    const me = homePick ? ha : aa;
+    const them = homePick ? aa : ha;
+    let text = lead + me + ' ' + pts(lv.pick_pts) + ' – ' + them + ' ' + pts(lv.opp_pts);
+    if (!done) text += ' · proj ' + pts(lv.pick_proj) + '–' + pts(lv.opp_proj);
+    if (leg.market === 'spread') text += ' · ' + signedPts(done ? lv.value : lv.proj) + ' vs spread';
+    return { tone: tone, text: text };
+  }
+  const who = leg.market === 'total' ? 'Total' : leg.market === 'home_total' ? ha : aa;
+  let text = lead + who + ' ' + pts(lv.value);
+  if (!done) text += ' · proj ' + pts(lv.proj);
+  return { tone: tone, text: text + ' vs ' + lineText(leg.line_value, false) };
+}
+
+// A parlay's own line: how many of its live legs are tracking to win.
+export function parlayLive(legs) {
+  const withLive = (legs || []).filter(function (l) {
+    return l.live && l.live.tracking && l.live.tracking !== 'push';
+  });
+  if (!withLive.length) return null;
+  const good = withLive.filter(function (l) {
+    return l.live.tracking === 'won';
+  }).length;
+  const bad = withLive.length - good;
+  return { tone: bad ? 'neg' : 'pos', text: good + ' of ' + withLive.length + (withLive.length === 1 ? ' leg' : ' legs') + ' on track' + (bad ? ' · ' + bad + ' off' : '') };
+}
