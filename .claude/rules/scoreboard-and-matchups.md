@@ -131,3 +131,10 @@ Official scores, projections and when a week is final.
   has started, else the first); the page's own loop stays as the fallback, so **change the two
   together**. A failed call shows the "Couldn't load week N" note. A new read becomes a part of
   the function (in the project chat), not a request of its own.
+- **Playoff Weeks 15-17 are on the tab** (Lewis, December 16, 2026). The readers read
+  `league_scoring_weeks` (regular and playoff weeks), and the weeks part carries `is_playoff`
+  (migration `matchups_03_playoff_weeks`). On a playoff week each game's round comes from the
+  `bracket` part through `roundsForWeek` (`app/league/bracketModel.js`), and the winner shown is
+  the bracket's own `winner_team_id` when the game is decided, because a tied playoff game is
+  settled by the RB 9.2(k) tie-break, which `league_scoreboard` does not know. A playoff week not
+  yet paired says which week it waits on.

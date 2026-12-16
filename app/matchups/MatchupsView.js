@@ -18,6 +18,9 @@ import { pts, record, shortName, weekRange, STATE_WORDS } from './matchupsFormat
  *     (MatchA-W9-390) or a week to come (MatchA-W11-390, with the bye and
  *     projected-injured table).
  *   - THE OTHER FOUR GAMES are Option A's two-line cards.
+ *   - A PLAYOFF WEEK (Lewis, December 16, 2026) names each game's round above
+ *     its card and lists the other games under Playoffs and Toilet Bowl; its
+ *     dots sit apart from the regular season's. Rounds come from page.js.
  *   - A TAP ON ANY CARD opens its box score (BoxScore.js): a sheet you swipe
  *     down, X, Esc or back out of on a phone; the right-hand panel from 1024px.
  *     The whole card is the control now, which retires the old Scoreboard's
@@ -296,6 +299,7 @@ export default function MatchupsView(props) {
   const week = props.week;
   const weeks = props.weeks;
   const myTeamId = props.myTeamId;
+  const rounds = props.rounds || {};
   const sides = props.sides || [];
   const rows = props.players || [];
 
@@ -326,6 +330,31 @@ export default function MatchupsView(props) {
   const idx = weeks.findIndex(function (w) { return w.week_number === week; });
   const prevWeek = idx > 0 ? weeks[idx - 1].week_number : null;
   const nextWeek = idx >= 0 && idx < weeks.length - 1 ? weeks[idx + 1].week_number : null;
+  const isPlayoff = Boolean(wk && wk.is_playoff);
+  const firstPlayoff = weeks.find(function (w) { return w.is_playoff; }) || null;
+  // The other games, by bracket on a playoff week; one list otherwise.
+  const otherGroups = [];
+  if (isPlayoff) {
+    ['playoffs', 'toilet_bowl'].forEach(function (b) {
+      const gs = others.filter(function (g) { return rounds[g.id] && rounds[g.id].bracket === b; });
+      if (gs.length) otherGroups.push({ key: b, title: rounds[gs[0].id].bracketName, games: gs });
+    });
+    const rest = others.filter(function (g) { return !rounds[g.id]; });
+    if (rest.length) otherGroups.push({ key: 'rest', title: 'This week', games: rest });
+  } else if (others.length) {
+    otherGroups.push({ key: 'all', title: myGame ? 'Around the league' : 'This week', games: others });
+  }
+  function roundLine(id) {
+    const r = rounds[id];
+    if (!r) return null;
+    return (
+      <span className="mx-rnd">
+        {r.label}
+        {r.seeds ? ' · Seeds ' + r.seeds : ''}
+        {r.tiebreak ? ' · Tie-break ' + r.tiebreak : ''}
+      </span>
+    );
+  }
 
   const [box, setBox] = useState(
     props.initialBox && games.some(function (g) { return g.id === props.initialBox; }) ? props.initialBox : null
@@ -545,7 +574,7 @@ export default function MatchupsView(props) {
             <Chevron left />
           </button>
           <div className="mx-wmid">
-            <b>Week {week}</b>
+            <b>Week {week}{isPlayoff ? ' · Playoffs' : ''}</b>
             <span>
               {weekRange(wk)}
               {wk ? ' · ' : ''}
@@ -563,7 +592,8 @@ export default function MatchupsView(props) {
               <button
                 type="button"
                 key={w.week_number}
-                className={'mx-dot' + (on ? ' on' : props.finalWeeks[w.week_number] ? ' pl' : '')}
+                className={'mx-dot' + (on ? ' on' : props.finalWeeks[w.week_number] ? ' pl' : '') +
+                  (firstPlayoff && firstPlayoff.week_number === w.week_number && weeks[0] !== w ? ' po1' : '')}
                 aria-label={'Week ' + w.week_number}
                 aria-current={on ? 'true' : undefined}
                 onClick={function () { goWeek(w.week_number); }}
@@ -575,8 +605,13 @@ export default function MatchupsView(props) {
         </div>
         {props.resultsError ? <p className="mx-note">Winners and margins did not load: {props.resultsError}</p> : null}
 
-        {games.length === 0 ? <p className="empty-note">Week {week} has no matchups on the schedule.</p> : null}
+        {games.length === 0 ? (
+          <p className="empty-note">
+            {isPlayoff && prevWeek ? 'Week ' + week + ' pairs when Week ' + prevWeek + ' is final.' : 'Week ' + week + ' has no matchups on the schedule.'}
+          </p>
+        ) : null}
 
+        {myGame && rounds[myGame.id] ? roundLine(myGame.id) : null}
         {myGame ? (
           <Hero
             left={myGame.left}
@@ -588,29 +623,33 @@ export default function MatchupsView(props) {
           />
         ) : null}
 
-        {others.length > 0 ? (
-          <>
-            <div className="mx-grp">
-              {myGame ? 'Around the league' : 'This week'}
-              <span>{others.length} matchups</span>
+        {otherGroups.map(function (grp) {
+          return (
+            <div key={grp.key}>
+              <div className="mx-grp">
+                {grp.title}
+                <span>{grp.games.length} {grp.games.length === 1 ? 'matchup' : 'matchups'}</span>
+              </div>
+              <div className="mx-mcs">
+                {grp.games.map(function (g) {
+                  return (
+                    <div key={g.id}>
+                      {roundLine(g.id)}
+                      <ListCard
+                        left={g.left}
+                        right={g.right}
+                        state={state}
+                        result={props.results[g.id] || null}
+                        selected={wide && panelGame && panelGame.id === g.id}
+                        onOpen={function () { openBox(g.id); }}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-            <div className="mx-mcs">
-              {others.map(function (g) {
-                return (
-                  <ListCard
-                    key={g.id}
-                    left={g.left}
-                    right={g.right}
-                    state={state}
-                    result={props.results[g.id] || null}
-                    selected={wide && panelGame && panelGame.id === g.id}
-                    onOpen={function () { openBox(g.id); }}
-                  />
-                );
-              })}
-            </div>
-          </>
-        ) : null}
+          );
+        })}
       </div>
 
       {wide && panelGame ? (

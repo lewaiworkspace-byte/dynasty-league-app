@@ -1,6 +1,7 @@
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { getCurrentTeamOwner } from '../../lib/getCurrentTeamOwner';
 import MatchupsView from './MatchupsView';
+import { roundsForWeek } from '../league/bracketModel';
 
 // Scores and projections both move during a week -- never cache.
 export const revalidate = 0;
@@ -111,6 +112,17 @@ export default async function MatchupsPage({ searchParams }) {
     if (r.week_number === week) results[r.matchup_id] = { winner: r.winner_team_id, margin: r.margin };
   });
 
+  // A playoff week (Lewis, December 16, 2026): each game's round from the bracket the
+  // database paired (the 'bracket' part, matchups_03_playoff_weeks), and the winner the
+  // database decided, so a tie settled by the RB 9.2(k) tie-break still shows who went
+  // through. A failed bracket read only drops the round names.
+  const bracketRes = part('bracket');
+  const rounds = bracketRes.error ? {} : roundsForWeek(bracketRes.data, week);
+  Object.keys(rounds).forEach(function (id) {
+    const w = rounds[id].winner;
+    if (w) results[id] = Object.assign({}, results[id] || { margin: null }, { winner: w });
+  });
+
   return (
     <main className="page mx-page">
       <h1 className="mx-sr">Matchups</h1>
@@ -126,6 +138,7 @@ export default async function MatchupsPage({ searchParams }) {
           weeks={weeks}
           finalWeeks={finalWeeks}
           results={results}
+          rounds={rounds}
           resultsError={sbRes.error ? sbRes.error.message : null}
           sides={sides}
           players={players}

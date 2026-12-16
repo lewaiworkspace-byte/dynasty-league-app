@@ -71,3 +71,12 @@ Five summary boxes, each linking to its full page (UI test batch 15, Lewis, Nove
   them to each race team's finished-weeks points for, re-orders the race, and the leader reads
   "Leads" instead of "In" because the seeds themselves still come from final weeks only.
   `LiveRefresh.js` re-reads the page every minute while the race is live and the tab is visible.
+- **The Playoff Bracket takes the Playoff Preview's place once seeds are written** (Lewis,
+  December 16, 2026: "Need to build the playoff brackets and matchups in the app"). The
+  `bracket` part of `edfl_league_page_reads` (migration `matchups_03_playoff_weeks`) carries
+  `league_playoff_bracket`'s games, the written `playoff_seeds` and the playoff weeks; it is empty
+  of seeds until the regular season is final, and the preview shows until then.
+  `bracketModel.js` places each game the database paired in its slot and labels the slots a later
+  week fills ("Wild card winner"). **It never pairs a game or picks a winner**:
+  `edfl_playoff_bracket_advance` does both, tie-breaks included. The box marks who advanced and
+  draws **no points** (scores stay on Matchups, above); each paired game links to its matchup.

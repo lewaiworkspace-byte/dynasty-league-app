@@ -16919,3 +16919,35 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 }
 .edfl-app .ask-cite:hover { color: var(--neon); border-color: var(--neon); }
 .edfl-app .ask-foot { margin: 10px 0 0; font-size: 12px; color: var(--ink-2); }
+
+/* =========================================================================
+   DECEMBER 16, 2026 -- THE PLAYOFF BRACKET. Lewis: "Need to build the
+   playoff brackets and matchups in the app". On the League tab the Playoff
+   Bracket box takes the Playoff Preview's place once the seeds are written
+   (lgx-br*); on the Matchups tab a playoff week names each game's round
+   (mx-rnd) and its dots sit apart from the regular season's (mx-dot.po1).
+   ========================================================================= */
+.edfl-app .lgx-brs + .lgx-brs { margin-top: 18px; }
+.edfl-app .lgx-brh { margin: 0 2px 10px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.edfl-app .lgx-brc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 640px) {
+  .edfl-app .lgx-brc3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .edfl-app .lgx-brc2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.edfl-app .lgx-brg { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; }
+.edfl-app a.lgx-brg:hover .lgx-pob { border-color: var(--line-strong); }
+.edfl-app a.lgx-brg:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; border-radius: 10px; }
+.edfl-app .lgx-brl { margin: 0 2px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .lgx-por.is-tbd .lgx-pon { font-weight: 500; color: var(--ink-2); }
+.edfl-app .lgx-por.is-out .lgx-pon { font-weight: 500; color: var(--ink-2); }
+.edfl-app .lgx-brtbd { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px dashed var(--line-strong); }
+.edfl-app .lgx-brw {
+  flex: none; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--neon-soft); color: var(--ink);
+}
+.edfl-app .lgx-brch { display: flex; align-items: center; gap: 10px; margin: -4px 2px 14px; font-size: 14px; color: var(--ink); }
+.edfl-app .lgx-brch .lgx-disc { width: 32px; height: 32px; }
+.edfl-app .lgx-brch b { font-weight: 700; margin-right: 6px; }
+
+.edfl-app .mx-dot.po1 { margin-left: 10px; }
+.edfl-app .mx-rnd { display: block; margin: 0 2px 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }

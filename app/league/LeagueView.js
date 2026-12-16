@@ -85,6 +85,62 @@ function PoGame(props) {
   );
 }
 
+// One game of the playoff bracket (Lewis, December 16, 2026). A paired game is
+// one link to its matchup; a slot a later week fills is plain and dim. No
+// points here: scores live on the Matchups tab (league-page.md), so the bracket
+// marks only who advanced.
+function BrGame(props) {
+  const g = props.g;
+  const body = (
+    <>
+      <span className="lgx-brl">
+        {g.label}
+        {g.awaitingToss ? ' · Coin toss' : g.tiebreak ? ' · Tie-break ' + g.tiebreak : ''}
+      </span>
+      <ul className="lgx-pob">
+        {g.rows.map(function (r, i) {
+          return (
+            <li key={(r.team_id || 'tbd') + i}>
+              <span className={'lgx-por' + (r.mine ? ' is-mine' : '') + (r.tbd ? ' is-tbd' : '') + (r.lost ? ' is-out' : '')}>
+                <span className="lgx-pos">{r.seed || ''}</span>
+                {r.tbd ? <span className="lgx-brtbd" aria-hidden="true" /> : <Disc abbr={r.code} mine={r.mine} />}
+                <span className="lgx-pon">{r.name}</span>
+                {r.won ? <span className="lgx-brw">W</span> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+  return g.href ? (
+    <a className="lgx-brg" href={g.href} aria-label={g.label + ': open the matchup'}>{body}</a>
+  ) : (
+    <div className="lgx-brg">{body}</div>
+  );
+}
+
+function BrColumns(props) {
+  return (
+    <div className={'lgx-brc lgx-brc' + props.cols.length}>
+      {props.cols.map(function (c) {
+        return (
+          <div className="lgx-poc" key={c.key}>
+            <div className="lgx-poh"><b>{c.title}</b><span>Week {c.week}</span></div>
+            {c.byes ? (
+              <div className="lgx-brg">
+                <span className="lgx-brl">Byes</span>
+                <PoGame rows={c.byes} />
+              </div>
+            ) : null}
+            {c.games.map(function (g) { return <BrGame g={g} key={g.key} />; })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function LeagueView(props) {
   const {
     leagueName, season, myTeamId, abbrevById, projWeek, todayKey,
@@ -94,6 +150,7 @@ export default function LeagueView(props) {
     capRows, capError, capTitle, maxRoom,
     dates, calError,
     playoffs, playoffError,
+    bracket,
   } = props;
   const TX_CAP = txCap;
 
@@ -160,7 +217,28 @@ export default function LeagueView(props) {
       </div>
 
       <div className="lgx-grid">
-        {/* ---- PLAYOFF PREVIEW (Lewis, December 6, 2026: Option C; first on every width since Dec 7) ---- */}
+        {/* ---- PLAYOFF BRACKET (Lewis, December 16, 2026): takes the preview's place once seeds are written ---- */}
+        {bracket ? (
+        <section className="lgx-box lgx-po" aria-label="Playoff bracket">
+          <BoxHead label={leagueName + ' · ' + season} title="Playoff Bracket" />
+          {bracket.champion ? (
+            <p className="lgx-brch">
+              <Disc abbr={bracket.champion.code} mine={bracket.champion.mine} />
+              <span><b>{bracket.champion.name}</b> EDFL Bowl champion</span>
+            </p>
+          ) : null}
+          <div className="lgx-brs">
+            <h3 className="lgx-brh">Playoffs</h3>
+            <BrColumns cols={bracket.playoffs.map(function (c, i) {
+              return i === 0 ? Object.assign({}, c, { byes: bracket.byes }) : c;
+            })} />
+          </div>
+          <div className="lgx-brs">
+            <h3 className="lgx-brh">Toilet Bowl</h3>
+            <BrColumns cols={bracket.toilet} />
+          </div>
+        </section>
+        ) : (
         <section className="lgx-box lgx-po" aria-label="Playoff preview">
           <BoxHead label={leagueName + ' · ' + season} title="Playoff Preview" />
           {playoffError ? (
@@ -212,6 +290,7 @@ export default function LeagueView(props) {
             </>
           )}
         </section>
+        )}
 
         {/* ---- STANDINGS ---- */}
         <section className="lgx-box lgx-st" id="standings" aria-label="Standings">

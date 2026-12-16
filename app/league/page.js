@@ -12,6 +12,7 @@ import {
   keyDates,
   playoffPreview,
 } from './leagueModel';
+import { bracketModel } from './bracketModel';
 
 // Records, injuries, moves and room all move during a week -- never cache.
 export const revalidate = 0;
@@ -93,6 +94,7 @@ export default async function LeaguePage() {
   const statsRes = part('stats');
   const projRes = part('proj');
   const playoffRes = part('playoffs');
+  const bracketRes = part('bracket');
 
   const abbrevById = {};
   (teamsRes.data || []).forEach(function (t) {
@@ -126,6 +128,10 @@ export default async function LeaguePage() {
   // The playoff preview (Lewis, Dec 6 2026, Option C): seeds from the database's
   // edfl_playoff_seeds via the same one call; leagueModel shapes it for display.
   const playoffs = playoffRes.error ? null : playoffPreview(playoffRes.data, myTeamId);
+  // The playoff bracket (Lewis, December 16, 2026): once the regular season is final
+  // and seeds are written, the box shows the bracket the database paired instead of
+  // the preview. bracketModel places games in their slots and decides nothing.
+  const bracket = bracketRes.error ? null : bracketModel(bracketRes.data, myTeamId);
 
   // The injury count bar: every rostered designation, grouped by its label,
   // most serious first (lib/injuryReport.js is the vocabulary).
@@ -185,6 +191,8 @@ export default async function LeaguePage() {
       maxRoom={maxRoom}
       playoffs={playoffs}
       playoffError={playoffRes.error || null}
+      bracket={bracket}
+      bracketError={bracketRes.error || null}
       dates={dates}
       calError={calRes.error || null}
     />
