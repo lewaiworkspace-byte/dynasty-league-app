@@ -55,27 +55,12 @@ const ROWS = [
   {
     key: 'new_problem',
     label: 'Roster out of compliance',
-    info: 'The moment your roster goes out of compliance, whatever caused it, and again when another player or problem is added to one already reported. Fixed within 24 hours of that notice, it draws none of the Sunday or Monday night $25 charges.',
-  },
-  {
-    key: 'warn_24h',
-    label: '26-hour warning',
-    info: '26 hours before the week’s first game kicks off, if you are still out. The weekly compliance deadline is 1 hour before that kickoff.',
-  },
-  {
-    key: 'last_call',
-    label: 'Deadline in 2 hours',
-    info: '2 hours before the weekly compliance deadline, if you are still out.',
-  },
-  {
-    key: 'measured',
-    label: 'Missed the deadline',
-    info: 'Right after the deadline if you were out. Fix everything before the week’s first game kicks off and the roster fine is the reduced one.',
+    info: 'The moment your roster goes out of compliance, whatever caused it, and again when another player or problem is added to one already reported.',
   },
   {
     key: 'charge_coming',
     label: 'Last call before a charge',
-    info: '2 hours before the week’s first game kicks off, your last chance at the reduced roster fine. And 2 hours before any $25 charge attaches: the first Sunday kickoff and the Monday night kickoff for anything still open, 24 hours after an IR player loses his designation, or the kickoff of a player over a roster limit, who also scores 0 for that week.',
+    info: '2 hours before each compliance check, if you are still out: the first Sunday 1:00, 4:00 and 8:00 PM kickoffs and the Monday night kickoff, $25 for each player over a limit at each. And 2 hours before an IR player’s $25, which attaches 24 hours after he loses his designation. A player over an Active Roster limit whose game kicks off while you are still over scores 0 for that week.',
   },
   {
     key: 'auto_move',
@@ -112,7 +97,7 @@ const CHANNEL_LABEL = {
 
 const KIND_LABEL = {
   new_problem: 'Out of compliance',
-  warn_24h: '26-hour warning',
+  warn_24h: '26-hour warning (former schedule)',
   last_call: 'Deadline in 2 hours',
   measured: 'Missed the deadline',
   cure_last_call: 'Last call before kickoff',

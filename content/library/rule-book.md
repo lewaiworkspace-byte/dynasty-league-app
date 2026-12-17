@@ -2,7 +2,7 @@
 
 ## EDFL RULE BOOK
 
-**Version 2.3 — December 17, 2026**
+**Version 2.4 — December 17, 2026**
 
 ---
 
@@ -204,11 +204,12 @@ from the day of the week, because the NFL moves games.
 |---|---|
 | **Tuesday 00:00** | Weekly salary is charged for the week about to be played. The waiver wire opens, carrying every player cut since the previous Tuesday 00:00. Elevated practice squad players return to the practice squad, unless held under 3.3(d)(i). |
 | **Wednesday 00:00** | The waiver wire is adjudicated. Unclaimed players clear to free agency. |
-| **One hour before the kickoff of the week's first game** | Every roster must be compliant. This is the **compliance instant**. |
+| **One hour before the kickoff of the week's first game** | The **compliance instant**: practice squad weeks are counted under 3.3. |
 | **End of the week's last game** | Cuts designated for the end of the week take effect. |
 
-(i) The compliance instant is the single weekly compliance check for every rule
-that cites it, whatever day the week's first game is played.
+(i) The compliance instant is the weekly instant for every rule that cites it,
+whatever day the week's first game is played. Roster compliance is measured at
+the compliance checks in 6.7(a).
 
 (ii) Salary is charged **in advance of the week it covers**. A player cut before
 Tuesday 00:00 does not cost his team that week.
@@ -502,7 +503,7 @@ the Active Roster by any path, and is not restored on its own.
 (e) **The return always completes.** The automatic return is not an acquisition —
 it restores a place the team already held — and is not limited by the practice
 squad maximum. A practice squad left over its limit by the return is out of
-compliance under 3.6 and is cured by the compliance instant.
+compliance under 3.6 and is cured by the next compliance check under 6.7(a).
 
 (f) **Injured reserve.** A practice squad player is not eligible for injured
 reserve. An injured player on the practice squad reaches injured reserve only by
@@ -635,9 +636,9 @@ brought into compliance by the commissioner before the first game of the regular
 season, by cutting the most recently signed or drafted players first, with all
 cap and cash consequences.
 
-(b) **In-Season.** Compliance is measured at the weekly compliance instant under
-1.4(f). A roster failing any test in (c) at that instant is out of compliance and
-draws the fines in 6.7. The owner cures a non-compliant roster himself; the fines
+(b) **In-Season.** Compliance is measured at each compliance check under 6.7(a).
+A roster failing any test in (c) at a check is out of compliance and draws the
+fines in 6.7. The owner cures a non-compliant roster himself; the fines
 in 6.7, and the scoring rule in 6.7(i), apply until he does.
 
 (i) *Repealed October 4, 2026.* This paragraph required the commissioner or
@@ -674,7 +675,7 @@ maximum to **9**. It may not take a team past either of those ceilings, and it
 may never take a team over its Salary Ceiling or below zero Owner Cash. A team
 already past a ceiling is passed over and the next claim or offer wins. A team
 taken past a maximum owes a corresponding move — a cut, a trade, or a purchase of
-Owner Cash — to return to compliance by the next compliance instant.
+Owner Cash — to return to compliance by the next compliance check under 6.7(a).
 
 # 4. ROOKIE DRAFT
 
@@ -1691,18 +1692,34 @@ withdrawals, not an entitlement.
 
 ## 6.7 Compliance fines and the League Fund
 
-(a) **The roster fine.** A roster out of compliance at the weekly compliance
-instant draws **one roster fine** for that week, whatever the number of
-violations: **\$75** in Owner Cash.
+(a) **Compliance checks.** Each roster is checked at the kickoff of the first
+game of the league week in each of these slots, Eastern time:
 
-(b) **Cured before the first game.** Where the roster is fully compliant before
-the first game of that league week kicks off, the roster fine is **\$25**
-instead.
+&nbsp;&nbsp;&nbsp;&nbsp;(A) Sunday, about 1:00 PM;
 
-(c) **Escalation.** From a team's **fourth** roster fine of the season, each
-roster fine rises by **\$25**, and both figures in (a) and (b) rise together:
-the fourth is \$100, or \$50 if cured; the fifth is \$125, or \$75 if cured;
-and so on.
+&nbsp;&nbsp;&nbsp;&nbsp;(B) Sunday, about 4:00 PM;
+
+&nbsp;&nbsp;&nbsp;&nbsp;(C) Sunday, about 8:00 PM; and
+
+&nbsp;&nbsp;&nbsp;&nbsp;(D) Monday night.
+
+At each check, a roster draws **\$25 for each player over a limit** in 3.6(c),
+the practice squad limits included, and **\$25** for each other test in 3.6(c)
+that it fails. A player returned to the Active Roster from injured reserve by a
+standing instruction under 3.4(d) counts toward every limit. An injured reserve
+place held without a qualifying designation is priced under (h) only. No
+compliance fine is assessed at any other time, and none on a Thursday.
+
+(b) **Kickoff lock.** A player whose NFL game in the league week kicks off at any
+time other than a slot in (a) — on a Thursday, Friday or Saturday, on a holiday,
+or in a Sunday international game — holds his roster status from that kickoff
+until the end of the league week. In that time he may not be moved between the
+Active Roster, the practice squad and injured reserve, by his owner or by a
+standing instruction, and may not be cut.
+
+(c) *Repealed December 17, 2026.* This letter carried the escalation of the
+former weekly roster fine. The letter is held open so that citations to it
+resolve.
 
 (d) Fines are imposed on the **following Tuesday at 16:00** and may take Owner
 Cash below zero. **A team with negative Owner Cash may make no transaction that
@@ -1716,44 +1733,32 @@ resolve.
 2026 remain in the League Fund and are distributed at the end of the 2026
 season.
 
-(g) **Violations still open on Sunday and Monday.** Each violation open at the
-kickoff of the **first Sunday game** of the league week draws a further **\$25
-per unit**, and each violation open at the kickoff of the **Monday night game**
-draws another **\$25 per unit**, on top of the roster fine, whether or not it was
-open at the compliance instant. A unit is one player over a limit — the practice
-squad limits included — or one other violation. An injured reserve place held
-without a qualifying designation is priced under (h) instead.
-
-(i) No owner pays a fine under (g) for a violation cured within **24 hours** of
-the first notice the league sends him about it.
+(g) *Repealed December 17, 2026.* This letter carried the Sunday and Monday
+charges of the former schedule, now in (a). The letter is held open so that
+citations to it resolve.
 
 (h) **Injured reserve without a designation.** A player who holds an injured
 reserve place without a qualifying designation under 3.4(b) for **24 hours**,
 counted from the placement or from the lapse of his designation, draws **\$25**.
 It is charged once for each lapse.
 
-(i) **Over an Active Roster limit after the compliance instant.** Where, after
-the compliance instant, a team is over the Active Roster maximum of 25, or over
-three quarterbacks or three kickers:
+(i) **Over an Active Roster limit.** Where a team is over the Active Roster
+maximum of 25, or over three quarterbacks or three kickers:
 
 &nbsp;&nbsp;&nbsp;&nbsp;(A) the players over the limit are the ones **most recently
-added** to the Active Roster;
+added** to the Active Roster; and
 
 &nbsp;&nbsp;&nbsp;&nbsp;(B) each of them whose NFL game kicks off while the team is
-still over the limit **scores zero** for that league week; and
+still over the limit **scores zero** for that league week. This draws no fine of
+its own.
 
-&nbsp;&nbsp;&nbsp;&nbsp;(C) each of them beyond the number the team was over by at
-the compliance instant also draws **\$25** at his kickoff. An overage already
-present at the compliance instant is priced by (a) to (c) and (g).
-
-A player over more than one limit at once is fined once.
+A player over more than one limit at once is fined once at each check.
 
 (j) **Several fines.** A team may draw several fines in one week.
 
-(k) **Warning and late notice.** Every owner whose roster is out of compliance
-receives a warning **26 hours** before the kickoff of the week's first game. A
-violation whose first notice is sent less than 24 hours before the compliance
-instant draws no roster fine that week; it remains subject to (g).
+(k) *Repealed December 17, 2026.* This letter carried the warning before the
+compliance instant and the late-notice rule of the former weekly roster fine.
+The letter is held open so that citations to it resolve.
 
 # 7. TRADES
 
@@ -2282,8 +2287,11 @@ See 5.2(a).
 **Cash Window** — A three-season period over which the Multi-Season Cash Floor is
 measured. See 5.4(e).
 
-**Compliance instant** — The weekly moment at which every roster must be
-compliant: one hour before the kickoff of the week's first game. See 1.4(f).
+**Compliance check** — The kickoff of the first game of the league week in
+each slot listed in 6.7(a), at which every roster is measured and fined.
+
+**Compliance instant** — One hour before the kickoff of the week's first game.
+See 1.4(f).
 
 **Dead money** — The remaining cost of a contract that comes due when a player is
 cut or traded. See 5.18.
@@ -2337,10 +2345,14 @@ contracts are frozen. Active contracts end at its start.
 every contract whose last real season has passed expires and outstanding void
 proration comes due. See 1.12.
 
+**Kickoff lock** — The hold on a player's roster status from his kickoff, where
+his game is outside the slots in 6.7(a), until the end of the league week. See
+6.7(b).
+
 **Lock (practice squad)** — The state in which a player may no longer be placed on
 a practice squad for the remainder of a season. See 3.3(i).
 
-**Over-limit player** — After the compliance instant, a player most recently
+**Over-limit player** — A player most recently
 added to an Active Roster that is over 25 players, three quarterbacks or three
 kickers. He scores zero if his game kicks off while the team is still over. See
 6.7(i).
@@ -2367,10 +2379,6 @@ bonus paid now and prorated over two to five seasons. See 5.19.
 **Roster bonus** — A lump sum that becomes a real Cap Charge on a fixed date
 within its own season rather than prorating across years. The conversion date is
 September 2nd.
-
-**Roster fine** — The one fine a roster out of compliance at the compliance
-instant draws for that week: \$75, or \$25 if cured before the week's first
-game, each rising \$25 from a team's fourth of the season. See 6.7(a)–(c).
 
 **Rookie Wage Scale** — The pick-by-pick reference table that sets every rookie's
 contract without negotiation. See 5.9.
@@ -2563,9 +2571,13 @@ where the owner brought his own roster into compliance by 20:00 the same day,
 rising by \$50 from a team's fourth violation of the season; and the
 commissioner or co-commissioner brought a non-compliant roster into compliance
 by 20:00 the same day under the former 3.6(b)(i). The schedule in 6.7 applies
-from **Week 5, beginning 00:00 on Tuesday, October 6, 2026**. Each 2026 week in
-which a team was fined under the former schedule counts as one roster fine
-toward 6.7(c).
+from **Week 15, beginning 00:00 on Thursday, December 17, 2026**. For Weeks 5
+to 14 of 2026, a roster out of compliance at the compliance instant drew one
+weekly roster fine of **\$75**, or **\$25** if compliant before the week's first
+game, rising \$25 from a team's fourth of the season, and each violation open at
+the first Sunday kickoff and at the Monday night kickoff drew **\$25 per unit**
+unless cured within 24 hours of the first notice about it. Under 6.7(i), a new
+overage after the compliance instant also drew \$25 at the player's kickoff.
 
 **A.13 — 2026 playoff seeding** *(body rule 9.2(a))*
 For the 2026 season only, playoff seeding disregards divisions. Seeds 1 to 5 go
@@ -2595,13 +2607,14 @@ ruling goes into the body of this book.
 | B.13 | Appendix A | Owner proxy access and acceptance on an owner's behalf. Exercised once in 2026 without a rule. |
 | B.14 | 1.2(d) | The two approver offices are vacant. |
 | B.15 | 3.3(f) | A rookie already on injured reserve when the Schedule A.6 exemption lapses. |
-| B.16 | 3.4, 3.6, 6.7, Schedule A.12 | The fine schedule of October 4, 2026 is written here as the league applies it. Four points of application have not been read back by the commissioner: (i) an injured reserve place already held without a designation at the compliance instant is priced from the lapse under 6.7(h), not from the first game under 6.7(g); (ii) *closed: a violation open at a Sunday or Monday checkpoint is fined under 6.7(g) whenever it began;* (iii) 2026 weeks fined under the former schedule count toward the fourth-fine escalation (Schedule A.12); (iv) an overage created by a standing instruction under 3.4(d)(i) follows 6.7(i), with no separate 24 hours. |
+| B.16 | 3.4, 3.6, 6.7, Schedule A.12 | *Closed December 17, 2026.* The fine schedule it concerned was replaced from Week 15 of 2026. |
 | B.17 | 1.10, 6.7 | Whether a notice the league sends an owner about compliance or a poach window is a courtesy only, so that not receiving one never excuses a fine or a loss. |
 
 # SCHEDULE C — AMENDMENT RECORD
 
 | Version | Date | What changed |
 |---|---|---|
+| **2.4** | Dec 17, 2026 | Compliance fines simplified from Week 15 of 2026. **6.7(a)**: rosters are checked at the first Sunday 1:00, 4:00 and 8:00 PM kickoffs and the Monday night kickoff, \$25 for each player over a limit and each other failed test; no fine at any other time. **6.7(b)**: kickoff lock for a player whose game is outside those slots. **6.7(c), (g), (k)** repealed (weekly roster fine, its escalation, the 24-hour notice waiver, the warning and late-notice rule). **6.7(i)**: the zero-score rule stands; the \$25 at kickoff is gone. **1.4(f), 3.3(e), 3.6(b), 3.6(e)** follow. **Schedule A.12** records Weeks 5 to 14; **B.16** closed. Definitions: compliance check, kickoff lock; roster fine removed. |
 | **2.3** | Dec 17, 2026 | Rulings of October 7 to December 13, 2026 brought in. **1.4(f)**: the compliance instant is one hour before the week's first kickoff (Schedule A.10 records 2026). **3.4(b)**: placement on injured reserve needs Questionable, Doubtful, Out, Injured Reserve or PUP; Questionable is placed but does not qualify. **5.15(i)**: a claimed contract is not re-tested. **5.17(f)**: a poach bid on a rookie contract must beat its PPV by 10%; the \$75 fine and **6.7(e)** repealed. **6.5(a)**: the chart is cut and published each Wednesday at 06:00. **6.7(f)**: fines are paid into the House. **6.7(g)**: \$25 per unit at the first Sunday kickoff and at the Monday night kickoff, waived if cured within 24 hours of the first notice. **6.7(k)**: the 26-hour warning and the late-notice rule. **7.9** moved to the Technical Manual. **8.5**: no first-down point on a touchdown play. **9.2(a)**: seed 2 has a bye. **9.3(b)–(c)**: Toilet Bowl weeks, pairings and tie-break. **5.4(a)–(b), 5.5(c)–(d)**: the season's books close at 00:00 on February 21st, not December 15. **10.1**: Owner Cash carries over; any owner may audit any team. **Schedule A.13**: 2026 seeding disregards divisions. |
 | **2.2** | Oct 5, 2026 | Rulings of October 1 and October 4, 2026. **6.7** rewritten for the fine schedule that applies from Week 5: one **roster fine** a week (\$75, or \$25 if the roster is compliant before the week's first game), rising \$25 from the fourth of a season; **\$25 per unit** still open 24 hours after the first game; **\$25** for an injured reserve place held 24 hours without a qualifying designation; over 25 Active, three quarterbacks or three kickers after the compliance instant, the **most recently added** player over the limit **scores zero** if his game kicks off while the team is over, and draws \$25 where the overage is new; several fines in one week. Letters (d)–(f) keep their subjects; (g)–(j) are new. **3.6(b)(i) repealed**: an officer no longer brings a non-compliant roster into compliance. **3.6(b)(ii)** re-pointed to the new schedule. **3.4(b)(i)** gains the 24-hour fine. **3.4(d)** new: the two standing instructions for injured reserve. **5.14(h)** and **5.17(b)**: a free agency or poach window is settled when it closes, and the signing week is the week it closed, however late settlement is completed; **Appendix A.1(i)** follows. **1.10(c)**: the league office wire explains when and why a fine was incurred and carries an elected compliance notice; the rumour wire announces every poach window without naming the opener. **Schedule A.12** records the Weeks 1–4 schedule; **Schedule B.16–B.17** added. Definitions added for the roster fine, the over-limit player and the standing instruction. |
 | **2.1** | Sep 21, 2026 | Three rulings of September 21, 2026. **3.3(d)(i)**: an owner may hold an elevated practice squad player on the Active Roster through the Tuesday automatic return; the three-week limit still counts. **5.17(l)**: up to two practice squad players per team may be exempt from poaching at a time; the exemption ends when released or when the player leaves the practice squad and does not return on its own; exemptions are visible to the league. **5.17(m)**: a player back from the Active Roster is not poachable for 24 hours. **Schedule A.9**: the 2026 poaching opening moved to 12:00 on Wednesday, September 23. Definitions added for the exemption and the hold; 1.4(f) notes the hold. |
@@ -2614,4 +2627,4 @@ ruling goes into the body of this book.
 
 ---
 
-*End of the EDFL Rule Book, Version 2.3.*
+*End of the EDFL Rule Book, Version 2.4.*
