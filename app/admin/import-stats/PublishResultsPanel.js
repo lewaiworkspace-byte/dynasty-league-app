@@ -76,12 +76,15 @@ export default function PublishResultsPanel(props) {
   }
 
   return (
-    <div className="admin-form" style={{ marginTop: 32 }}>
-      <h2 className="section-heading">Publish Season Results</h2>
+    <div className="admin-form">
+      <p className="subhead">
+        <a href="/admin">&larr; Commissioner Portal</a>
+      </p>
+      <h1>Publish Season Results</h1>
       <p className="empty-note">
         Publishing settles a completed season&apos;s EDFL record: the Pro Bowl selections and the
         positional ranks that Fifth Year Option tiers are read from. Do it once, after the
-        season&apos;s stats are imported. A published season does not move when stats change
+        season ends; the daily stats job has already imported its stats. A published season does not move when stats change
         later &mdash; that is what keeps an option tier from shifting after an owner has decided.
       </p>
 

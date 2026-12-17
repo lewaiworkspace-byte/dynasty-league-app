@@ -1,18 +1,20 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { adminClient } from '../../../lib/supabaseAdmin'
 import { createSupabaseServerClient } from '../../../lib/supabaseServerClient'
 import {
   getCurrentTeamOwner,
   isCommissionerOrCo,
   COMMISSIONER_OR_CO_REFUSAL,
 } from '../../../lib/getCurrentTeamOwner'
-import { seasonWindow, importSeason } from '../../../lib/statsImport'
+import { seasonWindow } from '../../../lib/statsImport'
 
-// THE IMPORT ITSELF LIVES IN lib/statsImport.js (October 5, 2026) so the daily
-// cron (/api/cron/stats-sync) and the Import buttons below run one
-// implementation. This file keeps the officer gates and the form shapes.
+// PUBLISH ONLY (December 16, 2026; Lewis: the import page "is not needed").
+// The Import buttons are gone: every season 1999-2026 is imported, and the
+// daily cron (/api/cron/stats-sync) keeps the season in progress current up to
+// the March 1 rollover, which is after the Super Bowl, so late stat
+// corrections land without a button. What stays is the officers' Publish
+// panel. importableSeasons() keeps its name; only `completed` is read now.
 //
 // TWO LISTS OF SEASONS, AND THE DIFFERENCE IS THE POINT (October 5, 2026).
 //   importable  every completed league year PLUS the season in progress --
@@ -92,39 +94,6 @@ async function seasonResultsStatus(season) {
     return { ok: true, data }
   } catch (err) {
     return { ok: false, message: err.message || 'The season status could not be read.' }
-  }
-}
-
-export async function importSeasonAction(prevState, formData) {
-  // Server Actions are callable endpoints regardless of what the UI
-  // renders -- the page's redirect alone doesn't protect this write path.
-  // Returns the form's error-state shape rather than throwing, matching
-  // how this useFormState action reports every other failure.
-  //
-  // WIDENED to the co-commissioner (September 16, 2026), implementing the
-  // commissioner's ruling of September 8, 2026 that struck Technical Manual
-  // Appendix A.2(c). This check is still the WHOLE gate for the import: it
-  // writes through adminClient(), and no database function stands behind it.
-  const me = await getCurrentTeamOwner()
-  if (!isCommissionerOrCo(me)) {
-    return { ok: false, message: COMMISSIONER_OR_CO_REFUSAL }
-  }
-
-  try {
-    const season = Number(formData.get('season'))
-    const allowed = await importableSeasons()
-    if (!allowed.ok) {
-      return { ok: false, message: 'Could not read which seasons may be imported: ' + allowed.message }
-    }
-    if (!allowed.seasons.includes(season)) {
-      return { ok: false, message: 'Invalid season: ' + season }
-    }
-    const results = await importSeason(adminClient(), season)
-    results.inProgress = season === allowed.currentSeason
-    results.seasonResults = results.historical ? null : await seasonResultsStatus(season)
-    return { ok: true, results }
-  } catch (err) {
-    return { ok: false, message: err.message }
   }
 }
 

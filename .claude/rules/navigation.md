@@ -119,7 +119,7 @@ function behind it will run happily.
 - **`isCommish` is the STRICT test** (`teamOwner.is_commissioner`). **Never swap it for
   the helper.** If a strict page's gate ever widens, widen this in the same commit — not
   before.
-- **Sync Players, Import Stats and the Injury tools are all `canAdmin`.** The
+- **Sync Players, Publish Season Results (`/admin/import-stats`) and the Injury tools are all `canAdmin`.** The
   first two were strict until the commissioner's ruling that struck Technical Manual
   Appendix A.2(c); their pages and actions widened in the same commit.
 - **The Sleeper Sync is retired** (October 7, 2026, batch 3): the `/admin/sleeper-sync`

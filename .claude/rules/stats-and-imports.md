@@ -45,10 +45,12 @@ One importer, two season lists from one source, and two 2026 numbers that are no
   wrong ones; the crosswalk trigger fills what is missing.
 - **The league id is read from config, never hardcoded.**
 
-- **`lib/statsImport.js` is the one importer**; the Import buttons on `/admin/import-stats` and
-  the daily cron `/api/cron/stats-sync` (vercel.json `0 11 * * *`, `CRON_SECRET`, fails closed)
-  both call `importSeason()`. Both write through the service-role client, so each caller's own
-  check is the whole gate. **Do not move it back into a `'use server'` file** -- every export
+- **`lib/statsImport.js` is the one importer**, called only by the daily cron
+  `/api/cron/stats-sync` (vercel.json `0 11 * * *`, `CRON_SECRET`, fails closed), which imports
+  the current league year up to the March 1 rollover. It writes through the service-role client,
+  so the caller's own check is the whole gate. **`/admin/import-stats` has no Import buttons**
+  (December 16, 2026; Lewis: the import page "is not needed", once 1999-2026 were in): it is
+  the Publish Season Results page only. Do not put the buttons back. **Do not move it back into a `'use server'` file** -- every export
   there is a callable endpoint.
 - **Importable and publishable are now two lists from one source.** `seasonWindow()` reads
   `league_config`: importable = every completed league year **plus the current one**;

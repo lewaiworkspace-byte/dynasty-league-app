@@ -8,14 +8,14 @@ import { seasonWindow, importSeason, NoStatsFileError } from '../../../../lib/st
 // Authorization: Bearer $CRON_SECRET.
 //
 // What it does: imports the CURRENT league season from nflverse through
-// lib/statsImport.js -- the same code as the Import button on
-// /admin/import-stats -- so every player's 2026 stat lines (not just rostered
+// lib/statsImport.js -- the only caller since the Import buttons were removed
+// (December 16, 2026) -- so every player's 2026 stat lines (not just rostered
 // players' EDFL points) stay current without anyone pressing a button. The
 // import is an idempotent upsert: new weeks land, stat corrections overwrite,
 // nothing duplicates.
 //
-// It never imports a completed season (an officer does that once, by hand,
-// at the rollover) and it never publishes anything -- publishing settles the
+// It imports the current league year until the March 1 rollover (after the
+// Super Bowl, so late corrections land) and it never publishes anything -- publishing settles the
 // Fifth Year Option record and is an officer act on a completed season only.
 //
 // A missing file is not a failure. Between the March 1 rollover and the first

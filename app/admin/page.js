@@ -40,7 +40,7 @@ const GROUPS = [
     title: 'THIS WEEK',
     links: [
       { href: '/admin/injury-sync', label: 'Injury Sync', note: 'Pull injury designations from Sleeper' },
-      { href: '/admin/import-stats', label: 'Import Stats & Publish Results', note: 'Weekly scoring, season results' },
+      { href: '/admin/import-stats', label: 'Publish Season Results', note: 'Pro Bowl record and option ranks, once a year' },
       { href: '/admin/sync-players', label: 'Sync Players', note: 'Refresh the player list from Sleeper' },
     ],
   },
