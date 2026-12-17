@@ -2268,7 +2268,9 @@ order:
 costs nothing for the current season; a player with future guaranteed years still
 carries the usual acceleration.
 
-(m) A team that misses the playoffs may cut players after Week 14.
+(m) **Every team may cut in the playoffs.** In Weeks 15 to 17 any team may cut or
+waive a player, whether or not it made the playoffs. The cut goes through the playoff
+wire under 5.15(l).
 
 ## 9.3 Toilet Bowl
 

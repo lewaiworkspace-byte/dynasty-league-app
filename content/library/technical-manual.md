@@ -1806,7 +1806,8 @@ have to be built together rather than one at a time. Part IV, item 1.
 
 *What was struck:* a former clause barred teams not in the playoffs from dropping
 players after the Week 14 games until the EDFL Bowl. It was struck September 13, 2026.
-Non-playoff teams may cut after Week 14, and every in-season cut passes through the
+Every team, in the playoffs or not, may cut after Week 14 (RB 9.2(m), Lew, December 17,
+2026), and every in-season cut passes through the
 wire — which is exactly why the playoff wire in RB 5.15(l) has to exist.
 
 ### 9.3 Toilet Bowl — NOT BUILT
