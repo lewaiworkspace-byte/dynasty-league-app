@@ -88,3 +88,61 @@ describe('jwtSkewFetch', () => {
     assert.notEqual(res.status, 200);
   });
 });
+
+const TIMEOUT_BODY = '{"code":"57014","details":null,"hint":null,"message":"canceling statement due to statement timeout"}';
+
+describe('jwtSkewFetch: statement timeout (57014)', () => {
+  test('a timed-out function call is retried once and returns the success', async () => {
+    const base = fakeFetch([
+      { status: 500, body: TIMEOUT_BODY },
+      { status: 200, body: '[2]' },
+    ]);
+    const pause = fakePause();
+    const res = await makeJwtSkewFetch(base, pause)('https://x/rest/v1/rpc/edfl_team_roster_rows', { method: 'POST', body: '{"p_team_id":"t"}' });
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), '[2]');
+    assert.equal(base.calls.length, 2);
+    assert.equal(pause.waits.length, 1);
+    assert.equal(base.calls[1].init.body, '{"p_team_id":"t"}');
+  });
+
+  test('a timed-out read (GET) is retried once', async () => {
+    const base = fakeFetch([
+      { status: 500, body: TIMEOUT_BODY },
+      { status: 200, body: '[]' },
+    ]);
+    const res = await makeJwtSkewFetch(base, fakePause())('https://x/rest/v1/teams?select=id', { method: 'GET' });
+    assert.equal(res.status, 200);
+    assert.equal(base.calls.length, 2);
+  });
+
+  test('a timeout that persists is tried twice, then returned as the refusal', async () => {
+    const base = fakeFetch([{ status: 500, body: TIMEOUT_BODY }]);
+    const res = await makeJwtSkewFetch(base, fakePause())('https://x/rest/v1/rpc/f', { method: 'POST', body: '{}' });
+    assert.equal(res.status, 500);
+    assert.equal(await res.text(), TIMEOUT_BODY);
+    assert.equal(base.calls.length, 2);
+  });
+
+  test('a timed-out direct table write (PATCH, or POST to a table) is not retried', async () => {
+    for (const [url, method] of [['https://x/rest/v1/contracts?id=eq.1', 'PATCH'], ['https://x/rest/v1/contracts', 'POST']]) {
+      const base = fakeFetch([{ status: 500, body: TIMEOUT_BODY }, { status: 200, body: '[]' }]);
+      const res = await makeJwtSkewFetch(base, fakePause())(url, { method, body: '{}' });
+      assert.equal(res.status, 500);
+      assert.equal(base.calls.length, 1);
+    }
+  });
+
+  test('another 500 error is returned on the first try', async () => {
+    const base = fakeFetch([{ status: 500, body: '{"code":"P0001","message":"refused"}' }, { status: 200, body: '[]' }]);
+    const res = await makeJwtSkewFetch(base, fakePause())('https://x/rest/v1/rpc/f', { method: 'POST', body: '{}' });
+    assert.equal(res.status, 500);
+    assert.equal(base.calls.length, 1);
+  });
+
+  test('control: a fetch with no retry would have shown the timeout', async () => {
+    const base = fakeFetch([{ status: 500, body: TIMEOUT_BODY }, { status: 200, body: '[]' }]);
+    const res = await base('https://x/rest/v1/rpc/f', {});
+    assert.equal(res.status, 500);
+  });
+});

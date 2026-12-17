@@ -19,8 +19,9 @@ else is cached this way without a ruling on how stale it may be). All three sinc
 `supabaseClient.js` (browser) · `supabaseServerClient.js` (session-aware server) ·
 `supabaseAdmin.js` (service role, sparingly — see the database boundary) ·
 `jwtSkewFetch.js` (the fetch both session clients use: it waits and retries only PostgREST's
-"JWT issued at future" refusal, PGRST303, which follows a session refresh; every other answer
-passes through on the first try) ·
+"JWT issued at future" refusal, PGRST303, which follows a session refresh, and asks once more
+after a statement timeout, 57014, on a read or an RPC call only, because a cold connection can
+time out where a warm one answers at once; every other answer passes through on the first try) ·
 `safeNext.js` · `formatDate.js` · `formatMoney.js` (five named exports —
 `formatMoney`, `formatCost`, `formatRoom`, `formatMoneyDelta`, `formatExactMoney` —
 and the header comment is the authority on which to call) · `tierRows.js` (**the** status
