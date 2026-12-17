@@ -975,7 +975,7 @@ season** — see TM 5.5.
 
 Nothing enforces either floor, and there is nothing to enforce yet.
 
-- **The Season Cap Floor (RB 5.4(a)–(b))** is measured at the December 15 close,
+- **The Season Cap Floor (RB 5.4(a)–(b))** is measured at the February 21 close (Lew, Dec 17 2026),
   which does not exist. Part IV, item 4.
 - **The Multi-Season Cash Floor (RB 5.4(d)–(h))** cannot be tested until February
   21, 2029. What exists today is the `team_cash_transactions` ledger and the
@@ -1005,7 +1005,7 @@ start date, exactly as the rule says; and the 125% auction allowance in RB 5.5(g
 commissioner sets by hand each season and is currently NULL, so every team's ceiling
 reads as the \$1,500 base cap. The application does not compute rollover and does not
 derive any season's ceiling from the preceding season, as RB 5.5(a)–(e) describe.
-The December 15 close that RB 5.5(c) names is Part IV, item 4.
+The February 21 close that RB 5.5(c) names is Part IV, item 4.
 
 The five-season grid on the team page showed a flat 111% ceiling for every season
 until September 16, 2026, when it was changed to show the **enforced** ceiling.
@@ -1350,7 +1350,7 @@ Restructure proration accelerates on a cut exactly as signing bonus proration do
 including under June 1st treatment. An in-season free agency signing settles through
 the same engine with its signing-season salary prorated under RB 5.14(g).
 
-**NOT BUILT:** the December 15 rollover close — `books_closed_at`, and dead money
+**NOT BUILT:** the February 21 rollover close — `books_closed_at`, and dead money
 from a post-close cut landing on the following league year. Part IV, item 4.
 
 *Removed and not to be re-added:* an auction-window block formerly sat in
@@ -1928,7 +1928,7 @@ this is built**.
 **3. Contract expiry at January 5 and February 21** — RB 5.24 — **and off-season
 free agency** for the seven-week gap between them.
 
-**4. The December 15 rollover close** — RB 5.4(a)–(b), RB 5.5(c)–(d).
+**4. The February 21 rollover close** — RB 5.4(a)–(b), RB 5.5(c)–(d).
 Needs: `books_closed_at` per season; the close routine (freeze, measure the floor
 with dead money counted, compute rollover, persist, stamp); a second marker so that
 post-close dead money lands on the next cap year without moving

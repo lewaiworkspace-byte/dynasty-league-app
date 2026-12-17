@@ -778,13 +778,14 @@ In-Season.
 
 (a) **Season Cap Floor.** Each team must spend at least **89%** of that season's
 **base** cap. Spending is the team's total Cap Charge for the season, **dead
-money included**, measured when the season's books close on **December 15**. The
+money included**, measured when the season's books close at the start of the
+League Reset Period (**00:00 on February 21st** following the season). The
 floor is measured against the base cap every season, whatever rollover the team
 carried into its own Salary Ceiling.
 
 (b) **Season Cap Floor penalty.** A team below the floor has the shortfall — 89%
-of the base cap less what it actually spent — deducted from its Owner Cash at the
-December 15 close.
+of the base cap less what it actually spent — deducted from that season's Owner
+Cash at the February 21st close.
 
 (c) **Rollover.** A team meeting the Season Cap Floor carries its unused cap
 forward into the next season's Salary Ceiling as rollover, calculated under
@@ -825,8 +826,8 @@ from the immediately preceding season.*
 
 (b) The base cap is set under 5.3(b) and (c).
 
-(c) **Rollover** is determined automatically when the season's books close on
-**December 15**. A team's rollover is its unused cap for the season then ending:
+(c) **Rollover** is determined automatically when the season's books close at
+**00:00 on February 21st** following the season. A team's rollover is its unused cap for the season then ending:
 that team's Salary Ceiling for that season, less its total Cap Charge for that
 season. Because unused cap is measured against the team's own Salary Ceiling and
 not against the base cap, rollover carried in but not spent rolls forward again.
@@ -835,7 +836,7 @@ carries no rollover and is penalised under 5.4(b).
 
 (d) **Worked example.** The 2026 base cap is \$1,500 and, with no preceding
 season, Team A's 2026 Salary Ceiling is \$1,500. Team A commits \$1,400, leaving
-\$100 unused at the December 15, 2026 close. The real NFL cap rises 10%, so the
+\$100 unused at the February 21, 2027 close. The real NFL cap rises 10%, so the
 2027 base cap is \$1,650. Team A's 2027 Salary Ceiling is \$1,750. Team A then
 commits \$1,600 in 2027, leaving \$150 unused — measured against its own \$1,750
 ceiling, not against the \$1,650 base. The real NFL cap rises 6%, so the 2028
