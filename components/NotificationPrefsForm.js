@@ -59,8 +59,8 @@ const ROWS = [
   },
   {
     key: 'warn_24h',
-    label: 'Deadline in 24 hours',
-    info: '24 hours before the weekly compliance deadline (usually Thursday at 12:00 AM ET), if you are still out.',
+    label: '26-hour warning',
+    info: '26 hours before the week’s first game kicks off, if you are still out. The weekly compliance deadline is 1 hour before that kickoff.',
   },
   {
     key: 'last_call',
@@ -112,7 +112,7 @@ const CHANNEL_LABEL = {
 
 const KIND_LABEL = {
   new_problem: 'Out of compliance',
-  warn_24h: 'Deadline in 24 hours',
+  warn_24h: '26-hour warning',
   last_call: 'Deadline in 2 hours',
   measured: 'Missed the deadline',
   cure_last_call: 'Last call before kickoff',

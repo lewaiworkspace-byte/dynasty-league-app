@@ -51,7 +51,7 @@ export default function TaxiReturnNotice(props) {
       {' '}
       The return always completes &mdash; rule 3.3(e), it is not an acquisition and the practice
       squad maximum does not stop it. Being over is ordinary non-compliance under 3.6 and can be
-      cured any time before the Thursday 00:00 instant.
+      cured any time before the weekly compliance instant, 1 hour before the week&rsquo;s first kickoff.
     </p>
   );
 }

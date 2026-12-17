@@ -157,7 +157,7 @@ function WeekForm({ week, isNew, onSaved }) {
       </div>
       <div style={fieldRow}>
         <label>
-          Compliance deadline
+          Compliance deadline (set to 1 hour before the first kickoff once the NFL schedule is loaded)
           <input type="datetime-local" value={v.complianceLocal} onChange={set('complianceLocal')} disabled={locked} />
         </label>
         <label>
@@ -222,8 +222,9 @@ function GenerateWeeks({ season, onSaved }) {
       <p style={{ marginTop: 0 }}>
         No league weeks are loaded for {season}. Draft all fourteen from the Tuesday Week 1 salary is
         charged. Each drafted week is provisional and follows the usual shape — Tuesday charge,
-        Wednesday waiver run, Thursday first game and compliance, games through Monday night — so
-        check every week against the NFL schedule before clearing its flag.
+        Wednesday waiver run, Thursday first game, games through Monday night — so check every week
+        against the NFL schedule before clearing its flag. Once the NFL schedule is loaded, each week’s
+        compliance deadline is set to 1 hour before its first kickoff automatically (Rule Book 1.4(f)).
       </p>
       <div style={fieldRow}>
         <label>
