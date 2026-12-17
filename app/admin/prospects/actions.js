@@ -24,6 +24,7 @@ import {
 //                      caller's own auth.uid(); called with the session client
 //                      so that gate sees who is asking.
 // setProspectMatch  -- draft_prospect_match_set(), same.
+// searchPlayersForMatch -- search_players(), for the hand-match row.
 //
 // ESPN. Undocumented, stable for years, and the same endpoints every draft
 // tool reads. A list call returns $refs; each ref is one athlete with
@@ -255,4 +256,33 @@ export async function setProspectMatchAction(prospectId, playerId) {
   revalidatePath('/prospects');
   revalidatePath('/admin/prospects');
   return { ok: true, data: data };
+}
+
+/**
+ * The hand-match row's player finder (moved here from the retired Insider
+ * Threat actions, December 16, 2026). search_players() is the app's one
+ * player search and clamps to 50 rows itself; this passes the same cap the
+ * /search page does.
+ * @returns {Promise<{ok:true, rows:Array} | {ok:false, message:string}>}
+ */
+export async function searchPlayersForMatchAction(query) {
+  const me = await getCurrentTeamOwner();
+  if (!me || !isCommissionerOrCo(me)) return { ok: false, message: COMMISSIONER_OR_CO_REFUSAL };
+  const q = (query || '').trim();
+  if (q.length < 2) return { ok: true, rows: [] };
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc('search_players', { p_query: q, p_limit: 50 });
+  if (error) return { ok: false, message: error.message || 'Search failed.' };
+  return {
+    ok: true,
+    rows: (data || []).map((r) => ({
+      player_id: r.player_id,
+      full_name: r.full_name,
+      position: r.position,
+      nfl_team: r.nfl_team,
+      edfl_team_id: r.edfl_team_id,
+      edfl_team: r.edfl_team,
+      is_free_agent: Boolean(r.is_free_agent),
+    })),
+  };
 }

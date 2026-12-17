@@ -8,7 +8,6 @@ import ComplianceCountdown from './ComplianceCountdown';
  * Commissioner rulings, October 4 2026:
  *   - the team being poached is told on the app home page (Team HQ is the
  *     front door, R-8) and through the channels he chose on /notifications;
- *   - Dianna announces every poach window in #insider-threat;
  *   - the team that opened the window stays hidden until it resolves, exactly
  *     as free_agent_window_board hides opened_by.
  *

@@ -755,9 +755,8 @@ export default async function TeamPage({ params, searchParams }) {
     // batch 5): the app bar's windows pill reads open_negotiation_windows() on
     // every page now (components/AppBar.js, components/WindowsPill.js).
 
-    // The Media view (Dianna, Mort's Thoughts, the owner's submissions) left
-    // Team HQ in UI test batch 42 (Lewis, November 22, 2026), and its five reads
-    // with it. MediaTab.js and TellDianna.js are no longer mounted.
+    // The Media view (Dianna, Mort's Thoughts) left Team HQ in UI test batch 42
+    // and was removed with Insider Threat (Lewis, December 16, 2026).
 
     if (me && me.team_id === teamId && contractIds.length > 0) {
       const { data: cutRows, error: cutErr } = await cutsP;

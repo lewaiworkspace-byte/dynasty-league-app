@@ -2577,6 +2577,8 @@ a.ct-row:hover {
 
 /* ============================================================================
    INSIDER THREAT -- September 19 2026 (ET). Rule 7.9, spec v0.8.
+   Insider Threat itself was removed on December 16 2026 (Lewis). The it-
+   classes stay: the prospect board, /admin/prospects and other pages use them.
    The Media tab on Team HQ (own team only), the Tell Dianna form, Mort's
    Thoughts, and the Draft Prospects board.
 

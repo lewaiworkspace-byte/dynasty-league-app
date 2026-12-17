@@ -154,7 +154,7 @@ export default function ConnectorPanel({ keys, baseUrl, loadError, officerKeys, 
       </p>
       <p className="ntf-fine">
         Never available through the connector: bids on an open tier, Auto-Bid slates, free agency
-        offers before their window resolves, waiver claims, watchlists, Insider submissions,
+        offers before their window resolves, waiver claims, watchlists,
         draft trade proposals, cash ledgers and owner contact details.
       </p>
 

@@ -67,17 +67,16 @@ than paraphrasing.
 
 ### Sentences the database owns
 
-**A refusal the database composes is passed through unchanged.** `insider_submit()` and
-`goodell_memo_submit()` **return** their refusal as a sentence rather than throwing, and every
-Server Action in front of them hands that sentence to the form as `{ ok: false, message }`.
+**A refusal the database composes is passed through unchanged.** `goodell_memo_submit()`
+**returns** its refusal as a sentence rather than throwing, and every
+Server Action in front of such a function hands that sentence to the form as `{ ok: false, message }`.
 Do not compose your own wording for a rule the database owns, do not translate the sentence,
 and do not add a client-side check that would stop a submission the database would have
-explained better. The form may mirror a rule to warn early (the poach floor, the third-party
-tier lock); when the two disagree the database is right and the form is the defect.
+explained better. The form may mirror a rule to warn early (the poach floor); when the two disagree the database is right and the form is the defect.
 
 **A prose line the league reads is built in SQL, once.** `mort_line()`, the Goodell line
 builders and `league_transaction_log.description` are where the wording lives; nothing in the
-app composes a second version of the same sentence. The three Discord wires run in Postgres —
+app composes a second version of the same sentence. The two Discord wires (Mort, Robo Goodell) run in Postgres —
 `pg_cron` → `_dispatch()` → `_say()` → `pg_net` → a webhook in Vault — and **nothing in this
 repo posts to Discord or holds a webhook**. `DISCORD_WEBHOOK_URL` in Vercel is unused.
 

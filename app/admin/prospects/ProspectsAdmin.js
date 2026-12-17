@@ -8,14 +8,14 @@ import {
   matchSleeperAction,
   closeRookieDraftAction,
   setProspectMatchAction,
+  searchPlayersForMatchAction,
 } from './actions';
-import { searchPlayersForDianna } from '../../team/[teamId]/insiderActions';
 
 // The prospect board's officer controls, in the order they happen each year:
 //   1. Load / refresh the class from ESPN   (January, then whenever)
 //   2. Match to Sleeper                     (after the NFL draft + Sync Players)
 //   3. Match by hand                        (the ambiguous ones)
-//   4. Close the rookie draft               (rolls the board; retires draft rumours)
+//   4. Close the rookie draft               (rolls the board)
 //
 // Same useFormState split as /admin/sync-players. Every result the database
 // returns is printed as returned; nothing is summarised into a number the
@@ -54,8 +54,8 @@ export default function ProspectsAdmin(props) {
       </p>
       <h1>Draft Prospects</h1>
       <p className="subhead">
-        ESPN&rsquo;s board, loaded on demand and filtered to QB, RB, WR, TE and K. The board is
-        what Insider Threat&rsquo;s draft rumours point at; a prospect lives here and nowhere else.
+        ESPN&rsquo;s board, loaded on demand and filtered to QB, RB, WR, TE and K. A prospect lives
+        here and nowhere else.
       </p>
 
       <section className="portal-group">
@@ -169,8 +169,7 @@ export default function ProspectsAdmin(props) {
         <div className="portal-group-title">4 · CLOSE THE ROOKIE DRAFT</div>
         <form action={closeAction} className="mk-form">
           <p className="kit-notice mk-notice-warn">
-            Rolls the {props.openClassYear || '—'} board off Insider Threat and retires every live
-            draft rumour. Rows are kept. The next class loads with step 1 when ESPN publishes it. Logged
+            Rolls the {props.openClassYear || '—'} board. Rows are kept. The next class loads with step 1 when ESPN publishes it. Logged
             to the League Action Log.
           </p>
           <label className="form-row">
@@ -188,7 +187,7 @@ export default function ProspectsAdmin(props) {
         {close.ok === false ? <p className="form-error">{close.message}</p> : null}
         {close.ok === true ? (
           <p className="kit-notice kit-notice-good">
-            Closed the {close.result.class_year} rookie draft; {close.result.rumours_retired} draft rumour(s) retired.
+            Closed the {close.result.class_year} rookie draft.
           </p>
         ) : null}
       </section>
@@ -208,7 +207,7 @@ function HandMatchRow(props) {
       setRows([]);
       return;
     }
-    const res = await searchPlayersForDianna(value);
+    const res = await searchPlayersForMatchAction(value);
     setRows(res.ok ? res.rows.filter((r) => r.position === props.prospect.position) : []);
     if (!res.ok) setErr(res.message);
   }

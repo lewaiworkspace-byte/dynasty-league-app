@@ -53,4 +53,4 @@ The owner's watchlist, a source of the top bar's Players tab. Loads with `app/wa
   `/players/claim/<placement>`; Player card → `/player/<id>` (the Mini Player Card).
 - **Out of scope until Lewis asks:** change flags ("Now poachable", "Traded to ROO"), a
   per-team "Build a trade", a laptop-specific layout (one centred column), and any reading of
-  the watchlist by Dianna (WL-10: never).
+  the watchlist by a bot (WL-10: never).

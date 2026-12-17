@@ -102,8 +102,9 @@ Sealed windows, the one offer form, and poaching as free agency on a practice sq
 - **Do not simplify the offer-status reducer.** It once read "withdrawn" for an offer that
   was still standing, because a later re-submission was not accounted for.
 
-- **The emails, DMs and Dianna's #insider-threat post are composed and sent by the database**
-  (`poach_notice_text`, `dianna_poach_line`, the `edfl_poach_notify` cron). They reuse the
+- **The emails and DMs are composed and sent by the database**
+  (`poach_notice_text`, the `edfl_poach_notify` cron). Dianna's #insider-threat post was
+  retired with Insider Threat (Lewis, December 16, 2026). They reuse the
   compliance outbox, so `/notifications`' recent list shows them; its `KIND_LABEL` map carries
   the three `poach_*` kinds. **Nothing in this repo sends a poach notice.**
 

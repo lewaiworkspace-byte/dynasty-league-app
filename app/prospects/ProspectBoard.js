@@ -116,10 +116,6 @@ export default function ProspectBoard(props) {
         </>
       ) : null}
 
-      <p className="kit-row-meta it-foot">
-        To put a draft rumour on one of these, go to your Team HQ &rarr; Media &rarr; Tell Dianna and
-        choose Prospect. You cannot propose for a prospect, only talk about him.
-      </p>
     </div>
   );
 }

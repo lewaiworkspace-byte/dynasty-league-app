@@ -199,15 +199,8 @@ A team's page (no longer Home since batch 42): its three views, the Overview's b
   when the read fails. **No tag on the roster row**: the Roster tab's row carries no status
   tags (batch 10), and the strip and the card are where an owner meets the option.
 
-- **The Tell Dianna form can never read the watchlist**, and must never be made to
-  pre-fill, suggest or display from it (WL-10). The friendliest possible convenience —
-  "you're watching Bowers, want Dianna to know?" — would put a watchlist read into the code
-  path that feeds a bot. An owner who wants her to know types it again. In the database the
-  same boundary is a role named `dianna` with no watchlist-shaped grant; **do not add a
-  policy for that role to any table.**
-- **`insider_submit()` decides everything about a submission; the form decides nothing.**
-  A third-party subject locks the tiers to *leak* in the form for the owner's benefit; the
-  CHECK constraint is the rule.
+- **Insider Threat (Dianna, Tell Dianna, Mort's Thoughts) was removed** (Lewis, December 16,
+  2026). Do not rebuild it. WL-10 still stands: no bot or Discord post ever reads the watchlist.
 - **`components/PracticeSquadWarning.js` renders on `warning` being non-null and nothing
   else.** The draft-class rule lives in `edfl_taxi_rule_subject()`; the view returns null for
   a player the rule does not cover. Do not add a class test to the component.

@@ -27,7 +27,7 @@ One list of datasets behind both doors, the same for every owner.
   applies the **everyone** branch of a sealed table's policy **as an explicit filter**
   (`trades` → `TRADE_PUBLIC_STATUSES`; `free_agent_offers` → window `status = 'resolved'`).
   **Never add a sealed or own-team-only source** (open bids, delegations, hides, unresolved
-  offers, waiver claims, watchlists, Insider submissions, `team_cash_transactions`, draft or
+  offers, waiver claims, watchlists, `team_cash_transactions`, draft or
   proposed trades, `owner_directory`, `cut_history`'s email columns).
 - **`loadDataset()` projects every row onto the dataset's `columns`.** A view gaining a column
   must not leak into a file; adding an export column is an edit to `columns`, on purpose. It
