@@ -212,6 +212,8 @@ export function refusalText(r, fmt) {
     case 'bad_amount':
       return 'Enter an amount in dollars and cents.';
     case 'max_win':
+      if (r.legs === undefined)
+        return 'This futures bet can win at most ' + m(r.max_win) + '. The most you can stake on it is ' + m(r.max_stake) + '.';
       if (Number(r.legs) > 1) return 'A ' + r.legs + '-leg parlay can win at most ' + m(r.max_win) + '. The most you can stake on this one is ' + m(r.max_stake) + '.';
       return 'One bet can win at most ' + m(r.max_win) + '. The most you can stake on this one is ' + m(r.max_stake) + '.';
     case 'reserve_limit':
@@ -238,6 +240,18 @@ export function refusalText(r, fmt) {
       return 'That’s more Owner Cash than you have available.';
     case 'over_cap':
       return 'That would put you over your season limit.';
+    case 'futures_closed':
+      return 'Futures are closed right now. New prices post after the day’s games; the board shows when.';
+    case 'no_price':
+      return 'That team is off the futures board.';
+    case 'own_team_toilet':
+      return 'You can’t back your own team to win the Toilet Bowl.';
+    case 'bad_order':
+      return 'Place all ten teams, each once.';
+    case 'impossible_order':
+      return 'The bracket can’t finish in that order.';
+    case 'already_wrong':
+      return 'A game already played rules out that finish.';
     case 'cashout_cap':
       return 'That’s more than your in-season cash-out allowance has left.';
     default:

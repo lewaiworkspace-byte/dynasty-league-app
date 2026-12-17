@@ -45,7 +45,7 @@ handoff EDFL_Book_Design_Phase2_Handoff_2026-11-15.zip; the boards marked BUILD 
   `net_result` ("Net so far"), never a sum of tickets; a won ticket shows `paid` (after pushed legs).
 - **The approved layout** (do not rework without a new design): the week pager, the Book's own
   header, the pills Board · My bets · Account · Records, then on the Board the account strip, the
-  tabs **Games · Players · Futures (Later)**, and Board 2's matchup cards (own first with a teal 2px
+  tabs **Games · Players · Futures**, and Board 2's matchup cards (own first with a teal 2px
   border and "Pete's Picks", then by lock time). The four Phase 1 button states (selected, held,
   locked, Pete's-Picks-blocked) stay; Phase 2 adds **in the parlay** (filled teal) and **can't join**
   (dashed, struck through, the reason in place of the price; a tap says why). The slip is a bottom
@@ -79,7 +79,17 @@ handoff EDFL_Book_Design_Phase2_Handoff_2026-11-15.zip; the boards marked BUILD 
   only words it; the ink is `.pos`/`.neg`. A parlay adds "N of M legs on track". No disclaimer,
   by Lew's word: owners know nothing counts until it settles. **Never compute tracking in
   JavaScript.** My bets re-reads each minute while a leg is live (`LiveRefresh`).
-- **Not built yet:** Futures (Phase 3, placeholder "Later"); season-long player bets and long-range
+- **Playoff futures** (Lew, December 17, 2026; `BookFutures.js`): Champion, Toilet Bowl (the team that
+  LOSES the Toilet Bowl final, RB 9.3(a)(iii)) and All 10 places. `page.js` reads
+  `book_futures_board()` beside `book_week_props` on the board view (its own read: if it fails, only
+  the Futures tab says so); `book_futures_finish_quote(order)` prices a finish; `book_place_future`
+  judges every futures bet and returns its refusal. The database posts the price book, takes bets
+  only until the next kickoff (`valid_until`) and never after 1:00 PM ET Sunday (`closes_at`), so the
+  tab draws `open` and those times and never works out a window itself. The finish picker mirrors
+  the bracket's pairings (RB 9.2/9.3) only to turn eleven taps into an order; the quote judges it.
+  A futures ticket carries `future` in `book_tickets_json` and has no `legs`: every list of
+  tickets renders it with `FutureTicket` before it looks at `legs` or `kind`.
+- **Not built yet:** pre-season futures; season-long player bets and long-range
   parlays come with the pre-season board in Phase 3 (they are pre-season only, BT-43); the trade
   screen's "an open bet on that team becomes a push" warning. **Explanations are `ExplainButton`
   cards**, never paragraphs (ui-patterns.md).

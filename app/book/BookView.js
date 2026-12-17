@@ -6,6 +6,7 @@ import { formatCents } from '../../lib/formatMoney';
 import { formatMonthDay, formatShortDateTime } from '../../lib/formatDate';
 import LiveRefresh from '../league/LiveRefresh';
 import BookBoard from './BookBoard';
+import BookFutures from './BookFutures';
 import { BookBets, BookAccount, BookRecords, BookHouse, BookClosed } from './BookPanels';
 import { IconLeft, IconRight } from './bookIcons';
 
@@ -16,7 +17,7 @@ import { IconLeft, IconRight } from './bookIcons';
  * betting logo, "The Book", "Owner Cash only · no real money" -- no big page
  * title, app-wide), the pills Board · My bets · Account · Records, then on the
  * Board the account strip and the bet-type tabs Games · Players · Futures
- * (Later), then the view. Batch 25 made Players live; BookBoard stays mounted
+ * (playoff futures since December 17, 2026, BookFutures.js), then the view. Batch 25 made Players live; BookBoard stays mounted
  * across the tabs so a parlay in the tray survives a switch. The House opens from the Account view's link
  * card and lights Account.
  *
@@ -194,7 +195,7 @@ function Kinds(props) {
   const items = [
     { key: 'games', label: 'Games' },
     { key: 'players', label: 'Players' },
-    { key: 'futures', label: 'Futures', later: true },
+    { key: 'futures', label: 'Futures' },
   ];
   return (
     <div className="bk-kinds" role="tablist" aria-label="Kinds of bet">
@@ -216,18 +217,6 @@ function Kinds(props) {
           </button>
         );
       })}
-    </div>
-  );
-}
-
-function Later() {
-  return (
-    <div className="bk-later">
-      <div className="bk-dashed">
-        <span className="bk-chip soonx">Coming later</span>
-        <h3>Futures</h3>
-        <p>Championship odds from pre-season to the playoffs, and make-the-playoffs through Week 8.</p>
-      </div>
     </div>
   );
 }
@@ -294,7 +283,7 @@ export default function BookView(props) {
           kind={kind}
           players={props.extra.players || null}
           playersError={props.extra.playersError || null}
-          later={<Later />}
+          later={<BookFutures data={props.extra.futures || null} error={props.extra.futuresError || null} watchOnly={props.observer} />}
           teamsById={teamsById}
           observer={props.observer}
         />

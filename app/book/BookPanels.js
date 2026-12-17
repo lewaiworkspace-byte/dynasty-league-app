@@ -10,6 +10,7 @@ import { legGame, legName, lineText, priceText, refusalText, taxKept } from './b
 import { IconChevron } from './bookIcons';
 import { OpenBets } from './BookBoard';
 import { ParlayCard } from './BookParlay';
+import { FutureTicket } from './BookFutures';
 
 /**
  * THE BOOK'S OTHER VIEWS -- UI test batch 24, November 15, 2026.
@@ -167,6 +168,7 @@ export function BookBets(props) {
           {shownSettled.length ? (
             <div className="bk-btl">
               {shownSettled.map(function (t) {
+                if (t.future) return <FutureTicket key={t.ticket_id} t={t} />;
                 if (t.kind === 'parlay') return <ParlayCard key={t.ticket_id} t={t} rules={board.rules} teamsById={props.teamsById} showWeek />;
                 return <SettledRow key={t.ticket_id} t={t} teamsById={props.teamsById} />;
               })}

@@ -9,6 +9,7 @@ import { formatCents } from '../../lib/formatMoney';
 import { formatKickoff, formatShortDateTime } from '../../lib/formatDate';
 import { placeTicket } from './actions';
 import BookPlayers, { PlayerBets } from './BookPlayers';
+import { FutureTicket } from './BookFutures';
 import { LegMark, ParlayCard, ParlaySlip, Tray, legSpec } from './BookParlay';
 import {
   blockWhy,
@@ -845,6 +846,7 @@ export function OpenBets(props) {
   return (
     <div className="bk-btl">
       {open.map(function (t) {
+        if (t.future) return <FutureTicket key={t.ticket_id} t={t} />;
         if (t.kind === 'parlay') return <ParlayCard key={t.ticket_id} t={t} rules={props.rules} teamsById={props.teamsById} />;
         const leg = (t.legs && t.legs[0]) || {};
         const nm = legName(leg, props.teamsById);

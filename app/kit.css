@@ -16951,3 +16951,41 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 
 .edfl-app .mx-dot.po1 { margin-left: 10px; }
 .edfl-app .mx-rnd { display: block; margin: 0 2px 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+
+/* EDFL Bets playoff futures (Lew, December 17, 2026): BookFutures.js */
+.edfl-app .bk-fu { display: grid; gap: 0; min-width: 0; }
+.edfl-app .bk-fu-mk { margin-top: 4px; }
+.edfl-app .bk-fu-list { display: grid; gap: 6px; margin: 0 0 12px; }
+.edfl-app .bk-fu-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.edfl-app .bk-fu-row .bk-disc { width: 32px; height: 32px; }
+.edfl-app .bk-fu-row.on { box-shadow: inset 0 0 0 2px var(--neon); border-color: transparent; }
+.edfl-app .bk-fu-row.off { opacity: 0.6; }
+.edfl-app .bk-fu-nm { min-width: 0; }
+.edfl-app .bk-fu-nm b { display: block; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edfl-app .bk-fu-nm em { display: block; font-style: normal; font-size: 11.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edfl-app .bk-fu-pr { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.edfl-app .bk-fu-slip { margin-bottom: 8px; }
+.edfl-app .bk-fu-g { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.edfl-app .bk-fu-gl { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .bk-fu-gl em { font-style: normal; font-weight: 500; }
+.edfl-app .bk-fu-gb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.edfl-app .bk-fu-tm { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; min-width: 0; }
+.edfl-app .bk-fu-tm .bk-disc { width: 26px; height: 26px; flex: none; }
+.edfl-app .bk-fu-tm span { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.edfl-app .bk-fu-tm b { font-size: 13.5px; font-weight: 700; }
+.edfl-app .bk-fu-tm em { font-style: normal; font-size: 11px; color: var(--ink-2); }
+.edfl-app .bk-fu-tm.on { background: var(--neon); color: var(--neon-ink); border-color: var(--neon); }
+.edfl-app .bk-fu-tm.on em { color: var(--neon-ink); }
+.edfl-app .bk-fu-tm[disabled] { opacity: 0.4; cursor: not-allowed; }
+.edfl-app .bk-fu-tm.lock.on { cursor: default; }
+.edfl-app .bk-fu-ord { list-style: none; margin: 0 0 12px; padding: 0; display: grid; }
+.edfl-app .bk-fu-ord li { display: grid; grid-template-columns: 38px 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 38px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.edfl-app .bk-fu-ord li > span:nth-child(3) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edfl-app .bk-fu-ord .bk-disc { width: 26px; height: 26px; }
+.edfl-app .bk-fu-ord em { font-style: normal; font-size: 11px; color: var(--ink-2); }
+.edfl-app .bk-fu-pl { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.edfl-app .bk-fu-q { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: var(--surface-2); margin: 0 0 12px; }
+.edfl-app .bk-fu-q b { display: block; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.edfl-app .bk-fu-q em { font-style: normal; font-size: 11.5px; color: var(--ink-2); }
+.edfl-app .bk-fu-q .bk-mut { font-size: 12.5px; text-align: right; }
+.edfl-app .bk-fu-mini { word-spacing: 2px; }

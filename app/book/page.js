@@ -19,7 +19,8 @@ export const metadata = { title: 'EDFL Bets' };
  * the account and cash-out with tax, Records against the spread, and the House.
  * UI test batch 25 (Phase 2, canvas YLHTHMMNbmi7fwWyLvRND6) adds player bets and
  * parlays: the board view also reads book_week_props(week) for the Players tab,
- * and every bet is placed through book_place_ticket. Futures stay a placeholder.
+ * and every bet is placed through book_place_ticket. Playoff futures (Lew, December
+ * 17, 2026) read book_futures_board() for the Futures tab and place through book_place_future.
  *
  * ONE URL, FIVE VIEWS. /book?view=board|bets|account|records|house, plus ?week=N
  * for the board's week pager, ?team=ABC for one team's record, and ?f= for the My
@@ -65,9 +66,16 @@ export default async function BookPage({ searchParams }) {
     if (view === 'board') {
       // The Players tab (batch 25). Its own read: if it fails, Games still works
       // and Players says so (ui-patterns: a panel's read fails closed).
-      const r = await session.rpc('book_week_props', { p_week: board.week || week });
+      // Futures (Lew, December 17, 2026) is its own read too, beside it: if it fails,
+      // the Futures tab says so and the other tabs work.
+      const [r, f] = await Promise.all([
+        session.rpc('book_week_props', { p_week: board.week || week }),
+        session.rpc('book_futures_board'),
+      ]);
       if (r.error) extra.playersError = r.error.message;
       else extra.players = r.data || null;
+      if (f.error) extra.futuresError = f.error.message;
+      else extra.futures = f.data || null;
     } else if (view === 'bets') {
       const r = await session.rpc('book_my_bets', { p_season: null });
       if (r.error) extraError = r.error.message;
