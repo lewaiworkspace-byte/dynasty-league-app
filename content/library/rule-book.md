@@ -2,7 +2,7 @@
 
 ## EDFL RULE BOOK
 
-**Version 2.2 — October 5, 2026**
+**Version 2.3 — December 17, 2026**
 
 ---
 
@@ -97,7 +97,7 @@ the League Fund
 7.1 Tradeable assets and settlement · 7.2 Restrictions · 7.3 Conditional
 compensation · 7.4 Trade-backs and windows · 7.5 Trade deadline ·
 7.6 Notification · 7.7 Approval, veto and reversal · 7.8 *(reserved)* ·
-7.9 Trade block, watchlist and the rumour desk
+7.9 *(moved)*
 
 **Section 8 — Gameplay**
 8.1 Format · 8.2 Schedule · 8.3 Head-to-head winner · 8.4 Fractional points ·
@@ -178,7 +178,7 @@ owner chooses between the tied solutions.
 an appeal against a rule that does cover the situation.
 
 (d) An owner has no grievance under this section for having acted on a statement
-published under 7.9, whether or not it was true.
+published by the league's rumour wire, whether or not it was true.
 
 ## 1.4 The season and the weekly cycle
 
@@ -204,11 +204,11 @@ from the day of the week, because the NFL moves games.
 |---|---|
 | **Tuesday 00:00** | Weekly salary is charged for the week about to be played. The waiver wire opens, carrying every player cut since the previous Tuesday 00:00. Elevated practice squad players return to the practice squad, unless held under 3.3(d)(i). |
 | **Wednesday 00:00** | The waiver wire is adjudicated. Unclaimed players clear to free agency. |
-| **Thursday 00:00** | Every roster must be compliant. |
+| **One hour before the kickoff of the week's first game** | Every roster must be compliant. This is the **compliance instant**. |
 | **End of the week's last game** | Cuts designated for the end of the week take effect. |
 
-(i) Where a week's first game falls on a Wednesday, that week's compliance
-instant is **16:00 Wednesday**, before kickoff.
+(i) The compliance instant is the single weekly compliance check for every rule
+that cites it, whatever day the week's first game is played.
 
 (ii) Salary is charged **in advance of the week it covers**. A player cut before
 Tuesday 00:00 does not cost his team that week.
@@ -306,8 +306,8 @@ whose owner has elected it, announces that the team is out of compliance and
 by when it must be cured. A league office notice is published to the league,
 never privately to one owner.
 
-(iii) **The rumour wire** publishes what owners submit to the rumour desk under
-7.9(c), and announces every poach window when it opens, naming the player and
+(iii) **The rumour wire** publishes what owners submit to the rumour desk, and
+announces every poach window when it opens, naming the player and
 the team holding him but never the team that opened the window.
 
 (iv) A wire never addresses an owner personally. Apart from an owner's own
@@ -371,7 +371,7 @@ player is eligible to fill under 3.1 and 3.5.
 3.4(b).
 
 (iv) **The prospect source** — the source of the published grades and ranks of
-the coming rookie class under 7.9(e).
+the coming rookie class.
 
 (b) **The league's own record governs.** Contracts, the salary cap, Owner Cash,
 roster status, transactions and every figure these rules compute are held in the
@@ -585,13 +585,21 @@ Unable to Perform (PUP)**, as reported by the injury authority designated under
 1.13(a)(iii). Those four designations, and no others, mark a player as injured
 for every purpose in these rules.
 
-(i) A placement on injured reserve of a player carrying no qualifying
-designation is **flagged, not refused**. The placement stands and the roster is
-out of compliance under 3.6(c). The same holds for a player already on injured
-reserve whose designation lapses. A player who holds an injured reserve place
-without a qualifying designation for **24 hours** draws the fine in 6.7(h).
+(i) A player may be **placed** on injured reserve only while he carries a
+designation of **Questionable, Doubtful, Out, Injured Reserve or PUP**. A player
+with no designation, or with any other designation, may not be placed there.
 
-(ii) Practice squad players — see 3.3(f).
+(ii) A player placed on injured reserve while **Questionable** does not qualify
+under (b). If he still carries no qualifying designation at the kickoff of his
+next NFL game, the roster is out of compliance under 3.6(c) and he draws the fine
+in 6.7(h).
+
+(iii) A player already on injured reserve whose designation lapses remains there
+and the roster is out of compliance under 3.6(c). If he holds the place without a
+qualifying designation for **24 hours** from the lapse, he draws the fine in
+6.7(h).
+
+(iv) Practice squad players — see 3.3(f).
 
 (c) There is **no salary relief**, in cap or in cash, for a player on injured
 reserve.
@@ -638,7 +646,7 @@ same day, releasing players last added, first released. The letter is held open
 so that citations to it resolve.
 
 (ii) A player returning from injured reserve or from suspension is governed by
-3.4(b)(i) while he remains on injured reserve, and by 6.7(i) once his return
+3.4(b)(iii) while he remains on injured reserve, and by 6.7(i) once his return
 takes the Active Roster past a limit.
 
 (c) **What compliance means.** A roster is compliant when every one of the
@@ -1199,7 +1207,8 @@ computed through the week of the waive, not the week of the run.
 (i) **A claimed player** is settled as a mid-season transfer: salary from the
 waive instant forward is the claiming team's; bonus proration stays with and
 accelerates onto the waiving team; no June 1st designation is consumed. The
-claiming team pays for the full week in which it acquires him.
+claiming team pays for the full week in which it acquires him. A claimed contract
+is not tested again under 5.6, 5.21 or 5.22.
 
 (j) **A cleared player** becomes a free agent immediately, and the waiving team's
 dead money settles as an ordinary release.
@@ -1286,17 +1295,14 @@ permitted.
 holding the player's contract wins; failing that, the earliest submitted bid
 wins.
 
-(f) **Players on a rookie contract.** A bid on a player under a rookie contract —
-the holding team's own bid included — wins only if its total PPV **exceeds** the
-total PPV of that rookie contract, measured when the window opens. The holding
-team need not bid: if no bid exceeds that value, the player and his rookie
-contract are retained untouched and no transaction occurs. In that case, and only
-in that case, the owner whose bid opened the window is fined **\$75** in Owner
-Cash under 6.7.
+(f) **Players on a rookie contract.** A bid on a player under a rookie contract,
+other than the holding team's own bid, must carry a total PPV at least **10%
+higher** than the total PPV of that rookie contract, measured when the window
+opens. A lower bid may not be submitted.
 
 (g) **Where the player lands.** Every winning bid places the player on the winning
 team's Active Roster, including a winning bid by the team that already held him.
-The sole exception is retention under (f), where nothing moves. A player retained
+A player retained
 by his own team's winning bid is locked onto that team's Active Roster for the
 season under 3.3(i). A player poached by another team keeps his 3.3(i) count.
 
@@ -1644,10 +1650,10 @@ produced it.
 
 ## 6.5 Player Value Chart
 
-(a) The commissioner publishes and maintains the Player Value Chart, a league-wide
-reference of player values stated in total PPV at a likely contract length. It is
-distributed to every owner, and every previously published version remains
-available.
+(a) The league publishes and maintains the Player Value Chart, a league-wide
+reference of player values stated in total PPV at a likely contract length. A new
+chart is cut each **Wednesday at 06:00** and published to every owner when cut.
+Every previously published version remains available.
 
 (b) **Chart values are reference information only.** No owner is required to bid
 any particular amount, and a player's absence from the chart does not prevent
@@ -1702,19 +1708,24 @@ and so on.
 Cash below zero. **A team with negative Owner Cash may make no transaction that
 costs money.**
 
-(e) The fine under 5.17(f) — opening a poach window on a rookie contract and
-failing to beat it — is **\$75** and is imposed and paid the same way.
+(e) *Repealed.* The fine for opening a poach window on a rookie contract was
+removed with the former 5.17(f). The letter is held open so that citations to it
+resolve.
 
-(f) Fines are paid into the **League Fund** and distributed at the end of the
+(f) Fines are paid into the **House**. Fines paid in 2026 before November 22,
+2026 remain in the League Fund and are distributed at the end of the 2026
 season.
 
-(g) **Violations still open after the first game.** Each violation present at the
-compliance instant that is still present **24 hours after the first game of that
-league week kicks off** draws a further **\$25 per unit**, on top of the roster
-fine. A unit is one player over a limit — the practice squad limits included —
-or one other violation, and a violation is counted at no more units than it had
-at the compliance instant. An injured reserve place held without a qualifying
-designation is priced under (h) instead.
+(g) **Violations still open on Sunday and Monday.** Each violation open at the
+kickoff of the **first Sunday game** of the league week draws a further **\$25
+per unit**, and each violation open at the kickoff of the **Monday night game**
+draws another **\$25 per unit**, on top of the roster fine, whether or not it was
+open at the compliance instant. A unit is one player over a limit — the practice
+squad limits included — or one other violation. An injured reserve place held
+without a qualifying designation is priced under (h) instead.
+
+(i) No owner pays a fine under (g) for a violation cured within **24 hours** of
+the first notice the league sends him about it.
 
 (h) **Injured reserve without a designation.** A player who holds an injured
 reserve place without a qualifying designation under 3.4(b) for **24 hours**,
@@ -1738,6 +1749,11 @@ present at the compliance instant is priced by (a) to (c) and (g).
 A player over more than one limit at once is fined once.
 
 (j) **Several fines.** A team may draw several fines in one week.
+
+(k) **Warning and late notice.** Every owner whose roster is out of compliance
+receives a warning **26 hours** before the kickoff of the week's first game. A
+violation whose first notice is sent less than 24 hours before the compliance
+instant draws no roster fine that week; it remains subject to (g).
 
 # 7. TRADES
 
@@ -1985,87 +2001,11 @@ league application. They are not rules of play and are in the Technical Manual.
 The number and its letters are held open so that citations to them resolve, and so
 that 7.9 does not move.
 
-## 7.9 Trade block, watchlist and the rumour desk
+## 7.9 *(moved)*
 
-Nothing in this section moves a player, changes a contract or costs a team money.
-It governs what the league is told, and by whom.
-
-(a) **The trade block.** An owner may place any player he holds under an active
-contract on the league trade block — Active Roster, practice squad or injured
-reserve alike. The block is **advisory and binds no one**. It is scoped to the
-contract: it ends when the contract ends, however it ends, and ends the moment the
-player is waived. A restructure neither ends it nor resets it.
-
-(i) A block lasts **14 days**. The owner may remove it at any time and his removal
-is absolute. Where any watchlist interest in the player exists at the 14-day mark,
-at any visibility tier, the block **stays up**, and falls off the moment the last
-interest is removed. An expired block is not revived by new interest; only the
-owner re-marking the player restores it, and re-marking resets the 14 days.
-
-(ii) A **shop** submission under (c) about a player the submitting owner holds
-places the block on that contract on the same terms, and resets its clock if one
-is standing.
-
-(b) **The watchlist.** An owner may mark interest in any player, at one of three
-visibility tiers chosen per player: **private**, **shared with the player's
-owner**, or **public to the league**. Interest is scoped to the player, not the
-contract, and survives his being traded, cut or waived; it persists until the
-owner removes it.
-
-(i) A tier may be changed at any time in either direction, but visibility runs
-forward only: **what was public cannot be made retroactively unseen**. When the
-player changes teams, a shared-with-owner marker reverts to private.
-
-(ii) **Private interest is unattributed, not hidden.** The league reads private
-markers only in aggregate, without names, and that aggregate is neither bucketed
-nor lagged. An owner who infers who holds a marker has broken no rule. The private
-tier has no commissioner read.
-
-(iii) A watchlist marker never becomes a rumour desk submission, automatically or
-by offer.
-
-(c) **The rumour desk.** An owner may submit to the league's rumour desk one claim
-at a time: a **subject** — one player, one draft pick or one rookie prospect; a
-**direction** — acquire, shop, sign a free agent, release or draft; optionally
-what he would give and what he seeks; a **tier**; and a **delay** — now, tonight
-or this week. The desk publishes it after the delay.
-
-(i) **The three tiers.** A **leak** is published as a rumour with no source named
-or implied. **Off the record** is published as confirmed, with the desk declining
-to name its source. **On the record** is published as confirmed and attributed to
-the submitting team by name. The league additionally sees an aggregated view, one
-row per subject and direction, rated **Maybe, Likely or Confirmed** by tier, with
-a count of sources.
-
-(ii) An owner may submit information about **another owner's** intentions at the
-**leak tier only**. Off the record and on the record are reserved for the
-submitter's own players, picks and intentions. The desk never names a third party
-as a source.
-
-(iii) **A submission need not be true.** An owner may file a leak he knows to be
-false. No owner who acts on a published rumour has a grievance under 1.3 for
-having believed it. What the desk publishes as confirmed is confirmed only in the
-sense that a named or unnamed owner said it.
-
-(iv) A submission stays live for **14 days** and may be withdrawn before it
-publishes. Two live submissions naming the same subject in the same direction
-corroborate one another and the desk's phrasing escalates with the count;
-corroboration never changes a rating.
-
-(v) *Moved.* This numeral carried how the desk composes its prose, which is a
-matter for the Technical Manual, not a rule of play. It is held open so that
-citations to it resolve.
-
-(d) **The privacy boundary.** The rumour desk **may read the trade block freely.
-It may never read the watchlist**, at any tier, in aggregate or otherwise. A false
-leak has no record behind it; a leaked watchlist entry does, and the owner it
-names never agreed to be named.
-
-(e) **Rookie prospects.** The league keeps a board of the coming rookie class —
-the grades and ranks of the prospect source designated under 1.13(a)(iv), as
-published, filtered to the positions the league plays, nothing derived — so that a
-draft rumour has a subject. The board rolls to the next class when the
-commissioner closes the league's rookie draft.
+The trade block, the watchlist and the rumour desk are not rules of play and are
+in the Technical Manual. The number and its letters are held open so that
+citations to them resolve.
 
 # 8. GAMEPLAY
 
@@ -2171,6 +2111,9 @@ rank by points for at that point in the season.*
 | Punt return yards | 1 point per 8 yards | +0.13 per yard |
 | Kick return yards | 1 point per 15 yards | +0.07 per yard |
 
+A first down gained on a touchdown play scores no first-down point; the
+touchdown points include it.
+
 **Kicking**
 
 | Setting | Value |
@@ -2215,7 +2158,7 @@ alphabetically.
 | Seed | How it is earned |
 |---|---|
 | 1 | Best record — first-round bye |
-| 2 | The other division winner |
+| 2 | The other division winner — first-round bye |
 | 3 | Better record of the two second-place division teams |
 | 4 | Worse record of the two second-place division teams |
 | 5 | Best record of the remaining teams, on the tie-breakers in 9.1(c) |
@@ -2286,19 +2229,29 @@ alongside the playoffs.
 
 (iv) A 7th-place game is played to set the final order for the draft lottery.
 
+(b) The Toilet Bowl is played in NFL **Weeks 15 and 16**. In Week 15 the 10th
+team plays the 7th and the 9th plays the 8th. In Week 16 the two winners play the
+7th-place game, finishing 7th and 8th, and the two losers play the Toilet Bowl
+final, finishing 9th and 10th.
+
+(c) A tied Toilet Bowl game is decided by the order in 9.2(k), and the team that
+**loses** the tie-break advances.
+
 # 10. LEAGUE REVENUE
 
 ## 10.1 Owner Cash accounts
 
 (a) Each team has an Owner Cash account for each season. Available cash is always
 computed, never set by hand: the season's starting amount, plus adjustments, less
-cash actually spent on contracts.
+cash actually spent on contracts. At the March 1 turn of the league year, a team's
+entire Owner Cash balance, positive or negative, carries over into its next
+season's account.
 
 (b) An adjustment outside normal contract spending — a purchase under 2.1(c), a
 penalty under 5.4, or a correction — is recorded as an individual transaction in
 a ledger with a note explaining it, and is recorded in the Action Log under 1.11.
 
-(c) Every owner may audit his own account at any time: the starting amount, every
+(c) Every owner may audit any team's account at any time: the starting amount, every
 transaction with its note, cash spent, and the resulting available balance.
 
 ## 10.2 Annual revenue share
@@ -2330,8 +2283,7 @@ See 5.2(a).
 measured. See 5.4(e).
 
 **Compliance instant** — The weekly moment at which every roster must be
-compliant: Thursday 00:00, or 16:00 Wednesday in a week whose first game is a
-Wednesday. See 1.4(f).
+compliant: one hour before the kickoff of the week's first game. See 1.4(f).
 
 **Dead money** — The remaining cost of a contract that comes due when a player is
 cut or traded. See 5.18.
@@ -2374,8 +2326,9 @@ prorations to the following season. Cuts from June 1st through February 20th
 receive the same split automatically without consuming a designation. A trade is
 never eligible and never consumes one. See 5.18(c), 7.1(e).
 
-**League Fund** — Where compliance and poaching fines are paid. Distributed at the
-end of the season. See 6.7.
+**League Fund** — Where fines paid in 2026 before November 22, 2026 are held.
+Distributed at the end of the 2026 season. Fines are now paid into the House.
+See 6.7(f).
 
 **League Reset Period** — February 21st through the end of February. Rosters and
 contracts are frozen. Active contracts end at its start.
@@ -2422,10 +2375,6 @@ game, each rising \$25 from a team's fourth of the season. See 6.7(a)–(c).
 **Rookie Wage Scale** — The pick-by-pick reference table that sets every rookie's
 contract without negotiation. See 5.9.
 
-**Rumour desk** — The league's publication route for owner-submitted claims about
-players, picks and prospects, at three attribution tiers. A submission need not be
-true. See 7.9(c).
-
 **Salary Ceiling** — A team's individual cap for a season: the league base cap plus
 that team's rollover from the immediately preceding season. See 5.5.
 
@@ -2444,9 +2393,6 @@ change. See 3.4(d).
 **Signing bonus** — Money paid to the player immediately at signing, then prorated
 across the cap for every season of the deal. See 5.10(b).
 
-**Trade block** — An owner's advisory, non-binding mark that a player he holds is
-available. 14 days, unless watchlist interest sustains it. See 7.9(a).
-
 **Void season** — A contract season with no real salary, existing to hold bonus
 proration. Three kinds: **owner-elected**, added at signing to spread a signing
 bonus; **option-bonus**, added automatically when an option bonus is scheduled;
@@ -2458,10 +2404,6 @@ seasons; the other two can. Proration in a void season is never forgiven. See
 **Waivers** — The in-season wire every cut player passes through before he is
 released or signed elsewhere. Opens Tuesday 00:00, runs Wednesday 00:00; priority
 is points for, lowest first, and is not consumed by winning. See 5.15.
-
-**Watchlist** — An owner's mark of interest in a player he does not hold, at a
-visibility tier of his choosing. Private interest is unattributed, not hidden, and
-is never read by the rumour desk. See 7.9(b), (d).
 
 **Week (league week)** — One of the fourteen regular-season game weeks, running on
 the four instants in 1.4(f). A week is final four hours after its last kickoff.
@@ -2515,8 +2457,8 @@ or where 5.9(e) or 5.19(b) expressly permits it.
 The co-commissioner holds every officer power except the following, which are the
 commissioner's alone:
 
-(a) Publishing a Player Value Chart snapshot, and mapping a chart name to a
-player.
+(a) Publishing a Player Value Chart snapshot outside the weekly cut in 6.5(a),
+and mapping a chart name to a player.
 
 (b) Viewing unpublished chart snapshots and their values.
 
@@ -2607,9 +2549,9 @@ commissioner ruling of September 21, 2026, from 00:00 on Tuesday, September
 22). The last poach of the
 2026 season must be initiated by **12:00 on Saturday, December 12, 2026**.
 
-**A.10 — 2026 Week 12 compliance instant** *(body rule 1.4(f)(i))*
-Week 12 of 2026 is the only week of that season whose first game falls on a
-Wednesday. Its compliance instant is **16:00 on Wednesday, November 25, 2026**.
+**A.10 — 2026 compliance instant** *(body rule 1.4(f))* — **spent**
+Through Week 14 of 2026, the compliance instant was **Thursday 00:00**, and
+**16:00 on Wednesday, November 25, 2026** for Week 12.
 
 **A.11 — Tags** *(body rule 5.13)*
 Tags are not usable in the 2026 season.
@@ -2625,6 +2567,11 @@ from **Week 5, beginning 00:00 on Tuesday, October 6, 2026**. Each 2026 week in
 which a team was fined under the former schedule counts as one roster fine
 toward 6.7(c).
 
+**A.13 — 2026 playoff seeding** *(body rule 9.2(a))*
+For the 2026 season only, playoff seeding disregards divisions. Seeds 1 to 5 go
+to the five best records, in order, on the tie-breakers in 9.1(c); seed 6 goes to
+the team with the most points for among the teams remaining.
+
 # SCHEDULE B — MATTERS RESERVED
 
 Nothing in this schedule is a rule. Each line records a question the commissioner
@@ -2633,7 +2580,7 @@ ruling goes into the body of this book.
 
 | # | Rule | Reserved question |
 |---|---|---|
-| B.1 | 5.4(d) | Whether a team may be compelled to spend Owner Cash it would rather bank, and what happens where a team is mathematically unable to reach the Cash Floor because it holds too few contracts. |
+| B.1 | 5.4(d) | Whether a team may be compelled to spend Owner Cash it would rather bank (Owner Cash carries over under 10.1(a)), and what happens where a team is mathematically unable to reach the Cash Floor because it holds too few contracts. |
 | B.2 | 5.6(a) | Whether the league minimum should step up with a player's years of service, as the real NFL minimum does. |
 | B.3 | 5.9(e) | Whether there is a deadline for a Fifth Year Option decision, and whether an exercised option may be declined, rescinded or traded before its season. |
 | B.4 | 5.9(f) | Prices are stated for the 2027 option season only. Later seasons derive from their own base cap; no escalator exists for a player tagged after his option year. |
@@ -2643,18 +2590,19 @@ ruling goes into the body of this book.
 | B.8 | 5.19 | Whether a restructure whose proration would outlast the contract should be refused outright; and whether a restructured contract's mechanically higher PPV should count when contracts are compared across players. |
 | B.9 | 6.4 | Delegated standing offers on a named free agent, and the tie-break question they raise: a standing offer would always be the earliest under 5.14(e). |
 | B.10 | 7.7(d) | Whether the competitive-balance veto should be restricted to accepted trades. |
-| B.11 | 7.9 | This section is drafted from the rulings register and has not yet been read back by the commissioner. The rulings are settled; the wording is his to confirm. |
+| B.11 | 7.9 | *Closed December 17, 2026: 7.9 moved to the Technical Manual.* |
 | B.12 | 10.2 | The annual revenue share: the scale, the thresholds and any performance bonuses. |
 | B.13 | Appendix A | Owner proxy access and acceptance on an owner's behalf. Exercised once in 2026 without a rule. |
 | B.14 | 1.2(d) | The two approver offices are vacant. |
 | B.15 | 3.3(f) | A rookie already on injured reserve when the Schedule A.6 exemption lapses. |
-| B.16 | 3.4, 3.6, 6.7, Schedule A.12 | The fine schedule of October 4, 2026 is written here as the league applies it. Four points of application have not been read back by the commissioner: (i) an injured reserve place already held without a designation at the compliance instant is priced from the lapse under 6.7(h), not from the first game under 6.7(g); (ii) a violation that begins after the compliance instant, other than an overage under 6.7(i), is measured at the next compliance instant and is not fined that week; (iii) 2026 weeks fined under the former schedule count toward the fourth-fine escalation (Schedule A.12); (iv) an overage created by a standing instruction under 3.4(d)(i) follows 6.7(i), with no separate 24 hours. |
+| B.16 | 3.4, 3.6, 6.7, Schedule A.12 | The fine schedule of October 4, 2026 is written here as the league applies it. Four points of application have not been read back by the commissioner: (i) an injured reserve place already held without a designation at the compliance instant is priced from the lapse under 6.7(h), not from the first game under 6.7(g); (ii) *closed: a violation open at a Sunday or Monday checkpoint is fined under 6.7(g) whenever it began;* (iii) 2026 weeks fined under the former schedule count toward the fourth-fine escalation (Schedule A.12); (iv) an overage created by a standing instruction under 3.4(d)(i) follows 6.7(i), with no separate 24 hours. |
 | B.17 | 1.10, 6.7 | Whether a notice the league sends an owner about compliance or a poach window is a courtesy only, so that not receiving one never excuses a fine or a loss. |
 
 # SCHEDULE C — AMENDMENT RECORD
 
 | Version | Date | What changed |
 |---|---|---|
+| **2.3** | Dec 17, 2026 | Rulings of October 7 to December 13, 2026 brought in. **1.4(f)**: the compliance instant is one hour before the week's first kickoff (Schedule A.10 records 2026). **3.4(b)**: placement on injured reserve needs Questionable, Doubtful, Out, Injured Reserve or PUP; Questionable is placed but does not qualify. **5.15(i)**: a claimed contract is not re-tested. **5.17(f)**: a poach bid on a rookie contract must beat its PPV by 10%; the \$75 fine and **6.7(e)** repealed. **6.5(a)**: the chart is cut and published each Wednesday at 06:00. **6.7(f)**: fines are paid into the House. **6.7(g)**: \$25 per unit at the first Sunday kickoff and at the Monday night kickoff, waived if cured within 24 hours of the first notice. **6.7(k)**: the 26-hour warning and the late-notice rule. **7.9** moved to the Technical Manual. **8.5**: no first-down point on a touchdown play. **9.2(a)**: seed 2 has a bye. **9.3(b)–(c)**: Toilet Bowl weeks, pairings and tie-break. **5.4(a)–(b), 5.5(c)–(d)**: the season's books close at 00:00 on February 21st, not December 15. **10.1**: Owner Cash carries over; any owner may audit any team. **Schedule A.13**: 2026 seeding disregards divisions. |
 | **2.2** | Oct 5, 2026 | Rulings of October 1 and October 4, 2026. **6.7** rewritten for the fine schedule that applies from Week 5: one **roster fine** a week (\$75, or \$25 if the roster is compliant before the week's first game), rising \$25 from the fourth of a season; **\$25 per unit** still open 24 hours after the first game; **\$25** for an injured reserve place held 24 hours without a qualifying designation; over 25 Active, three quarterbacks or three kickers after the compliance instant, the **most recently added** player over the limit **scores zero** if his game kicks off while the team is over, and draws \$25 where the overage is new; several fines in one week. Letters (d)–(f) keep their subjects; (g)–(j) are new. **3.6(b)(i) repealed**: an officer no longer brings a non-compliant roster into compliance. **3.6(b)(ii)** re-pointed to the new schedule. **3.4(b)(i)** gains the 24-hour fine. **3.4(d)** new: the two standing instructions for injured reserve. **5.14(h)** and **5.17(b)**: a free agency or poach window is settled when it closes, and the signing week is the week it closed, however late settlement is completed; **Appendix A.1(i)** follows. **1.10(c)**: the league office wire explains when and why a fine was incurred and carries an elected compliance notice; the rumour wire announces every poach window without naming the opener. **Schedule A.12** records the Weeks 1–4 schedule; **Schedule B.16–B.17** added. Definitions added for the roster fine, the over-limit player and the standing instruction. |
 | **2.1** | Sep 21, 2026 | Three rulings of September 21, 2026. **3.3(d)(i)**: an owner may hold an elevated practice squad player on the Active Roster through the Tuesday automatic return; the three-week limit still counts. **5.17(l)**: up to two practice squad players per team may be exempt from poaching at a time; the exemption ends when released or when the player leaves the practice squad and does not return on its own; exemptions are visible to the league. **5.17(m)**: a player back from the Active Roster is not poachable for 24 hours. **Schedule A.9**: the 2026 poaching opening moved to 12:00 on Wednesday, September 23. Definitions added for the exemption and the hold; 1.4(f) notes the hold. |
 | **2.0** | Sep 20, 2026 | **Reorganisation.** This book becomes the league's complete and self-contained governing document and the sole authority on the rules of play. Every reference to an application, a platform or a vendor is removed and replaced, where a rule needs a fact, by the designated-provider mechanism in the new **1.13**. Every cross-reference into the Technical Manual is removed; the Technical Manual now cites this book, and this book governs where the two differ. Rationale, derivation, ruling provenance and implementation commentary are removed to the Technical Manual. Rules previously carried only in the Technical Manual are brought in: 1.2(d)–(f), 1.6(b), 1.8(a) and (c), 1.11(b)–(c), 1.12(f), 2.1(b)(iv), 2.3, 4.1(e), 5.4(d)–(h), 5.5(g), 5.6(e), 5.9(g), 5.12(c)–(e), 5.13 in full, 5.15(l), 5.20 in full, 5.24, 6.1 in full, 6.4, 6.5, 6.6, 7.1(i), 7.3 in full, 7.7 in full, 9.1(a)(i), 9.2(e)–(j), 9.3, 10.1, 10.2, and Appendix A. Transitional rules are gathered into **Schedule A**, reserved matters into **Schedule B**. Section and clause numbers are unchanged; repealed and moved numbers are retained so that existing citations resolve. |
@@ -2666,4 +2614,4 @@ ruling goes into the body of this book.
 
 ---
 
-*End of the EDFL Rule Book, Version 2.2.*
+*End of the EDFL Rule Book, Version 2.3.*
