@@ -35,6 +35,10 @@ One rendering for everyone, and a kind vocabulary written twice.
   league log's whitelist** — the `poached` event row already carries the move. It is
   mapped on the player page's tone map and absent from the league log's label map, and
   that asymmetry is correct.
+- **`signed_playoff_from_waivers` follows the same rule** (pwire_12, December 19, 2026): the
+  new playoff contract a team signs after claiming a cut player is player-feed only, because
+  the `waived_claimed` row on the old contract carries the move. `signed_playoff` (an unsigned
+  player signed off the playoff wire) is on the league log, in the Signings tile, and on Mort.
 - **Map a kind before its first occurrence, not after.** Several kinds are labelled while
   still holding zero rows. They read as dead code and are not: the first time one occurs
   is a bad moment to discover the league log has no word for it.

@@ -39,6 +39,7 @@ const SIGNING_KINDS = {
   signed_auction: true,
   signed_rookie: true,
   signed_practice_squad: true,
+  signed_playoff: true,
   waived_claimed: true,
   poached: true,
 };

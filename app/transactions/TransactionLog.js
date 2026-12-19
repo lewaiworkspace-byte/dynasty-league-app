@@ -44,7 +44,7 @@ const GROUPS = [
   {
     key: 'sign',
     label: 'Signings',
-    kinds: ['signed_auction', 'signed_rookie', 'signed_free_agent', 'signed_practice_squad', 'poached'],
+    kinds: ['signed_auction', 'signed_rookie', 'signed_free_agent', 'signed_practice_squad', 'signed_playoff', 'poached'],
   },
   { key: 'trades', label: 'Trades', kinds: ['traded'] },
   { key: 'cuts', label: 'Cuts', kinds: ['released', 'released_june1', 'cut_reversed'] },
@@ -76,6 +76,10 @@ const KIND_LABELS = {
   signed_auction: 'Auction signings',
   signed_free_agent: 'Free agency signings',
   signed_practice_squad: 'Practice squad signings',
+  // An unsigned player signed off the playoff waiver wire, Weeks 15-17 (pwire_12,
+  // Lew Dec 19 2026). signed_playoff_from_waivers is deliberately NOT in the league
+  // log's whitelist (the waived_claimed row carries the move), so it is not mapped here.
+  signed_playoff: 'Playoff wire signings',
   extended: 'Extensions',
   fifth_year_option_contract: 'Option contracts',
   released: 'Releases',
@@ -110,6 +114,7 @@ const KIND_TAGS = {
   signed_auction: ['Auction', 'in'],
   signed_free_agent: ['Signed', 'in'],
   signed_practice_squad: ['PS', 'in'],
+  signed_playoff: ['Playoff', 'in'],
   poached: ['Poached', 'in'],
   waived_claimed: ['Claimed', 'in'],
   traded: ['Trade', 'trade'],

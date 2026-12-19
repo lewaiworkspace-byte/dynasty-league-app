@@ -128,6 +128,11 @@ const FEED_TONES = {
   poached: 'status-live',
   poach_retained: 'status-good',
   signed_poach: 'status-good',
+  // PLAYOFF WIRE (pwire_12, Lew Dec 19 2026). A playoff contract from the playoff waiver
+  // wire is a signing. signed_playoff_from_waivers is the new playoff contract written after
+  // a cut player is claimed; like signed_poach it is player-feed only.
+  signed_playoff: 'status-good',
+  signed_playoff_from_waivers: 'status-good',
   // A reversed waiver claim (October 7, 2026, migration waivers_feed_02) is a correction.
   // The player leaves the claiming team, and where he goes is whatever row the correction
   // writes next (for the first one, "Cleared waivers"), so it has no fixed direction --
