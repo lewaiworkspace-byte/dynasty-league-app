@@ -46,12 +46,17 @@ function side(g, which, seedsByTeam, myTeamId) {
   const id = g[which + '_team_id'];
   const s = seedsByTeam[id] || {};
   const decided = g.status === 'decided' && g.winner_team_id;
+  // The final score once the game is decided; until then the live score from
+  // team_week_scores (home_live_points, migration matchups_06_bracket_live_scores),
+  // the same number the Matchups tab shows.
+  const final = num(g[which + '_points']);
+  const live = num(g[which + '_live_points']);
   return {
     team_id: id,
     seed: g[which + '_seed'],
     code: g[which + '_code'] || s.team_code || '',
     name: g[which + '_team'] || s.team_name || '',
-    points: pts2(g[which + '_points']),
+    points: pts2(final !== null ? final : live),
     won: Boolean(decided && g.winner_team_id === id),
     lost: Boolean(decided && g.loser_team_id === id),
     mine: myTeamId !== null && myTeamId !== undefined && id === myTeamId,
@@ -73,6 +78,16 @@ function seedSide(seed, seedsBySeed, myTeamId) {
   };
 }
 
+// While a game is not decided, mark the side ahead on points (leading).
+function rowsWithLead(g, rows) {
+  if (g.status === 'decided') return rows;
+  const a = num(g.home_points !== null && g.home_points !== undefined ? g.home_points : g.home_live_points);
+  const b = num(g.away_points !== null && g.away_points !== undefined ? g.away_points : g.away_live_points);
+  if (a === null || b === null || a === b) return rows;
+  rows[a > b ? 0 : 1].leading = true;
+  return rows;
+}
+
 function gameOf(g, seedsByTeam, myTeamId) {
   return {
     key: g.week_number + '-' + g.matchup_id,
@@ -84,7 +99,7 @@ function gameOf(g, seedsByTeam, myTeamId) {
     awaitingToss: g.status === 'awaiting_coin_toss',
     tiebreak: g.decided_by && g.decided_by !== 'points' ? String(g.decided_by).toUpperCase() : null,
     href: '/matchups?week=' + g.week_number + '&box=' + g.matchup_id,
-    rows: [side(g, 'home', seedsByTeam, myTeamId), side(g, 'away', seedsByTeam, myTeamId)],
+    rows: rowsWithLead(g, [side(g, 'home', seedsByTeam, myTeamId), side(g, 'away', seedsByTeam, myTeamId)]),
   };
 }
 
