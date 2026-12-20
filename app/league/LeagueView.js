@@ -86,9 +86,9 @@ function PoGame(props) {
 }
 
 // One game of the playoff bracket (Lewis, December 16, 2026). A paired game is
-// one link to its matchup; a slot a later week fills is plain and dim. No
-// points here: scores live on the Matchups tab (league-page.md), so the bracket
-// marks only who advanced.
+// one link to its matchup; a slot a later week fills is plain and dim. Each
+// paired side shows its score (Lewis, December 20, 2026: "Show the scores for
+// the playoff matchups"): live while the week is played, final once decided.
 function BrGame(props) {
   const g = props.g;
   const body = (
@@ -106,6 +106,7 @@ function BrGame(props) {
                 {r.tbd ? <span className="lgx-brtbd" aria-hidden="true" /> : <Disc abbr={r.code} mine={r.mine} />}
                 <span className="lgx-pon">{r.name}</span>
                 {r.won ? <span className="lgx-brw">W</span> : null}
+                {r.points !== null ? <span className={'lgx-brpts' + (r.won || r.leading ? ' is-up' : '')}>{r.points}</span> : null}
               </span>
             </li>
           );
