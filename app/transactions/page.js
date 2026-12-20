@@ -7,6 +7,8 @@ import {
   loadSeasonStart,
 } from './actions';
 import TransactionLog from './TransactionLog';
+import ReviewBox from '../../components/ReviewBox';
+import { loadReviews } from '../reviews/actions';
 
 export const revalidate = 0;
 export const metadata = { title: 'League transactions' };
@@ -37,10 +39,11 @@ export default async function TransactionsPage() {
 
   // Three independent reads at once, then the first page, which needs the
   // season's start for its window (data-fetching.md: a handful, not a crowd).
-  const [kinds, teams, season] = await Promise.all([
+  const [kinds, teams, season, reviews] = await Promise.all([
     loadTransactionKinds(),
     loadTeamsForFilter(),
     loadSeasonStart(),
+    loadReviews(),
   ]);
   const seasonFrom = season.ok ? season.data : null;
   const first = await loadTransactionPage({ sort: 'newest', from: seasonFrom });
@@ -57,6 +60,30 @@ export default async function TransactionsPage() {
         <a href="/">&larr; Home</a>
       </p>
       <p className="eyebrow">League</p>
+      {/*
+        UNDER REVIEW (Rule Book v3.0 7.10; December 20, 2026). Trades, extensions and
+        restructures waiting out their Review Period, and those decided in the last week,
+        each with the Flag button. Drawn only while league_config.review_period_on is set
+        (loadReviews answers on:false otherwise). The SAME for every viewer: the button is
+        drawn for everyone and the database refuses a party (transaction-log.md). A failed
+        read is a panel's content, so it shows its error rather than an empty list.
+      */}
+      {!reviews.ok && <div className="form-error">Items under review could not be loaded: {reviews.message}</div>}
+      {reviews.ok && reviews.data.on && reviews.data.items.length > 0 && (
+        <section className="rv-section">
+          <h2 className="section-heading">Under review</h2>
+          {reviews.data.items.map(function (item) {
+            return (
+              <ReviewBox
+                key={item.id}
+                item={item}
+                readOnly={!viewer.owner}
+                link={item.tradeId ? '/trades/' + item.tradeId : null}
+              />
+            );
+          })}
+        </section>
+      )}
       {failure ? (
         <>
           <h1>Transactions</h1>

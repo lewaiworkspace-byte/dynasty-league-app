@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { loadOwnerRoles, setCoCommissioner } from './actions';
+import { loadOwnerRoles, setCoCommissioner, setTreasurer } from './actions';
 
 // Co-commissioner appointment. COMMISSIONER ONLY -- the page redirects and
 // both Server Actions re-check independently, because a Server Action is a
@@ -51,8 +51,10 @@ export default function CoCommissionerPanel() {
     // Runs once. The list is small and the commissioner is the only reader.
   }, []);
 
-  function beginChange(row, enabled) {
-    setPending({ id: row.id, email: row.email, teamName: row.teamName, enabled: enabled });
+  // role: 'co' or 'treasurer' (December 20, 2026: Rule Book v3.0 1.2(b)-(d), up to two
+  // co-commissioners and one treasurer; the database enforces both limits).
+  function beginChange(row, enabled, role) {
+    setPending({ id: row.id, email: row.email, teamName: row.teamName, enabled: enabled, role: role || 'co' });
     setReason('');
     setError(null);
     setNotice(null);
@@ -69,7 +71,9 @@ export default function CoCommissionerPanel() {
     setError(null);
     setNotice(null);
 
-    setCoCommissioner(pending.id, pending.enabled, reason)
+    (pending.role === 'treasurer'
+      ? setTreasurer(pending.id, pending.enabled, reason)
+      : setCoCommissioner(pending.id, pending.enabled, reason))
       .then(function (result) {
         if (!result.ok) {
           setError(result.message);
@@ -78,7 +82,7 @@ export default function CoCommissionerPanel() {
         setNotice(
           (pending.enabled ? 'Appointed ' : 'Removed ') +
             (pending.teamName || pending.email) +
-            ' as co-commissioner.'
+            (pending.role === 'treasurer' ? ' as treasurer.' : ' as co-commissioner.')
         );
         setPending(null);
         setReason('');
@@ -98,13 +102,15 @@ export default function CoCommissionerPanel() {
 
   return (
     <section style={{ marginTop: 32 }}>
-      <h2 className="section-heading">Co-Commissioners</h2>
+      <h2 className="section-heading">Officers</h2>
 
       <p className="empty-note">
         A co-commissioner may build tiers, resolve and verify them, create and
         repair contracts, cut from any roster, and adjust Owner Cash. They may
         not sync players, import stats, view this activity page, publish a
-        Player Value Chart, or appoint another co-commissioner.
+        Player Value Chart, or appoint another co-commissioner. The League may have
+        up to two. The treasurer rules on a trade or flag only where the
+        commissioner and every co-commissioner are conflicted (Rule Book 1.2(c)).
       </p>
 
       {error && <div className="form-error">{error}</div>}
@@ -131,9 +137,13 @@ export default function CoCommissionerPanel() {
       {pending && (
         <div className="form-notice">
           <p>
-            {pending.enabled
-              ? 'Give ' + pending.teamName + ' co-commissioner access?'
-              : 'Remove co-commissioner access from ' + pending.teamName + '?'}
+            {pending.role === 'treasurer'
+              ? pending.enabled
+                ? 'Make ' + pending.teamName + ' the treasurer?'
+                : 'Remove ' + pending.teamName + ' as treasurer?'
+              : pending.enabled
+                ? 'Give ' + pending.teamName + ' co-commissioner access?'
+                : 'Remove co-commissioner access from ' + pending.teamName + '?'}
           </p>
           <label>
             Reason (appears in the public action log)
@@ -185,11 +195,24 @@ export default function CoCommissionerPanel() {
                       ? 'Commissioner'
                       : r.isCoCommissioner
                         ? 'Co-commissioner'
-                        : 'Owner'}
+                        : r.isTreasurer
+                          ? 'Treasurer'
+                          : 'Owner'}
                   </td>
                   <td data-label="Change">
                     {r.isCommissioner ? (
                       <span className="empty-note">—</span>
+                    ) : r.isTreasurer ? (
+                      <button
+                        type="button"
+                        className="btn btn-quiet"
+                        onClick={function () {
+                          beginChange(r, false, 'treasurer');
+                        }}
+                        disabled={busy}
+                      >
+                        Remove treasurer
+                      </button>
                     ) : r.isCoCommissioner ? (
                       <button
                         type="button"
@@ -202,16 +225,28 @@ export default function CoCommissionerPanel() {
                         Remove
                       </button>
                     ) : (
-                      <button
-                        type="button"
-                        className="btn btn-quiet"
-                        onClick={function () {
-                          beginChange(r, true);
-                        }}
-                        disabled={busy}
-                      >
-                        Appoint
-                      </button>
+                      <span className="action-bar">
+                        <button
+                          type="button"
+                          className="btn btn-quiet"
+                          onClick={function () {
+                            beginChange(r, true, 'co');
+                          }}
+                          disabled={busy}
+                        >
+                          Appoint co-commissioner
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-quiet"
+                          onClick={function () {
+                            beginChange(r, true, 'treasurer');
+                          }}
+                          disabled={busy}
+                        >
+                          Make treasurer
+                        </button>
+                      </span>
                     )}
                   </td>
                 </tr>

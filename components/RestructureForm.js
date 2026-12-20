@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import ExplainButton from './ExplainButton';
 import { RosterFace } from '../app/team/[teamId]/RosterList';
 import { formatExactMoney } from '../lib/formatMoney';
+import { formatDateTime } from '../lib/formatDate';
 import {
   loadRestructureRoster,
   loadMaxRestructure,
@@ -326,10 +327,22 @@ export default function RestructureForm({ loadRoster }) {
     return (
       <div className="rsb">
         <div className="rsb-done">
-          <p>
-            <strong>Restructured.</strong> {result.name} converted {money(result.amount)} of{' '}
-            {seasonYear} salary into a new bonus spread over {result.spread} seasons.
-          </p>
+          {/* REVIEW PERIOD (Rule Book v3.0 7.10, December 20, 2026): with it switched on,
+              restructure_contract() holds the restructure and returns pending_review; it
+              takes effect when the period ends unless an owner flags it. */}
+          {result.data && result.data.pending_review ? (
+            <p>
+              <strong>Submitted for review.</strong> {result.name}: converting {money(result.amount)} of{' '}
+              {seasonYear} salary over {result.spread} seasons takes effect{' '}
+              {formatDateTime(result.data.review_ends_at)} unless an owner flags it. It is listed under
+              Under review on the <a href="/transactions">Transactions</a> page.
+            </p>
+          ) : (
+            <p>
+              <strong>Restructured.</strong> {result.name} converted {money(result.amount)} of{' '}
+              {seasonYear} salary into a new bonus spread over {result.spread} seasons.
+            </p>
+          )}
           {result.data && result.data.void_years_added ? (
             <p className="rsb-sm">
               {result.data.void_years_added} void season(s) were added to carry the new bonus.

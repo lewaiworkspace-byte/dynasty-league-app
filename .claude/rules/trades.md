@@ -9,6 +9,18 @@ paths:
 
 The shared impact cards and what each trade table answers.
 
+- **An accepted trade waits out the Review Period** (Rule Book v3.0 7.10; Lewis, December
+  19-20, 2026), when `league_config.review_period_on` is on. `accept_trade` opens a
+  `review_items` row at the last acceptance; `edfl_review_tick` (every minute) executes it when
+  the window ends unflagged, or on an officer's approval of a flag or an expedited request, and
+  marks it `rejected` on an officer's rejection (status `rejected`, "Rejected on review"). **The
+  officer Execute step is gone while a review is open**: `execute_trade` refuses then, and
+  `AdminTradePanel` takes `inReview` to hide Approve and point at `/admin/reviews`. Only
+  `execute_trade_core` executes (service role). The trade page draws the review as a
+  `ReviewBox` with "Request expedited review" for a party only; who may flag and when is the
+  database's. `stalledOnRecusal` means an accepted trade with **no** review (switch off, or a
+  trade accepted before it). Veto: access.md.
+
 - **`/trades` is a list of ledger rows, not a `.ledger` table** (Lewis, December 13, 2026,
   "A. Ledger rows" on the Trades page redesign canvas; the table stacked into TEAMS / ASSETS /
   WHEN / STATUS label cards on a phone). Each trade is a `<details>` row: the other team's

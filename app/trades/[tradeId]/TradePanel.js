@@ -230,7 +230,7 @@ export default function TradePanel(props) {
             <p className="empty-note">
               Accepting is binding. If you are the last party to accept, the cap and cash
               figures above freeze at that moment, the trade becomes visible to the whole
-              league, it goes to the commissioner, and every other open offer naming any of
+              league, it goes for approval (its Review Period, when that is switched on), and every other open offer naming any of
               these players or picks is cancelled.
             </p>
           )}
@@ -278,9 +278,9 @@ export default function TradePanel(props) {
               : hasDeclined
                 ? 'You declined this trade.'
                 : isParty && hasAccepted
-                  ? 'You have accepted this trade. It is waiting on the other parties or on the commissioner.'
+                  ? 'You have accepted this trade. It is waiting on the other parties or on approval.'
                   : isParty
-                    ? 'Every party has answered this trade. It is with the commissioner now.'
+                    ? 'Every party has answered this trade. It is waiting on approval now.'
                     : 'You are reading this trade. Every party has already answered it — only the commissioner or a co-commissioner can take it further.'}
           </p>
         )}

@@ -63,7 +63,8 @@ session client, deploy, confirm, *then* revoke. **Revoking first blanks thirteen
 | The **commissioner pill** in the app bar | The **only** door to `/admin`, drawn only for an officer. Hiding it protects nobody — `officer_action_badge()` refuses a non-officer itself, the portal layout re-checks, and every `/admin` page redirects. It stops showing people doors they cannot open | Commissioner **or** co-commissioner |
 | `/api/cron/injury-sync` | Not a page and not owner-reachable | **Vercel Cron only** — bearer `CRON_SECRET`, 503 if unset |
 | `/api/cron/stats-sync` | Not a page. Daily import of the current season's NFL stats from nflverse; 200 `skipped` when nflverse has no file yet | **Vercel Cron only** — bearer `CRON_SECRET`, 503 if unset |
-| The appointment control on `/admin/owner-activity` | Strict control on a widened page | Commissioner only |
+| The appointment control on `/admin/owner-activity` | Strict control on a widened page. Since December 20, 2026 it appoints co-commissioners (at most two; `set_co_commissioner` refuses a third) and the treasurer (`set_treasurer`, one at a time, one office per owner) | Commissioner only |
+| `/admin/reviews` | **The review desk** (Rule Book v3.0 7.10 and 6.5(d), December 20, 2026): flagged trades, extensions and restructures, and Player Value flags. Page gate `isReviewOfficer()` (commissioner, co-commissioner or **treasurer**); `ruleOnReview` re-checks it, and `review_rule` decides who may rule on each item (`edfl_officer_may_rule`: an officer whose team is in the deal may not; the treasurer only when every commissioner and co-commissioner is). Player Value answers are commissioner **or** co-commissioner (`answerPlayerValueFlag`, `pvc_flag_answer`). The treasurer's only door is a link on `/office`; the portal layout draws no chrome for them | Commissioner, co-commissioner or treasurer |
 | The **Owner directory** on `/team/[teamId]` | **A block at the foot of the Overview tab**, not a tab of its own. It is the only place an ordinary owner can edit their own card. **Self-edit only, for everyone** | Any logged-in owner |
 | The **Designated cuts** block on `/team/[teamId]` | Own-team-only block under the tabs: end-of-week cuts not yet fired, with Withdraw. Read through the session client, filtered on the team's own contract ids. **Omitted when empty; a failed read renders its message**, never nothing | The team's own owner |
 | The **Owner Directory** on `/admin/owner-activity` | The same component at `editScope="all"` — the one place officer editing of another owner's card lives | Commissioner or co-commissioner |
@@ -120,10 +121,13 @@ team. It is not a `team_owners` row, so it appears in no owner list, notice, wir
 
 ### Permissions and visibility
 
-- **Adjacent buttons with different gates are intentional.** Approval is shared; the
-  competitive-balance veto is commissioner-only. **Never widen the veto to match the
-  button beside it**, and never call the officer helper anywhere in the appointment path
-  — that action refuses first, on its own strict test.
+- **The veto is commissioner or co-commissioner, by ruling** (Lewis, December 20, 2026, Rule
+  Book v3.0 7.10): `vetoTrade` gates on `isCommissionerOrCo()` and `veto_trade` on
+  `require_commissioner_or_co()`, and the database refuses any trade with a commissioner's,
+  co-commissioner's or treasurer's team in it (only a grievance vote may veto those). It was
+  commissioner-only before; that ruling is what widened it, not consistency with the button
+  beside it. **Never call the officer helper anywhere in the appointment path** — that action
+  refuses first, on its own strict test.
 - **A widened page can carry a strict control**, and the contact list on it is shown
   rather than hidden behind a button. **Do not "make it consistent."**
 

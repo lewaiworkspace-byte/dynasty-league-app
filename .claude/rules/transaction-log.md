@@ -12,6 +12,14 @@ One rendering for everyone, and a kind vocabulary written twice.
 - **The transaction log renders identically for everyone.** There is no per-viewer branch
   anywhere on the page. **Do not add an officer-only column, filter or action to it.** If
   one is ever wanted it belongs in the Admin section.
+- **The "Under review" panel** (Rule Book v3.0 7.10, December 20, 2026) sits above the log
+  when `league_config.review_period_on` is on: every open trade, extension and restructure in
+  its Review Period, from `loadReviews()` (`app/reviews/actions.js`), each a
+  `components/ReviewBox.js`. It is the same for every owner: the Flag button is drawn on every
+  item `flaggable` (decided on the server from the window, not a client clock) and a party who
+  presses it gets the database's refusal. **The officer's ruling is not here**; it is on
+  `/admin/reviews`. A failed read shows its error, never an empty panel. Reviews are not feed
+  kinds; the move itself reaches the log when it is applied.
 
 - **The feed's kind vocabulary is written twice and reconciled by diff, never by eye.**
   The database whitelist and the transaction log's label map are one list in two
@@ -48,6 +56,9 @@ One rendering for everyone, and a kind vocabulary written twice.
   against every literal a database function logs plus every type already in the table
   (some were written once by hand in a correction), in the same batch as the change that
   adds a type. Retired types stay mapped while their rows remain in the log.
+  December 20, 2026 added `review_approved`, `review_rejected` (`review_rule`),
+  `treasurer_granted`, `treasurer_revoked` (`set_treasurer`), `pvc_flag_corrected` and
+  `pvc_flag_dismissed` (`pvc_flag_answer`), read from the live function bodies.
 - **The Action Log's load error and its empty-state sentence are exclusive.** The sentence
   renders only after a read that succeeded with no rows. A failed read leaves no rows too, and
   printing "No commissioner actions have been recorded yet." under the error tells every owner

@@ -66,3 +66,10 @@ Contract writes, the cut dialog, PPV weights and the Fifth Year Option.
   button is live only once the preview for exactly that amount and spread is back clean.
   **No "later seasons are estimates" line:** a restructure's future cap hits are exact. The
   explanations live in the explain icon's cards, never as paragraphs.
+- **A restructure waits out the Review Period** (Rule Book v3.0 7.10, December 20, 2026) when
+  `league_config.review_period_on` is on: `restructure_contract` checks it in full, opens a
+  `review_items` row and returns `pending_review` with `review_ends_at` instead of applying it,
+  and `RestructureForm` says so with the date. `edfl_review_tick` applies it when the window
+  ends unflagged or an officer approves (it is priced then). Compliance is judged at submission
+  (`edfl_review_cap_excused`). An extension from Contract Negotiations waits the same way;
+  a raise does not.

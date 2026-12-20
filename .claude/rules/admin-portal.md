@@ -7,6 +7,13 @@ paths:
 
 Officer pages: the Calendar Loader, stored snapshots and the League Office desk.
 
+- **`/admin/reviews` is the review desk** (December 20, 2026): open flagged and expedited
+  items with Approve (note optional) and Reject (reason of 10 characters or more), and open
+  Player Value flags with Correct (whole PPV per year plus a reply) and Dismiss (a reply).
+  **It decides nothing**: `review_rule` refuses an officer whose team is in the deal and lets
+  the treasurer rule only when every other officer is conflicted, and it applies the action
+  itself. A refusal is shown verbatim. The treasurer reaches it from `/office`, not the portal.
+
 - **The Calendar Loader converts no times.** Its inputs are `datetime-local` strings in
   Eastern wall-clock, passed to the database as text; the database converts them
   (`edfl_et`) and the admin views hand them back the same way (`edfl_et_local`). Doing the
