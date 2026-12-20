@@ -44,6 +44,10 @@ const LABELS = {
   trade_accepted_on_behalf: 'Trade accepted on an owner\'s behalf',
   trade_vetoed: 'Trade disapproved',
   trade_reversed: 'Trade reversed',
+  // The Review Period (Rule Book v3.0 7.10, December 20, 2026): review_rule logs an
+  // officer's ruling on a flagged trade, extension or restructure.
+  review_approved: 'Flagged action approved',
+  review_rejected: 'Flagged action rejected',
   // Free agency, poaching and waivers
   fa_first_offer_award: 'Free agency first offer awarded',
   fa_window_resolved: 'Free agency window resolved',
@@ -58,6 +62,8 @@ const LABELS = {
   commissioner_ruling: 'Commissioner ruling',
   co_commissioner_granted: 'Co-commissioner appointed',
   co_commissioner_revoked: 'Co-commissioner removed',
+  treasurer_granted: 'Treasurer appointed',
+  treasurer_revoked: 'Treasurer removed',
   owner_proxy_access: 'Proxy access opened',
   owner_proxy_access_ended: 'Proxy access ended',
   owner_profile_edit: 'Owner information edited',
@@ -66,6 +72,9 @@ const LABELS = {
   week_scores_restated: 'Week scores restated',
   season_results_published: 'Season results published',
   prospect_class_rolled: 'Rookie draft class closed',
+  // Player Value Chart owner flags (6.5(d), December 20, 2026): pvc_flag_answer.
+  pvc_flag_corrected: 'Player value corrected on a flag',
+  pvc_flag_dismissed: 'Player value flag dismissed',
   // injury_sync is emitted by app/admin/injury-sync/actions.js and
   // app/api/cron/injury-sync/route.js, and only when a pull actually moved a
   // designation -- a no-change pull logs nothing, by ruling.
@@ -95,6 +104,7 @@ const COLORS = {
   cut_reversed: 'var(--accent-rust)',
   fifth_year_option_reversed: 'var(--accent-rust)',
   waiver_claim_reversed: 'var(--accent-rust)',
+  review_rejected: 'var(--accent-rust)',
   cash_adjustment: 'var(--accent-gold)',
   fines_cleared: 'var(--accent-gold)',
   commissioner_ruling: 'var(--accent-gold)',

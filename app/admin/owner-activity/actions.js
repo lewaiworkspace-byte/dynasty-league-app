@@ -87,7 +87,7 @@ export async function loadOwnerRoles() {
   // at -- not this query.
   const { data: owners, error: ownersError } = await supabase
     .from('team_owners')
-    .select('id, team_id, email, is_commissioner, is_co_commissioner')
+    .select('id, team_id, email, is_commissioner, is_co_commissioner, is_treasurer')
     .order('email');
 
   if (ownersError) {
@@ -115,6 +115,7 @@ export async function loadOwnerRoles() {
       teamName: o.team_id ? teamName[o.team_id] || 'Unknown team' : 'No team linked',
       isCommissioner: Boolean(o.is_commissioner),
       isCoCommissioner: Boolean(o.is_co_commissioner),
+      isTreasurer: Boolean(o.is_treasurer),
     };
   });
 
@@ -182,5 +183,35 @@ export async function setCoCommissioner(teamOwnerId, enabled, reason) {
   revalidatePath('/actions');
   revalidatePath('/');
 
+  return { ok: true, data: data || null };
+}
+
+/**
+ * Appoint or remove the treasurer. COMMISSIONER ONLY (Rule Book v3.0 1.2(c)-(d),
+ * December 20, 2026). set_treasurer() re-checks, allows one treasurer and one office per
+ * owner, and writes the change to the public Action Log.
+ *
+ * @returns {Promise<{ok:true, data:object}|{ok:false, message:string}>}
+ */
+export async function setTreasurer(teamOwnerId, enabled, reason) {
+  const me = await getCurrentTeamOwner();
+  if (!me || !me.is_commissioner) {
+    return { ok: false, message: 'Only the commissioner can appoint or remove the treasurer.' };
+  }
+  if (!teamOwnerId) return { ok: false, message: 'Pick an owner first.' };
+  if (!reason || !reason.trim()) {
+    return { ok: false, message: 'A reason is required — it appears in the public action log.' };
+  }
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc('set_treasurer', {
+    p_team_owner_id: teamOwnerId,
+    p_enabled: Boolean(enabled),
+    p_reason: reason.trim(),
+  });
+  if (error) {
+    return { ok: false, message: error.message || 'The change was refused and nothing was saved.' };
+  }
+  revalidatePath('/admin/owner-activity');
+  revalidatePath('/actions');
   return { ok: true, data: data || null };
 }

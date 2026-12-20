@@ -40,7 +40,7 @@ export default async function AdminTradesPage() {
 
   const supabase = await createSupabaseServerClient();
 
-  const [{ data: trades, error: tradesError }, { data: config }] = await Promise.all([
+  const [{ data: trades, error: tradesError }, { data: config }, { data: inReview }] = await Promise.all([
     supabase
       .from('trades')
       .select(
@@ -54,7 +54,14 @@ export default async function AdminTradesPage() {
       .select('trade_reversal_window_hours')
       .eq('id', true)
       .maybeSingle(),
+    // Trades in their Review Period (7.10, December 20, 2026): no Execute button for these.
+    supabase
+      .from('review_items')
+      .select('trade_id')
+      .eq('kind', 'trade')
+      .in('status', ['in_review', 'flagged', 'failed']),
   ]);
+  const reviewing = new Set((inReview || []).map(function (r) { return r.trade_id; }));
 
   if (tradesError) {
     return (
@@ -295,7 +302,7 @@ export default async function AdminTradesPage() {
                 tradeId={r.trade.id}
                 status={r.trade.status}
                 conflicted={r.conflicted}
-                isCommissioner={Boolean(me.is_commissioner)}
+                inReview={reviewing.has(r.trade.id)}
                 canReverse={r.canReverse}
                 hoursLeft={r.hoursLeft}
                 myTeamName={r.myTeamName}
@@ -332,7 +339,7 @@ export default async function AdminTradesPage() {
                 tradeId={r.trade.id}
                 status={r.trade.status}
                 conflicted={r.conflicted}
-                isCommissioner={Boolean(me.is_commissioner)}
+                inReview={reviewing.has(r.trade.id)}
                 canReverse={r.canReverse}
                 hoursLeft={r.hoursLeft}
                 myTeamName={r.myTeamName}

@@ -17018,3 +17018,23 @@ html:root:not([data-theme="light"]) .edfl-app .ag-move.is-bad { color: var(--rc-
 .edfl-app .bk-fu-q em { font-style: normal; font-size: 11.5px; color: var(--ink-2); }
 .edfl-app .bk-fu-q .bk-mut { font-size: 12.5px; text-align: right; }
 .edfl-app .bk-fu-mini { word-spacing: 2px; }
+
+/* ===== The Review Period and owner flags (Rule Book v3.0 7.10 and 6.5(d); December 20, 2026) =====
+   components/ReviewBox.js (the Transactions "Under review" panel and the trade page),
+   app/admin/reviews/ReviewDesk.js (officers) and app/values/PlayerValueFlags.js (the weekly
+   Player Value Chart). One card per item; the form's label stacks over its field so a
+   textarea never squeezes beside its words on a phone. */
+.edfl-app .rv-section { margin: 20px 0; display: grid; gap: 10px; }
+.edfl-app .rv-section > .rv-head { justify-content: space-between; }
+.edfl-app .rv-box { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); min-width: 0; }
+.edfl-app .rv-box p { margin: 0; overflow-wrap: anywhere; }
+.edfl-app .rv-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.edfl-app .rv-head h2 { margin: 0; }
+.edfl-app .rv-kind { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.edfl-app .rv-title { font-size: 15px; font-weight: 600; }
+.edfl-app .rv-flags { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+.edfl-app .rv-flags > li { overflow-wrap: anywhere; }
+.edfl-app ul.rv-flags > li.rv-box { font-size: 14px; }
+.edfl-app .rv-box label { display: grid; gap: 6px; font-size: 13.5px; }
+.edfl-app .rv-box textarea, .edfl-app .rv-box select, .edfl-app .rv-box input { width: 100%; max-width: 100%; box-sizing: border-box; }
+.edfl-app .pvf-comment { font-style: italic; }

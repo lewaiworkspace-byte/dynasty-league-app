@@ -29,6 +29,13 @@ Two charts, one page: the commissioner's published editions and the weekly chart
   formula's version changes, never the other way round.
 - **A failed read shows its error** (L14): the editions read and the chart read each have their
   own error line; "no weekly chart yet" is shown only when the read succeeded with no rows.
+- **Owner flags** (Rule Book v3.0 6.5(d), December 20, 2026): on the latest weekly chart,
+  `app/values/PlayerValueFlags.js` lets an owner flag a player's value with a written comment
+  (`flagPlayerValue` → `pvc_flag`, which picks the chart and refuses a duplicate) and lists the
+  last 30 days of flags with the officer's answer. Drawn only while
+  `league_config.review_period_on` is on. A correction (`pvc_flag_answer`) is applied by
+  `edfl_pvc_build` to the next weekly chart only and reprices nothing signed; the page never
+  adjusts a figure itself.
 - **The card's weekly line** (`app/player/[playerId]/WeeklyValueLine.js`) reads
   `edfl_pvc_player_line(player_id)` through `loadPlayerCard` (the card only, not the contract
   details page): the anchor value, then one row per posted Thursday. It shows the latest

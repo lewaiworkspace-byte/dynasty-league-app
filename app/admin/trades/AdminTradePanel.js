@@ -27,7 +27,7 @@ const ACTION_NONE = '';
 const ACTION_VETO = 'veto';
 
 export default function AdminTradePanel(props) {
-  const { tradeId, status, conflicted, isCommissioner, canReverse, hoursLeft, myTeamName } = props;
+  const { tradeId, status, conflicted, inReview, canReverse, hoursLeft, myTeamName } = props;
 
   const router = useRouter();
 
@@ -82,8 +82,12 @@ export default function AdminTradePanel(props) {
     run(vetoTrade(tradeId, reason), 'Vetoed under rule 7.7(d).');
   }
 
-  const showApproval = status === 'accepted' && !conflicted;
-  const showVeto = isCommissioner && status === 'accepted';
+  // A trade in its Review Period (7.10) is approved by the period itself, or ruled on under
+  // Reviews after a flag; execute_trade() refuses it, so the button is not drawn.
+  const showApproval = status === 'accepted' && !conflicted && !inReview;
+  // Veto: the commissioner or a co-commissioner (7.7(d), December 20, 2026). This page is
+  // officer-gated; veto_trade() refuses a trade with an officer's team in it.
+  const showVeto = status === 'accepted';
 
   return (
     <div className="trade-actions">
@@ -95,7 +99,15 @@ export default function AdminTradePanel(props) {
         under 7.7(e); saying so here means the commissioner is not left pressing
         a button that cannot work.
       */}
-      {conflicted && status === 'accepted' && (
+      {inReview && status === 'accepted' && (
+        <p className="empty-note">
+          This trade is in its Review Period. It is approved when the period ends unless an owner
+          flags it; a flagged or expedited trade is ruled on under{' '}
+          <a href="/admin/reviews">Reviews</a>.
+        </p>
+      )}
+
+      {conflicted && !inReview && status === 'accepted' && (
         <div className="form-notice">
           <strong>You must recuse yourself.</strong> {myTeamName} is a party to this trade, so
           under rule 7.7(e) you cannot approve it. Approval has to come from a co-commissioner or
@@ -136,8 +148,8 @@ export default function AdminTradePanel(props) {
           ) : (
             <>
               <p className="empty-note">
-                Rule 7.7(d), competitive balance. Commissioner only — a co-commissioner cannot
-                veto. The reason is logged and is appealable through the grievance process, so
+                Rule 7.7(d), competitive balance. The commissioner or a co-commissioner may veto;
+                a trade involving an officer&apos;s team goes to a grievance vote instead. The reason is logged and is appealable through the grievance process, so
                 write it for the owners who will read it.
               </p>
               <label>

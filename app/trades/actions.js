@@ -219,22 +219,17 @@ export async function executeTrade(tradeId) {
 }
 
 /**
- * Veto, on competitive-balance grounds. COMMISSIONER ONLY.
+ * Veto, on competitive-balance grounds. COMMISSIONER OR A CO-COMMISSIONER.
  *
- * NOT isCommissionerOrCo, and that is not an oversight. Rule 7.7(c) shares
- * APPROVAL with the co-commissioner; 7.7(d) reserves the VETO to "the
- * commissioner and commissioner only". The two controls sit side by side on
- * the detail page with different gates, which is exactly the shape the
- * co-commissioner design anticipates: a page's gate does not cover everything
- * on it. Do not widen this to match the button next to it.
- *
- * veto_trade() also refuses when the commissioner's own team is a party --
- * 7.7(d) sends that case to a grievance vote instead.
+ * Widened December 20, 2026 (Lewis, Rule Book v3.0 7.7(d): "The commissioner or a
+ * co-commissioner may disapprove a trade"). It was commissioner-only under the old
+ * 7.7(d). veto_trade() refuses any trade with an OFFICER's team in it (commissioner,
+ * co-commissioner or treasurer) -- 7.7(d) sends that case to a grievance vote.
  */
 export async function vetoTrade(tradeId, reason) {
   const me = await getCurrentTeamOwner();
-  if (!me || !me.is_commissioner) {
-    return { ok: false, message: 'Only the commissioner can veto a trade.' };
+  if (!isCommissionerOrCo(me)) {
+    return { ok: false, message: 'Only the commissioner or a co-commissioner can veto a trade.' };
   }
   if (!reason || reason.trim().length < 10) {
     return {

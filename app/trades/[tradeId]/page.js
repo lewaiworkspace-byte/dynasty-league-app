@@ -7,6 +7,8 @@ import { tradeStatusLabel, tradeStatusClass, isFinalStatus } from '../../../lib/
 import TradeImpactCards from '../TradeImpactCards';
 import TradePanel from './TradePanel';
 import Breadcrumbs from '../../../components/Breadcrumbs';
+import ReviewBox from '../../../components/ReviewBox';
+import { loadReviews } from '../../reviews/actions';
 
 export const revalidate = 0;
 
@@ -71,7 +73,7 @@ export default async function TradeDetailPage({ params }) {
   // filtered afterwards, so the wrong number is never fetched at all.
   const isReversed = trade.status === 'reversed';
 
-  const [{ data: parties }, { data: assets }, { data: teams }] = await Promise.all([
+  const [{ data: parties }, { data: assets }, { data: teams }, reviews] = await Promise.all([
     supabase
       .from('trade_parties')
       .select('id, team_id, accepted_at, declined_at')
@@ -81,7 +83,11 @@ export default async function TradeDetailPage({ params }) {
       .select('id, asset_type, contract_id, player_id, draft_pick_id, from_team_id, to_team_id, condition_text')
       .eq('trade_id', tradeId),
     supabase.from('teams').select('id, name'),
+    // The Review Period (7.10): this trade's review, if it has one. Read whether or not the
+    // switch is on, so a trade reviewed before a switch-off still shows its record.
+    loadReviews({ tradeId: tradeId }),
   ]);
+  const review = reviews.ok && reviews.data.items.length > 0 ? reviews.data.items[0] : null;
 
   const assetList = assets || [];
   const partyList = parties || [];
@@ -144,7 +150,8 @@ export default async function TradeDetailPage({ params }) {
   // commissioner now". The approver's own recusal notice, and the approve,
   // veto and reverse controls, moved to /admin/trades on September 4 -- this
   // page is read by every owner and carries no administrative control.
-  const stalledOnRecusal = trade.status === 'accepted';
+  // With a review open, the trade is not stalled on anyone: it waits out its period.
+  const stalledOnRecusal = trade.status === 'accepted' && !review;
 
   const assetsFrom = {};
   partyList.forEach(function (p) { assetsFrom[p.team_id] = { out: [], in: [] }; });
@@ -208,6 +215,20 @@ export default async function TradeDetailPage({ params }) {
         <div className="form-error">
           <strong>Vetoed under rule 7.7(d).</strong> {trade.resolution_reason}
         </div>
+      )}
+      {trade.status === 'rejected' && trade.resolution_reason && (
+        <div className="form-error">
+          <strong>Rejected on review under rule 7.10(c).</strong> {trade.resolution_reason}
+        </div>
+      )}
+      {!reviews.ok && (
+        <p className="form-error">This trade&apos;s review could not be loaded: {reviews.message}</p>
+      )}
+      {review && (
+        <section className="rv-section">
+          <h2 className="section-heading">Review Period</h2>
+          <ReviewBox item={review} canRequestExpedited={isParty} readOnly={!me} />
+        </section>
       )}
       {trade.status === 'declined' && trade.resolution_reason && (
         <div className="form-error">

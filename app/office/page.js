@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getCurrentViewer, isCommissionerOrCo } from '../../lib/getCurrentTeamOwner';
+import { getCurrentViewer, isCommissionerOrCo, isReviewOfficer } from '../../lib/getCurrentTeamOwner';
 import { siteIndex } from '../../lib/siteIndex';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import { HubTiles } from '../../components/HubTiles';
@@ -83,6 +83,14 @@ export default async function LeagueOfficePage() {
         <div className="edfl-office-portal">
           <CommishPill />
         </div>
+      ) : isReviewOfficer(viewer.owner) ? (
+        // THE TREASURER (December 20, 2026) rules on a flagged action only when the
+        // commissioner and every co-commissioner are conflicted (Rule Book v3.0 1.2), so
+        // the treasurer gets one door, to the review desk, and not the portal.
+        // Presentation: /admin/reviews gates itself and review_rule re-checks.
+        <p className="empty-note">
+          Treasurer: <a href="/admin/reviews">Review desk</a>
+        </p>
       ) : null}
 
       <HubTiles tiles={tiles} columns={3} />

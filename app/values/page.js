@@ -3,6 +3,8 @@ import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
 import { getCurrentViewer } from '../../lib/getCurrentTeamOwner';
 import ValuesTable from './ValuesTable';
 import WeeklyValuesTable from './WeeklyValuesTable';
+import PlayerValueFlags from './PlayerValueFlags';
+import { loadPlayerValueFlags } from '../reviews/actions';
 
 // Gated (any logged-in owner, not public) -- the chart is distributed to
 // league owners, not to the world. Session-aware reads below mean RLS
@@ -99,9 +101,22 @@ export default async function ValuesPage({ searchParams }) {
     }
     const requestedDate = typeof sp?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : null;
     const selected = editions.find((e) => e.chart_date === requestedDate) || editions[0];
-    const { data: weeklyRows, error: weeklyRowsError } = await supabase.rpc('edfl_pvc_weekly_chart', {
-      p_chart_date: selected.chart_date,
-    });
+    // Owner flags (6.5(d), December 20, 2026) are read beside the chart. The flags read is a
+    // panel's content and fails closed to its own error line; when the Review Period switch is
+    // off the panel is not drawn at all (loadPlayerValueFlags reads the switch).
+    const [{ data: weeklyRows, error: weeklyRowsError }, flagsRes] = await Promise.all([
+      supabase.rpc('edfl_pvc_weekly_chart', { p_chart_date: selected.chart_date }),
+      loadPlayerValueFlags(),
+    ]);
+    const flagsOn = flagsRes.ok ? flagsRes.data.on : true;
+    const onLatest = selected.chart_date === editions[0].chart_date;
+    const flagPlayers = onLatest
+      ? (weeklyRows || [])
+          .map(function (r) {
+            return { id: r.player_id, name: r.full_name, position: r.player_position, perYear: r.per_year_value };
+          })
+          .sort(function (x, y) { return String(x.name).localeCompare(String(y.name)); })
+      : [];
     return (
       <main className="page">
         <PageTop>
@@ -121,6 +136,15 @@ export default async function ValuesPage({ searchParams }) {
             anchorDate={selected.anchor_date}
           />
         )}
+        {flagsOn ? (
+          <PlayerValueFlags
+            players={flagPlayers}
+            flags={flagsRes.ok ? flagsRes.data.flags : []}
+            loadError={flagsRes.ok ? null : flagsRes.message}
+            canFlag={Boolean(viewer.owner)}
+            onLatest={onLatest && !weeklyRowsError}
+          />
+        ) : null}
       </main>
     );
   }
