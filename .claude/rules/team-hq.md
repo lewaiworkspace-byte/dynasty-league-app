@@ -159,6 +159,9 @@ A team's page (no longer Home since batch 42): its three views, the Overview's b
   still works: `active`, `taxi`, `ir` and `taxi-nonrookie` choose the squad, a position key
   the pill. The squad switch is drawn on the current season only; another season's list is
   every contract that season, by position.
+  **The squad and pill stay in the address** (`?show=` and `?pos=`, rewritten with
+  `replaceState`, December 20, 2026) so coming back to the roster keeps the filter; do not
+  make them screen state only again.
 - **The practice squad badge and warning read `locked` and `last_demotion_available`.**
   Three counted weeks do not end eligibility; they buy one last demotion. The urgent tone
   belongs to `last_demotion_available`, not to a week count.

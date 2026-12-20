@@ -183,7 +183,7 @@ export default function RosterList(props) {
   const isCurrent = Boolean(props.isCurrent);
   const compliance = props.complianceRow || null;
   const [squad, setSquad] = useState(rosterSquadOf(props.initialShow));
-  const [pill, setPill] = useState(rosterPillOf(props.initialShow));
+  const [pill, setPill] = useState(rosterPillOf(props.initialPos || props.initialShow));
   const [nonRookieOnly, setNonRookieOnly] = useState(props.initialShow === 'taxi-nonrookie');
   const [wide, setWide] = useState(false);
   const [selected, setSelected] = useState(null);
@@ -211,6 +211,42 @@ export default function RosterList(props) {
       else if (mq.removeListener) mq.removeListener(f);
     };
   }, []);
+
+  // THE FILTER LIVES IN THE ADDRESS (December 20, 2026). Cody: closing a
+  // player card "I don't get back to this screen", then "re-filter everything
+  // like for wide receivers only". The squad and the position pill were
+  // screen state only, so any way back that reloaded the page (or landed one
+  // entry early) showed every position again. Each change rewrites ?show= and
+  // ?pos= in place (replaceState: no new history entry, so back still leaves
+  // the page in one step), spread from history.state so Next's own marker
+  // survives (the same reason as SheetHost.js). page.js reads both back.
+  useEffect(
+    function () {
+      let u;
+      try {
+        u = new URL(window.location.href);
+      } catch (e) {
+        return;
+      }
+      const show = isCurrent ? (squad === 'taxi' && nonRookieOnly ? 'taxi-nonrookie' : squad === 'active' ? '' : squad) : '';
+      if (isCurrent) {
+        if (show) u.searchParams.set('show', show);
+        else u.searchParams.delete('show');
+      }
+      if (pill !== 'all') u.searchParams.set('pos', pill);
+      else u.searchParams.delete('pos');
+      // An old ?show=<position> link has done its job once the pill is set.
+      if (u.searchParams.has('show') && rosterPillOf(u.searchParams.get('show')) !== 'all') u.searchParams.delete('show');
+      const next = u.pathname + u.search + u.hash;
+      if (next === window.location.pathname + window.location.search + window.location.hash) return;
+      try {
+        window.history.replaceState(Object.assign({}, window.history.state), '', next);
+      } catch (e) {
+        /* a browser that refuses is no worse off than before */
+      }
+    },
+    [squad, pill, nonRookieOnly, isCurrent]
+  );
 
   // A move made in the panel's Mini Player Card refreshes this page.
   useEffect(

@@ -52,6 +52,22 @@ import { useRouter } from 'next/navigation';
  * undoes those first, as a browser would, and closing steps back one entry
  * at a time until the page behind's entry is current.
  *
+ * CLOSING WAITS FOR EACH STEP (December 20, 2026). Cody, on a lagging phone:
+ * closing a card from My roster (filtered to WR) landed on the Players
+ * screen's Filters sheet, the page BEFORE the roster. Closing used to fire
+ * another back() whenever 160ms passed with no popstate, so a phone slower
+ * than that queued two backs for one step and went one page too far. Now the
+ * next back() fires only once the last one has landed: a popstate here, or a
+ * 'stepped' message from the frame (its own popstate, or a page it reloads on
+ * back). If nothing lands within STEP_WAIT_MS the sheet closes where it is
+ * and never steps again: a spare same-URL entry left behind is harmless (back
+ * past it changes nothing), a second page of overshoot is not. Do not put a
+ * short timer back in charge of history.back().
+ *
+ * THE BACK BUTTON (December 20, 2026, Cody's ask). When a sheet opened from
+ * another sheet (the full card from the Mini Player Card), a "Back" button
+ * beside the X steps back one sheet; the X still closes them all.
+ *
  * THE MINI PLAYER CARD (UI test batch 10, November 11, 2026). Lewis: the Mini
  * Player Card opens "anywhere" a player is tapped. So a tap on a plain
  * /player/<id> link (no ?query, no #hash) opens /player/<id>/mini in the
@@ -76,6 +92,10 @@ import { useRouter } from 'next/navigation';
  */
 
 export const SHEET_FRAME_NAME = 'edfl-sheet';
+
+// How long closing waits for one back step to land before it gives up and
+// closes the sheet where it stands (never another back(); see above).
+const STEP_WAIT_MS = 2000;
 
 const LABELS = {
   player: 'Player card',
@@ -181,11 +201,27 @@ function useFrameSide(active) {
         if (document.querySelector('dialog[open], [role="dialog"]')) return;
         window.parent.postMessage({ edflSheet: 'close' }, origin);
       }
+      // Closing steps back through the frame's own entries too, and the top
+      // window hears nothing of those: tell it each one landed. A page the
+      // frame reloads on back mounts this effect anew, so say so on mount.
+      // One landing can raise both popstate and pageshow: report it once.
+      let last = 0;
+      function onStep() {
+        const now = Date.now();
+        if (now - last < 150) return;
+        last = now;
+        window.parent.postMessage({ edflSheet: 'stepped' }, origin);
+      }
       document.addEventListener('click', onClick);
       document.addEventListener('keydown', onKey);
+      window.addEventListener('popstate', onStep);
+      window.addEventListener('pageshow', onStep);
+      onStep();
       return function () {
         document.removeEventListener('click', onClick);
         document.removeEventListener('keydown', onKey);
+        window.removeEventListener('popstate', onStep);
+        window.removeEventListener('pageshow', onStep);
       };
     },
     [active]
@@ -213,6 +249,8 @@ export default function SheetHost() {
   const dragRef = useRef(null);
   const fallbackRef = useRef(null);
   const stepsRef = useRef(0);
+  const awaitingRef = useRef(false); // a back() is in flight and not yet landed
+  const finishingRef = useRef(false); // closing is done stepping; ignore late landings
 
   useEffect(function () {
     setFrameSide(inSheetFrame());
@@ -242,11 +280,14 @@ export default function SheetHost() {
         clearTimeout(fallbackRef.current);
         fallbackRef.current = null;
       }
+      finishingRef.current = true;
+      awaitingRef.current = false;
       const leaveTo = leaveRef.current;
       const refresh = refreshRef.current;
       const done = function () {
         openRef.current = false;
         closingRef.current = false;
+        finishingRef.current = false;
         stackRef.current = [];
         leaveRef.current = null;
         refreshRef.current = false;
@@ -319,12 +360,18 @@ export default function SheetHost() {
   // no popstate for those, so a step that brings none is followed by another.
   const stepBack = useCallback(
     function () {
+      if (fallbackRef.current) {
+        clearTimeout(fallbackRef.current);
+        fallbackRef.current = null;
+      }
+      if (finishingRef.current) return;
       stepsRef.current += 1;
       if (stepsRef.current > 40) {
         finishClose();
         return;
       }
-      fallbackRef.current = setTimeout(stepBack, 160);
+      awaitingRef.current = true;
+      fallbackRef.current = setTimeout(finishClose, STEP_WAIT_MS);
       window.history.back();
     },
     [finishClose]
@@ -334,6 +381,7 @@ export default function SheetHost() {
     function () {
       if (!openRef.current || closingRef.current) return;
       closingRef.current = true;
+      finishingRef.current = false;
       stepsRef.current = 0;
       stepBack();
     },
@@ -353,7 +401,7 @@ export default function SheetHost() {
     function () {
       if (frameSide) return undefined;
       function onPop(e) {
-        if (!openRef.current) return;
+        if (!openRef.current || finishingRef.current) return;
         const depth = (e.state && e.state.edflSheetDepth) || 0;
         if (depth <= 0) {
           closingRef.current = true;
@@ -361,7 +409,9 @@ export default function SheetHost() {
           return;
         }
         if (closingRef.current) {
-          if (fallbackRef.current) clearTimeout(fallbackRef.current);
+          // Act only on the landing of the back() we fired, once.
+          if (!awaitingRef.current) return;
+          awaitingRef.current = false;
           stepBack();
           return;
         }
@@ -411,6 +461,10 @@ export default function SheetHost() {
         if (d.edflSheet === 'open' && typeof d.href === 'string') open(d.href);
         else if (d.edflSheet === 'leave' && typeof d.href === 'string') leave(d.href);
         else if (d.edflSheet === 'close') closeAll();
+        else if (d.edflSheet === 'stepped' && closingRef.current && openRef.current && awaitingRef.current) {
+          awaitingRef.current = false;
+          stepBack();
+        }
       }
       function onKey(e) {
         if (e.key === 'Escape' && openRef.current) closeAll();
@@ -589,6 +643,21 @@ export default function SheetHost() {
           onLoad={wireFrame}
         />
         {loading ? <span className="edfl-sheet-spinner" role="status" aria-label="Loading" /> : null}
+        {sheet.depth > 1 && !closing ? (
+          <button
+            type="button"
+            className="edfl-sheet-back"
+            onClick={function () {
+              if (!closingRef.current) window.history.back();
+            }}
+            aria-label="Back"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>Back</span>
+          </button>
+        ) : null}
         <button
           type="button"
           className="edfl-sheet-close"

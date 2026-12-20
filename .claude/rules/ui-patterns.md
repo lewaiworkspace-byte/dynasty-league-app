@@ -49,6 +49,11 @@ Decisions about how pages read, fail and render that apply across the app.
   redirects and `router.refresh()` act on the wrong page. Each sheet pushes a history entry
   with the same URL, spread from `history.state` so Next's `__NA` marker survives (without it
   Next reloads on back). The sheet decides and reads nothing; every gate stays on the page.
+  **Closing waits for each back step to land** (a popstate, or the frame's `stepped` message)
+  before firing the next, and gives up by closing in place, never by another `back()`
+  (December 20, 2026: a 160ms timer queued two backs on a slow phone and landed one page too
+  early). **Do not put a short timer back in charge of `history.back()`.** A sheet opened from
+  another sheet shows a Back button beside the X.
   **Batch 10:** a plain `/player/<id>` link opens `/player/<id>/mini` (the Mini Player Card,
   player-card.md); `data-full-card`, a query or a hash keeps the full card. `/player/<id>/injury`
   is a sheet page too, and so are `/players/claim/<placement>` (batch 11, the Players screen's

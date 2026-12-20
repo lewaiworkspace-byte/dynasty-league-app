@@ -479,6 +479,7 @@ export default function TeamCapSheet(props) {
             complianceRow={props.complianceRow}
             taxiByContract={taxiByContract}
             initialShow={props.initialShow}
+            initialPos={props.initialPos}
             playersTab={Boolean(props.isMine)}
           />
           {(rosterBySeason[rosterSeason] || []).length === 0 && (

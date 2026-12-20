@@ -7606,6 +7606,33 @@ html.edfl-sheet-open body {
   outline-offset: 2px;
 }
 
+/* December 20, 2026: Back, beside the X's corner, on a sheet opened from
+   another sheet (the full card from the Mini Player Card). SheetHost.js. */
+.edfl-sheet-back {
+  position: absolute;
+  left: 14px;
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  height: 44px;
+  padding: 0 16px 0 10px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.edfl-sheet-back:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 2px;
+}
+
 @media (min-width: 900px) {
   .edfl-sheet-panel {
     top: 32px;

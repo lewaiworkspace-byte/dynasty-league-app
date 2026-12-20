@@ -186,6 +186,10 @@ export default async function TeamPage({ params, searchParams }) {
   const sp = searchParams || {};
   const initialTab = typeof sp.tab === 'string' ? sp.tab : null;
   const initialShow = typeof sp.show === 'string' ? sp.show : null;
+  // ?pos=<pill> -- the Roster tab's position pill, kept in the address by
+  // RosterList.js (December 20, 2026) so back, a reload or a link lands on the
+  // same filter. Validated there against PILLS, like ?show=.
+  const initialPos = typeof sp.pos === 'string' ? sp.pos : null;
   // ?cut=<contract id> -- the full player card's Cut link (UI test batch 10).
   // TeamCapSheet opens the Cut dialog for it on the owner's own roster only.
   const initialCut = typeof sp.cut === 'string' ? sp.cut : null;
@@ -1318,6 +1322,7 @@ export default async function TeamPage({ params, searchParams }) {
           complianceError={complianceError ? complianceError.message : null}
           initialTab={view}
           initialShow={initialShow}
+          initialPos={initialPos}
           initialCut={initialCut}
           rowExtra={rowExtra}
           rowExtraError={rowExtraError}
