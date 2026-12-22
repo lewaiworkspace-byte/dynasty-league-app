@@ -36,7 +36,7 @@ export default async function PlayerPage({ params, searchParams }) {
   const viewer = await getCurrentViewer();
   if (!viewer.owner && !viewer.observer) redirect('/login?next=/player/' + playerId);
 
-  const card = await loadPlayerCard(playerId, { season: true });
+  const card = await loadPlayerCard(playerId, { season: true, actions: true });
   const header = card.header;
 
   if (!header) {
@@ -68,8 +68,12 @@ export default async function PlayerPage({ params, searchParams }) {
   const wantSpot = Boolean(isMine && header.current_contract_id && !card.waiver);
   // UI test batch 37 (Nov 22): the Contract box's "Amount saved" table
   // (edfl_player_amount_saved, test database only; AmountSaved.js says why).
+  // December 22, 2026: the parts loadCard.js already read in its one call are
+  // used from `reads`; only the roster control's dry run is still its own request.
+  const reads = card.reads || {};
   const [actions, holderRes, spotRes, spotTaxiRes, savedRes] = await Promise.all([
     loadCardActions(supabase, {
+      reads: card.reads,
       playerId: playerId,
       season: card.currentSeasonYear,
       holderTeamId: header.current_team_id,
@@ -78,20 +82,26 @@ export default async function PlayerPage({ params, searchParams }) {
       contractId: header.current_contract_id,
       contractType: header.current_contract_type,
     }),
-    header.current_team_id
+    reads.holder
+      ? reads.holder
+      : header.current_team_id
       ? supabase.from('teams').select('abbrev').eq('id', header.current_team_id).maybeSingle()
       : Promise.resolve({ data: null }),
     wantSpot
       ? supabase.rpc('edfl_roster_spot_options', { p_contract_id: header.current_contract_id })
       : Promise.resolve({ data: null, error: null }),
-    wantSpot
+    wantSpot && reads.taxi && !reads.taxi.error
+      ? reads.taxi
+      : wantSpot
       ? supabase
           .from('taxi_eligibility_status')
           .select('weeks_used, weeks_max, warning, locked, last_demotion_available, eligibility_spent, held, hold_note, poach_exempt, elevated')
           .eq('contract_id', header.current_contract_id)
           .maybeSingle()
       : Promise.resolve({ data: null, error: null }),
-    header.current_contract_id
+    reads.saved
+      ? reads.saved
+      : header.current_contract_id
       ? supabase.rpc('edfl_player_amount_saved', { p_contract_id: header.current_contract_id })
       : Promise.resolve({ data: null, error: null }),
   ]);

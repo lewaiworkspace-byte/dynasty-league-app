@@ -96,6 +96,11 @@ Opened in the pop-up sheet, rounded two ways on purpose, and honest about a play
   had is unchanged on `/player/<id>/contract` ("Full contract details"), and both pages read
   through `loadCard.js` so they cannot disagree (SR-62). `ContractBox` reads and rounds
   exactly as `ContractTab` does; **change one, change the other**.
+- **The full card reads in one call, `edfl_player_page_reads(player, season, actions)`** (December
+  22, 2026; live migrations speed_16, speed_17), from `loadCard.js`, as the signed-in owner. Each
+  part is `{ data, error }`. If the call or its header part fails, the old separate reads run.
+  **A changed column changes in both places.** `edfl_roster_spot_options` stays its own request (a
+  dry run that rolls back). The Mini card does not use it.
 - **Every card has an Actions box** (UI test batch 32, November 21, 2026; Lewis's canvas and his
   notes "Just grey out things that aren't a capability yet" and "Yes, add an Actions box"; this
   supersedes the batch 6 and batch 10 notes that the Actions box was the owner's only and that the

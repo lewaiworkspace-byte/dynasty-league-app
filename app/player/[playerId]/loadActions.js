@@ -29,10 +29,15 @@ export async function loadCardActions(supabase, opts) {
   const holderTeamId = opts.holderTeamId || null;
   const isMine = Boolean(opts.isMine);
   const needRow = !isMine && Boolean(opts.hasTeam);
+  // The full card has already read these in one call (loadCard.js, `reads`):
+  // the same rows, cut down to this player. A part it did not read is read here.
+  const reads = opts.reads || {};
   const wantOption = Boolean(opts.contractId) && opts.contractType === 'rookie';
 
   const [rowRes, watchRes, iconRes, optRes] = await Promise.all([
-    needRow
+    reads.row
+      ? reads.row
+      : needRow
       ? supabase.rpc('edfl_players_rows_v3', {
           p_season: season,
           p_view: 'all',
@@ -41,11 +46,17 @@ export async function loadCardActions(supabase, opts) {
           p_offset: 0,
         })
       : Promise.resolve({ data: [], error: null }),
-    needRow ? supabase.rpc('edfl_watchlist_ids') : Promise.resolve({ data: [], error: null }),
-    holderTeamId
+    reads.watch
+      ? reads.watch
+      : needRow ? supabase.rpc('edfl_watchlist_ids') : Promise.resolve({ data: [], error: null }),
+    reads.icon
+      ? reads.icon
+      : holderTeamId
       ? supabase.rpc('edfl_team_roster_trade_icons', { p_team_id: holderTeamId })
       : Promise.resolve({ data: [], error: null }),
-    wantOption
+    reads.option
+      ? reads.option
+      : wantOption
       ? supabase.rpc('fifth_year_option_status', { p_contract_id: opts.contractId })
       : Promise.resolve({ data: null, error: null }),
   ]);

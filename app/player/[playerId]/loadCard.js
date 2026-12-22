@@ -41,16 +41,55 @@ import { formatShortDateTime } from '../../../lib/formatDate';
 //       never derive "final" from a clock in a component).
 // A failed read is CAPTURED and the season box shows it as an error, never as
 // an empty season (money-and-dates.md: a blank must never read as fine).
+//
+// ONE CALL FOR THE CARD'S READS (December 22, 2026, Lew's go). The full card
+// made about 20 requests, and when the database slows down for a minute each
+// of them slows down. edfl_player_page_reads(player, season, actions) returns
+// the same rows in one call: each part is { data, error }, read as the
+// signed-in owner (SECURITY INVOKER), so the feed still shows only the bids he
+// may see. `actions: true` adds the parts page.js and loadActions.js use
+// (row, watch, icon, option, holder, saved); they come back as `reads`.
+// IF THE CALL FAILS, or its header part does, the separate reads below run
+// instead, exactly as before, and `reads` is null. CHANGE A READ IN BOTH
+// PLACES: the function and the separate read must select the same columns.
+
+const NOT_READ = { data: null, error: null };
+
+async function readInOneCall(supabase, playerId, withSeason, withActions) {
+  try {
+    const { data, error } = await supabase.rpc('edfl_player_page_reads', {
+      p_player_id: playerId,
+      p_season: withSeason,
+      p_actions: withActions,
+    });
+    if (error) {
+      console.error('edfl_player_page_reads failed:', error.message);
+      return null;
+    }
+    if (!data || !data.header || data.header.error) {
+      console.error('edfl_player_page_reads: no header part', data && data.header && data.header.error);
+      return null;
+    }
+    return data;
+  } catch (e) {
+    console.error('edfl_player_page_reads failed:', e && e.message ? e.message : e);
+    return null;
+  }
+}
 
 export async function loadPlayerCard(playerId, opts) {
   const withSeason = Boolean(opts && opts.season);
+  const withActions = Boolean(opts && opts.actions);
   const supabase = await createSupabaseServerClient();
+  const reads = await readInOneCall(supabase, playerId, withSeason, withActions);
 
-  const { data: config } = await supabase
-    .from('league_config')
-    .select('current_season_year, league_short_name')
-    .eq('id', true)
-    .single();
+  const { data: config } = reads
+    ? reads.config || NOT_READ
+    : await supabase
+        .from('league_config')
+        .select('current_season_year, league_short_name')
+        .eq('id', true)
+        .single();
 
   const currentSeasonYear = config?.current_season_year || 2026;
   const leagueName = config?.league_short_name || 'Dynasty League';
@@ -68,71 +107,88 @@ export async function loadPlayerCard(playerId, opts) {
     weeklyRes,
     valueBoxRes,
     valueSeriesRes,
-  ] = await Promise.all([
-    supabase.from('player_card_header').select('*').eq('player_id', playerId).maybeSingle(),
-    supabase
-      .from('player_contract_history')
-      .select('*')
-      .eq('player_id', playerId)
-      .order('created_at', { ascending: false }),
-    supabase
-      .from('player_contract_year_breakdown')
-      .select('*')
-      .eq('player_id', playerId)
-      .order('league_season_year', { ascending: true }),
-    supabase.from('player_career_earnings').select('*').eq('player_id', playerId).maybeSingle(),
-    supabase
-      .from('player_transaction_feed')
-      .select('*')
-      .eq('player_id', playerId)
-      .order('occurred_at', { ascending: false }),
-    supabase
-      .from('player_value_history')
-      .select(
-        'snapshot_label, snapshot_as_of, recency_rank, chart_position, chart_rank, ' +
-          'per_year_value, likely_years, total_ppv, value_tier, notes, ' +
-          'prev_total_ppv, total_ppv_delta, likely_years_delta, is_new_this_snapshot'
-      )
-      .eq('player_id', playerId)
-      .order('recency_rank', { ascending: true }),
-    supabase
-      .from('league_cap_settings')
-      .select('season_year, fantasy_salary_cap, is_provisional')
-      .order('season_year'),
-    // Rule 3.3(i). The view is security_invoker and contracts is public
-    // read, so this resolves on any player's card, not only the viewer's
-    // own team -- which is the point: an owner weighing a trade should see
-    // that the rookie he is buying has two of his three weeks gone.
-    // The view carries one row per ACTIVE contract, so a player between
-    // contracts legitimately has none and the warning simply does not render.
-    supabase
-      .from('taxi_eligibility_status')
-      .select(
-        'contract_id, weeks_used, weeks_max, weeks_left, eligibility_spent, warning, locked, last_demotion_available'
-      )
-      .eq('player_id', playerId)
-      .maybeSingle(),
-    withSeason
-      ? supabase.rpc('edfl_player_card_summary', { p_player_id: playerId })
-      : Promise.resolve({ data: null, error: null }),
-    // The weekly Player Value Chart line (UI test batch 12, rulings PVC-1 to
-    // PVC-15): the anchor chart's value, then one row per posted Thursday.
-    // A definer reader for signed-in users; empty for a player never signed.
-    // Only the card itself shows it (the contract details page does not).
-    withSeason
-      ? supabase.rpc('edfl_pvc_player_line', { p_player_id: playerId })
-      : Promise.resolve({ data: [], error: null }),
-    // THE VALUE BOX (UI test batch 32, November 21, 2026; test migrations
-    // pvbox_01 and pvbox_02): Worth, Cost, Value, the position's Average, his
-    // ranks and the curves' rows. Every figure is the database's; the browser
-    // only draws them (SR-23). Empty for a player not on the weekly chart.
-    withSeason
-      ? supabase.rpc('edfl_player_value_box', { p_player_id: playerId })
-      : Promise.resolve({ data: [], error: null }),
-    withSeason
-      ? supabase.rpc('edfl_player_value_series', { p_player_id: playerId })
-      : Promise.resolve({ data: [], error: null }),
-  ]);
+  ] = reads
+    ? [
+        'header',
+        'contracts',
+        'years',
+        'earnings',
+        'feed',
+        'valueHistory',
+        'capSettings',
+        'taxi',
+        'summary',
+        'weekly',
+        'valueBox',
+        'valueSeries',
+      ].map(function (key) {
+        return reads[key] || NOT_READ;
+      })
+    : await Promise.all([
+        supabase.from('player_card_header').select('*').eq('player_id', playerId).maybeSingle(),
+        supabase
+          .from('player_contract_history')
+          .select('*')
+          .eq('player_id', playerId)
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('player_contract_year_breakdown')
+          .select('*')
+          .eq('player_id', playerId)
+          .order('league_season_year', { ascending: true }),
+        supabase.from('player_career_earnings').select('*').eq('player_id', playerId).maybeSingle(),
+        supabase
+          .from('player_transaction_feed')
+          .select('*')
+          .eq('player_id', playerId)
+          .order('occurred_at', { ascending: false }),
+        supabase
+          .from('player_value_history')
+          .select(
+            'snapshot_label, snapshot_as_of, recency_rank, chart_position, chart_rank, ' +
+              'per_year_value, likely_years, total_ppv, value_tier, notes, ' +
+              'prev_total_ppv, total_ppv_delta, likely_years_delta, is_new_this_snapshot'
+          )
+          .eq('player_id', playerId)
+          .order('recency_rank', { ascending: true }),
+        supabase
+          .from('league_cap_settings')
+          .select('season_year, fantasy_salary_cap, is_provisional')
+          .order('season_year'),
+        // Rule 3.3(i). The view is security_invoker and contracts is public
+        // read, so this resolves on any player's card, not only the viewer's
+        // own team -- which is the point: an owner weighing a trade should see
+        // that the rookie he is buying has two of his three weeks gone.
+        // The view carries one row per ACTIVE contract, so a player between
+        // contracts legitimately has none and the warning simply does not render.
+        supabase
+          .from('taxi_eligibility_status')
+          .select(
+            'contract_id, weeks_used, weeks_max, weeks_left, eligibility_spent, warning, locked, last_demotion_available'
+          )
+          .eq('player_id', playerId)
+          .maybeSingle(),
+        withSeason
+          ? supabase.rpc('edfl_player_card_summary', { p_player_id: playerId })
+          : Promise.resolve({ data: null, error: null }),
+        // The weekly Player Value Chart line (UI test batch 12, rulings PVC-1 to
+        // PVC-15): the anchor chart's value, then one row per posted Thursday.
+        // A definer reader for signed-in users; empty for a player never signed.
+        // Only the card itself shows it (the contract details page does not).
+        withSeason
+          ? supabase.rpc('edfl_pvc_player_line', { p_player_id: playerId })
+          : Promise.resolve({ data: [], error: null }),
+        // THE VALUE BOX (UI test batch 32, November 21, 2026; test migrations
+        // pvbox_01 and pvbox_02): Worth, Cost, Value, the position's Average, his
+        // ranks and the curves' rows. Every figure is the database's; the browser
+        // only draws them (SR-23). Empty for a player not on the weekly chart.
+        withSeason
+          ? supabase.rpc('edfl_player_value_box', { p_player_id: playerId })
+          : Promise.resolve({ data: [], error: null }),
+        withSeason
+          ? supabase.rpc('edfl_player_value_series', { p_player_id: playerId })
+          : Promise.resolve({ data: [], error: null }),
+      ]);
 
   // THE SEASON: the summary names it, then one call reads its weeks.
   let summary = null;
@@ -144,10 +200,12 @@ export async function loadPlayerCard(playerId, opts) {
     } else {
       summary = (summaryRes.data && summaryRes.data[0]) || null;
       if (summary && summary.season_year) {
-        const { data: wk, error: wkErr } = await supabase.rpc('edfl_player_card_weeks', {
-          p_player_id: playerId,
-          p_season: summary.season_year,
-        });
+        const { data: wk, error: wkErr } = reads
+          ? reads.weeks || NOT_READ
+          : await supabase.rpc('edfl_player_card_weeks', {
+              p_player_id: playerId,
+              p_season: summary.season_year,
+            });
         if (wkErr) seasonError = wkErr.message;
         else weeks = wk || [];
       }
@@ -159,7 +217,9 @@ export async function loadPlayerCard(playerId, opts) {
   // dead_cap_if_cut estimate. Future seasons keep the estimate, marked as
   // such. Only an active contract has a live preview to fetch.
   let livePreview = null;
-  if (header && header.current_contract_id && header.current_team_id) {
+  if (reads) {
+    livePreview = (reads.preview && reads.preview.data) || null;
+  } else if (header && header.current_contract_id && header.current_team_id) {
     const { data: previews } = await supabase.rpc('team_cut_previews', {
       p_team_id: header.current_team_id,
     });
@@ -183,12 +243,14 @@ export async function loadPlayerCard(playerId, opts) {
   let waiver = null;
   let waiverError = null;
   if (header && header.current_contract_id) {
-    const { data: wRow, error: wErr } = await supabase
-      .from('waiver_placements')
-      .select('id, waived_at, waiver_runs(runs_at, week_number)')
-      .eq('contract_id', header.current_contract_id)
-      .eq('outcome', 'pending')
-      .maybeSingle();
+    const { data: wRow, error: wErr } = reads
+      ? reads.waiver || NOT_READ
+      : await supabase
+          .from('waiver_placements')
+          .select('id, waived_at, waiver_runs(runs_at, week_number)')
+          .eq('contract_id', header.current_contract_id)
+          .eq('outcome', 'pending')
+          .maybeSingle();
     if (wErr) {
       waiverError = wErr.message;
     } else if (wRow) {
@@ -202,6 +264,7 @@ export async function loadPlayerCard(playerId, opts) {
   }
 
   return {
+    reads,
     leagueName,
     currentSeasonYear,
     header: headerErr ? null : header || null,
