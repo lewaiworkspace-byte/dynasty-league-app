@@ -136,7 +136,8 @@ export default async function InjuryReportPage({ searchParams }) {
         .in('player_id', chunk);
     }),
     supabase
-      .from('league_weeks')
+      // Every scoring week, Weeks 15 to 17 included (league_weeks stops at 14).
+      .from('league_scoring_weeks')
       .select('week_number, last_game_at')
       .eq('season_year', season)
       .order('week_number', { ascending: true }),

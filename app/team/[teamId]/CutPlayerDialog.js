@@ -145,6 +145,10 @@ export default function CutPlayerDialog(props) {
   // the owner may choose. When set, "Cut now" is not offered -- cut_player()
   // would turn it into an end-of-week designation anyway.
   const [forcedTiming, setForcedTiming] = useState(null);
+  // Weeks 15 to 17: the sentence edfl_cut_playoff_note() returned. When set, a
+  // cut always takes effect now, so the timing choice is not drawn at all.
+  const [playoffNote, setPlayoffNote] = useState(null);
+  const [playoffNoteError, setPlayoffNoteError] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
@@ -180,7 +184,11 @@ export default function CutPlayerDialog(props) {
             setSavings(result.savings || null);
             setSavingsError(result.savings ? '' : result.savingsError || 'unknown error');
             setForcedTiming(result.forcedTiming || null);
-            if (result.forcedTiming) {
+            setPlayoffNote(result.playoffNote || null);
+            setPlayoffNoteError(result.playoffNoteError || '');
+            if (result.playoffNote) {
+              setTiming('immediate');
+            } else if (result.forcedTiming) {
               setTiming('end_of_week');
             }
             setError('');
@@ -189,6 +197,8 @@ export default function CutPlayerDialog(props) {
             setSavings(null);
             setSavingsError('');
             setForcedTiming(null);
+            setPlayoffNote(null);
+            setPlayoffNoteError('');
             setError((result && result.message) || 'The settlement could not be calculated.');
           }
           setLoading(false);
@@ -483,6 +493,18 @@ export default function CutPlayerDialog(props) {
               </details>
             )}
 
+            {playoffNoteError && (
+              <p className="form-error">
+                Could not check the playoff waiver runs: {playoffNoteError}. In Weeks 15 to 17 a cut
+                takes effect now, whichever option you pick.
+              </p>
+            )}
+
+            {playoffNote ? (
+            <div className="modal-section">
+              <p className="form-notice">{playoffNote}</p>
+            </div>
+            ) : (
             <div className="modal-section">
               {forcedTiming && (
                 <p className="form-notice">{forcedTiming}</p>
@@ -529,6 +551,7 @@ export default function CutPlayerDialog(props) {
                 </span>
               </label>
             </div>
+            )}
 
             <div className="modal-section">
               <label htmlFor="cutnote">Note (optional, kept in the record)</label>

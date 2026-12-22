@@ -53,7 +53,7 @@ function num(v) {
 /**
  * The return buckets for the Return View: one per league week still to finish,
  * then "After Week N", then "Done for <season>", then "No estimate".
- *   weeks       league_weeks rows (week_number, last_game_at), any order
+ *   weeks       league_scoring_weeks rows (week_number, last_game_at), any order
  *   endKeyOf    function(timestamp) -> 'YYYY-MM-DD' in Eastern time
  *   todayKey    today's Eastern date
  * Returns [{ key, label, short, endKey }] in reading order.

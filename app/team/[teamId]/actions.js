@@ -43,6 +43,12 @@ import { getCurrentTeamOwner } from '../../../lib/getCurrentTeamOwner';
  * it is not an error for the preview -- the database still applies the rule --
  * so it is returned as null with forcedTimingError set.
  *
+ * playoffNote is edfl_cut_playoff_note() (December 22, 2026): in Weeks 15 to 17
+ * cut_player() takes every cut at once, whatever p_timing says, and this is the
+ * sentence that says so and names the waiver run he joins. Null outside the
+ * playoffs. When set, the dialog offers no "after this week's games" choice.
+ * A failed read comes back as playoffNoteError, and the dialog says so.
+ *
  * savings is compute_cut_savings() (October 4, 2026): the same dead money,
  * season by season, set against what the contract costs if he is KEPT
  * (contract_year_computed), with cap and cash saved per season and in total.
@@ -52,7 +58,7 @@ import { getCurrentTeamOwner } from '../../../lib/getCurrentTeamOwner';
  * dialog says the savings could not be calculated rather than showing a blank
  * that could read as "saves nothing".
  *
- * @returns {Promise<{ok:true, data:object, savings:(object|null), savingsError:(string|null), forcedTiming:(string|null), forcedTimingError:(string|null)} | {ok:false, message:string}>}
+ * @returns {Promise<{ok:true, data:object, savings:(object|null), savingsError:(string|null), forcedTiming:(string|null), forcedTimingError:(string|null), playoffNote:(string|null), playoffNoteError:(string|null)} | {ok:false, message:string}>}
  */
 export async function previewCut(contractId, useJune1Designation) {
   const me = await getCurrentTeamOwner();
@@ -61,7 +67,7 @@ export async function previewCut(contractId, useJune1Designation) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const [charges, savings, timing] = await Promise.all([
+  const [charges, savings, timing, playoff] = await Promise.all([
     supabase.rpc('compute_cut_charges', {
       p_contract_id: contractId,
       p_june1_designation: Boolean(useJune1Designation),
@@ -71,6 +77,7 @@ export async function previewCut(contractId, useJune1Designation) {
       p_june1_designation: Boolean(useJune1Designation),
     }),
     supabase.rpc('edfl_cut_timing_forced', { p_contract_id: contractId }),
+    supabase.rpc('edfl_cut_playoff_note', { p_contract_id: contractId }),
   ]);
 
   if (charges.error) {
@@ -90,6 +97,8 @@ export async function previewCut(contractId, useJune1Designation) {
       : 'The savings came back empty.',
     forcedTiming: timing.error ? null : timing.data || null,
     forcedTimingError: timing.error ? timing.error.message || 'unknown error' : null,
+    playoffNote: playoff.error ? null : playoff.data || null,
+    playoffNoteError: playoff.error ? playoff.error.message || 'unknown error' : null,
   };
 }
 
