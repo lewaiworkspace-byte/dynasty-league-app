@@ -1,3 +1,4 @@
+import { headers } from 'next/headers';
 import ComplianceAlert from './ComplianceAlert';
 import CompliancePill from './CompliancePill';
 import WindowsPill from './WindowsPill';
@@ -127,6 +128,13 @@ import { getLeagueShortName } from '../lib/leagueName';
  * draws as for a login with no team (no pills), as a failed owner read did
  * before. Signed out, the league name comes from lib/leagueName.js.
  *
+ * DECEMBER 22, 2026 (audit item 7, Lew's go): NO READ INSIDE THE POP-UP. A page
+ * shown in the sheet or the Roster panel is this app in an iframe, where kit.css
+ * hides everything drawn here, so edfl_topbar_state() is not called there. The
+ * browser says so itself (Sec-Fetch-Dest: iframe); one too old to send the header
+ * makes the read as before. The markup stays, because CrumbPortal needs its slot,
+ * and the hidden dot is "unknown", never a green nobody checked.
+ *
  * This is an async Server Component and reads cookies(), which makes every
  * route dynamic -- as every route already was, because of the root layout's
  * revalidate = 0.
@@ -135,8 +143,10 @@ import { getLeagueShortName } from '../lib/leagueName';
 export default async function AppBar() {
   const user = await getAuthUser();
 
+  const inFrame = headers().get('sec-fetch-dest') === 'iframe';
+
   let state = null;
-  if (user) {
+  if (user && !inFrame) {
     try {
       const server = await createSupabaseServerClient();
       const { data, error } = await server.rpc('edfl_topbar_state');
@@ -180,7 +190,7 @@ export default async function AppBar() {
 
   // The compliance dot on the team logo reads the same answer as the pill.
   let complianceState = 'good';
-  if (compliance.failed) complianceState = 'unknown';
+  if (inFrame || compliance.failed) complianceState = 'unknown';
   else if (compliance.alert && compliance.alert.at_risk) complianceState = 'bad';
 
   return (

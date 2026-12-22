@@ -59,7 +59,7 @@ The owner's settings page, compliance notices, automatic IR, and owner cards.
 - **Appearance Auto = no `edfl-theme` in localStorage**; layout.js's pre-paint script then follows the
   device live. Never store `'auto'`.
 - **Team logos**: `TeamDisc` asks `/team-logo/<ABBREV>`, which redirects to the team-logos Storage object
-  named by `teams.logo_path` (`team_logo_paths()`) or to `public/team-logos/<ABBREV>.webp`. The upload
+  named by `teams.logo_path` (`team_logo_paths()`, kept five minutes by `lib/teamLogoPaths.js`; a logo change clears it) or to `public/team-logos/<ABBREV>.webp`. The upload
   goes from the browser into the team's own folder (bucket policy), then `set_my_team_logo(path)`.
 - **Connector keys live only on `/settings/ai`** (Lewis: moved from Data Center, no duplicate).
   **The Data Center's only door is the Settings row under Connect an AI** (Lewis, December 14, 2026:

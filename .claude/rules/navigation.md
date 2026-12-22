@@ -106,7 +106,8 @@ function behind it will run happily.
   every page** (UI test batch 5, October 22, 2026, Lewis: "Make it green if there are no open
   windows. If there are open windows, make it red and link it to the page that hosts the
   applicable windows. If there are poaching and in-season free agency open windows, make two
-  separate links."). `AppBar.js` reads it through **one** session-client call,
+  separate links."). **Inside the pop-up sheet the bar is hidden, so it makes no read there**
+  (`Sec-Fetch-Dest: iframe`, December 22, 2026). `AppBar.js` reads it through **one** session-client call,
   `edfl_topbar_state()` (UI test batch 40: league name, the owner row, the team,
   `my_compliance_alert()` and `open_negotiation_windows()` with an ok flag for each part), and
   `components/WindowsPill.js` decides nothing: no rows → green "No open windows", not a

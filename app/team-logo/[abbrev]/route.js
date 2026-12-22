@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createSupabaseServerClient } from '../../../lib/supabaseServerClient';
+import { readTeamLogoPaths } from '../../../lib/teamLogoPaths';
 
 /**
  * /team-logo/<ABBREV> -- the team's logo, wherever it lives. UI test batch 74,
@@ -15,6 +15,8 @@ import { createSupabaseServerClient } from '../../../lib/supabaseServerClient';
  *
  * Gated by middleware.js like every page (discs appear only to signed-in
  * readers). A failed read falls back to the league's file, never to nothing.
+ * The list of uploads is kept on the server for five minutes (lib/teamLogoPaths.js,
+ * December 22, 2026) and cleared when an owner changes a logo.
  * Cached privately for five minutes: a new logo shows on the owner's other
  * pages within that time; the Settings page itself adds a cache-buster.
  */
@@ -28,9 +30,7 @@ export async function GET(request, { params }) {
   let target = fallback;
   if (SAFE.test(abbrev)) {
     try {
-      const supabase = await createSupabaseServerClient();
-      const { data } = await supabase.rpc('team_logo_paths');
-      const row = (data || []).find(function (r) {
+      const row = (await readTeamLogoPaths()).find(function (r) {
         return r && r.abbrev === abbrev && r.logo_path;
       });
       if (row) {

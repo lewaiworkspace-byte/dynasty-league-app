@@ -34,18 +34,13 @@ export const revalidate = 0;
 
 export default async function MiniPlayerCardPage({ params }) {
   const { playerId } = params;
-  const viewer = await getCurrentViewer();
-  if (!viewer.owner && !viewer.observer) redirect('/login?next=/player/' + playerId + '/mini');
-
+  // THREE ROUNDS, NOT SEVEN (audit item 8, December 22, 2026, Lew's go). Round 1: who is
+  // asking, the season, the player, his contract. Round 2: everything that needs those,
+  // together. Round 3: the upcoming weeks, which start at the open week read in round 2.
   const supabase = await createSupabaseServerClient();
-  const { data: config } = await supabase
-    .from('league_config')
-    .select('current_season_year')
-    .eq('id', true)
-    .single();
-  const season = config?.current_season_year || 2026;
-
-  const [{ data: player }, { data: contract }, { data: weekRows }] = await Promise.all([
+  const [viewer, { data: config }, { data: player }, { data: contract }] = await Promise.all([
+    getCurrentViewer(),
+    supabase.from('league_config').select('current_season_year').eq('id', true).single(),
     supabase
       .from('players')
       .select('id, full_name, position, nfl_team, sleeper_player_id, injury_status')
@@ -53,16 +48,13 @@ export default async function MiniPlayerCardPage({ params }) {
       .maybeSingle(),
     supabase
       .from('contracts')
-      .select('id, team_id, roster_status, contract_type, start_year, total_years, void_years, teams(name)')
+      .select('id, team_id, roster_status, contract_type, start_year, total_years, void_years, teams(name, abbrev)')
       .eq('player_id', playerId)
       .eq('status', 'active')
       .maybeSingle(),
-    supabase
-      .from('league_week_status')
-      .select('week_number, week_is_final')
-      .eq('season_year', season)
-      .order('week_number', { ascending: true }),
   ]);
+  if (!viewer.owner && !viewer.observer) redirect('/login?next=/player/' + playerId + '/mini');
+  const season = config?.current_season_year || 2026;
 
   if (!player) {
     return (
@@ -72,19 +64,32 @@ export default async function MiniPlayerCardPage({ params }) {
     );
   }
 
-  const open = (weekRows || []).find(function (w) {
-    return !w.week_is_final;
-  });
-  const week = open ? open.week_number : null;
-
   const isMine = Boolean(
     viewer.owner && contract && viewer.owner.team_id && viewer.owner.team_id === contract.team_id
   );
 
-  const [upRes, sumRes, statRes, yearRes, taxiRes, injRes, waiverRes, optRes] = await Promise.all([
-    week
-      ? supabase.rpc('edfl_player_upcoming', { p_player_id: playerId, p_season: season, p_from_week: week, p_count: 5 })
-      : Promise.resolve({ data: [], error: null }),
+  // The open week, then the five weeks from it.
+  async function readUpcoming() {
+    const { data: weekRows } = await supabase
+      .from('league_week_status')
+      .select('week_number, week_is_final')
+      .eq('season_year', season)
+      .order('week_number', { ascending: true });
+    const open = (weekRows || []).find(function (w) {
+      return !w.week_is_final;
+    });
+    if (!open) return { week: null, data: [], error: null };
+    const res = await supabase.rpc('edfl_player_upcoming', {
+      p_player_id: playerId,
+      p_season: season,
+      p_from_week: open.week_number,
+      p_count: 5,
+    });
+    return { week: open.week_number, data: res.data, error: res.error };
+  }
+
+  const [upRes, sumRes, statRes, yearRes, taxiRes, injRes, waiverRes, optRes, actions, savedRes] = await Promise.all([
+    readUpcoming(),
     supabase.rpc('edfl_player_card_summary', { p_player_id: playerId }),
     supabase
       .from('edfl_player_season_stats')
@@ -128,27 +133,24 @@ export default async function MiniPlayerCardPage({ params }) {
     contract && isMine
       ? supabase.rpc('edfl_roster_spot_options', { p_contract_id: contract.id })
       : Promise.resolve({ data: null, error: null }),
+    // UI test batch 32 (Nov 21): the Actions box's states (loadActions.js).
+    // Database columns only.
+    loadCardActions(supabase, {
+      playerId: playerId,
+      season: season,
+      holderTeamId: contract ? contract.team_id : null,
+      isMine: isMine,
+      hasTeam: Boolean(viewer.owner && viewer.owner.team_id),
+      contractId: contract ? contract.id : null,
+      contractType: contract ? contract.contract_type : null,
+    }),
+    // UI test batch 37 (Nov 22): the contract box's "Amount saved" table
+    // (edfl_player_amount_saved; AmountSaved.js says why).
+    contract
+      ? supabase.rpc('edfl_player_amount_saved', { p_contract_id: contract.id })
+      : Promise.resolve({ data: null, error: null }),
   ]);
-
-  // UI test batch 32 (Nov 21): the Actions box's states (loadActions.js) and the
-  // owning team's abbreviation for the logo. Database columns only.
-  const actions = await loadCardActions(supabase, {
-    playerId: playerId,
-    season: season,
-    holderTeamId: contract ? contract.team_id : null,
-    isMine: isMine,
-    hasTeam: Boolean(viewer.owner && viewer.owner.team_id),
-    contractId: contract ? contract.id : null,
-    contractType: contract ? contract.contract_type : null,
-  });
-  // UI test batch 37 (Nov 22): the contract box's "Amount saved" table
-  // (edfl_player_amount_saved, test database only; AmountSaved.js says why).
-  const savedRes = contract
-    ? await supabase.rpc('edfl_player_amount_saved', { p_contract_id: contract.id })
-    : { data: null, error: null };
-  const { data: holder } = contract
-    ? await supabase.from('teams').select('abbrev').eq('id', contract.team_id).maybeSingle()
-    : { data: null };
+  const week = upRes.week;
 
   const summary = (sumRes.data && sumRes.data[0]) || null;
   const upcoming = upRes.data || [];
@@ -193,7 +195,7 @@ export default async function MiniPlayerCardPage({ params }) {
         actions={actions}
         canWatch={Boolean(viewer.owner && viewer.owner.team_id)}
         teamId={contract ? contract.team_id : null}
-        holderAbbrev={holder ? holder.abbrev : null}
+        holderAbbrev={contract && contract.teams ? contract.teams.abbrev : null}
         amountSaved={savedRes.data || null}
         amountSavedError={savedRes.error ? savedRes.error.message : null}
       />

@@ -1,6 +1,8 @@
 'use server';
 
+import { revalidateTag } from 'next/cache';
 import { createSupabaseServerClient } from '../../lib/supabaseServerClient';
+import { TEAM_LOGO_TAG } from '../../lib/teamLogoPaths';
 import { getCurrentTeamOwner, NOT_A_TEAM_OWNER_REFUSAL } from '../../lib/getCurrentTeamOwner';
 
 /**
@@ -85,6 +87,7 @@ export async function setTeamLogo(path) {
     if (s.refusal) return { ok: false, message: s.refusal };
     const { error } = await s.supabase.rpc('set_my_team_logo', { p_path: String(path || '') });
     if (error) return { ok: false, message: error.message || 'The logo could not be saved.' };
+    revalidateTag(TEAM_LOGO_TAG);
     return { ok: true };
   } catch (e) {
     return { ok: false, message: 'The logo could not be saved. Check your connection and try again.' };
@@ -97,6 +100,7 @@ export async function resetTeamLogo() {
     if (s.refusal) return { ok: false, message: s.refusal };
     const { error } = await s.supabase.rpc('reset_my_team_logo');
     if (error) return { ok: false, message: error.message || 'The logo could not be reset.' };
+    revalidateTag(TEAM_LOGO_TAG);
     return { ok: true };
   } catch (e) {
     return { ok: false, message: 'The logo could not be reset. Check your connection and try again.' };

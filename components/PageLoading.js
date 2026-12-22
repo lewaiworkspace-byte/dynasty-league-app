@@ -9,7 +9,8 @@
  * Each top-bar destination has a one-line loading.js that renders this:
  * app/matchups, app/players, app/team/[teamId], app/owner, app/league,
  * app/book, app/office and app/settings; app/watchlist since live speed
- * batch 2. Next shows it the moment the route
+ * batch 2; and since live speed batch 3 (December 22, 2026) the pages reached
+ * from them that read the database, from app/player/[playerId] to app/values. Next shows it the moment the route
  * changes and swaps in the page when its reads finish; on a full page load it
  * is streamed first, under the app bar.
  *
