@@ -44,6 +44,9 @@ the icon set and `app/install/page.js` are metadata and a how-to page, not a sec
   to the card alone** on the grounds that `/icons/` is already covered — it is not, for this
   one file. Keep the two `cache.add` calls **separate**: `addAll()` is all-or-nothing, so a 404
   on the icon would cost the card as well.
+- **The worker leaves an iframe's page load alone** (December 22, 2026). A page it fetches
+  itself reaches the server without `Sec-Fetch-Dest: iframe`, and `AppBar.js` needs that header
+  to skip its read inside the pop-up sheet. Do not fold it back into the `navigate` branch.
 - **`public/offline.html` carries no figure, no name and no date**, deliberately. Do not add a
   cached summary to it.
 - **The kill switch is two halves and both are load-bearing:** `KILLED` in `sw.js`, plus

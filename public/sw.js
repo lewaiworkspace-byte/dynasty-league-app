@@ -184,6 +184,13 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
+  // A PAGE IN THE POP-UP SHEET OR THE ROSTER PANEL (an iframe) is left to the
+  // browser (December 22, 2026). A page this worker fetches itself reaches the
+  // server without Sec-Fetch-Dest: iframe, and components/AppBar.js needs that
+  // header to skip its read there. The cost: with no network the sheet shows
+  // the browser's own message instead of the offline card.
+  if (request.destination === 'iframe') return;
+
   // 2. A PAGE. Network only -- never cached, never served from cache (RULE 1).
   //    If the network is gone, the offline card, which carries no figures.
   if (request.mode === 'navigate') {
